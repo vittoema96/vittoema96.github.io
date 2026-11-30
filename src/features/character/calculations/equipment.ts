@@ -1,0 +1,78 @@
+import type { CharacterItem } from '@/features/character/model/types.ts';
+import type { Item, WeaponCategory } from '@/features/item/types.ts';
+import {
+    applyEffect,
+    getModdedItemData,
+    normalizeWeaponQualities,
+} from '@/features/item/effects.ts';
+import { isType } from '@/features/item/utils.ts';
+import type { PerkId } from '@/features/character/feats/perks.ts';
+import type { FeatSelection } from '@/features/character/feats/types.ts';
+import {
+    getAllowedApparelCategories,
+    getWeaponItemEffects,
+} from '@/features/character/feats/rules.ts';
+import { getSpecialFromSkill, type SkillType } from '@/features/character/model/skills.ts';
+import type { SpecialType } from '@/features/character/model/special.ts';
+
+/**
+ * Maps a weapon category to its corresponding skill.
+ * Bows use Athletics rather than a skill with the same category name.
+ */
+export function getSkillForWeaponCategory(category: WeaponCategory): SkillType {
+    return category === 'bows' ? 'athletics' : category;
+}
+
+/**
+ * Maps a weapon category to the SPECIAL attribute used by its skill.
+ * Bows use Agility because Athletics uses Agility for this weapon rule.
+ */
+export function getSpecialForWeaponCategory(category: WeaponCategory): SpecialType {
+    return category === 'bows'
+        ? 'agility'
+        : getSpecialFromSkill(getSkillForWeaponCategory(category));
+}
+
+export function getModifiedItemData(
+    item: CharacterItem | null | undefined,
+    perks: PerkId[] = [],
+    inventoryItems: CharacterItem[] = [],
+) {
+    const data = getModdedItemData(item);
+    if (!isType(data, 'weapon')) {
+        return data;
+    }
+    const modified = getWeaponItemEffects(data, perks, inventoryItems).reduce(
+        (modified, effect) => applyEffect(modified, effect),
+        data,
+    );
+    return normalizeWeaponQualities(modified);
+}
+
+/**
+ * Returns whether the selected origin and feats allow a character to equip an
+ * apparel item. Robot compatibility is handled here so UI actions and save
+ * reconciliation use the same rule.
+ */
+export function canEquipApparel(
+    itemData: Item | null | undefined,
+    selection: FeatSelection,
+): boolean {
+    if (!isType(itemData, 'apparel')) {
+        return true;
+    }
+
+    if (itemData.CATEGORY === 'robotPart') {
+        return selection.origin?.isRobot === true;
+    }
+
+    const allowedCategories = getAllowedApparelCategories(
+        selection.perks,
+        selection.traits,
+        selection.origin,
+    );
+    if (selection.origin?.needsSpecializedArmor && allowedCategories === undefined) {
+        return false;
+    }
+    return allowedCategories === undefined || allowedCategories.has(itemData.CATEGORY);
+}

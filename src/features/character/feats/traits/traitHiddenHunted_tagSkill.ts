@@ -1,5 +1,5 @@
 import type { TraitImplementation } from '@/features/character/feats/types.ts';
-import type { SkillType } from '@/features/character/skills/skills.ts';
+import type { SkillType } from '@/features/character/model/skills.ts';
 
 const traitHiddenHunted_tagSkill: TraitImplementation = {
     id: 'traitHiddenHunted_tagSkill',

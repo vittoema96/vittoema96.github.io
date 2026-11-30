@@ -1,4 +1,4 @@
-import { RawCharacter } from '@/types';
+import { RawCharacter } from '@/features/character/model/types.ts';
 import type { Origin, OriginId } from '@/features/character/origins/types';
 import { traits } from '@/data';
 import traitsJson from '@/data/traits.json';
@@ -32,7 +32,7 @@ function filterTraits(traitsList: TraitId[], originId: OriginId) {
     });
 }
 
-export function calculateTraits(raw: RawCharacter, origin: Origin) {
+export function calculateTraits(raw: Pick<RawCharacter, 'traits'>, origin: Origin) {
     // Get fixed traits from database where FIXED === true AND ORIGINS includes current origin
     const fixedTraits = getFixedTraits(origin.id);
 

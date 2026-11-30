@@ -1,4 +1,4 @@
-import { BODY_PARTS } from '@/types';
+import { BODY_PARTS } from '@/features/item/types.ts';
 import { DEFAULT_ORIGIN } from './defaultOrigin.ts';
 import type { Origin } from './types.ts';
 

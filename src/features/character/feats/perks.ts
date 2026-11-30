@@ -1,6 +1,6 @@
-import { RawCharacter } from '@/types';
+import { RawCharacter } from '@/features/character/model/types.ts';
 import { perks } from '@/data';
-import { SPECIAL, SpecialMap, SpecialType } from '@/features/character/special/special.ts';
+import { SPECIAL, SpecialMap, SpecialType } from '@/features/character/model/special.ts';
 import perksJson from '@/data/perks.json';
 import type { Origin } from '@/features/character/origins/types.ts';
 import { getOriginById } from '@/features/character/origins/registry.ts';
@@ -101,6 +101,6 @@ function filterPerks(perkList: PerkId[], level: number, special: SpecialMap, ori
     });
 }
 
-export function calculatePerks(raw: RawCharacter) {
+export function calculatePerks(raw: Pick<RawCharacter, 'perks' | 'level' | 'special' | 'origin'>) {
     return filterPerks(raw.perks, raw.level, raw.special, getOriginById(raw.origin));
 }

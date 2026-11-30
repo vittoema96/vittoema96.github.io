@@ -1,8 +1,10 @@
 import type { PerkImplementation } from '@/features/character/feats/types.ts';
-import type { Character, CharacterItem } from '@/types';
+import type { Character, CharacterItem } from '@/features/character/model/types.ts';
+import { VIRTUAL_UID_PREFIX } from '@/features/character/save/itemUid.ts';
 
 /** Mysterious Stranger's 44 Magnum */
 export const MYSTERIOUS_44_MAGNUM: CharacterItem = {
+    uid: `${VIRTUAL_UID_PREFIX}mysteriousStranger44Pistol`,
     id: 'weapon44Pistol', // Mysterious Stranger's signature weapon
     quantity: 1,
     equipped: true,

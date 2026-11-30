@@ -1,5 +1,5 @@
 import type { PerkImplementation } from '@/features/character/feats/types.ts';
-import { CompanionTypeDefinition } from '@/utils/companionTypes.ts';
+import { CompanionTypeDefinition } from '@/features/character/model/companion.ts';
 
 export const defaultDog: CompanionTypeDefinition = {
     type: 'dog',

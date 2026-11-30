@@ -1,12 +1,12 @@
-import type { Character, CharacterItem, CompanionId } from '@/types';
+import type { Character, CharacterItem, CompanionId } from '@/features/character/model/types.ts';
 import type { PerkId } from './perks.ts';
 import type { TraitId } from './traits.ts';
-import type { WeaponItem } from '@/data/item/weapon.schemas.ts';
-import type { SkillType } from '@/features/character/skills/skills.ts';
-import type { SpecialMap, SpecialType } from '@/features/character/special/special.ts';
+import type { WeaponItem } from '@/features/item/schemas/weapon.schemas.ts';
+import type { SkillType } from '@/features/character/model/skills.ts';
+import type { SpecialMap, SpecialType } from '@/features/character/model/special.ts';
 import type { Origin } from '@/features/character/origins/types.ts';
-import type { BaseItem } from '@/data/types.ts';
-import type { ApparelCategory } from '@/types/item.ts';
+import type { BaseItem } from '@/features/item/types.ts';
+import type { ApparelCategory } from '@/features/item/types.ts';
 import { getActiveFeats } from './registry.ts';
 import { mergeWeaponEffects } from './weaponEffectMerge.ts';
 import type {

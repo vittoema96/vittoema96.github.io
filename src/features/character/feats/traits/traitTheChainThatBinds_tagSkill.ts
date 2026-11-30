@@ -1,4 +1,4 @@
-import type { SkillType } from '@/features/character/skills/skills.ts';
+import type { SkillType } from '@/features/character/model/skills.ts';
 import type { TraitImplementation } from '@/features/character/feats/types.ts';
 
 const traitTheChainThatBinds_tagSkill: TraitImplementation = {

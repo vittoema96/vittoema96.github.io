@@ -1,5 +1,5 @@
 import type { TraitImplementation } from '@/features/character/feats/types.ts';
-import { SkillType } from '@/features/character/skills/skills.ts';
+import { SkillType } from '@/features/character/model/skills.ts';
 
 const GOOD_NATURED_SKILLS: SkillType[] = [
     'speech',

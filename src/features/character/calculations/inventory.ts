@@ -1,0 +1,150 @@
+import type { Character, CharacterItem } from '@/features/character/model/types.ts';
+import type { WeaponItem } from '@/features/item/schemas/weapon.schemas.ts';
+import { apparel } from '@/data';
+import { isSameConfiguration, isType } from '@/features/item/utils.ts';
+import { getGrantedItems } from '@/features/character/feats/rules.ts';
+import type { PerkId } from '@/features/character/feats/perks.ts';
+import type { FeatSelection } from '@/features/character/feats/types.ts';
+import { getModifiedItemData } from '@/features/character/calculations/equipment.ts';
+import { VIRTUAL_UID_PREFIX } from '@/features/character/save/itemUid.ts';
+
+/** A virtual attack of the derived inventory: its uid matches no saved stack. */
+const virtualItem = (id: string, quantity: number): CharacterItem => ({
+    uid: `${VIRTUAL_UID_PREFIX}${id}`,
+    id,
+    quantity,
+    mods: [],
+    equipped: false,
+});
+
+function getUnarmedStrike(selection: FeatSelection): CharacterItem | undefined {
+    return selection.origin?.isRobot ? undefined : virtualItem('weaponUnarmedStrike', 1);
+}
+
+/** Saved items that are active for the selection: hidden grants and foreign robot parts left out. */
+export function getActiveInventory(items: CharacterItem[], selection: FeatSelection) {
+    const grants = getGrantedItems(selection);
+    return items
+        .filter(
+            item =>
+                !item.grantedBy ||
+                grants.some(grant => grant.id === item.id && grant.grantedBy === item.grantedBy),
+        )
+        .flatMap(item => {
+            if (apparel[item.id]?.CATEGORY === 'robotPart') {
+                if (
+                    !selection.origin?.isRobot ||
+                    ![...selection.origin.bodyParts].some(part => part === item.id)
+                ) {
+                    return [];
+                }
+                return { ...item, equipped: true };
+            }
+            return item;
+        });
+}
+
+/**
+ * Derived inventory. `items` are the physical active items (they drive weight, DR and equipment
+ * bonuses); `displayItems` add the virtual attacks. Both keep the saved uids.
+ */
+export function getInventory(items: CharacterItem[], selection: FeatSelection) {
+    const activeItems = getActiveInventory(items, selection);
+    return {
+        items: activeItems,
+        displayItems: addSpecialWeaponItems(
+            activeItems,
+            selection.perks,
+            getUnarmedStrike(selection),
+        ),
+    };
+}
+
+function addSpecialWeaponItems(
+    items: CharacterItem[],
+    perks: PerkId[],
+    unarmed: CharacterItem | undefined,
+) {
+    const resultItems = items.map(item => ({ ...item }));
+
+    const addSpecialItem = (
+        itemToCheck: CharacterItem,
+        specialItemId: string,
+        condition: boolean,
+    ) => {
+        if (condition) {
+            const existingItem = resultItems.find(i => i.id === specialItemId);
+            if (existingItem) {
+                existingItem.quantity += itemToCheck.quantity;
+            } else {
+                resultItems.push(virtualItem(specialItemId, itemToCheck.quantity));
+            }
+        }
+    };
+
+    const gunBashCondition = (twoHandedCondition: boolean, itemData: WeaponItem) => {
+        const hasGunBash = ['bigGuns', 'smallGuns', 'energyWeapons'].includes(itemData.CATEGORY);
+        const isTwoHanded = itemData.QUALITIES.includes('qualityTwoHanded');
+        return hasGunBash && twoHandedCondition === isTwoHanded;
+    };
+    if (unarmed && !items.some(item => item.id === unarmed.id)) {
+        resultItems.push(unarmed);
+    }
+
+    for (const item of items) {
+        const data = getModifiedItemData(item, perks);
+        if (!isType(data, 'weapon')) {
+            continue;
+        }
+        addSpecialItem(item, 'weaponGunBashOneHanded', gunBashCondition(false, data));
+        addSpecialItem(item, 'weaponGunBash', gunBashCondition(true, data));
+        addSpecialItem(item, 'weaponBayonet', item.mods.includes('modBayonet'));
+        addSpecialItem(item, 'weaponLargeBayonet', item.mods.includes('modLargeBayonet'));
+        addSpecialItem(
+            item,
+            'weaponMissileLauncherBayonet',
+            item.mods.includes('modBayonetMissileLauncher'),
+        );
+        addSpecialItem(item, 'weaponShredder', item.mods.includes('modShredder'));
+    }
+    return resultItems;
+}
+
+export const getWeaponAmmoCount = (
+    weapon: WeaponItem,
+    character: Character,
+    usingItem: CharacterItem,
+) => {
+    if (weapon.AMMO_TYPE === 'na') {
+        return Infinity;
+    }
+    return character.items.reduce(
+        (total, item) => total + (isWeaponAmmo(item, weapon, usingItem) ? item.quantity : 0),
+        0,
+    );
+};
+
+export function isWeaponAmmo(item: CharacterItem, weapon: WeaponItem, usingItem: CharacterItem) {
+    return weapon.AMMO_TYPE === 'self'
+        ? isSameConfiguration(item, usingItem)
+        : item.id === weapon.AMMO_TYPE;
+}
+
+export const getWeaponAmmoPerShot = (weapon: WeaponItem) => {
+    if (['na', undefined, '-'].includes(weapon.AMMO_TYPE)) {
+        return 0;
+    }
+
+    const isGatling = weapon.QUALITIES.includes('qualityGatling');
+    const ammoHungryQuality = weapon.QUALITIES.find(q => q.startsWith('qualityAmmoHungry'));
+    if (isGatling) {
+        return 10;
+    } else if (ammoHungryQuality) {
+        const [, qualityOpt] = ammoHungryQuality.split(':');
+        return Number(qualityOpt) || 1;
+    }
+    return 1;
+};
+
+export const hasEnoughAmmo = (weapon: WeaponItem, character: Character, usingItem: CharacterItem) =>
+    getWeaponAmmoCount(weapon, character, usingItem) >= getWeaponAmmoPerShot(weapon);

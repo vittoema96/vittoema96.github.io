@@ -1,13 +1,19 @@
-import type { BodyPart, Character, CharacterItem, CompanionId, RollerType } from '@/types';
-import type { ApparelCategory } from '@/types/item.ts';
+import type { BodyPart } from '@/features/item/types.ts';
+import type {
+    Character,
+    CharacterItem,
+    CompanionId,
+    RollerType,
+} from '@/features/character/model/types.ts';
+import type { ApparelCategory } from '@/features/item/types.ts';
 import type { PerkId } from '@/features/character/feats/perks.ts';
 import type { TraitId } from '@/features/character/feats/traits.ts';
-import type { WeaponItem } from '@/data/item/weapon.schemas.ts';
+import type { WeaponItem } from '@/features/item/schemas/weapon.schemas.ts';
 import type { TFunction } from 'i18next';
-import type { SkillType } from '@/features/character/skills/skills.ts';
-import type { SpecialMap, SpecialType } from '@/features/character/special/special.ts';
+import type { SkillType } from '@/features/character/model/skills.ts';
+import type { SpecialMap, SpecialType } from '@/features/character/model/special.ts';
 import type { Origin } from '@/features/character/origins/types.ts';
-import type { BaseItem } from '@/data/types.ts';
+import type { BaseItem } from '@/features/item/types.ts';
 
 export interface FeatRollAction {
     id: PerkId | TraitId;

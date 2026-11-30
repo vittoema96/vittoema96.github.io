@@ -1,0 +1,272 @@
+/**
+ * Inventory changes. Each function takes the latest saved character (the `prev` of an updater)
+ * and returns the item fields it changed, ready to spread into an update:
+ *
+ *     updateCharacter(prev => ({ ...equipItem(prev, item.uid, 'left'), caps: prev.caps - 5 }))
+ *
+ * Stacks are addressed by `uid`. A uid that no longer exists (or is a virtual attack) changes
+ * nothing: there is no fallback to matching by value. Results may leave identical stacks
+ * unmerged: normalize() merges them when the update is applied.
+ */
+import type { CharacterItem, CustomItem, RawCharacter } from '@/features/character/model/types.ts';
+import type { Side } from '@/features/item/types.ts';
+import { allItems, mod } from '@/data';
+import { isType } from '@/features/item/utils.ts';
+import { hasApparelConflict } from '@/features/item/apparel.ts';
+import { getFeatSelection } from '@/features/character/feats/featSelection.ts';
+import { canEquipApparel } from '@/features/character/calculations/equipment.ts';
+import { newItemUid, withoutUid } from '@/features/character/save/itemUid.ts';
+import { getActiveInventory, isWeaponAmmo } from '@/features/character/calculations/inventory.ts';
+import type { WeaponItem } from '@/features/item/schemas/weapon.schemas.ts';
+import { isSameConfiguration } from '@/features/item/utils.ts';
+
+/** Adds a stack (database or custom item), merged into an identical stack when present. */
+export function addItem(
+    save: RawCharacter,
+    item: CharacterItem | CustomItem,
+): Partial<Pick<RawCharacter, 'items' | 'customItems'>> {
+    if (!('id' in item)) {
+        return {
+            customItems: applyAddItem(save.customItems, { ...withoutUid(item), uid: newItemUid() }),
+        };
+    }
+    const value = withoutUid(item);
+    return {
+        items: applyAddItem(save.items, {
+            ...value,
+            uid: newItemUid(),
+            equipped: value.equipped ?? false,
+        }),
+    };
+}
+
+/** Removes up to `quantity` from the stack `uid` (an item or a custom item). */
+export function removeItem(
+    save: RawCharacter,
+    uid: string,
+    quantity: number,
+): Pick<RawCharacter, 'items' | 'customItems'> {
+    return {
+        items: removeQuantity(save.items, uid, quantity),
+        customItems: removeQuantity(save.customItems, uid, quantity),
+    };
+}
+
+/** Sets the custom name of the whole stack; an empty name clears it (custom items keep theirs). */
+export function renameItem(
+    save: RawCharacter,
+    uid: string,
+    customName: string | undefined,
+): Pick<RawCharacter, 'items' | 'customItems'> {
+    const name = customName?.trim();
+    return {
+        items: save.items.map(item => (item.uid === uid ? withName(item, name) : item)),
+        customItems: save.customItems.map(item =>
+            item.uid === uid && name ? { ...item, customName: name } : item,
+        ),
+    };
+}
+
+/** Installs `mods` on `quantity` items of the stack (default: all); fewer are split off. */
+export function setItemMods(
+    save: RawCharacter,
+    uid: string,
+    mods: string[],
+    quantity?: number,
+): Pick<RawCharacter, 'items'> {
+    return { items: splitOff(save.items, uid, quantity, item => ({ ...item, mods })) };
+}
+
+/**
+ * Equips one item of the stack, unequipping apparel that covers the same locations. Does nothing
+ * for apparel the character cannot wear and for intrinsic robot parts.
+ */
+export function equipItem(
+    save: RawCharacter,
+    uid: string,
+    side?: Side,
+): Pick<RawCharacter, 'items'> {
+    const selection = getFeatSelection(save);
+    const target = save.items.find(item => item.uid === uid);
+    if (
+        !target ||
+        target.equipped ||
+        isIntrinsicRobotPart(target, save) ||
+        !canEquipApparel(allItems[target.id], selection)
+    ) {
+        return { items: save.items };
+    }
+    const equipped = { ...target, side };
+    return {
+        items: save.items.flatMap(item => {
+            if (item.uid === uid) {
+                // One item is equipped; the rest of the stack keeps the uid. The rest comes first,
+                // so when the copy is unequipped and merges back, the merged stack keeps that uid.
+                return item.quantity > 1
+                    ? [
+                          { ...item, quantity: item.quantity - 1 },
+                          { ...item, uid: newItemUid(), quantity: 1, equipped: true, side },
+                      ]
+                    : [{ ...item, equipped: true, side }];
+            }
+            if (item.equipped && hasApparelConflict(equipped, item)) {
+                return [{ ...item, equipped: false, side: undefined }];
+            }
+            return [item];
+        }),
+    };
+}
+
+/** Unequips the stack. Intrinsic robot parts cannot be unequipped. */
+export function unequipItem(save: RawCharacter, uid: string): Pick<RawCharacter, 'items'> {
+    return {
+        items: save.items.map(item =>
+            item.uid === uid && !isIntrinsicRobotPart(item, save)
+                ? { ...item, equipped: false, side: undefined }
+                : item,
+        ),
+    };
+}
+
+/**
+ * Robot body parts share one plating: installs `mods` on the part `partUid` and moves every other
+ * body part of the origin to `plating` (or to no plating).
+ */
+export function setRobotPlating(
+    save: RawCharacter,
+    partUid: string,
+    mods: string[],
+    plating: string | undefined,
+): Pick<RawCharacter, 'items'> {
+    const bodyParts = new Set<string>(getFeatSelection(save).origin.bodyParts);
+    const isPlating = (modId: string) => {
+        const modData = mod[modId];
+        return isType(modData, 'mod') && modData.CATEGORY === 'modSlotRobotPlating';
+    };
+    return {
+        items: save.items.map(item => {
+            if (item.uid === partUid) {
+                return { ...item, mods };
+            }
+            if (!bodyParts.has(item.id)) {
+                return item;
+            }
+            const preserved = item.mods.filter(modId => !isPlating(modId));
+            return { ...item, mods: plating ? [...preserved, plating] : preserved };
+        }),
+    };
+}
+
+function removeQuantity<T extends { uid?: string | undefined; quantity: number }>(
+    entries: T[],
+    uid: string,
+    quantity: number,
+): T[] {
+    return entries.flatMap(entry => {
+        if (entry.uid !== uid || quantity <= 0) {
+            return [entry];
+        }
+        const left = entry.quantity - quantity;
+        return left > 0 ? [{ ...entry, quantity: left }] : [];
+    });
+}
+
+function withName(item: CharacterItem, name: string | undefined): CharacterItem {
+    if (name) {
+        return { ...item, customName: name };
+    }
+    const rest: CharacterItem = { ...item };
+    delete rest.customName;
+    return rest;
+}
+
+/**
+ * Applies `change` to `quantity` items of the stack `uid` (default: all of it). When that is less
+ * than the stack, the changed items become a new stack and the rest keeps the uid.
+ */
+function splitOff(
+    items: CharacterItem[],
+    uid: string,
+    quantity: number | undefined,
+    change: (item: CharacterItem) => CharacterItem,
+): CharacterItem[] {
+    return items.flatMap(item => {
+        if (item.uid !== uid) {
+            return [item];
+        }
+        const count = Math.min(quantity ?? item.quantity, item.quantity);
+        if (count <= 0) {
+            return [item];
+        }
+        if (count === item.quantity) {
+            return [change(item)];
+        }
+        return [
+            { ...item, quantity: item.quantity - count },
+            change({ ...item, uid: newItemUid(), quantity: count }),
+        ];
+    });
+}
+
+function isIntrinsicRobotPart(item: CharacterItem, save: RawCharacter) {
+    const data = allItems[item.id];
+    return (
+        isType(data, 'apparel') &&
+        data.CATEGORY === 'robotPart' &&
+        getFeatSelection(save).origin.isRobot
+    );
+}
+
+/**
+ * Adds a stack, merging it into an identical stack when there is one (same configuration,
+ * including equipped state and provenance). Never mutates its input.
+ */
+export function applyAddItem<T extends CharacterItem | CustomItem>(items: T[], itemToAdd: T): T[] {
+    let found = false;
+    const result = items.map(item => {
+        if (!found && isSameConfiguration(item, itemToAdd)) {
+            found = true;
+            return { ...item, quantity: item.quantity + itemToAdd.quantity };
+        }
+        return item;
+    });
+    if (!found) {
+        result.push({ ...itemToAdd });
+    }
+    return result;
+}
+
+/**
+ * Spends `quantity` ammunition for `weapon` across the active stacks, in saved order.
+ * Self-ammo weapons (thrown) spend copies of the same configuration as `usingItem`.
+ * Throws when there is not enough: callers check first.
+ */
+export function consumeAmmo(
+    save: RawCharacter,
+    weapon: WeaponItem,
+    quantity: number,
+    usingItem: CharacterItem,
+): CharacterItem[] {
+    if (!Number.isSafeInteger(quantity) || quantity < 0) {
+        throw new RangeError('Ammo cost must be a nonnegative integer');
+    }
+    if (quantity === 0 || !weapon.AMMO_TYPE || weapon.AMMO_TYPE === 'na') {
+        return save.items;
+    }
+    // Active items keep the saved object references (only robot parts are copied, and they are
+    // never ammunition), so identity tells which saved stacks may be spent.
+    const items = getActiveInventory(save.items, getFeatSelection(save));
+    const available = new Set(items.filter(item => isWeaponAmmo(item, weapon, usingItem)));
+    if ([...available].reduce((sum, item) => sum + item.quantity, 0) < quantity) {
+        throw new RangeError('Not enough ammunition');
+    }
+    let remaining = quantity;
+    return save.items.flatMap(item => {
+        if (!available.has(item) || remaining === 0) {
+            return item;
+        }
+        const spent = Math.min(item.quantity, remaining);
+        remaining -= spent;
+        return item.quantity === spent ? [] : { ...item, quantity: item.quantity - spent };
+    });
+}

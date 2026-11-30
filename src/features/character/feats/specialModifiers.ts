@@ -1,5 +1,5 @@
 import type { SpecialModifier } from './types.ts';
-import type { SpecialType } from '@/features/character/special/special.ts';
+import type { SpecialType } from '@/features/character/model/special.ts';
 
 export function getSpecialBonus(
     specials: SpecialType | SpecialType[],

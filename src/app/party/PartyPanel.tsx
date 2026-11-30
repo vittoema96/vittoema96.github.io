@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParty } from '@/app/party/PartyProvider.tsx';
-import { type RosterMember } from '@/features/party/useGroup.ts';
+import { type RosterMember } from '@/app/party/useGroup.ts';
 
 /** Settings → Party: create or join a group, or manage the one the active character is in. */
 function PartyPanel() {

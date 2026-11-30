@@ -1,38 +1,65 @@
-import { RawCharacter } from '@/types';
-import { SpecialMap } from '@/features/character/special/special.ts';
+import { RawCharacter } from '@/features/character/model/types.ts';
+import { SpecialMap } from '@/features/character/model/special.ts';
 
 import { PerkId } from '@/features/character/feats/perks.ts';
 import { TraitId } from '@/features/character/feats/traits.ts';
 import { getMaxHpBonus } from '@/features/character/feats/rules';
-import { getOriginById } from '@/features/character/origins/registry';
 import type { Origin } from '@/features/character/origins/types.ts';
-import { calculatePerks } from '../feats/perks.ts';
-import { calculateTraits } from '../feats/traits.ts';
+import type { FeatSelection } from '../feats/types.ts';
+
+type HpFields = Pick<RawCharacter, 'special' | 'level' | 'maxHpBonus' | 'rads' | 'currentHp'>;
 
 /**
- * Method used by the domain update transition behind CharacterContextValue.updateCharacter()
- * to update currentHp when maxHp changes
+ * Every HP value of a character, from the one formula shared by the display and the HP policy:
+ * - baseMaxHp: Endurance + Luck + level - 1 + feat bonuses;
+ * - maxHp: baseMaxHp + the manual bonus, before rads;
+ * - rads: capped at maxHp;
+ * - effectiveMaxHp: maxHp - rads;
+ * - currentHp: the saved value (full when missing), clamped to effectiveMaxHp.
  */
-export const adjustCurrentHp = (prev: RawCharacter, current: RawCharacter, explicitHp = false) => {
-    const result: RawCharacter = { ...current };
-    const prevOrigin = getOriginById(prev.origin);
-    const currentOrigin = getOriginById(current.origin);
-    const prevMaxHp = calculateMaxHp(
-        prev.special, prev.level, calculatePerks(prev), calculateTraits(prev, prevOrigin), prevOrigin,
+export function getHpModel(save: HpFields, selection: FeatSelection) {
+    const baseMaxHp = calculateMaxHp(
+        save.special,
+        save.level,
+        selection.perks,
+        selection.traits,
+        selection.origin,
     );
-    const currentMaxHp = calculateMaxHp(
-        current.special, current.level, calculatePerks(current), calculateTraits(current, currentOrigin), currentOrigin,
-    );
-    const currentHp = prev.currentHp ?? prevMaxHp;
-    const hpDelta = currentMaxHp - prevMaxHp;
-    // TODO per ora se maxHp aumenta, currentHp aumenta di pari passo
-    //      se maxHp diminuisce currentHp rimane tale (o scende a maxHp se superiore)
-    if (!explicitHp && hpDelta > 0) {
-        result.currentHp = currentHp + hpDelta;
+    // TODO 0 as min is correct? or should it be 1? (or even negative values allowed?)
+    const maxHp = Math.max(0, baseMaxHp + (save.maxHpBonus ?? 0));
+    const rads = Math.min(save.rads, maxHp);
+    const effectiveMaxHp = maxHp - rads;
+    const currentHp = Math.min(save.currentHp ?? effectiveMaxHp, effectiveMaxHp);
+    return { baseMaxHp, maxHp, rads, effectiveMaxHp, currentHp };
+}
+
+/**
+ * HP policy of an update. Returns the current HP to save.
+ * - Max HP up: current HP gains the delta (unless the update set current HP explicitly).
+ * - Max HP down: current HP is only clamped.
+ * The saved value is clamped to max HP before rads, so removing rads never heals by itself; the
+ * display clamps it further to the effective maximum.
+ */
+export function applyHpPolicy(
+    prev: HpFields,
+    prevSelection: FeatSelection,
+    next: HpFields,
+    nextSelection: FeatSelection,
+    explicitHp: boolean,
+): number {
+    const prevMaxHp = getHpModel(prev, prevSelection).maxHp;
+    const nextMaxHp = getHpModel(next, nextSelection).maxHp;
+    const prevCurrentHp = prev.currentHp ?? prevMaxHp;
+    let currentHp: number;
+    if (explicitHp) {
+        currentHp = next.currentHp ?? nextMaxHp;
+    } else if (nextMaxHp > prevMaxHp) {
+        currentHp = prevCurrentHp + (nextMaxHp - prevMaxHp);
+    } else {
+        currentHp = next.currentHp ?? prevCurrentHp;
     }
-    result.currentHp = Math.min(result.currentHp ?? (explicitHp ? currentMaxHp : currentHp), currentMaxHp);
-    return result;
-};
+    return Math.min(currentHp, nextMaxHp);
+}
 
 export const calculateMaxHp = (
     special: SpecialMap,
@@ -42,8 +69,6 @@ export const calculateMaxHp = (
     origin?: Origin,
 ): number => {
     return (
-        special.endurance + getMaxHpBonus(special, perks, traits, origin) +
-        special.luck +
-        level - 1
+        special.endurance + getMaxHpBonus(special, perks, traits, origin) + special.luck + level - 1
     );
 };

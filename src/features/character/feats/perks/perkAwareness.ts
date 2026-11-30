@@ -1,6 +1,6 @@
 import type { PerkImplementation } from '@/features/character/feats/types.ts';
-import { WeaponItem } from '@/data/item/weapon.schemas.ts';
-import { Character } from '@/types';
+import { WeaponItem } from '@/features/item/schemas/weapon.schemas.ts';
+import { Character } from '@/features/character/model/types.ts';
 
 
 const perkAwareness: PerkImplementation = {

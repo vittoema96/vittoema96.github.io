@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import BasePopup from '@/app/components/popup/common/BasePopup.tsx';
+import BasePopup from '@/shared/ui/BasePopup.tsx';
 import { useParty } from '@/app/party/PartyProvider.tsx';
 
 /** Header popup: only edits the group AP. Groups are managed in Settings → Party. */

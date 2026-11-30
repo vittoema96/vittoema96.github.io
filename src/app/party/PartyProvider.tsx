@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from 'react';
-import { useCharacter } from '@/app/contexts/CharacterContext';
+import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import {
     adjustPool,
     formatPartyCode,
@@ -10,7 +10,7 @@ import {
 } from '@/features/party/partyPool.ts';
 import { newMemberId, type GroupLocal } from '@/features/party/groupSync.ts';
 import { dequeueLeave, flushPendingLeaves } from '@/features/party/groupLeaves.ts';
-import { useGroup, type GroupSyncStatus, type RosterMember } from '@/features/party/useGroup.ts';
+import { useGroup, type GroupSyncStatus, type RosterMember } from '@/app/party/useGroup.ts';
 
 type PartyContextValue = {
     code: string | null;

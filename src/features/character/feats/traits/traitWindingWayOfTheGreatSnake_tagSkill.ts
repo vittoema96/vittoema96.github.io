@@ -1,5 +1,5 @@
 import type { TraitImplementation } from '@/features/character/feats/types.ts';
-import type { SkillType } from '@/features/character/skills/skills.ts';
+import type { SkillType } from '@/features/character/model/skills.ts';
 
 const traitWindingWayOfTheGreatSnake_tagSkill: TraitImplementation = {
     id: 'traitWindingWayOfTheGreatSnake_tagSkill',

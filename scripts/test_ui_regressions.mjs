@@ -50,11 +50,11 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import '/src/styles/index.css';
 import '/src/locales/i18n.ts';
-import App from '/src/app/App.tsx';
-import { CharacterProvider } from '/src/app/contexts/CharacterContext.tsx';
-import { PopupProvider } from '/src/app/contexts/PopupContext.tsx';
-import { TooltipProvider } from '/src/app/contexts/TooltipContext.tsx';
-import { useSaveStore } from '/src/hooks/useSaveStore.ts';
+import App from '/src/app/shell/App.tsx';
+import { CharacterProvider } from '/src/app/character/CharacterContext.tsx';
+import { PopupProvider } from '/src/app/shell/PopupContext.tsx';
+import { TooltipProvider } from '/src/shared/ui/TooltipContext.tsx';
+import { useSaveStore } from '/src/app/character/useSaveStore.ts';
 import { UISettingsManager } from '/src/services/UISettingsManager.ts';
 
 window.mapLayoutErrors = [];
@@ -78,24 +78,25 @@ import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import translations from '/src/locales/en.json';
 import '/src/styles/index.css';
-import { CharacterProvider, useCharacter } from '/src/app/contexts/CharacterContext.tsx';
-import { PopupProvider, usePopup } from '/src/app/contexts/PopupContext.tsx';
-import { TooltipProvider } from '/src/app/contexts/TooltipContext.tsx';
-import { useSaveStore } from '/src/hooks/useSaveStore.ts';
+import { CharacterProvider, useCharacter } from '/src/app/character/CharacterContext.tsx';
+import { PopupProvider, usePopup } from '/src/app/shell/PopupContext.tsx';
+import { TooltipProvider } from '/src/shared/ui/TooltipContext.tsx';
+import { useSaveStore } from '/src/app/character/useSaveStore.ts';
 import { mod } from '/src/data/index.ts';
-import { createDefaultCompanion } from '/src/utils/companionTypes.ts';
-import CompanionTab from '/src/app/tabs/companion/CompanionTab.tsx';
-import D6Popup from '/src/app/components/popup/dice/D6Popup.tsx';
-import ModifyItemPopup from '/src/app/components/popup/ModifyItemPopup.tsx';
-import ApparelCard from '/src/app/tabs/inv/cards/apparel/ApparelCard.tsx';
-import { useItemManagement } from '/src/app/contexts/useItemManagement.ts';
-import { useInventoryActions } from '/src/app/tabs/inv/hooks/useInventoryActions.ts';
-import PerkList from '/src/app/tabs/data/components/PerkList.tsx';
-import TraitList from '/src/app/tabs/data/components/TraitList.tsx';
-import { PerkSelectionPopup, TraitSelectionPopup } from '/src/app/tabs/data/components/FeatSelectionPopup.tsx';
-import MapTab from '/src/app/tabs/map/MapTab.tsx';
-import SettingsTab from '/src/app/tabs/settings/SettingsTab.tsx';
-import { commonwealthMarkers } from '/src/app/tabs/map/commonwealthMarkers.ts';
+import { createDefaultCompanion } from '/src/features/character/companions.ts';
+import CompanionTab from '/src/app/companion/CompanionTab.tsx';
+import D6Popup from '/src/app/dice/D6Popup.tsx';
+import ModifyItemPopup from '/src/app/inventory/ModifyItemPopup.tsx';
+import ApparelCard from '/src/app/inventory/cards/apparel/ApparelCard.tsx';
+import { useItemManagement } from '/src/app/inventory/useItemManagement.ts';
+import { useInventoryActions } from '/src/app/inventory/useInventoryActions.ts';
+import { setItemMods } from '/src/features/character/save/inventoryOps.ts';
+import PerkList from '/src/app/feats/PerkList.tsx';
+import TraitList from '/src/app/feats/TraitList.tsx';
+import { PerkSelectionPopup, TraitSelectionPopup } from '/src/app/feats/FeatSelectionPopup.tsx';
+import MapTab from '/src/app/map/MapTab.tsx';
+import SettingsTab from '/src/app/settings/SettingsTab.tsx';
+import { commonwealthMarkers } from '/src/features/map/commonwealthMarkers.ts';
 import { UISettingsManager, THEMES } from '/src/services/UISettingsManager.ts';
 
 await i18next.use(initReactI18next).init({
@@ -319,19 +320,29 @@ const cases = [
         }, 'empty');
         const actions = itemManagement;
         const hiddenBefore = JSON.stringify(raw().items.find(i => i.grantedBy === 'inactiveFeat'));
+        const manualUid = raw().items.find(i => i.customName === 'Original').uid;
         actions.addItem(item('ammo556mm', { quantity: 5 }), { caps: 10, ncrDollars: 4, legionDenarius: 3, prewarMoney: 2 });
-        actions.editItem({ ...manual, quantity: 1 }, { ...manual, quantity: 1, customName: 'Renamed' }, { caps: 5, ncrDollars: 2 });
-        actions.removeItem(item('ammo556mm', { quantity: 2 }), { caps: 4, legionDenarius: 1 });
-        actions.editItem({ ...custom, quantity: 1 }, { ...custom, quantity: 1, customName: 'Renamed souvenir' }, { caps: 3, prewarMoney: 1 });
+        // Install a mod on one item of the stack, paying for it in the same update.
+        context.updateCharacter(prev => ({
+            ...setItemMods(prev, manualUid, ['legendaryFreezing'], 1),
+            caps: prev.caps - 5, ncrDollars: prev.ncrDollars - 2,
+        }));
+        actions.removeItem(raw().items.find(i => i.id === 'ammo556mm'), 2, { caps: 4, legionDenarius: 1 });
+        actions.updateItemCustomName(raw().customItems[0], 'Renamed souvenir');
+        context.updateCharacter(prev => ({ caps: prev.caps - 3, prewarMoney: prev.prewarMoney - 1 }));
         await pause();
         const saved = raw();
         check(saved.caps === 86 && saved.ncrDollars === 74 && saved.legionDenarius === 58 && saved.prewarMoney === 37, 'Sequential edits overwrote currency changes');
         check(saved.items.find(i => i.id === 'ammo556mm')?.quantity === 3, 'An edit lost a purchase or sale');
-        check(saved.items.find(i => i.customName === 'Original')?.quantity === 1, 'Editing one item changed the original stack');
-        check(saved.items.find(i => i.customName === 'Renamed')?.quantity === 1, 'Item edit was lost');
+        check(saved.items.find(i => i.customName === 'Original' && i.mods.length === 0)?.quantity === 1, 'Editing one item changed the original stack');
+        check(saved.items.find(i => i.customName === 'Original' && !i.grantedBy && i.mods.includes('legendaryFreezing'))?.quantity === 1, 'Item edit was lost');
+        check(saved.items.find(i => i.uid === manualUid)?.mods.length === 0, 'The remaining stack lost its uid');
         check(JSON.stringify(saved.items.find(i => i.grantedBy === 'inactiveFeat')) === hiddenBefore, 'Item edits changed hidden grants');
-        check(saved.customItems.some(i => i.customName === 'Souvenir' && i.quantity === 1), 'Custom item edit lost the remaining stack');
-        check(saved.customItems.some(i => i.customName === 'Renamed souvenir' && i.quantity === 1), 'Custom item edit was lost');
+        check(saved.customItems.length === 1 && saved.customItems[0].customName === 'Renamed souvenir' && saved.customItems[0].quantity === 2, 'Custom item rename was lost or split the stack');
+        // An item that is gone (merged or removed while a popup was open) is neither sold nor paid.
+        check(actions.removeItem({ ...manual, uid: 'gone' }, 1, { caps: 50 }) === false, 'Removing a missing stack reported success');
+        await pause();
+        check(raw().caps === 86, 'Selling a missing stack credited caps');
     },
     async () => {
         const armor = item('armorCombatArm', { quantity: 2 });
@@ -343,7 +354,7 @@ const cases = [
                 item('weaponPincerArm', { grantedBy: 'inactiveFeat' }),
             ],
         }, 'empty');
-        inventoryActions.equipItem(armor);
+        inventoryActions.equipItem(context.character.items.find(i => i.id === armor.id));
         await pause();
         context.updateCharacter(prev => ({ items: [...prev.items, item('ammo556mm', { quantity: 3 })] }));
         await pause();
@@ -361,7 +372,10 @@ const cases = [
     },
     async () => {
         const body = item('robotPartBody', { equipped: true, mods: ['modRobotStandardPlating'] });
-        await reset({ origin: 'mrHandy', items: [body], caps: 100 }, 'modify', { characterItem: body });
+        await reset({ origin: 'mrHandy', items: [body], caps: 100 }, 'empty');
+        // Items carry the uid of their saved stack: take the body from the derived inventory.
+        mount('modify', { characterItem: context.character.items.find(i => i.id === body.id) });
+        await pause();
         const plating = [...document.querySelectorAll('select')].find(s =>
             [...s.options].some(o => o.value === 'modRobotMisterGutsyPlating'));
         await select(plating, 'modRobotMisterGutsyPlating');

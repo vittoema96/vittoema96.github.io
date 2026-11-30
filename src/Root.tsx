@@ -1,11 +1,11 @@
 import { ErrorBoundary } from 'react-error-boundary';
-import { ErrorFallback } from './ErrorBoundary';
-import { CharacterProvider } from '@/app/contexts/CharacterContext';
-import { TooltipProvider } from '@/app/contexts/TooltipContext';
-import { PopupProvider } from '@/app/contexts/PopupContext';
-import BootScreen, { useBootScreen } from '@/BootScreen';
-import App from '@/app/App';
-import UpdateRequestToast from '@/app/components/UpdateRequestToast.tsx';
+import { ErrorFallback } from '@/shared/ui/ErrorBoundary.tsx';
+import { CharacterProvider } from '@/app/character/CharacterContext.tsx';
+import { TooltipProvider } from '@/shared/ui/TooltipContext.tsx';
+import { PopupProvider } from '@/app/shell/PopupContext.tsx';
+import BootScreen, { useBootScreen } from '@/app/shell/BootScreen.tsx';
+import App from '@/app/shell/App.tsx';
+import UpdateRequestToast from '@/app/shell/UpdateRequestToast.tsx';
 
 /**
  * Root component — orchestrates startup sequence:

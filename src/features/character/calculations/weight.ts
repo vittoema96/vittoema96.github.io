@@ -1,6 +1,6 @@
-import { getModifiedItemData } from '../inventory/equipment.ts';
+import { getModifiedItemData } from '@/features/character/calculations/equipment.ts';
 import { isType } from '@/features/item/utils.ts';
-import { RawCharacter, Encumbrance } from '@/types';
+import { RawCharacter, Encumbrance } from '@/features/character/model/types.ts';
 import { traits as traitData } from '@/data';
 import type { Origin } from '@/features/character/origins/types';
 

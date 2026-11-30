@@ -1,5 +1,5 @@
 import type { TraitImplementation } from '@/features/character/feats/types.ts';
-import { SPECIAL } from '@/features/character/special/special.ts';
+import { SPECIAL } from '@/features/character/model/special.ts';
 import { getSpecialBonus } from '@/features/character/feats/specialModifiers.ts';
 
 const traitHoarder: TraitImplementation = {

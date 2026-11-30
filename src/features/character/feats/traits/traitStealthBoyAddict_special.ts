@@ -1,4 +1,4 @@
-import type { SpecialType } from '@/features/character/special/special.ts';
+import type { SpecialType } from '@/features/character/model/special.ts';
 import type { TraitImplementation } from '@/features/character/feats/types.ts';
 
 const traitStealthBoyAddict_special: TraitImplementation = {

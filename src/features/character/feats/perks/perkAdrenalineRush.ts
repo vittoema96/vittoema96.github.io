@@ -1,5 +1,5 @@
 import type { PerkImplementation } from '@/features/character/feats/types.ts';
-import { getSpecialFromSkill } from '@/features/character/skills/skills.ts';
+import { getSpecialFromSkill } from '@/features/character/model/skills.ts';
 
 
 const perkAdrenalineRush: PerkImplementation = {

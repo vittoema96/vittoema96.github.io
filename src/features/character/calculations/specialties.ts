@@ -1,7 +1,7 @@
-import { RawCharacter } from '@/types';
+import { RawCharacter } from '@/features/character/model/types.ts';
 import type { Origin } from '@/features/character/origins/types';
 import { TraitId } from '@/features/character/feats/traits.ts';
-import { SkillType } from '@/features/character/skills/skills.ts';
+import { SkillType } from '@/features/character/model/skills.ts';
 import {
     getBlacklistedSpecialties,
     getWhitelistedSpecialties,

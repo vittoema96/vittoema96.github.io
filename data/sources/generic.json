@@ -1738,5 +1738,29 @@
   "modSlotConcentrate": {
     "en": "Concentrate",
     "it": "Concentrato"
+  },
+  "unreadableSaves": {
+    "en": "Unreadable saves",
+    "it": "Salvataggi illeggibili"
+  },
+  "unreadableSavesInfo": {
+    "en": "These saved characters could not be loaded. They are kept unchanged: export them to keep a copy, or delete them.",
+    "it": "Questi personaggi salvati non sono stati caricati. Sono conservati senza modifiche: esportali per tenerne una copia, oppure eliminali."
+  },
+  "unreadableSaveSlot": {
+    "en": "Slot {{slot}}",
+    "it": "Slot {{slot}}"
+  },
+  "unreadableSaveAllSlots": {
+    "en": "All slots",
+    "it": "Tutti gli slot"
+  },
+  "confirmDeleteUnreadableSave": {
+    "en": "Delete this unreadable save for good? Export it first if you might need it.",
+    "it": "Eliminare definitivamente questo salvataggio illeggibile? Esportalo prima se potrebbe servirti."
+  },
+  "itemNoLongerAvailable": {
+    "en": "This item is no longer in the inventory: nothing was changed.",
+    "it": "Questo oggetto non è più nell'inventario: non è stato modificato nulla."
   }
 }

@@ -1,10 +1,7 @@
-import { Character, RawCharacter } from '@/types';
+import { Character, RawCharacter } from '@/features/character/model/types.ts';
 import { getOriginById } from '@/features/character/origins/registry';
-import {
-    SkillType,
-    calculateSkills,
-    calculateSkillPoints,
-} from '@/features/character/skills/skills.ts';
+import { SkillType } from '@/features/character/model/skills.ts';
+import { calculateSkills, calculateSkillPoints } from '@/features/character/calculations/skills.ts';
 import { TraitId, calculateTraits } from '@/features/character/feats/traits.ts';
 import { PerkId, calculatePerks } from '@/features/character/feats/perks.ts';
 import {
@@ -17,13 +14,13 @@ import {
     calculateMaxWeight,
 } from './weight.ts';
 import { calculateDamageResistances } from './damageResistance.ts';
-import { calculateMaxHp } from './hp.ts';
+import { getHpModel } from './hp.ts';
 import { calculateMaxLuck } from './luck.ts';
 import { calculateMeleeDamage } from './meleeDamage.ts';
 import { getAvailableCompanions, getPoisonResistance } from '@/features/character/feats/rules';
-import { createDefaultCompanion } from '@/utils/companionTypes.ts';
-import { calculateSpecialPoints } from '@/features/character/special/special.ts';
-import { getInventory } from '../inventory/inventory.ts';
+import { createDefaultCompanion } from '@/features/character/companions.ts';
+import { calculateSpecialPoints } from '@/features/character/calculations/special.ts';
+import { getInventory } from '@/features/character/calculations/inventory.ts';
 
 export function calculateCharacter(raw: RawCharacter): Character {
     // TODO init exchange rates
@@ -50,12 +47,12 @@ export function calculateCharacter(raw: RawCharacter): Character {
     const specialPoints = calculateSpecialPoints(special, origin, perks, traits);
     const specialtyPoints = calculateSpecialtyPoints(specialties, origin, perks, traits);
 
-    const baseMaxHp = calculateMaxHp(special, level, perks, traits, origin);
     const maxHpBonus = raw.maxHpBonus ?? 0;
-    const maxHp = Math.max(0, baseMaxHp + maxHpBonus); // TODO 0 as min is correct? or should it be 1? (or even negative values allowed?)
-    const rads = Math.min(raw.rads, maxHp);
-    const effectiveMaxHp = maxHp - rads;
-    const currentHp = Math.min(raw.currentHp ?? effectiveMaxHp, effectiveMaxHp);
+    const { baseMaxHp, maxHp, rads, effectiveMaxHp, currentHp } = getHpModel(raw, {
+        origin,
+        perks,
+        traits,
+    });
 
     const maxLuck = calculateMaxLuck(special, perks, traits, origin);
 
@@ -119,7 +116,9 @@ export function calculateCharacter(raw: RawCharacter): Character {
 
         // Calculated values
         origin,
+        baseMaxHp,
         maxHp,
+        effectiveMaxHp,
         maxHpBonus,
         maxLuck,
         poisonResistance: getPoisonResistance(level, perks, traits, origin),

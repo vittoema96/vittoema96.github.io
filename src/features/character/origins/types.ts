@@ -1,5 +1,5 @@
-import type { GenericBodyPart } from '@/types';
-import type { SpecialMap } from '@/features/character/special/special.ts';
+import type { GenericBodyPart } from '@/features/item/types.ts';
+import type { SpecialMap } from '@/features/character/model/special.ts';
 import type { FeatImplementation, SpecialtySkillBonus } from '@/features/character/feats/types.ts';
 
 export const ORIGIN_IDS = [

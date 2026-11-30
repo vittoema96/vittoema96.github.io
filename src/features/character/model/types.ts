@@ -1,0 +1,148 @@
+import type { Origin, OriginId } from '@/features/character/origins/types';
+import type {
+    DamageType,
+    GenericBodyPart,
+    ItemCategory,
+    ItemType,
+    Side,
+} from '@/features/item/types.ts';
+import type { SpecialMap } from '@/features/character/model/special.ts';
+import type { SkillType } from '@/features/character/model/skills.ts';
+import type { PerkId } from '@/features/character/feats/perks.ts';
+import type { TraitId } from '@/features/character/feats/traits.ts';
+import type { CompanionData } from '@/features/character/model/companion.ts';
+
+// **---- Currency related ----**
+export const CURRENCIES = ['caps', 'ncrDollars', 'legionDenarius', 'prewarMoney'] as const;
+export type CurrencyType = (typeof CURRENCIES)[number];
+
+// Default exchange rates: how many of each currency equals 1 Cap
+// These are defaults that can be overridden by user in character data
+export const DEFAULT_EXCHANGE_RATES: Record<CurrencyType, number> = {
+    caps: 1,
+    ncrDollars: 2.5, // 2.5 NCR Dollars = 1 Cap
+    legionDenarius: 4, // 4 Legion Denarius = 1 Cap
+    prewarMoney: 10, // 10 Pre-war Money = 1 Cap
+};
+
+// Type for user-configurable exchange rates (excludes caps which is always 1:1)
+export type ExchangeRates = Record<Exclude<CurrencyType, 'caps'>, number>;
+
+export interface CharacterItem {
+    /**
+     * Session handle of a saved stack: assigned in memory when the character is loaded (or the
+     * stack is created), never written to storage or export files. Missing on items that are not
+     * in a save (an item being added, grant templates, companion defaults). Virtual attacks of
+     * the derived inventory have a `virtual:` uid that no inventory operation matches.
+     */
+    uid?: string | undefined;
+    id: string;
+    side?: Side | undefined;
+    quantity: number;
+    equipped?: boolean;
+    mods: string[];
+    customName?: string | undefined;
+    grantedBy?: string | undefined;
+}
+
+/**
+ * Custom items created by the user
+ * Stored separately from database items
+ */
+export interface CustomItem {
+    /** Session handle, as on CharacterItem. */
+    uid?: string | undefined;
+    customName: string;
+    quantity: number;
+
+    ID?: undefined;
+    COST: number;
+    WEIGHT: number;
+    RARITY: number;
+    CATEGORY: ItemCategory;
+    TYPE: ItemType;
+
+    description?: string | undefined;
+}
+
+// Companion-specific types (same structure as Character, but with different stat names)
+export const COMPANION_IDS = ['eyebot', 'dog', 'mrHandy', 'humanoid'] as const;
+export type CompanionId = (typeof COMPANION_IDS)[number];
+
+export interface RawCharacter {
+    /** Stored format version (features/character/save/saveFormat.ts). */
+    saveVersion: number;
+    name?: string | undefined;
+    partyCode?: string | null | undefined;
+    localGroupAP?: number | undefined;
+    memberId?: string | undefined;
+    groupPA?: { code: string; myPA: number; pending: boolean } | null | undefined;
+    level: number;
+    origin?: OriginId;
+    background?: string | undefined;
+
+    caps: number;
+    ncrDollars: number;
+    legionDenarius: number;
+    prewarMoney: number;
+    exchangeRates: ExchangeRates;
+
+    special: SpecialMap;
+    skills: Record<SkillType, number>;
+    specialties: SkillType[];
+    traits: TraitId[];
+    perks: PerkId[];
+
+    currentLuck?: number | undefined;
+    currentHp?: number | undefined;
+    rads: number;
+    maxHpBonus: number;
+
+    items: CharacterItem[];
+    customItems: CustomItem[];
+
+    mapCodes: string[];
+    activeCompanionId?: CompanionId | undefined;
+    companions: Partial<Record<CompanionId, CompanionData>>; // Optional companion data
+}
+
+export interface Encumbrance {
+    difficultyPenalty: number;
+    initiativePenalty: number;
+    cannotMove: boolean;
+    strengthAgilityTestsFail: boolean;
+}
+
+export interface Character
+    extends Omit<RawCharacter, 'origin' | 'activeCompanionId' | 'saveVersion'> {
+    origin: Origin;
+
+    skillPoints: number;
+    specialPoints: number;
+    specialtyPoints: { generic: number; bonus: { remaining: number; skills: SkillType[] }[] };
+
+    /** Max HP before the manual bonus and rads. */
+    baseMaxHp: number;
+    /** baseMaxHp + maxHpBonus (before rads). */
+    maxHp: number;
+    /** maxHp - rads. currentHp never exceeds it. */
+    effectiveMaxHp: number;
+    currentHp: number;
+    maxLuck: number;
+    currentLuck: number;
+    poisonResistance: number;
+
+    companion?: CompanionData | undefined; // Optional companion data
+
+    maxWeight: number;
+    currentWeight: number;
+    encumbrance: Encumbrance | null;
+
+    defense: number;
+    initiative: number;
+    meleeDamage: number;
+
+    locationsDR: Record<GenericBodyPart, Record<DamageType, number>>;
+}
+
+export type RollerType = 'companion' | 'mysteriousStranger' | undefined;

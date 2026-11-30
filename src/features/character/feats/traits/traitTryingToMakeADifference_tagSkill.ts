@@ -1,5 +1,5 @@
 import type { TraitImplementation } from '@/features/character/feats/types.ts';
-import type { SkillType } from '@/features/character/skills/skills.ts';
+import type { SkillType } from '@/features/character/model/skills.ts';
 
 const traitTryingToMakeADifference_tagSkill: TraitImplementation = {
     id: 'traitTryingToMakeADifference_tagSkill',

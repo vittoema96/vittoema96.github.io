@@ -1,4 +1,4 @@
-import { SpecialMap } from '@/features/character/special/special.ts';
+import { SpecialMap } from '@/features/character/model/special.ts';
 import { TraitId } from '@/features/character/feats/traits.ts';
 import { PerkId } from '@/features/character/feats/perks.ts';
 import { getMeleeDamageBonus } from '@/features/character/feats/rules';

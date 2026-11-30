@@ -1,0 +1,105 @@
+import { useTranslation } from 'react-i18next';
+import { useCharacter } from '@/app/character/CharacterContext.tsx';
+import { useEffect, useState } from 'react';
+import TraitPerkItem from '@/app/feats/TraitPerkItem.tsx';
+import TraitPerkSelector from '@/app/feats/TraitPerkSelector.tsx';
+import { PerkSelectionPopup } from '@/app/feats/FeatSelectionPopup.tsx';
+
+import { PerkId } from '@/features/character/feats/perks.ts';
+import { getPerkSlotCount } from '@/features/character/feats/rules';
+import { hasPerkImplementation } from '@/features/character/feats/registry';
+import { useFeatManualActions } from '@/app/character/useFeatManualActions.ts';
+
+function PerkList() {
+    const { t } = useTranslation();
+    const { character, updateCharacter } = useCharacter();
+    const getActionButton = useFeatManualActions();
+    const numberOfPerks = getPerkSlotCount(
+        character.level,
+        character.perks,
+        character.traits,
+        character.origin,
+    );
+
+    // Initialize perks from rawCharacter or create empty slots
+    const [selectedPerks, setSelectedPerks] = useState<(PerkId | undefined)[]>([]);
+
+    useEffect(() => {
+        setSelectedPerks(character.perks);
+    }, [character.perks]);
+
+    const handlePerkSelect = (slotIndex: number, perkId: PerkId) => {
+        const newPerks = [...selectedPerks];
+        newPerks[slotIndex] = perkId;
+        setSelectedPerks(newPerks);
+
+        // Update character with new perks
+        updateCharacter({
+            perks: newPerks.filter(t => t !== undefined),
+        });
+    };
+
+    const handlePerkRemove = (slotIndex: number) => {
+        const newPerks = [...selectedPerks];
+        newPerks[slotIndex] = undefined;
+        setSelectedPerks(newPerks);
+
+        // Update character with new perks
+        updateCharacter({
+            perks: newPerks.filter(t => t !== undefined),
+        });
+    };
+
+    const [changingSlotIndex, setChangingSlotIndex] = useState<number | null>(null);
+
+    // Create array of slots based on numberOfPerks
+    const perkSlots = Array.from({ length: numberOfPerks }, (_, index) => selectedPerks[index]);
+
+    return (
+        <div className="u-mt-xl">
+            <label className="h4 u-mb-l u-block">{t('perks')}:</label>
+
+            <div className="stack no-gap">
+                {perkSlots.map((selectedPerk, index) => {
+                    // If perk selected, show item with change button
+                    if (selectedPerk) {
+                        return (
+                            <TraitPerkItem
+                                key={index}
+                                id={selectedPerk}
+                                isFixed={false}
+                                isImplemented={hasPerkImplementation(selectedPerk)}
+                                onChangeClick={() => setChangingSlotIndex(index)}
+                                onDeleteClick={() => handlePerkRemove(index)}
+                                actionButton={getActionButton(selectedPerk)}
+                            />
+                        );
+                    }
+
+                    // If no perk selected, show add button
+                    return (
+                        <TraitPerkSelector
+                            key={index}
+                            type="perk"
+                            onSelect={perkId => handlePerkSelect(index, perkId as PerkId)}
+                        />
+                    );
+                })}
+
+                {/* Popup for changing perk */}
+                {changingSlotIndex !== null && (
+                    <PerkSelectionPopup
+                        prev={perkSlots[changingSlotIndex]}
+                        onSelect={perkId => {
+                            handlePerkSelect(changingSlotIndex, perkId);
+                            setChangingSlotIndex(null);
+                        }}
+                        onClose={() => setChangingSlotIndex(null)}
+                    />
+                )}
+            </div>
+        </div>
+    );
+}
+
+export default PerkList;

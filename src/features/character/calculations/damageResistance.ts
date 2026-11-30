@@ -1,11 +1,12 @@
-import { getModifiedItemData } from '../inventory/equipment.ts';
-import { CharacterItem, DamageResistanceMap, GenericBodyPart } from '@/types';
+import { getModifiedItemData } from '@/features/character/calculations/equipment.ts';
+import { CharacterItem } from '@/features/character/model/types.ts';
+import { DamageResistanceMap, GenericBodyPart } from '@/features/item/types.ts';
 import { isType } from '@/features/item/utils.ts';
-import { mapItemLocations } from '@/utils/bodyLocations.ts';
+import { mapItemLocations } from '@/features/item/apparel.ts';
 import type { Origin } from '@/features/character/origins/types';
 import { getLocationDRBonus, hasRadiationImmunity } from '@/features/character/feats/rules';
 import { PerkId } from '@/features/character/feats/perks.ts';
-import { SpecialMap } from '@/features/character/special/special.ts';
+import { SpecialMap } from '@/features/character/model/special.ts';
 import { TraitId } from '@/features/character/feats/traits.ts';
 
 export function calculateDamageResistances(

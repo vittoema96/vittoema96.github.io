@@ -12,6 +12,10 @@ globalThis.localStorage = {
     getItem: key => storage.get(key) ?? null,
     setItem: (key, value) => storage.set(key, value),
     removeItem: key => storage.delete(key),
+    key: index => [...storage.keys()][index] ?? null,
+    get length() {
+        return storage.size;
+    },
 };
 globalThis.window = { localStorage: globalThis.localStorage };
 
@@ -29,7 +33,14 @@ let server,
     registry,
     calculatePerks,
     perksModule,
-    calculateTraits;
+    calculateTraits,
+    parse,
+    update,
+    normalizing,
+    ops,
+    characterFile,
+    repository,
+    featSelection;
 before(async () => {
     server = await createServer({
         configFile: false,
@@ -40,22 +51,41 @@ before(async () => {
         esbuild: { jsx: 'automatic' },
     });
     const load = path => server.ssrLoadModule(`/src/${path}`);
-    schema = await load('schemas/characterSchemas.ts');
+    schema = await load('features/character/save/saveFormat.ts');
     inventory = {
-        ...(await load('features/character/inventory/inventory.ts')),
-        ...(await load('features/character/inventory/equipment.ts')),
-        ...(await load('features/character/inventory/currency.ts')),
+        ...(await load('features/character/calculations/inventory.ts')),
+        ...(await load('features/character/calculations/equipment.ts')),
+        ...(await load('features/character/save/currency.ts')),
+        ...(await load('features/character/save/inventoryOps.ts')),
+        ...(await load('features/character/save/normalize.ts')),
     };
-    utils = await load('features/item/utils.ts');
+    utils = {
+        ...(await load('features/item/utils.ts')),
+        ...(await load('features/item/effects.ts')),
+        ...(await load('features/item/display.ts')),
+    };
     feats = await load('features/character/feats/rules.ts');
-    store = await load('hooks/useSaveStore.ts');
+    store = await load('app/character/useSaveStore.ts');
     origins = await load('features/character/origins/registry.ts');
     ({ calculateCharacter: calculate } = await load(
         'features/character/calculations/characterCalculations.ts',
     ));
-    transitions = await load('features/character/state/characterState.ts');
+    parse = await load('features/character/save/parseSave.ts');
+    update = await load('features/character/save/applyUpdate.ts');
+    normalizing = await load('features/character/save/normalize.ts');
+    ops = await load('features/character/save/inventoryOps.ts');
+    characterFile = await load('features/character/save/characterFile.ts');
+    featSelection = await load('features/character/feats/featSelection.ts');
+    repository = await load('features/character/save/slotRepository.ts');
+    const { updateCompanion } = await load('features/character/save/companion.ts');
+    // Item uids are session handles: most tests compare saved content without them.
+    transitions = {
+        loadCharacter: input => stripUids(parse.loadSave(input)),
+        applyUpdate: (prev, patch) => stripUids(update.applyUpdate(prev, patch)),
+        updateCompanion,
+    };
     data = await load('data/index.ts');
-    migrations = await load('features/character/state/saveMigrations.ts');
+    migrations = await load('features/character/save/migrations.ts');
     registry = await load('features/character/feats/registry.ts');
     perksModule = await load('features/character/feats/perks.ts');
     ({ calculatePerks } = perksModule);
@@ -66,6 +96,23 @@ after(async () => {
 });
 
 const item = (id, extra = {}) => ({ id, quantity: 1, equipped: false, mods: [], ...extra });
+
+/** Removes every `uid` key, recursively (session handles, never persisted). */
+const stripUids = value => {
+    if (Array.isArray(value)) {
+        return value.map(stripUids);
+    }
+    if (value && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype) {
+        return Object.fromEntries(
+            Object.entries(value)
+                .filter(([key]) => key !== 'uid')
+                .map(([key, entry]) => [key, stripUids(entry)]),
+        );
+    }
+    return value;
+};
+/** What storage would hold: no uids, no undefined values. */
+const plain = value => JSON.parse(JSON.stringify(stripUids(value)));
 
 // Mr Handy arm traits: the pre-v2 standalone weapon and what the trait grants since v2.
 const MR_HANDY_ARMS = {
@@ -89,6 +136,7 @@ const MR_HANDY_ARMS = {
 };
 const character = (extra = {}) =>
     schema.RawCharacterSchema.parse({
+        saveVersion: schema.SAVE_VERSION,
         origin: 'mrHandy',
         level: 30,
         special: {
@@ -212,8 +260,15 @@ test('Nightkin can equip only super mutant armor', () => {
     assert.equal(inventory.canEquipApparel(data.apparel.armorRaiderChestPiece, selection), true);
     assert.equal(inventory.canEquipApparel(data.apparel.armorLeatherChestPiece, selection), false);
 });
-const legacyCharacter = extra => character(extra);
-const reconcile = raw => inventory.reconcileItems(raw, raw);
+/** A pre-version save (no saveVersion): loading it runs the migrations. */
+const legacyCharacter = extra => {
+    const { saveVersion: _version, ...save } = character(extra);
+    return save;
+};
+const reconcile = raw => ({
+    ...raw,
+    items: inventory.reconcileItems(raw.items, featSelection.getFeatSelection(raw)),
+});
 const active = raw => {
     const origin = origins.getOriginById(raw.origin);
     return inventory.getInventory(raw.items, {
@@ -550,7 +605,7 @@ test('Saved Iron Fist weapons are dropped on load, also from companions', () => 
         items: [item('weaponIronFist')],
     };
     const loaded = transitions.loadCharacter(
-        character({
+        legacyCharacter({
             origin: 'survivor',
             perks: ['perkIronFist'],
             companions: { dog },
@@ -570,7 +625,7 @@ test('Saved Iron Fist weapons are dropped on load, also from companions', () => 
 
 test('Changing origin hides grants without deleting configuration', () => {
     const robot = reconcile(character({ traits: ['traitMrHandyPliers'] }));
-    const human = inventory.reconcileItems(robot, { ...robot, origin: 'survivor' });
+    const human = reconcile({ ...robot, origin: 'survivor' });
     assert.ok(granted(human, 'weaponPincerArm'));
     assert.ok(
         !inventory
@@ -669,10 +724,7 @@ test('Changing origin unequips incompatible ordinary apparel while preserving it
             ],
         }),
     );
-    const changedToRobot = inventory.reconcileItems(survivor, {
-        ...survivor,
-        origin: 'mrHandy',
-    });
+    const changedToRobot = reconcile({ ...survivor, origin: 'mrHandy' });
     const savedApparel = changedToRobot.items.find(i => i.id === 'armorLeatherChestPiece');
     assert.deepEqual(savedApparel, {
         ...survivor.items[0],
@@ -681,20 +733,21 @@ test('Changing origin unequips incompatible ordinary apparel while preserving it
 });
 
 test("Manual items and grants do not merge or acquire each other's provenance", async () => {
-    const { applyRemoveItem } = inventory;
     const manual = item('weaponBuzzSawArm');
     const grant = { ...manual, grantedBy: 'traitMrHandyCircularSaw' };
     for (const items of [
         [manual, grant],
         [grant, manual],
     ]) {
-        const parsed = schema.ItemsSchema.parse(items);
-        assert.equal(parsed.length, 2);
+        assert.equal(normalizing.normalizeStacks(items).length, 2);
         assert.notEqual(utils.getUniqueKey(manual), utils.getUniqueKey(grant));
-        assert.deepEqual(applyRemoveItem(parsed, grant), [manual]);
+        const loaded = parse.loadSave(character({ items }));
+        const grantUid = loaded.items.find(i => i.grantedBy).uid;
+        const removed = update.applyUpdate(loaded, ops.removeItem(loaded, grantUid, 1));
+        assert.deepEqual(stripUids(removed.items.filter(i => i.id === manual.id)), [manual]);
         let raw = character({ traits: ['traitMrHandyCircularSaw'], items });
         for (let i = 0; i < 3; i++) {
-            raw = schema.RawCharacterSchema.parse(reconcile(raw));
+            raw = transitions.loadCharacter(reconcile(raw));
         }
         assert.equal(
             raw.items.filter(i => i.id === manual.id).reduce((n, i) => n + i.quantity, 0),
@@ -708,7 +761,7 @@ test("Manual items and grants do not merge or acquire each other's provenance", 
 });
 
 test('Flash Hider save data migrates to Muzzle Break without changing item state', () => {
-    const saved = character({
+    const saved = legacyCharacter({
         items: [
             item('weaponPipeGun', {
                 quantity: 2,
@@ -721,8 +774,10 @@ test('Flash Hider save data migrates to Muzzle Break without changing item state
         ],
     });
     const migrated = transitions.loadCharacter(saved);
+    // The equipped stack of 2 is split: one equipped, one in the bag.
     assert.deepEqual(migrated.items[0], {
         ...saved.items[0],
+        quantity: 1,
         mods: ['modMuzzleBreak', 'modLongBarrel'],
     });
     assert.equal(migrated.items[1].mods.filter(mod => mod === 'modMuzzleBreak').length, 1);
@@ -751,7 +806,7 @@ test('Saves preserve manual copies next to grants, including on import', () => {
         manual,
     );
     store.useSaveStore.getState().importSlot(6, exported);
-    assert.deepEqual(store.useSaveStore.getState().slots[6], updated);
+    assert.deepEqual(stripUids(store.useSaveStore.getState().slots[6]), updated);
     const off = transitions.applyUpdate(loaded, { traits: [] });
     assert.deepEqual(
         active(off).filter(i => i.id === manual.id),
@@ -779,26 +834,26 @@ test('Imports, all persisted slots and legacy storage keys migrate without trans
         'PB3K_character_saves',
         JSON.stringify({ state: { activeSlot: 1, slots }, version: 0 }),
     );
-    await saves.persist.rehydrate();
-    assert.deepEqual(saves.getState().slots[1], transitions.loadCharacter(robot));
-    assert.deepEqual(saves.getState().slots[8], transitions.loadCharacter(human));
+    saves.getState().reload();
+    assert.deepEqual(stripUids(saves.getState().slots[1]), transitions.loadCharacter(robot));
+    assert.deepEqual(stripUids(saves.getState().slots[8]), transitions.loadCharacter(human));
     saves.getState().setActiveSlot(8);
     const persisted = JSON.parse(storage.get('PB3K_character_saves'));
     assert.equal(persisted.version, 0);
     assert.equal(persisted.state.slots[8].currentHp, 1);
+    assert.equal(persisted.state.slots[8].saveVersion, schema.SAVE_VERSION);
 
     storage.delete('PB3K_character_saves');
     storage.set('character_slot_2', JSON.stringify(robot));
     storage.set('character_slot_7', JSON.stringify(human));
     storage.set('character_active_slot', '2');
-    store.migrateLegacyStorage();
-    const legacyStorage = JSON.parse(storage.get('PB3K_character_saves'));
-    assert.equal(legacyStorage.state.activeSlot, 2);
-    assert.deepEqual(legacyStorage.state.slots[2], transitions.loadCharacter(robot));
-    assert.deepEqual(legacyStorage.state.slots[7], transitions.loadCharacter(human));
+    saves.getState().reload();
+    assert.equal(saves.getState().activeSlot, 2);
+    assert.deepEqual(stripUids(saves.getState().slots[2]), transitions.loadCharacter(robot));
+    assert.deepEqual(stripUids(saves.getState().slots[7]), transitions.loadCharacter(human));
     assert.equal(storage.has('character_slot_2'), false);
     assert.equal(storage.has('character_slot_7'), false);
-    await saves.persist.rehydrate();
+    assert.equal(storage.has('character_active_slot'), false);
 });
 
 test('Store normalizes imports, updates, serialization and rehydration without Context effects', async () => {
@@ -807,7 +862,7 @@ test('Store normalizes imports, updates, serialization and rehydration without C
     saves.getState().setActiveSlot(1);
     let raw = saves.getState().slots[1];
     const laser = granted(raw, 'weaponLaserGun');
-    assert.ok(laser);
+    assert.ok(laser?.uid);
     saves.getState().updateActiveCharacter(prev => ({
         ...prev,
         items: prev.items.map(i => (i.id === laser.id ? { ...i, customName: 'Saved laser' } : i)),
@@ -816,13 +871,11 @@ test('Store normalizes imports, updates, serialization and rehydration without C
     const savedStorage = storage.get('PB3K_character_saves');
     saves.getState().resetActiveCharacter();
     storage.set('PB3K_character_saves', savedStorage);
-    await saves.persist.rehydrate();
+    saves.getState().reload();
     raw = saves.getState().slots[1];
     assert.equal(granted(raw, laser.id).customName, 'Saved laser');
     assert.ok(!active(raw).some(i => i.id === laser.id));
-    saves
-        .getState()
-        .updateActiveCharacter(prev => ({ ...prev, traits: ['traitMrHandyLaserEmitter'] }));
+    saves.getState().updateActiveCharacter({ traits: ['traitMrHandyLaserEmitter'] });
     raw = saves.getState().slots[1];
     assert.equal(active(raw).find(i => i.id === laser.id).customName, 'Saved laser');
     assert.equal(raw.items.filter(i => i.id === laser.id).length, 1);
@@ -855,10 +908,10 @@ test('Unmet perk requirements remove their calculated effects', () => {
 
 test('Inventory hooks add virtual attacks only to weapons and do not mutate saved items', async () => {
     const { CharacterProvider } = await server.ssrLoadModule(
-        '/src/app/contexts/CharacterContext.tsx',
+        '/src/app/character/CharacterContext.tsx',
     );
     const { useInventoryFilter } = await server.ssrLoadModule(
-        '/src/app/tabs/inv/hooks/useInventoryFilter.ts',
+        '/src/app/inventory/useInventoryFilter.ts',
     );
     store.useSaveStore.getState().importSlot(
         0,
@@ -956,14 +1009,14 @@ test('Loading, importing, switching and rehydrating never grant transition heali
     assert.equal(saves.getState().slots[4].currentHp, 2);
     saves.getState().setActiveSlot(5);
     saves.getState().setActiveSlot(4);
-    await saves.persist.rehydrate();
+    saves.getState().reload();
     assert.equal(saves.getState().slots[4].currentHp, 2);
     saves.getState().updateActiveCharacter({ level: raw.level + 1 });
     assert.equal(saves.getState().slots[4].currentHp, 3);
 });
 
 test('Companion map edits preserve other companions and the legacy import format', async () => {
-    const { createDefaultCompanion } = await server.ssrLoadModule('/src/utils/companionTypes.ts');
+    const { createDefaultCompanion } = await server.ssrLoadModule('/src/features/character/companions.ts');
     const dog = createDefaultCompanion('dog');
     const robot = createDefaultCompanion('mrHandy');
     const prev = transitions.loadCharacter({
@@ -977,14 +1030,14 @@ test('Companion map edits preserve other companions and the legacy import format
     assert.equal(next.companions[dog.type].currentHp, 1);
     assert.equal(next.companions[dog.type].name, 'Dog');
     assert.deepEqual(next.companions[robot.type], prev.companions[robot.type]);
-    const { companions: _companions, ...legacy } = prev;
+    const { companions: _companions, saveVersion: _version, ...legacy } = prev;
     const imported = transitions.loadCharacter({ ...legacy, companion: dog });
     assert.deepEqual(imported.companions[dog.type], prev.companions[dog.type]);
     assert.equal(imported.activeCompanionId, dog.type);
 });
 
 test('Companion updaters compose against latest data without overwriting other fields or companions', async () => {
-    const { createDefaultCompanion } = await server.ssrLoadModule('/src/utils/companionTypes.ts');
+    const { createDefaultCompanion } = await server.ssrLoadModule('/src/features/character/companions.ts');
     const prev = transitions.loadCharacter({
         ...character(),
         companions: {
@@ -1037,14 +1090,16 @@ test('Pure item mutations preserve stacking, configuration, grants and input arr
     const snapshot = structuredClone(items);
     const added = inventory.applyAddItem(items, { ...manual, quantity: 3 });
     assert.deepEqual(added, [{ ...manual, quantity: 5 }, grant, modified]);
-    const removed = inventory.applyRemoveItem(added, { ...manual, quantity: 4 });
-    assert.deepEqual(removed, [{ ...manual, quantity: 1 }, grant, modified]);
-    assert.deepEqual(
-        inventory.applyRemoveItem([manual, { ...manual }], { ...manual, quantity: 3 }),
-        [{ ...manual, quantity: 1 }],
-    );
-    assert.deepEqual(inventory.applyRemoveItem(items, { ...manual, quantity: 0 }), items);
     assert.deepEqual(items, snapshot);
+
+    // Removal addresses one stack by uid.
+    const save = parse.loadSave(character({ origin: 'survivor', items: added }));
+    const manualUid = save.items.find(i => i.id === manual.id && !i.grantedBy && !i.mods.length).uid;
+    const remove = quantity =>
+        stripUids(update.applyUpdate(save, ops.removeItem(save, manualUid, quantity)).items);
+    assert.deepEqual(remove(4), [{ ...manual, quantity: 1 }, grant, modified]);
+    assert.deepEqual(remove(9), [grant, modified]);
+    assert.deepEqual(remove(0), added);
 
     const custom = {
         customName: 'Souvenir',
@@ -1058,9 +1113,12 @@ test('Pure item mutations preserve stacking, configuration, grants and input arr
     assert.deepEqual(inventory.applyAddItem([custom], { ...custom, quantity: 1 }), [
         { ...custom, quantity: 3 },
     ]);
-    assert.deepEqual(inventory.applyRemoveItem([custom], { ...custom, quantity: 1 }), [
-        { ...custom, quantity: 1 },
-    ]);
+    const withCustom = parse.loadSave(character({ origin: 'survivor', customItems: [custom] }));
+    const removedCustom = update.applyUpdate(
+        withCustom,
+        ops.removeItem(withCustom, withCustom.customItems[0].uid, 1),
+    );
+    assert.deepEqual(stripUids(removedCustom.customItems), [{ ...custom, quantity: 1 }]);
     assert.equal(custom.quantity, 2);
 });
 
@@ -1254,6 +1312,7 @@ test('Manual actions come from effective registered feats, not raw selections', 
                     label: 'summonStranger',
                     skillId: 'smallGuns',
                     usingItem: item('weapon44Pistol', {
+                        uid: 'virtual:mysteriousStranger44Pistol',
                         equipped: true,
                         mods: ['modSharpshootersGrip', 'modPowerful'],
                     }),
@@ -1306,6 +1365,7 @@ test('Registered stranger profile preserves the previous schema-derived combat s
         mods: ['modSharpshootersGrip', 'modPowerful'],
     });
     const previous = schema.RawCharacterSchema.parse({
+        saveVersion: schema.SAVE_VERSION,
         name: 'Mysterious Stranger',
         special: { agility: 10 },
         skills: { smallGuns: 6 },
@@ -1313,9 +1373,10 @@ test('Registered stranger profile preserves the previous schema-derived combat s
         items: [weapon],
         maxHp: 9999,
     });
-    assert.deepEqual(MYSTERIOUS_44_MAGNUM, weapon);
+    // The stranger's pistol is a virtual item: its uid matches no saved stack.
+    assert.deepEqual(MYSTERIOUS_44_MAGNUM, { ...weapon, uid: 'virtual:mysteriousStranger44Pistol' });
     assert.deepEqual(
-        MYSTERIOUS_STRANGER,
+        stripUids(MYSTERIOUS_STRANGER),
         Object.fromEntries(
             ['special', 'skills', 'specialties', 'traits', 'items'].map(key => [
                 key,
@@ -1429,14 +1490,16 @@ test('Consecutive ammo and luck updates use latest raw state and never persist v
     );
     assert.equal(raw.currentLuck, 5);
     assert.deepEqual(
-        raw.items.filter(i => i.grantedBy),
+        stripUids(raw.items.filter(i => i.grantedBy)),
         ammoFixture().items.filter(i => i.grantedBy),
     );
     assert.ok(
         !raw.items.some(i => ['weaponUnarmedStrike', 'weaponGunBashOneHanded'].includes(i.id)),
     );
+    // Storage holds the same items, without the session uids.
     const persisted = JSON.parse(storage.get('PB3K_character_saves')).state.slots[6];
-    assert.deepEqual(persisted.items, JSON.parse(JSON.stringify(raw.items)));
+    assert.deepEqual(persisted.items, plain(raw.items));
+    assert.ok(persisted.items.every(i => !('uid' in i)));
 });
 
 test('Self-ammo counts and consumes only the selected configuration across parsed updates', () => {
@@ -1688,8 +1751,9 @@ test('Old saves migrate items, mods, companions and custom items; current saves 
         ],
     };
     delete old.companions;
+    // `saveVersion: 1` is the retired 2026-10-15 marker: still a pre-version save.
     const migrated = transitions.loadCharacter(structuredClone(old));
-    assert.ok(!('saveVersion' in migrated));
+    assert.equal(migrated.saveVersion, schema.SAVE_VERSION);
     assert.deepEqual(
         migrated.items.map(i => [i.id, i.quantity, i.mods]),
         [
@@ -1719,12 +1783,12 @@ test('Old saves migrate items, mods, companions and custom items; current saves 
             CATEGORY: 'chems',
         },
     ]);
-    // Migrations run on every load, so they must be idempotent.
+    // A current save skips every migration step.
     assert.deepEqual(transitions.loadCharacter(JSON.parse(JSON.stringify(migrated))), migrated);
-    assert.deepEqual(migrations.migrateRawSave(structuredClone(migrated)), migrated);
+    assert.deepEqual(migrations.runMigrations(structuredClone(migrated)), migrated);
 });
 
-test('Migration maps are idempotent and consistent with the current data', () => {
+test('Pre-version rename tables stay consistent with the current data', () => {
     const itemIds = new Set(Object.keys(data.allItems).filter(id => !(id in data.mod)));
     const modIds = new Set([...Object.keys(data.mod), ...Object.keys(data.legendaryEffects)]);
     const conversions = migrations.ITEM_CONVERSIONS;
@@ -1826,7 +1890,7 @@ test('Armor mods follow the EN corebook names; only the non-circular old IDs mig
     assert.ok(data.mod.modPadded.EFFECTS.includes('explosiveResAdd:2'));
     assert.ok(data.mod.modCushioned.EFFECTS.includes('fallDamageResAdd:2'));
     const migrated = transitions.loadCharacter(
-        character({
+        legacyCharacter({
             origin: 'survivor',
             items: [
                 item('armorRaiderChestPiece', {
@@ -1839,4 +1903,290 @@ test('Armor mods follow the EN corebook names; only the non-circular old IDs mig
     // Circular: an old modTempered (then Hardened) can't be told apart from the new one.
     assert.equal(migrations.MOD_RENAMES.modTempered, undefined);
     assert.equal(migrations.MOD_RENAMES.modCushioned, undefined);
+});
+
+test('Saves carry a format version: pre-version saves migrate once, current ones never, newer ones are refused', () => {
+    // An old ID inside a current-version save is not migrated: steps run only from older versions.
+    const current = parse.loadSave(character({ origin: 'survivor', items: [item('medsStimpak')] }));
+    assert.equal(current.saveVersion, schema.SAVE_VERSION);
+    assert.deepEqual(
+        current.items.map(i => i.id),
+        ['medsStimpak'],
+    );
+    for (const version of [undefined, 0, 1]) {
+        const old = { ...legacyCharacter({ origin: 'survivor', items: [item('medsStimpak')] }) };
+        if (version !== undefined) {
+            old.saveVersion = version;
+        }
+        const migrated = parse.loadSave(old);
+        assert.deepEqual(
+            migrated.items.map(i => i.id),
+            ['chemStimpak'],
+            `version ${version}`,
+        );
+        assert.equal(migrated.saveVersion, schema.SAVE_VERSION);
+    }
+    const newer = parse.parseSave({ saveVersion: schema.SAVE_VERSION + 1 });
+    assert.equal(newer.ok, false);
+    assert.match(newer.error, /newer version of the app/);
+    assert.equal(parse.parseSave('not a character').ok, false);
+    assert.throws(() => parse.loadSave({ saveVersion: schema.SAVE_VERSION, level: 0 }));
+});
+
+test('Unreadable stored slots are quarantined once, never overwritten, and can be removed', () => {
+    const saves = store.useSaveStore;
+    const broken = { saveVersion: schema.SAVE_VERSION, level: 0, name: 'Broken' };
+    const good = legacyCharacter({ origin: 'survivor', name: 'Good' });
+    for (const key of [...storage.keys()].filter(k => k.startsWith(repository.QUARANTINE_PREFIX))) {
+        storage.delete(key);
+    }
+    storage.set(
+        repository.SAVES_KEY,
+        JSON.stringify({ state: { activeSlot: 3, slots: [null, null, broken, good] }, version: 0 }),
+    );
+    saves.getState().reload();
+    let state = saves.getState();
+    assert.equal(state.slots[2], null);
+    assert.equal(state.slots[3].name, 'Good');
+    assert.equal(state.quarantined.length, 1);
+    assert.equal(state.quarantined[0].slot, 2);
+    assert.deepEqual(JSON.parse(state.quarantined[0].raw), broken);
+    assert.ok(state.quarantined[0].reason.length > 0);
+
+    // Starting again does not duplicate it; writing the slots does not touch it.
+    saves.getState().reload();
+    saves.getState().updateActiveCharacter({ name: 'Good again' });
+    state = saves.getState();
+    assert.equal(state.quarantined.length, 1);
+    assert.equal(repository.listQuarantined().length, 1);
+
+    // An unreadable storage entry is kept whole.
+    storage.set(repository.SAVES_KEY, '{ not json');
+    saves.getState().reload();
+    assert.ok(saves.getState().quarantined.some(e => e.slot === null && e.raw === '{ not json'));
+    assert.ok(saves.getState().slots[saves.getState().activeSlot]);
+
+    for (const entry of saves.getState().quarantined) {
+        saves.getState().removeQuarantined(entry.key);
+    }
+    assert.deepEqual(saves.getState().quarantined, []);
+});
+
+test('Normalisation is idempotent and keeps uids unique', () => {
+    const save = parse.loadSave(
+        character({
+            traits: ['traitMrHandyPliers'],
+            items: [
+                item('weapon10mmPistol', { quantity: 3, equipped: true }),
+                item('weapon10mmPistol', { uid: 'same' }),
+                item('ammo10mmRound', { uid: 'same', quantity: 5 }),
+            ],
+        }),
+    );
+    assert.deepEqual(normalizing.normalize(save), save);
+    const uids = save.items.map(i => i.uid);
+    assert.ok(uids.every(Boolean));
+    assert.equal(new Set(uids).size, uids.length);
+    // Equipped stacks hold one item; the rest merges into the identical unequipped stack.
+    const pistols = save.items.filter(i => i.id === 'weapon10mmPistol');
+    assert.deepEqual(
+        pistols.map(i => [i.equipped, i.quantity]),
+        [
+            [true, 1],
+            [false, 3],
+        ],
+    );
+});
+
+test('Inventory changes address one stack by uid', () => {
+    const save = parse.loadSave(
+        character({
+            origin: 'survivor',
+            items: [
+                item('armorCombatArm', { quantity: 2 }),
+                item('armorLeatherArm', { equipped: true, side: 'left' }),
+            ],
+            customItems: [
+                { customName: 'Rock', quantity: 1, COST: 0, WEIGHT: 1, RARITY: 0, CATEGORY: 'misc', TYPE: 'other' },
+                { customName: 'Rock', quantity: 2, COST: 0, WEIGHT: 1, RARITY: 0, CATEGORY: 'misc', TYPE: 'other' },
+            ],
+        }),
+    );
+    const arms = save.items.find(i => i.id === 'armorCombatArm');
+    const apply = change => update.applyUpdate(save, change(save));
+
+    // Equip one of the stack: a new equipped entry, the rest keeps the uid; conflicts unequip.
+    const equipped = apply(prev => ops.equipItem(prev, arms.uid, 'left'));
+    const combat = equipped.items.filter(i => i.id === 'armorCombatArm');
+    assert.equal(combat.find(i => i.uid === arms.uid).quantity, 1);
+    assert.equal(combat.find(i => i.uid === arms.uid).equipped, false);
+    assert.ok(combat.some(i => i.uid !== arms.uid && i.equipped && i.side === 'left'));
+    assert.equal(equipped.items.find(i => i.id === 'armorLeatherArm').equipped, false);
+
+    // Rename keeps the uid; unknown and virtual uids change nothing.
+    const renamed = apply(prev => ops.renameItem(prev, arms.uid, 'Spare arms'));
+    assert.equal(renamed.items.find(i => i.uid === arms.uid).customName, 'Spare arms');
+    assert.deepEqual(apply(prev => ops.removeItem(prev, 'missing', 1)).items, save.items);
+    assert.deepEqual(
+        apply(prev => ops.removeItem(prev, 'virtual:weaponUnarmedStrike', 1)).items,
+        save.items,
+    );
+
+    // Two custom items with the same name stay separate stacks.
+    assert.equal(save.customItems.length, 2);
+    const [first, second] = save.customItems;
+    const afterRemove = apply(prev => ops.removeItem(prev, second.uid, 2));
+    assert.deepEqual(stripUids(afterRemove.customItems), [stripUids(first)]);
+
+});
+
+test('Item uids are never written to storage or export files', () => {
+    const save = parse.loadSave(
+        character({ origin: 'survivor', name: 'Exported', items: [item('weapon10mmPistol')] }),
+    );
+    assert.ok(save.items.every(i => i.uid));
+    const { fileName, json } = characterFile.toExportFile(save, new Date('2026-11-28T10:00:00Z'));
+    assert.equal(fileName, 'character_Exported_2026-11-28.json');
+    assert.ok(!json.includes('"uid"'));
+    const imported = characterFile.fromImportFile(
+        JSON.stringify({ ...JSON.parse(json), partyCode: 'ABC', memberId: 'abc' }),
+    );
+    assert.deepEqual(stripUids(imported), stripUids({ ...save }));
+    assert.equal(imported.partyCode, undefined);
+    assert.throws(() => characterFile.fromImportFile('{ nope'), /not valid JSON/);
+});
+
+test('HP policy and display share one formula with the manual bonus and rads', () => {
+    const prev = character({ origin: 'survivor', level: 5, maxHpBonus: 5 });
+    const view = calculate(prev);
+    assert.equal(view.maxHp, view.baseMaxHp + 5);
+    assert.equal(view.effectiveMaxHp, view.maxHp);
+    // An explicit HP edit up to the bonus maximum is kept (it used to be clamped to the base).
+    const full = transitions.applyUpdate(prev, { currentHp: view.maxHp });
+    assert.equal(full.currentHp, view.maxHp);
+    // Rads lower the effective maximum; removing them does not heal by itself.
+    const irradiated = transitions.applyUpdate(full, { rads: 3, currentHp: view.maxHp - 3 });
+    assert.equal(calculate(irradiated).effectiveMaxHp, view.maxHp - 3);
+    const cured = transitions.applyUpdate(irradiated, { rads: 0 });
+    assert.equal(cured.currentHp, view.maxHp - 3);
+});
+
+test('A quarantined slot keeps its stored data until the user reuses the slot or deletes the entry', () => {
+    const saves = store.useSaveStore;
+    const clearQuarantine = () => {
+        for (const key of [...storage.keys()].filter(k => k.startsWith(repository.QUARANTINE_PREFIX))) {
+            storage.delete(key);
+        }
+    };
+    clearQuarantine();
+    // A newer build wrote slot 0, which is also the active slot: this build cannot read it.
+    const newer = { saveVersion: schema.SAVE_VERSION + 1, name: 'From the future' };
+    const good = legacyCharacter({ origin: 'survivor', name: 'Good' });
+    storage.set(
+        repository.SAVES_KEY,
+        JSON.stringify({ state: { activeSlot: 0, slots: [newer, good] }, version: 0 }),
+    );
+    saves.getState().reload();
+    // The first free slot becomes active, so slot 0 is not replaced by a default character.
+    assert.equal(saves.getState().activeSlot, 2);
+    assert.equal(saves.getState().slots[0], null);
+    saves.getState().updateActiveCharacter({ name: 'Edited' });
+    const stored = () => JSON.parse(storage.get(repository.SAVES_KEY)).state.slots;
+    assert.deepEqual(stored()[0], newer, 'a write kept the unreadable slot in place');
+    assert.equal(stored()[1].name, 'Good');
+
+    // Deleting the quarantine entry discards it at once: no edit is needed, and a restart does
+    // not bring it back.
+    saves.getState().removeQuarantined(saves.getState().quarantined[0].key);
+    assert.equal(stored()[0], null);
+    saves.getState().reload();
+    assert.deepEqual(saves.getState().quarantined, []);
+    assert.equal(stored()[1].name, 'Good');
+    clearQuarantine();
+});
+
+test('Startup survives storage refusing the quarantine copy', () => {
+    const saves = store.useSaveStore;
+    const setItem = globalThis.localStorage.setItem;
+    storage.set(
+        repository.SAVES_KEY,
+        JSON.stringify({ state: { activeSlot: 1, slots: [{ saveVersion: 99 }, null] }, version: 0 }),
+    );
+    globalThis.localStorage.setItem = (key, value) => {
+        if (key.startsWith(repository.QUARANTINE_PREFIX)) {
+            throw new Error('QuotaExceededError');
+        }
+        setItem(key, value);
+    };
+    const error = console.error;
+    console.error = () => {};
+    try {
+        assert.doesNotThrow(() => saves.getState().reload());
+    } finally {
+        globalThis.localStorage.setItem = setItem;
+        console.error = error;
+    }
+    assert.ok(saves.getState().slots[1]);
+    // Without a quarantine copy the data still survives in its slot.
+    saves.getState().updateActiveCharacter({ name: 'Still here' });
+    assert.deepEqual(JSON.parse(storage.get(repository.SAVES_KEY)).state.slots[0], {
+        saveVersion: 99,
+    });
+});
+
+test('Import refuses files that contain no character', () => {
+    const envelope = JSON.stringify({ state: { activeSlot: 0, slots: [] }, version: 0 });
+    assert.throws(() => characterFile.fromImportFile(envelope), /does not contain a character/);
+    assert.throws(() => characterFile.fromImportFile('[]'), /does not contain a character/);
+    assert.throws(() => characterFile.fromImportFile('{}'), /does not contain a character/);
+    assert.equal(characterFile.fromImportFile('{"name":"Minimal"}').name, 'Minimal');
+});
+
+test('Equip then unequip gives the stack back its uid, and reconcile results are merged at once', () => {
+    const save = parse.loadSave(
+        character({ origin: 'survivor', items: [item('armorCombatArm', { quantity: 3 })] }),
+    );
+    const { uid } = save.items.find(i => i.id === 'armorCombatArm');
+    const equipped = update.applyUpdate(save, ops.equipItem(save, uid, 'left'));
+    const copy = equipped.items.find(i => i.id === 'armorCombatArm' && i.equipped);
+    const back = update.applyUpdate(equipped, ops.unequipItem(equipped, copy.uid));
+    assert.deepEqual(
+        back.items.filter(i => i.id === 'armorCombatArm').map(i => [i.uid, i.quantity]),
+        [[uid, 3]],
+    );
+
+    // A robot cannot wear the equipped arm: reconcile unequips it and it merges with the stack.
+    const robot = parse.loadSave({ ...stripUids(equipped), origin: 'mrHandy' });
+    const arms = robot.items.filter(i => i.id === 'armorCombatArm');
+    assert.deepEqual(
+        arms.map(i => [i.equipped, i.quantity]),
+        [[false, 3]],
+    );
+    assert.deepEqual(normalizing.normalize(robot), robot);
+});
+
+test('Unreadable legacy slots keep their key and an unusable save does not stop loading', () => {
+    const saves = store.useSaveStore;
+    for (const key of [...storage.keys()]) {
+        if (key.startsWith('PB3K') || key.startsWith('character_')) {
+            storage.delete(key);
+        }
+    }
+    storage.set('character_slot_0', JSON.stringify(legacyCharacter({ origin: 'survivor', name: 'Old' })));
+    storage.set('character_slot_1', '{ broken');
+    storage.set('character_active_slot', '0');
+    saves.getState().reload();
+    assert.equal(saves.getState().slots[0].name, 'Old');
+    assert.equal(storage.has('character_slot_0'), false);
+    assert.equal(storage.get('character_slot_1'), '{ broken', 'an unreadable legacy slot is kept');
+    assert.ok(saves.getState().quarantined.some(e => e.slot === 1 && e.raw === '{ broken'));
+
+    // parseSave reports any failure instead of throwing, so one save cannot block the app.
+    const result = parse.parseSave({ saveVersion: schema.SAVE_VERSION, items: 'not a list' });
+    assert.equal(result.ok, false);
+    for (const key of [...storage.keys()]) {
+        if (key.startsWith('PB3K_quarantine_') || key.startsWith('character_')) {
+            storage.delete(key);
+        }
+    }
 });

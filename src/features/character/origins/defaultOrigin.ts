@@ -1,6 +1,6 @@
-import { BODY_PARTS } from '@/types';
+import { BODY_PARTS } from '@/features/item/types.ts';
 import type { Origin } from './types.ts';
-import { SPECIAL, SpecialType } from '@/features/character/special/special.ts';
+import { SPECIAL, SpecialType } from '@/features/character/model/special.ts';
 
 // TODO implement additional tag apparel on origins.
 export const DEFAULT_ORIGIN: Origin = Object.freeze({

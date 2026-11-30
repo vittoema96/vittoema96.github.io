@@ -40,6 +40,8 @@ dev-dist/
 .vscode/
 .idea/
 backup.idea/
+# Claude Code local configuration (launch.json, local settings)
+.claude/
 *.swp
 *.swo
 *~
@@ -121,5 +123,4 @@ jspm_packages/
 # scripts/ - Keep for version management
 dev-dist/sw.js
 
-.github/copilot-instructions.md
 data/test_characters/
