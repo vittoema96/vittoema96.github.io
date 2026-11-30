@@ -1127,6 +1127,10 @@
     "en": "Penalty",
     "it": "Penalità"
   },
+  "unimplementedDisclaimer": {
+    "en": "Not automated: the rules of this effect must be applied by the player.",
+    "it": "Non automatizzato: le regole di questo effetto devono essere applicate dal giocatore."
+  },
   "perception": {
     "en": "Perception",
     "it": "Percezione"

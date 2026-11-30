@@ -1,12 +1,14 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { PerkArt } from './PerkArt.tsx';
 
 interface TraitPerkItemProps {
     id: string;
+    rank?: number; // How many times it is taken (perks and repeatable traits)
     isFixed?: boolean;
     isImplemented?: boolean;
-    onChangeClick?: () => void; // Callback when user wants to change selection
-    onDeleteClick?: () => void; // Callback when user wants to delete/clear selection
+    onDeleteAll?: () => void; // Removes every copy of this item
+    onDeleteOne?: () => void; // Removes a single copy of this item
     actionButton?:
         | {
               label: string;
@@ -18,16 +20,19 @@ interface TraitPerkItemProps {
 /**
  * Unified component for displaying traits and perks with consistent UI
  * - Compact row display with name and implementation status
+ * - A rank above 1 is shown as "Lv2" (perks) or "×2" (traits)
  * - Click to expand/collapse description
- * - Optional "Change" button for selectable items
+ * - Long press opens the actions: cancel and delete (all copies).
+ *   With rank above 1, one line per copy appears below, each with its own delete.
  * - Optional action button for perks
  */
 function TraitPerkItem({
     id,
+    rank = 1,
     isFixed = false,
     isImplemented = true,
-    onChangeClick,
-    onDeleteClick,
+    onDeleteAll,
+    onDeleteOne,
     actionButton,
 }: Readonly<TraitPerkItemProps>) {
     const { t } = useTranslation();
@@ -40,7 +45,7 @@ function TraitPerkItem({
     const longPressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const handlePressStart = () => {
-        if (!isFixed && (onChangeClick || onDeleteClick)) {
+        if (!isFixed && (onDeleteAll || onDeleteOne)) {
             // 500ms long press
             longPressTimerRef.current = setTimeout(() => {
                 setShowActionButtons(true);
@@ -59,18 +64,16 @@ function TraitPerkItem({
         setShowActionButtons(false);
     };
 
-    const handleChange = () => {
-        if (onChangeClick) {
-            onChangeClick();
+    const handleDeleteAll = () => {
+        if (onDeleteAll) {
+            onDeleteAll();
             setShowActionButtons(false);
         }
     };
 
-    const handleDelete = () => {
-        if (onDeleteClick) {
-            onDeleteClick();
-            setShowActionButtons(false);
-        }
+    // Keeps the actions open while copies remain, so several can be removed in a row
+    const handleDeleteOne = () => {
+        onDeleteOne?.();
     };
 
     // Check what content is available
@@ -83,6 +86,9 @@ function TraitPerkItem({
     // - Otherwise: show as simple description (from Description or Benefit)
     const showAsBenefitPenalty = hasBenefit && hasPenalty;
     const showAsDescription = !showAsBenefitPenalty;
+
+    const rankSuffix = rank > 1 ? ` [${rank}]` : '';
+    const showInstances = showActionButtons && rank > 1 && !!onDeleteOne;
 
     return (
         <div className="inventory-row trait-perk-item">
@@ -105,6 +111,7 @@ function TraitPerkItem({
                                 className={`trait-perk-item__name-label${isImplemented ? '' : ' trait-perk-item__name-label--disabled'}`}
                             >
                                 {t(id)}
+                                {rankSuffix}
                             </span>
                         </div>
                     </div>
@@ -133,7 +140,7 @@ function TraitPerkItem({
 
                 {/* Right side buttons - always visible */}
                 <div className="trait-perk-item__actions">
-                    {/* Action mode buttons (cancel/delete/change) */}
+                    {/* Action mode buttons (cancel/delete all) */}
                     {showActionButtons && (
                         <>
                             <button
@@ -143,22 +150,13 @@ function TraitPerkItem({
                             >
                                 <i className="fas fa-times"></i>
                             </button>
-                            {onDeleteClick && (
+                            {onDeleteAll && (
                                 <button
-                                    onClick={handleDelete}
+                                    onClick={handleDeleteAll}
                                     className="trait-perk-item__button trait-perk-item__button--delete"
                                     title={t('delete')}
                                 >
                                     <i className="fas fa-trash"></i>
-                                </button>
-                            )}
-                            {onChangeClick && (
-                                <button
-                                    onClick={handleChange}
-                                    className="trait-perk-item__button trait-perk-item__button--change"
-                                    title={t('change')}
-                                >
-                                    <i className="fas fa-edit"></i>
                                 </button>
                             )}
                         </>
@@ -166,9 +164,29 @@ function TraitPerkItem({
                 </div>
             </div>
 
+            {/* Dropdown: one line per copy, each with its own delete */}
+            {showInstances && (
+                <div className="trait-perk-item__instances">
+                    {Array.from({ length: rank }, (_, index) => (
+                        <div key={index} className="trait-perk-item__instance">
+                            <span>{t(id)}</span>
+                            <button
+                                onClick={handleDeleteOne}
+                                className="trait-perk-item__button trait-perk-item__button--delete"
+                                title={t('delete')}
+                            >
+                                <i className="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    ))}
+                </div>
+            )}
+
             {/* Expanded Content - Description */}
             {isExpanded && (
                 <div className="card-content card-content--compact trait-perk-item__description">
+                    {/* Perk artwork, floated so the text wraps around it */}
+                    <PerkArt id={id} />
                     {/* Display as simple description */}
                     {showAsDescription && (
                         <p>{hasDescription ? t(id + 'Description') : t(id + 'Benefit')}</p>
@@ -190,6 +208,13 @@ function TraitPerkItem({
                                 {t(id + 'Penalty')}
                             </div>
                         </>
+                    )}
+
+                    {/* Not implemented: the player has to apply the rules */}
+                    {!isImplemented && (
+                        <div className="trait-perk-item__disclaimer">
+                            {t('unimplementedDisclaimer')}
+                        </div>
                     )}
                 </div>
             )}

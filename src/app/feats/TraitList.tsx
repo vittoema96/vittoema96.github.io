@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import TraitPerkItem from '@/app/feats/TraitPerkItem.tsx';
 import TraitPerkSelector from '@/app/feats/TraitPerkSelector.tsx';
 import { TraitSelectionPopup } from '@/app/feats/FeatSelectionPopup.tsx';
@@ -25,47 +25,58 @@ function TraitList() {
         [character.origin.id],
     );
 
-    // Initialize traits from rawCharacter or create empty slots
-    const [selectedTraits, setSelectedTraits] = useState<(TraitId | undefined)[]>([]);
-    const [changingSlotIndex, setChangingSlotIndex] = useState<number | null>(null);
-
-    useEffect(() => {
-        setSelectedTraits(character.traits.filter(trait => !fixedTraits.includes(trait)));
+    // Selectable traits (fixed ones are not stored in the slots), with how many times each is taken
+    const selectableRanks = useMemo(() => {
+        const ranks = new Map<TraitId, number>();
+        for (const traitId of character.traits) {
+            if (fixedTraits.includes(traitId)) {
+                continue;
+            }
+            ranks.set(traitId, (ranks.get(traitId) ?? 0) + 1);
+        }
+        return [...ranks.entries()];
     }, [character.traits, fixedTraits]);
+
+    const [isBrowsing, setIsBrowsing] = useState(false);
 
     // Don't render if no trait slots AND no fixed traits
     if (traitSlotsCount === 0 && fixedTraits.length === 0) {
         return null;
     }
 
-    const handleTraitSelect = (slotIndex: number, traitId: TraitId) => {
-        const newTraits = [...selectedTraits];
-        newTraits[slotIndex] = traitId;
-        setSelectedTraits(newTraits);
+    const selectableCount = selectableRanks.reduce((sum, [, rank]) => sum + rank, 0);
+    const freeSlots = Math.max(0, traitSlotsCount - selectableCount);
 
-        // Update character with new traits
-        updateCharacter({
-            traits: newTraits.filter(t => t !== undefined),
+    const addTrait = (traitId: TraitId) => {
+        updateCharacter(prev => ({ traits: [...prev.traits, traitId] }));
+    };
+
+    // Removes a single copy (the last one taken)
+    const removeOneTrait = (traitId: TraitId) => {
+        updateCharacter(prev => {
+            const index = prev.traits.lastIndexOf(traitId);
+            return { traits: prev.traits.filter((_, i) => i !== index) };
         });
     };
 
-    const handleTraitRemove = (slotIndex: number) => {
-        const newTraits = [...selectedTraits];
-        newTraits[slotIndex] = undefined;
-        setSelectedTraits(newTraits);
-
-        // Update character with new traits
-        updateCharacter({
-            traits: newTraits.filter(t => t !== undefined),
-        });
+    // Removes every copy of the trait
+    const removeAllTraits = (traitId: TraitId) => {
+        updateCharacter(prev => ({ traits: prev.traits.filter(trait => trait !== traitId) }));
     };
-
-    // Create array of slots based on traitSlotsCount
-    const traitSlots = Array.from({ length: traitSlotsCount }, (_, index) => selectedTraits[index]);
 
     return (
         <div className="u-mt-xl">
-            <label className="h4 u-mb-l u-block">{t('traits')}:</label>
+            <div className="row" style={{ alignItems: 'center', justifyContent: 'space-between' }}>
+                <label className="h2 u-mb-l u-block">{t('traits')}:</label>
+                {/* Opens the list of traits available now, without selecting anything */}
+                <button
+                    style={{ flexShrink: 0 }}
+                    onClick={() => setIsBrowsing(true)}
+                    title={t('traits')}
+                >
+                    <i className="fas fa-list fa-lg" />
+                </button>
+            </div>
 
             <div className="stack no-gap">
                 {/* Fixed Traits - displayed first */}
@@ -80,45 +91,31 @@ function TraitList() {
                 ))}
 
                 {/* Selectable Traits */}
-                {traitSlotsCount > 0 &&
-                    traitSlots.map((selectedTrait, index) => {
-                        // If trait selected, show item with change button
-                        if (selectedTrait) {
-                            return (
-                                <TraitPerkItem
-                                    key={index}
-                                    id={selectedTrait}
-                                    isFixed={false}
-                                    isImplemented={hasTraitImplementation(selectedTrait)}
-                                    onChangeClick={() => setChangingSlotIndex(index)}
-                                    onDeleteClick={() => handleTraitRemove(index)}
-                                    actionButton={getActionButton(selectedTrait)}
-                                />
-                            );
-                        }
-
-                        // If no trait selected, show add button
-                        return (
-                            <TraitPerkSelector
-                                key={index}
-                                type="trait"
-                                onSelect={traitId => handleTraitSelect(index, traitId as TraitId)}
-                            />
-                        );
-                    })}
-
-                {/* Popup for changing trait - always rendered to avoid hooks issues */}
-                {changingSlotIndex !== null ? (
-                    <TraitSelectionPopup
-                        prev={traitSlots[changingSlotIndex]}
-                        onSelect={traitId => {
-                            handleTraitSelect(changingSlotIndex, traitId);
-                            setChangingSlotIndex(null);
-                        }}
-                        onClose={() => setChangingSlotIndex(null)}
+                {selectableRanks.map(([traitId, rank]) => (
+                    <TraitPerkItem
+                        key={traitId}
+                        id={traitId}
+                        rank={rank}
+                        isFixed={false}
+                        isImplemented={hasTraitImplementation(traitId)}
+                        onDeleteOne={() => removeOneTrait(traitId)}
+                        onDeleteAll={() => removeAllTraits(traitId)}
+                        actionButton={getActionButton(traitId)}
                     />
-                ) : null}
+                ))}
+
+                {Array.from({ length: freeSlots }, (_, index) => (
+                    <TraitPerkSelector
+                        key={`free-${index}`}
+                        type="trait"
+                        onSelect={traitId => addTrait(traitId as TraitId)}
+                    />
+                ))}
             </div>
+
+            {isBrowsing && (
+                <TraitSelectionPopup prev={undefined} onClose={() => setIsBrowsing(false)} />
+            )}
         </div>
     );
 }

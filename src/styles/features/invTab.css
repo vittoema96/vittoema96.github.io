@@ -489,6 +489,18 @@
     align-items: center;
     gap: var(--space-m);
 }
+
+/* Perk artwork (PerkArt): floated in the description, text wraps around it */
+.perk-art {
+    float: right;
+    width: 7rem;
+    height: 7rem;
+    margin: 0 0 var(--space-m) var(--space-m);
+}
+.perk-art--small {
+    width: 4.5rem;
+    height: 4.5rem;
+}
 .trait-perk-item__name-label {
     font-weight: bold;
 }
@@ -899,4 +911,27 @@
     min-width: 2.5rem;
     min-height: 2.5rem;
     margin: 5px;
+}
+
+/* Long press dropdown: one line per copy of a perk or trait taken more than once */
+.trait-perk-item__instances {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    padding: var(--space-s) var(--space-m);
+    border-top: var(--border-primary-thin);
+}
+.trait-perk-item__instance {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+}
+
+/* Warning shown at the bottom of perks and traits that are not automated */
+.trait-perk-item__disclaimer {
+    color: var(--warning-color);
+    font-size: 0.85rem;
+    padding: var(--space-s) var(--space-m);
+    border-top: var(--border-primary-thin);
 }
