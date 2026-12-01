@@ -6,6 +6,7 @@ import React from 'react';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { isApparelStatOperation } from '@/features/item/effects.ts';
 import { isType } from '@/features/item/utils.ts';
+import { itemIconStyle } from '@/app/inventory/itemIcons.ts';
 
 /**
  * Apparel-specific content renderer
@@ -51,7 +52,11 @@ function ApparelContent({ characterItem, actionButtons }: Readonly<ApparelConten
                 </div>
 
                 {/* Column 2 - Apparel Icon */}
-                <div className="card-apparel-image--compact themed-svg" data-icon={itemData.CATEGORY}></div>
+                <div
+                    className="card-apparel-image--compact themed-svg"
+                    data-icon={itemData.CATEGORY}
+                    style={itemIconStyle(`apparel:${itemData.CATEGORY}`)}
+                ></div>
 
                 {/* Column 3 - Locations Covered */}
                 <div className="card-apparel-stats__column">

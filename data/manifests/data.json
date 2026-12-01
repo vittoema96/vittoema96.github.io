@@ -1,5 +1,5 @@
 {
-  "_what_is_this": "Manifest for runtime data build: maps each dataset key to CSV source files under data/sources.",
+  "_what_is_this": "Runtime data build list: dataset name -> CSV files under data/sources. Read data/README.md.",
   "weapon": [
     "weapon/smallGuns.csv",
     "weapon/energyWeapons.csv",

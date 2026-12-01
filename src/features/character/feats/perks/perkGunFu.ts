@@ -4,8 +4,9 @@ import { perkRank } from '@/features/character/feats/utils.ts';
 
 const perkGunFu: PerkImplementation = {
     id: 'perkGunFu',
-    // TODO: Add the multi-target follow-up attack flow, including Close range,
-    //       rank-based target counts, shared damage, ammo/AP costs, and target selection.
+    // TODO: Target selection for the extra hits is not implemented: the damage is shared by hand.
+    //       Could also let the player choose how many extra hits to spend in one go, instead of
+    //       pressing the button once per hit (rank N = N presses, each with its own AP and ammo cost).
     getRollActions: () => [{
         id: 'perkGunFu',
         isApplicable: (_, item) => !isCloseCombat(item.CATEGORY),

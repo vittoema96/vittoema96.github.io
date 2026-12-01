@@ -322,8 +322,14 @@ export function getGrantedItems(selection: FeatSelection) {
     });
 }
 
-export function getWeaponEffects(character: Character, itemData: WeaponItem, isAiming: boolean) {
-    const bonuses = collectActiveFeatValues(character, feat =>
+/** `feats` says which perks and traits apply: the Stranger passes its own, not the player's. */
+export function getWeaponEffects(
+    character: Character,
+    itemData: WeaponItem,
+    isAiming: boolean,
+    feats: FeatSelection = character,
+) {
+    const bonuses = collectActiveFeatValues(feats, feat =>
         feat.getWeaponEffects?.(character, itemData, isAiming),
     );
     return mergeWeaponEffects(itemData.EFFECTS, bonuses);

@@ -338,12 +338,7 @@ export function PerkSelectionPopup({
                                         <div className="trait-perk-popup__item-title-row">
                                             {/* Name */}
                                             <span
-                                                className="trait-perk-popup__item-name"
-                                                style={{
-                                                    textDecoration: hasPerkImplementation(id)
-                                                        ? undefined
-                                                        : 'line-through',
-                                                }}
+                                                className={`trait-perk-popup__item-name${hasPerkImplementation(id) ? '' : ' trait-perk-item__name-label--disabled'}${hasPerkImplementation(id) && t(id + 'Partial') !== id + 'Partial' ? ' trait-perk-item__name-label--partial' : ''}`}
                                             >
                                                 {t(id)}
                                             </span>
@@ -364,6 +359,17 @@ export function PerkSelectionPopup({
                                     <div className="trait-perk-popup__item-description">
                                         <PerkArt id={id} size="small" />
                                         {t(id + 'Description')}
+                                        {!hasPerkImplementation(id) && (
+                                            <div className="trait-perk-item__disclaimer">
+                                                {t('unimplementedDisclaimer')}
+                                            </div>
+                                        )}
+                                        {hasPerkImplementation(id) &&
+                                            t(id + 'Partial') !== id + 'Partial' && (
+                                                <div className="trait-perk-item__disclaimer">
+                                                    {t(id + 'Partial')}
+                                                </div>
+                                            )}
                                     </div>
                                 </div>
                             );
@@ -453,12 +459,7 @@ export function TraitSelectionPopup({
                                         <div className="trait-perk-popup__item-title-row">
                                             {/* Name */}
                                             <span
-                                                className="trait-perk-popup__item-name"
-                                                style={{
-                                                    textDecoration: hasTraitImplementation(id)
-                                                        ? undefined
-                                                        : 'line-through',
-                                                }}
+                                                className={`trait-perk-popup__item-name${hasTraitImplementation(id) ? '' : ' trait-perk-item__name-label--disabled'}${hasTraitImplementation(id) && t(id + 'Partial') !== id + 'Partial' ? ' trait-perk-item__name-label--partial' : ''}`}
                                             >
                                                 {t(id)}
                                             </span>
@@ -473,6 +474,17 @@ export function TraitSelectionPopup({
                                                 ? t(id + 'Description')
                                                 : t(id + 'Benefit') // TODO might want to add penalty too
                                         }
+                                        {!hasTraitImplementation(id) && (
+                                            <div className="trait-perk-item__disclaimer">
+                                                {t('unimplementedDisclaimer')}
+                                            </div>
+                                        )}
+                                        {hasTraitImplementation(id) &&
+                                            t(id + 'Partial') !== id + 'Partial' && (
+                                                <div className="trait-perk-item__disclaimer">
+                                                    {t(id + 'Partial')}
+                                                </div>
+                                            )}
                                     </div>
                                 </div>
                             );

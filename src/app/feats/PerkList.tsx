@@ -55,7 +55,9 @@ function PerkList() {
     return (
         <div className="u-mt-xl">
             <div className="row" style={{ alignItems: 'center', justifyContent: 'space-between' }}>
-                <label className="h2 u-mb-l u-block">{t('perks')}:</label>
+                <label className="u-mb-l u-block" style={{ fontSize: '2rem' }}>
+                    {t('perks')}
+                </label>
                 {/* Opens the list of perks available now, without selecting anything */}
                 <button
                     style={{ flexShrink: 0 }}

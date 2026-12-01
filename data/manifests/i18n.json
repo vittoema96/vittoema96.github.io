@@ -1,5 +1,5 @@
 {
-  "_what_is_this": "Manifest for locale source validation/build: maps CSV files to source JSON files and lists standalone source JSON files.",
+  "_what_is_this": "Translation build list: CSV/JSON pairs and standalone text JSON under data/sources. Read data/README.md.",
   "csvToJsonPairs": [
     {
       "csv": "weapon/smallGuns.csv",
@@ -145,6 +145,7 @@
   "standaloneJson": [
     "generic.json",
     "item-features/effects.json",
-    "item-features/qualities.json"
+    "item-features/qualities.json",
+    "character-features/partialFeats.json"
   ]
 }

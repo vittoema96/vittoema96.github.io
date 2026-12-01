@@ -87,6 +87,10 @@ function TraitPerkItem({
     const showAsBenefitPenalty = hasBenefit && hasPenalty;
     const showAsDescription = !showAsBenefitPenalty;
 
+    // Partly automated entries have a "<id>Partial" text (data/sources/character-features/partialFeats.json)
+    const partialNote = t(id + 'Partial');
+    const isPartial = partialNote !== id + 'Partial';
+
     const rankSuffix = rank > 1 ? ` [${rank}]` : '';
     const showInstances = showActionButtons && rank > 1 && !!onDeleteOne;
 
@@ -108,7 +112,7 @@ function TraitPerkItem({
                         <div className="inventory-row__name trait-perk-item__name">
                             {/* Name */}
                             <span
-                                className={`trait-perk-item__name-label${isImplemented ? '' : ' trait-perk-item__name-label--disabled'}`}
+                                className={`trait-perk-item__name-label${isImplemented ? '' : ' trait-perk-item__name-label--disabled'}${isImplemented && isPartial ? ' trait-perk-item__name-label--partial' : ''}`}
                             >
                                 {t(id)}
                                 {rankSuffix}
@@ -215,6 +219,11 @@ function TraitPerkItem({
                         <div className="trait-perk-item__disclaimer">
                             {t('unimplementedDisclaimer')}
                         </div>
+                    )}
+
+                    {/* Partly implemented: says what the player still has to apply */}
+                    {isImplemented && isPartial && (
+                        <div className="trait-perk-item__disclaimer">{partialNote}</div>
                     )}
                 </div>
             )}

@@ -53,7 +53,7 @@ There are no promised completion dates. If you need a particular missing rule, [
 
 As of **2026-11-26**, the app applies the effects of **36 of 183 perks** automatically.
 **8 more are partly automated**: some of their effects work, others you must apply yourself.
-The remaining **139 perks** have no automatic effects, so you must apply them yourself.
+The remaining **138 perks** have no automatic effects, so you must apply them yourself.
 
 <details>
 <summary>Perk status list</summary>
@@ -75,9 +75,9 @@ The remaining **139 perks** have no automatic effects, so you must apply them yo
 | Archer | Arciere | `perkArcher` | ✅ Automatic | – |
 | Armorer | Armaiolo | `perkArmorer` | ❌ Manual | All of its effects |
 | Awareness | Consapevolezza | `perkAwareness` | 🟡 Partial | Piercing bonus after aiming at a Close-range target is not applied: apply it yourself. |
-| Barbarian | Barbaro | `perkBarbarian` | 🟡 Partial | Power Armor is not recognised yet, so the bonus is also applied while wearing it: remove it yourself when needed. |
+| Barbarian | Barbaro | `perkBarbarian` | ✅ Automatic | – |
 | Basher | Sfondatore | `perkBasher` | ✅ Automatic | – |
-| Better Criticals | Critici Migliorati | `perkBetterCriticals` | ❌ Manual | All of its effects |
+| Better Criticals | Critici Migliorati | `perkBetterCriticals` | ✅ Automatic | – |
 | Big Leaguer | Pezzo Grosso | `perkBigLeaguer` | ✅ Automatic | – |
 | Black Widow / Lady Killer | Vedova Nera / Sciupafemmine | `perkBlackWidowLadyKiller` | ❌ Manual | All of its effects |
 | Blacksmith | Fabbro | `perkBlacksmith` | ❌ Manual | All of its effects |
@@ -94,7 +94,7 @@ The remaining **139 perks** have no automatic effects, so you must apply them yo
 | Cannibal | Cannibale | `perkCannibal` | ❌ Manual | All of its effects |
 | Cap Collector | Collezionista Di Tappi | `perkCapCollector` | ❌ Manual | All of its effects |
 | Cautious Nature | Prudente | `perkCautiousNature` | ✅ Automatic | – |
-| Center Of Mass | Baricentro | `perkCenterOfMass` | 🟡 Partial | The free reroll only recognises the standard torso; creatures with other hit-location tables must be checked by you. |
+| Center Of Mass | Baricentro | `perkCenterOfMass` | ✅ Automatic | – |
 | Chem Resistant | Resistente Alle Droghe | `perkChemResistant` | ❌ Manual | All of its effects |
 | Chem Squeezer | Fiuta Farmaci | `perkChemSqueezer` | ❌ Manual | All of its effects |
 | Chemist | Chimico | `perkChemist` | ❌ Manual | All of its effects |
@@ -109,7 +109,7 @@ The remaining **139 perks** have no automatic effects, so you must apply them yo
 | Crack Shot | Tiratore Preciso | `perkCrackShot` | ❌ Manual | All of its effects |
 | Daring Nature | Ardito | `perkDaringNature` | 🟡 Partial | The free reroll for AP bought on skill tests with GM-granted AP is not applied: apply it yourself. |
 | Dead Man Sprinting | Morto che Corre | `perkDeadManSprinting` | ❌ Manual | All of its effects |
-| Demolition Expert | Esperto In Demolizione | `perkDemolitionExpert` | 🟡 Partial | The Vicious effect on Explosive attacks is applied; the explosive recipes it unlocks are not. |
+| Demolition Expert | Esperto In Demolizione | `perkDemolitionExpert` | ✅ Automatic | – |
 | Dogmeat | Dogmeat | `perkDogmeat` | ✅ Automatic | – |
 | Dromedary | Dromedario | `perkDromedary` | ❌ Manual | All of its effects |
 | Dry Nurse | Balia Asciutta | `perkDryNurse` | ❌ Manual | All of its effects |
@@ -130,7 +130,7 @@ The remaining **139 perks** have no automatic effects, so you must apply them yo
 | Goat Legs | Zampe di Capra | `perkGoatLegs` | ❌ Manual | All of its effects |
 | Green Thumb | Pollice Verde | `perkGreenThumb` | ❌ Manual | All of its effects |
 | Grim Reaper's Sprint | Tristo Mietitore | `perkGrimReaper` | ❌ Manual | All of its effects |
-| Gun Fu | Boom-Fu | `perkGunFu` | 🟡 Partial | Follow-up attacks on extra targets (with their AP and ammo costs) are not handled: resolve them yourself. |
+| Gun Fu | Boom-Fu | `perkGunFu` | ✅ Automatic | – |
 | Gun Nut | Fanatico Delle Armi | `perkGunNut` | ❌ Manual | All of its effects |
 | Gun Runner | Corsaro Armato | `perkGunRunner` | ❌ Manual | All of its effects |
 | Gunslinger | Pistolero | `perkGunslinger` | ✅ Automatic | – |
@@ -168,7 +168,7 @@ The remaining **139 perks** have no automatic effects, so you must apply them yo
 | Master Thief | Ladro Esperto | `perkMasterThief` | ❌ Manual | All of its effects |
 | Mechanical Menace | Minaccia Meccanica | `perkMechanicalMenace` | ❌ Manual | All of its effects |
 | Medic | Medico | `perkMedic` | ❌ Manual | All of its effects |
-| Meltdown | Meltdown | `perkMeltdown` | 🟡 Partial | The explosion when an energy-weapon kill happens (its damage roll and area damage) is not applied: roll and apply it yourself. |
+| Meltdown | Meltdown | `perkMeltdown` | ✅ Automatic | – |
 | Miss Fortune | Miss Fortuna | `perkMissFortune` | ❌ Manual | All of its effects |
 | Mister Sandman | Signore Dei Sogni | `perkMisterSandman` | ✅ Automatic | – |
 | Modern Renegade | Rinnegato Moderno | `perkModernRenegade` | ❌ Manual | All of its effects |
@@ -222,7 +222,7 @@ The remaining **139 perks** have no automatic effects, so you must apply them yo
 | Shotgun Surgeon | Chirurgo Dei Fucili | `perkShotgunSurgeon` | ✅ Automatic | – |
 | Size Matters | Le Dimensioni Contano | `perkSizeMatters` | ✅ Automatic | – |
 | Skilled | Abile | `perkSkilled` | ✅ Automatic | – |
-| Slayer | Sterminatore | `perkSlayer` | 🟡 Partial | The critical hit and injury after a kill are not applied at the hit location: apply them yourself. |
+| Slayer | Sterminatore | `perkSlayer` | ✅ Automatic | – |
 | Slow Metabolizer | Metabolismo Lento | `perkSlowMetabolizer` | ❌ Manual | All of its effects |
 | Smooth Talker | Lingua Sciolta | `perkSmoothTalker` | ❌ Manual | All of its effects |
 | Snake Fancier | Mangiaserpi | `perkSnakeFancier` | ❌ Manual | All of its effects |
@@ -287,7 +287,7 @@ The same three states as for perks (✅ Automatic, 🟡 Partial, ❌ Manual) app
 | Good Natured | Buona Indole | `traitGoodNatured` | ✅ Automatic | – |
 | Grunt | Fante | `traitGrunt` | ✅ Automatic | – |
 | Heavy Handed | Mano Pesante | `traitHeavyHanded` | ✅ Automatic | – |
-| Hidden & Hunted: Additional Tag Skill | Nascosto e Braccato: Specialità Aggiuntiva | `traitHiddenHunted_tagSkill` | 🟡 Partial | Supply caches and the identity, faction and bounty consequences are not handled: apply them yourself. |
+| Hidden & Hunted: Additional Tag Skill | Nascosto e Braccato: Specialità Aggiuntiva | `traitHiddenHunted_tagSkill` | ✅ Automatic | – |
 | Hidden & Hunted: Supply Caches | Nascosto e Braccato: Scorte Nascoste | `traitHiddenHunted_supplyCaches` | ❌ Manual | All of its effects |
 | Hidden & Hunted: Wanted Identity | Nascosto e Braccato: Identità Ricercata | `traitHiddenHunted_hiddenIdentity` | ❌ Manual | All of its effects |
 | Hoarder | Accumulatore | `traitHoarder` | ✅ Automatic | – |
@@ -345,12 +345,12 @@ The same three states as for perks (✅ Automatic, 🟡 Partial, ❌ Manual) app
 | The Chain That Binds: Additional Tag Skill | La Catena Che Unisce: Specialità Aggiuntiva | `traitTheChainThatBinds_tagSkill` | ✅ Automatic | – |
 | The Chain That Binds: Duty | La Catena Che Unisce: Dovere | `traitTheChainThatBinds_duty` | ❌ Manual | All of its effects |
 | The Chosen One | Il Prescelto | `traitTheChosenOne` | ❌ Manual | All of its effects |
-| The Winding Way of the Great Snake: Additional Tag Skill | Il Sentiero Tortuoso del Grande Serpente: Specialità Aggiuntiva | `traitWindingWayOfTheGreatSnake_tagSkill` | 🟡 Partial | Poison crafting (materials and the temporary Persistent (Poison) effect) is not handled: do it yourself. |
+| The Winding Way of the Great Snake: Additional Tag Skill | Il Sentiero Tortuoso del Grande Serpente: Specialità Aggiuntiva | `traitWindingWayOfTheGreatSnake_tagSkill` | ✅ Automatic | – |
 | The Winding Way of the Great Snake: Improvised Poison | Il Sentiero Tortuoso del Grande Serpente: Veleno Improvvisato | `traitWindingWayOfTheGreatSnake_poisonCrafting` | ❌ Manual | All of its effects |
 | The Winding Way of the Great Snake: Poison Resistance | Il Sentiero Tortuoso del Grande Serpente: Resistenza al Veleno | `traitWindingWayOfTheGreatSnake_poisonResistance` | ✅ Automatic | – |
 | Tools of the Old World | Strumenti del Vecchio Mondo | `traitToolsOfTheOldWorld` | ❌ Manual | All of its effects |
 | Trigger Discipline | Disciplina del Grilletto | `traitTriggerDiscipline` | ✅ Automatic | – |
-| Trying to Make a Difference: Additional Tag Skill | Cercare di Fare la Differenza: Specialità Aggiuntiva | `traitTryingToMakeADifference_tagSkill` | 🟡 Partial | Speech rerolls for sincere help, the intimidation penalty, the non-lethal 0 HP rule and Luck loss for indirect kills are not applied: apply them yourself. |
+| Trying to Make a Difference: Additional Tag Skill | Cercare di Fare la Differenza: Specialità Aggiuntiva | `traitTryingToMakeADifference_tagSkill` | ✅ Automatic | – |
 | Trying to Make a Difference: Non-Violence | Cercare di Fare la Differenza: Non Violenza | `traitTryingToMakeADifference_nonViolence` | ❌ Manual | All of its effects |
 | Trying to Make a Difference: Sincere Help | Cercare di Fare la Differenza: Aiuto Sincero | `traitTryingToMakeADifference_sincereHelp` | ❌ Manual | All of its effects |
 | Vault Kid: Disease Resistance | Figlio del Vault: Resistenza alle Malattie | `traitVaultKid_diseaseResistance` | ❌ Manual | All of its effects |
@@ -360,9 +360,12 @@ The same three states as for perks (✅ Automatic, 🟡 Partial, ❌ Manual) app
 
 </details>
 
-> **What strikethrough means:** a ~~crossed-out perk or trait~~ **can still be selected**, provided its normal selection requirements are met. It has **no automatic effects** in the app, so you must apply them yourself.
+> **What the name colours mean:**
+> - **Error colour** (not implemented, ❌ Manual): the perk or trait **can still be selected**, provided its normal selection requirements are met. It has **no automatic effects** in the app, so you must apply them yourself.
+> - **Warning colour** (partial, 🟡 Partial): some effects are automated, the note under the description says which ones you must apply yourself.
+> - **Default colour** (✅ Automatic): nothing to apply by hand.
 >
-> A name without strikethrough may still be partial or manual: check the status column. Partial entries are automated only in part.
+> The status column is the reference for each entry.
 
 ### DLC origins
 
@@ -823,7 +826,7 @@ GitHub Actions replaces `BUILD_VERSION` with the workflow's **`github.run_number
 
 | Asset | Source | License |
 |---|---|---|
-| Map marker icons (game-icons:*) | [game-icons.net](https://game-icons.net) — Lorc, Delapouite & contributors | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| Map marker and item icons (game-icons:*) | [game-icons.net](https://game-icons.net) — Lorc, Delapouite & contributors | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | UI icons (fa6-solid:*) | [Font Awesome Free](https://fontawesome.com) — Fonticons, Inc. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | UI icons (mdi:*) | [Material Design Icons](https://materialdesignicons.com) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | Fonts (Fira Code, Roboto Mono, Share Tech Mono) | Google Fonts / Fontsource | SIL OFL 1.1 |

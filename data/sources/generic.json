@@ -439,6 +439,10 @@
     "en": "Spend 1 Luck point to activate Slayer?\n\nYou will immediately deal a critical hit and an injury at the hit location.",
     "it": "Spendere 1 punto Fortuna per attivare Sterminatore?\n\nInfliggerai immediatamente un colpo critico e una ferita nel punto d’impatto."
   },
+  "confirmBetterCriticals": {
+    "en": "Spend 1 Luck point to activate Better Criticals?\n\nYou will immediately deal a critical hit, causing an injury.",
+    "it": "Spendere 1 punto Fortuna per attivare Critici Migliorati?\n\nInfliggerai immediatamente un colpo critico, causando una ferita."
+  },
   "cost": {
     "en": "Cost",
     "it": "Costo"

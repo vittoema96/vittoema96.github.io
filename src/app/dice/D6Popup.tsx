@@ -23,6 +23,7 @@ import { getWeaponAmmoCount } from '@/features/character/calculations/inventory.
 import { calculateCharacter } from '@/features/character/calculations/characterCalculations.ts';
 import type { FeatRollAction } from '@/features/character/feats/types';
 import { getRollActions, getWeaponEffects } from '@/features/character/feats/rules';
+import { MYSTERIOUS_STRANGER_FEATS } from '@/features/character/feats/perks/perkMysteriousStranger.ts';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 
 export interface D6PopupProps extends GenericPopupProps {
@@ -48,7 +49,7 @@ function D6Popup({
 
     // Get weapon data with mods applied
     // TODO result is forced to not be null, decide how to handle it better
-    const weaponStats = useWeaponStats(usingItem, hasSneakAttack)!;
+    const weaponStats = useWeaponStats(usingItem, hasSneakAttack, roller)!;
 
     const { itemData, damageBonus, fireRateBonus, ammoCount, ammoPerShot, legendaryMods } =
         weaponStats;
@@ -57,7 +58,12 @@ function D6Popup({
     const ammoStep = roller ? 0 : ammoPerShot;
 
     // Checks on EFFECTS and QUALITIES
-    const weaponEffects = getWeaponEffects(character, itemData, hasAimed);
+    const weaponEffects = getWeaponEffects(
+        character,
+        itemData,
+        hasAimed,
+        roller === 'mysteriousStranger' ? MYSTERIOUS_STRANGER_FEATS : character,
+    );
     const hasWeaponVicious = weaponEffects.some(e => e.effect === 'effectVicious');
     const hasBurst = weaponEffects.some(e => e.effect === 'effectBurst');
     const isGatling = itemData.QUALITIES.includes('qualityGatling');
@@ -160,6 +166,8 @@ function D6Popup({
         const diceCount = getMeltdownDiceCount();
         const rolls = Array.from({ length: diceCount }, () => Math.floor(Math.random() * 6) + 1);
         setMeltdownDiceValues(rolls);
+        // Rolling the explosion uses Meltdown for this weapon, even if the result is not confirmed
+        setActionUsages(prev => ({ ...prev, perkMeltdown: 1 }));
     };
     const getMeltdownEffectCount = () => {
         return meltdownDiceValues.filter(roll => roll === 3 || roll === 4).length;
@@ -169,7 +177,6 @@ function D6Popup({
         setMeltdownDiceValues([]);
     };
     const confirmMeltdown = () => {
-        setActionUsages(prev => ({ ...prev, perkMeltdown: 1 }));
         closeMeltdownPopup();
     };
 
@@ -460,7 +467,8 @@ function D6Popup({
                                 (action.cost?.ammo ?? 0) + burstEffectsUsed > ammoCount;
                             const isDisabled = !hasRolled || isMaxedOut || lacksLuck || lacksAmmo;
 
-                            const rankSuffix = maxUses > 1 ? ` (${usedCount + 1}/${maxUses})` : '';
+                            // Shows uses spent so far, e.g. 0/2 -> 1/2 -> 2/2 (disabled)
+                            const rankSuffix = maxUses > 1 ? ` (${usedCount}/${maxUses})` : '';
 
                             return (
                                 <button

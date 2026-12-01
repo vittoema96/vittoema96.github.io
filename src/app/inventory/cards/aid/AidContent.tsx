@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { aid } from '@/data';
 
 import { isType } from '@/features/item/utils.ts';
+import { itemIconStyle } from '@/app/inventory/itemIcons.ts';
 
 /**
  * Aid-specific content renderer
@@ -63,7 +64,11 @@ function AidContent({ characterItem }: Readonly<AidContentProps>) {
     return (
         <section>
             <div className="row l-spaceBetween">
-                <div className="card-aid-image themed-svg" data-icon={itemData.CATEGORY}></div>
+                <div
+                    className="card-aid-image themed-svg"
+                    data-icon={itemData.CATEGORY}
+                    style={itemIconStyle(`aid:${itemData.CATEGORY}`)}
+                ></div>
 
                 <span className="h5 js-cardAid-effect">{t(`${itemData.ID}Effect`, {defaultValue: ''})}</span>
 

@@ -1,0 +1,22 @@
+{
+  "perkAwarenessPartial": {
+    "en": "Piercing Effect after aiming at a Close-range target is not applied: apply it yourself.",
+    "it": "L'Effetto Perforante dopo aver mirato a un bersaglio a corta distanza non è applicato: applicalo tu."
+  },
+  "perkDaringNaturePartial": {
+    "en": "The free reroll for AP bought on skill tests with GM-granted AP is not applied: apply it yourself.",
+    "it": "Il rilancio gratuito per i PA acquistati nelle prove di abilità con PA concessi dal GM non è applicato: applicalo tu."
+  },
+  "traitBuiltToDestroyPartial": {
+    "en": "The lower damage threshold for critical hits (to cause an injury) is not applied: apply it yourself.",
+    "it": "La soglia di danno più bassa per i colpi critici (che causano ferite) non è applicata: applicala tu."
+  },
+  "traitJinxedPartial": {
+    "en": "Attackers' complication range is not increased against you: tell your GM to apply it.",
+    "it": "L'intervallo di complicazione degli attaccanti contro di te non è aumentato: dì al GM di applicarlo."
+  },
+  "traitNomadPartial": {
+    "en": "Survival rerolls, ignoring the first complication on Survival tests, and the Barter and Speech changes in settlements are not applied: apply them yourself.",
+    "it": "I rilanci di Sopravvivenza, l'ignorare la prima complicazione nelle prove di Sopravvivenza e le modifiche a Baratto e Parlare negli insediamenti non sono applicati: applicali tu."
+  }
+}

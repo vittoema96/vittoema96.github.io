@@ -491,6 +491,10 @@
 }
 
 /* Perk artwork (PerkArt): floated in the description, text wraps around it */
+.trait-perk-item__description {
+    /* Contain the floated artwork, so the box is never shorter than the image */
+    display: flow-root;
+}
 .perk-art {
     float: right;
     width: 7rem;
@@ -504,8 +508,13 @@
 .trait-perk-item__name-label {
     font-weight: bold;
 }
+/* Not implemented: error color */
 .trait-perk-item__name-label--disabled {
-    text-decoration: line-through;
+    color: var(--failure-color);
+}
+/* Partly implemented: warning color */
+.trait-perk-item__name-label--partial {
+    color: var(--warning-color);
 }
 .trait-perk-item__expand {
     margin-left: var(--space-xs);
@@ -928,8 +937,10 @@
     gap: var(--space-m);
 }
 
-/* Warning shown at the bottom of perks and traits that are not automated */
+/* Warning shown at the bottom of perks and traits that are not automated.
+   clear: both keeps the line below the floated perk artwork. */
 .trait-perk-item__disclaimer {
+    clear: both;
     color: var(--warning-color);
     font-size: 0.85rem;
     padding: var(--space-s) var(--space-m);

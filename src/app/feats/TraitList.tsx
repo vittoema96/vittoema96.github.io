@@ -67,7 +67,9 @@ function TraitList() {
     return (
         <div className="u-mt-xl">
             <div className="row" style={{ alignItems: 'center', justifyContent: 'space-between' }}>
-                <label className="h2 u-mb-l u-block">{t('traits')}:</label>
+                <label className="u-mb-l u-block" style={{ fontSize: '2rem' }}>
+                    {t('traits')}
+                </label>
                 {/* Opens the list of traits available now, without selecting anything */}
                 <button
                     style={{ flexShrink: 0 }}

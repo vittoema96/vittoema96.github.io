@@ -17,12 +17,21 @@ import {
     getFireRateBonus,
     getRollSpecial,
 } from '@/features/character/feats/rules';
+import type { RollerType } from '@/features/character/model/types.ts';
 
-export function useWeaponStats(characterItem: CharacterItem, isSneakAttack?: boolean) {
+export function useWeaponStats(
+    characterItem: CharacterItem,
+    isSneakAttack?: boolean,
+    roller?: RollerType,
+) {
     const { character } = useCharacter();
+    // The Mysterious Stranger's profile has no perks, traits or origin: its damage is its
+    // weapon's own (mods included), never the player's perks or bonuses.
+    const isStranger = roller === 'mysteriousStranger';
 
     return useMemo(() => {
-        const itemData = getModifiedItemData(characterItem, character.perks, character.items);
+        const perks = isStranger ? [] : character.perks;
+        const itemData = getModifiedItemData(characterItem, perks, character.items);
 
         if (!isType(itemData, 'weapon')) {
             return null;
@@ -43,9 +52,10 @@ export function useWeaponStats(characterItem: CharacterItem, isSneakAttack?: boo
 
         // Damage
         const meleeDamageBonus = isCloseCombat(itemData.CATEGORY) ? character.meleeDamage : 0;
-        const damageBonus =
-            getDamageRatingBonus(character, characterItem, itemData, isSneakAttack) +
-            meleeDamageBonus;
+        const damageBonus = isStranger
+            ? 0
+            : getDamageRatingBonus(character, characterItem, itemData, isSneakAttack) +
+              meleeDamageBonus;
 
         // Fire Rate
         const fireRateBonus = getFireRateBonus(character, itemData);
@@ -66,5 +76,5 @@ export function useWeaponStats(characterItem: CharacterItem, isSneakAttack?: boo
             ammoPerShot,
             legendaryMods: characterItem.mods.filter(m => m.startsWith('legendary')),
         };
-    }, [character, characterItem, isSneakAttack]);
+    }, [character, characterItem, isSneakAttack, isStranger]);
 }

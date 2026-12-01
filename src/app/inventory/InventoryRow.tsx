@@ -10,6 +10,8 @@ import { isCloseCombat, isType, isUnacquirable } from '@/features/item/utils.ts'
 import { allItems } from '@/data';
 import { getDamageRatingBonus } from '@/features/character/feats/rules';
 import { useItemManagement } from '@/app/inventory/useItemManagement.ts';
+import { ITEM_ICON_URLS } from '@/app/inventory/itemIconData.ts';
+import type { CSSProperties } from 'react';
 
 
 interface InventoryRowProps {
@@ -83,6 +85,24 @@ function InventoryRow({
         }
     }
 
+
+    // Artwork for items without a dedicated icon (see scripts/build_item_icons.mjs)
+    const getItemIconUrl = (): string | undefined => {
+        if (!itemData.ID) {
+            return undefined;
+        }
+        const category = 'CATEGORY' in itemData ? String(itemData.CATEGORY) : undefined;
+        if (isType(itemData, 'apparel')) {
+            return ITEM_ICON_URLS[`apparel:${category}`];
+        }
+        if (isType(itemData, 'aid') && category === 'misc') {
+            return ITEM_ICON_URLS['aid:misc'];
+        }
+        if (isType(itemData, 'ammo') || isType(itemData, 'other')) {
+            return ITEM_ICON_URLS[`other:${category}`];
+        }
+        return undefined;
+    };
 
     // Determine item type for icon
     const getItemIcon = () => {
@@ -158,7 +178,15 @@ function InventoryRow({
         >
             {/* Compact Row Header */}
             <div className="inventory-row__header" onClick={handleRowClick}>
-                <div className="inventory-row__icon themed-svg" data-icon={getItemIcon()}></div>
+                <div
+                    className="inventory-row__icon themed-svg"
+                    data-icon={getItemIcon()}
+                    style={
+                        getItemIconUrl()
+                            ? ({ '--image-url': getItemIconUrl() } as CSSProperties)
+                            : undefined
+                    }
+                ></div>
 
                 <div className="inventory-row__info">
                     <div className="inventory-row__name">

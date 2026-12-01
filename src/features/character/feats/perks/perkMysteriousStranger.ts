@@ -1,4 +1,4 @@
-import type { PerkImplementation } from '@/features/character/feats/types.ts';
+import type { FeatSelection, PerkImplementation } from '@/features/character/feats/types.ts';
 import type { Character, CharacterItem } from '@/features/character/model/types.ts';
 import { VIRTUAL_UID_PREFIX } from '@/features/character/save/itemUid.ts';
 
@@ -47,8 +47,9 @@ export const MYSTERIOUS_STRANGER: Pick<
     traits: [],
     items: [MYSTERIOUS_44_MAGNUM],
 };
+/** Feats that apply to the Stranger's rolls: it has none of the player's perks or traits. */
+export const MYSTERIOUS_STRANGER_FEATS: FeatSelection = { perks: [], traits: [] };
 
-// TODO isolate the stranger's damage from player weapon bonuses in the dice pipeline.
 export const perkMysteriousStranger: PerkImplementation = {
     id: 'perkMysteriousStranger',
     manualAction: {
