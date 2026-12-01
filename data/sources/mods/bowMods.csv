@@ -1,9 +1,9 @@
-ID,TYPE,CATEGORY,EFFECTS,WEIGHT,COST,SKILL,PERKS,RARITY,SOURCE
-modCompoundFrameBow,mod,modSlotFrame,"[""damageAdd:1"",""fireRateAdd:-1"",""qualityRemove:qualityRecoil:6""]",0.5,30,survival,"[""perkGunNut:1""]",2,Wanderers DLC
-modIronSightsBow,mod,modSlotSight,"[""rangeAdd:1""]",0.5,10,survival,"[""perkGunNut:1""]",2,Wanderers DLC
-modGlowSightsBow,mod,modSlotSight,"[""rangeAdd:1"",""qualityAdd:qualityAccurate""]",0.5,15,survival,"[""perkGunNut:2""]",2,Wanderers DLC
-modIronSightsCrossbow,mod,modSlotSight,"[""rangeAdd:1""]",0.5,10,repair,"[""perkGunNut:1""]",2,Wanderers DLC
-modGlowSightsCrossbow,mod,modSlotSight,"[""rangeAdd:1"",""qualityAdd:qualityAccurate""]",0.5,15,repair,"[""perkGunNut:2""]",2,Wanderers DLC
-modHeavyFrameCrossbow,mod,modSlotFrame,"[""damageAdd:1""]",0.5,30,repair,"[""perkGunNut:1""]",2,Wanderers DLC
-modRepeatingFrameCrossbow,mod,modSlotFrame,"[""fireRateAdd:1"",""qualityRemove:qualitySlowLoad""]",1,75,repair,"[""perkGunNut:3""]",3,Wanderers DLC
-modMultipleLaunchFrameCrossbow,mod,modSlotFrame,"[""damageAdd:-1"",""qualityAdd:qualityAmmoHungry:3"",""effectAdd:effectSpread""]",2,60,repair,"[""perkGunNut:2""]",2,Wanderers DLC
+ID,TYPE,CATEGORY,EFFECTS,WEIGHT,COST,SKILL,PERKS,RARITY,RARITY_TO_FIND,SOURCE
+modCompoundFrameBow,mod,modSlotFrame,"[""damageAdd:1"",""fireRateAdd:-1"",""qualityRemove:qualityRecoil:6""]",0.5,30,survival,"[""perkGunNut:1""]",3,Uncommon,Wanderers DLC
+modIronSightsBow,mod,modSlotSight,"[""rangeAdd:1""]",0.5,10,survival,"[""perkGunNut:1""]",2,Uncommon,Wanderers DLC
+modGlowSightsBow,mod,modSlotSight,"[""rangeAdd:1"",""qualityAdd:qualityAccurate""]",0.5,15,survival,"[""perkGunNut:2""]",3,Uncommon,Wanderers DLC
+modIronSightsCrossbow,mod,modSlotSight,"[""rangeAdd:1""]",0.5,10,repair,"[""perkGunNut:1""]",2,Uncommon,Wanderers DLC
+modGlowSightsCrossbow,mod,modSlotSight,"[""rangeAdd:1"",""qualityAdd:qualityAccurate""]",0.5,15,repair,"[""perkGunNut:2""]",3,Uncommon,Wanderers DLC
+modHeavyFrameCrossbow,mod,modSlotFrame,"[""damageAdd:1""]",0.5,30,repair,"[""perkGunNut:1""]",2,Uncommon,Wanderers DLC
+modRepeatingFrameCrossbow,mod,modSlotFrame,"[""fireRateAdd:1"",""qualityRemove:qualitySlowLoad""]",1,75,repair,"[""perkGunNut:3""]",3,Uncommon,Wanderers DLC
+modMultipleLaunchFrameCrossbow,mod,modSlotFrame,"[""damageAdd:-1"",""qualityAdd:qualityAmmoHungry:3"",""effectAdd:effectSpread""]",2,60,repair,"[""perkGunNut:2""]",3,Uncommon,Wanderers DLC

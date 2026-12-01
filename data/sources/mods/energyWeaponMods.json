@@ -55,8 +55,8 @@
             "it": "Cambia il danno in 3 DC, -1 Cadenza di Fuoco, cambia le munizioni in Cella di Fusione"
         },
         "_descriptor": {
-            "en": "Fusion Mag {{name}}",
-            "it": "{{name}} a Fusione"
+            "en": "Converted {{name}}",
+            "it": "{{name}} Convertito"
         }
     },
     "modSignalRepeater": {
@@ -67,8 +67,8 @@
             "it": "+2 Cadenza di Fuoco, ottiene Raffica, rimuove Esplosiva"
         },
         "_descriptor": {
-            "en": "Signal {{name}}",
-            "it": "{{name}} Automatico"
+            "en": "Automatic {{name}}",
+            "it": "{{name}} Automatica"
         }
     },
     "modBeamFocuser": {
@@ -91,7 +91,7 @@
             "it": "-1 DC, ottiene Propagato, -1 Cadenza di Fuoco, ottiene Imprecisa, riduce la Gittata di 1 grado"
         },
         "_descriptor": {
-            "en": "Fragmented {{name}}",
+            "en": "Scattered {{name}}",
             "it": "{{name}} Frammentato"
         }
     },
@@ -120,14 +120,14 @@
         }
     },
     "modCompensatingLens": {
-        "en": "Compensating Lens",
+        "en": "Gyro Compensating Lens",
         "it": "Lenti di Compensazione Circolari",
         "_description": {
             "en": "+1 Fire Rate, loses Inaccurate",
             "it": "+1 Cadenza di Fuoco, rimuove Imprecisa"
         },
         "_descriptor": {
-            "en": "Aiming {{name}}",
+            "en": "Targeting {{name}}",
             "it": "{{name}} Di Puntamento"
         }
     },
@@ -151,20 +151,20 @@
             "it": "Cambia il danno in 7 DC, cambia il tipo di danno in Energia, ottiene Radioattivo"
         },
         "_descriptor": {
-            "en": "Signal Carrier {{name}}",
-            "it": "{{name}} Elettrificato"
+            "en": "Electrified {{name}}",
+            "it": "{{name}} Elettrificata"
         }
     },
     "modFiveChargeCapacitor": {
-        "en": "Five Charge Capacitor",
+        "en": "Five-Crank Capacitor",
         "it": "Condensatore a Cinque Cariche",
         "_description": {
             "en": "+3 damage CD, consumes 5 ammo per shot",
             "it": "+3 DC di danno, consuma 5 munizioni per colpo"
         },
         "_descriptor": {
-            "en": "Five Charge {{name}}",
-            "it": "{{name}} Cinque Cariche"
+            "en": "Five-Crank {{name}}",
+            "it": "{{name}} A Cinque Cariche"
         }
     },
     "modFlamerBarrel": {
@@ -175,20 +175,20 @@
             "it": "-2 DC, +2 Cadenza di Fuoco, ottiene Raffica, ottiene Propagato, riduce la Gittata di 1 grado, ottiene Imprecisa"
         },
         "_descriptor": {
-            "en": "Flamer {{name}}",
+            "en": "Thrower {{name}}",
             "it": "{{name}} Lanciafiamme"
         }
     },
     "modFourChargeCapacitor": {
-        "en": "Four Charge Capacitor",
+        "en": "Four-Crank Capacitor",
         "it": "Condensatore a Quattro Cariche",
         "_description": {
             "en": "+2 damage CD, consumes 4 ammo per shot",
             "it": "+2 DC di danno, consuma 4 munizioni per colpo"
         },
         "_descriptor": {
-            "en": "Four Charge {{name}}",
-            "it": "{{name}} Quattro Cariche"
+            "en": "Four-Crank {{name}}",
+            "it": "{{name}} A Quattro Cariche"
         }
     },
     "modFullStockEnergy": {
@@ -228,7 +228,7 @@
         }
     },
     "modLongReinforcedBarrel": {
-        "en": "Long Reinforced Barrel",
+        "en": "Bracketed Long Barrel",
         "it": "Canna Lunga Rinforzata",
         "_description": {
             "en": "Loses Close Quarters, increases Range by 1 grade, allows muzzle mod",
@@ -240,19 +240,19 @@
         }
     },
     "modMarksmanStockEnergy": {
-        "en": "Marksman Stock",
+        "en": "Marksman's Stock",
         "it": "Calcio da Tiratore Scelto",
         "_description": {
             "en": "Gains Two-Handed, loses Inaccurate, gains Precision, loses Close Quarters",
             "it": "Ottiene A Due Mani, rimuove Imprecisa, ottiene Di Precisione, rimuove Corpo a Corpo"
         },
         "_descriptor": {
-            "en": "Marksman {{name}}",
+            "en": "Marksman's {{name}}",
             "it": "{{name}} Da Tiratore Scelto"
         }
     },
     "modPhotonicAgitator": {
-        "en": "Photonic Agitator",
+        "en": "Photon Agitator",
         "it": "Agitatore Fotonico",
         "_description": {
             "en": "+1 damage CD, gains Vicious",
@@ -264,14 +264,14 @@
         }
     },
     "modPhotonicStimulator": {
-        "en": "Photonic Stimulator",
+        "en": "Photon Exciter",
         "it": "Stimolatore Fotonico",
         "_description": {
             "en": "Gains Vicious",
             "it": "Ottiene Violento"
         },
         "_descriptor": {
-            "en": "Stimulated {{name}}",
+            "en": "Excited {{name}}",
             "it": "{{name}} Stimolato"
         }
     },
@@ -283,12 +283,12 @@
             "it": "Ottiene A Due Mani, rimuove Imprecisa, +1 Cadenza di Fuoco, rimuove Corpo a Corpo"
         },
         "_descriptor": {
-            "en": "Recoil Compensating {{name}}",
+            "en": "Recoil Compensated {{name}}",
             "it": "{{name}} A Rinculo Compensato"
         }
     },
     "modShortReinforcedBarrel": {
-        "en": "Short Reinforced Barrel",
+        "en": "Bracketed Short Barrel",
         "it": "Canna Corta Rinforzata",
         "_description": {
             "en": "Allows muzzle mod",
@@ -300,15 +300,15 @@
         }
     },
     "modSixChargeCapacitor": {
-        "en": "Six Charge Capacitor",
+        "en": "Six-Crank Capacitor",
         "it": "Condensatore a Sei Cariche",
         "_description": {
             "en": "+4 damage CD, consumes 6 ammo per shot",
             "it": "+4 DC di danno, consuma 6 munizioni per colpo"
         },
         "_descriptor": {
-            "en": "Six Charge {{name}}",
-            "it": "{{name}} Sei Cariche"
+            "en": "Six-Crank {{name}}",
+            "it": "{{name}} A Sei Cariche"
         }
     },
     "modSniperBarrel": {
@@ -331,7 +331,7 @@
             "it": "-1 DC, ottiene Propagato, ottiene Imprecisa"
         },
         "_descriptor": {
-            "en": "Dispersed {{name}}",
+            "en": "Scattergun {{name}}",
             "it": "{{name}} A Dispersione"
         }
     },
@@ -348,15 +348,15 @@
         }
     },
     "modThreeChargeCapacitor": {
-        "en": "Three Charge Capacitor",
+        "en": "Three-Crank Capacitor",
         "it": "Condensatore a Tre Cariche",
         "_description": {
             "en": "+1 damage CD, consumes 3 ammo per shot",
             "it": "+1 DC di danno, consuma 3 munizioni per colpo"
         },
         "_descriptor": {
-            "en": "Three Charge {{name}}",
-            "it": "{{name}} Tre Cariche"
+            "en": "Three-Crank {{name}}",
+            "it": "{{name}} A Tre Cariche"
         }
     },
     "modGammaWaveEmitter": {
@@ -549,6 +549,54 @@
         "_descriptor": {
             "en": "MK VI {{name}}",
             "it": "{{name}} MK VI"
+        }
+    },
+    "modLaserRcwRecyclerRechargerPistol": {
+        "en": "Laser RCW Recycler",
+        "it": "Riciclatore Laser RCW",
+        "_description": {
+            "en": "+1 Fire Rate",
+            "it": "+1 Cadenza di Fuoco"
+        },
+        "_descriptor": {
+            "en": "Recycling {{name}}",
+            "it": "{{name}} Riciclante"
+        }
+    },
+    "modLaserRcwRecyclerRechargerRifle": {
+        "en": "Laser RCW Recycler",
+        "it": "Riciclatore Laser RCW",
+        "_description": {
+            "en": "+1 Fire Rate",
+            "it": "+1 Cadenza di Fuoco"
+        },
+        "_descriptor": {
+            "en": "Recycling {{name}}",
+            "it": "{{name}} Riciclante"
+        }
+    },
+    "modLaserRcwRecyclerLaer": {
+        "en": "Laser RCW Recycler",
+        "it": "Riciclatore Laser RCW",
+        "_description": {
+            "en": "+1 Fire Rate",
+            "it": "+1 Cadenza di Fuoco"
+        },
+        "_descriptor": {
+            "en": "Recycling {{name}}",
+            "it": "{{name}} Riciclante"
+        }
+    },
+    "modLaserRcwRecyclerLaserRcw": {
+        "en": "Laser RCW Recycler",
+        "it": "Riciclatore Laser RCW",
+        "_description": {
+            "en": "+1 Fire Rate",
+            "it": "+1 Cadenza di Fuoco"
+        },
+        "_descriptor": {
+            "en": "Recycling {{name}}",
+            "it": "{{name}} Riciclante"
         }
     }
 }

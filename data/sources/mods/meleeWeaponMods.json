@@ -43,7 +43,7 @@
             "it": "+2 DC di danno, ottiene Persistente"
         },
         "_descriptor": {
-            "en": "Blade {{name}}",
+            "en": "Bladed {{name}}",
             "it": "{{name}} Tagliente"
         }
     },
@@ -55,7 +55,7 @@
             "it": "+1 DC di danno, ottiene Persistente"
         },
         "_descriptor": {
-            "en": "Blade {{name}}",
+            "en": "Bladed {{name}}",
             "it": "{{name}} Tagliente"
         }
     },
@@ -67,7 +67,7 @@
             "it": "+2 DC"
         },
         "_descriptor": {
-            "en": "Chain {{name}}",
+            "en": "Chain-Wrapped {{name}}",
             "it": "{{name}} Con Catena"
         }
     },
@@ -91,7 +91,7 @@
             "it": "+2 DC, cambia il tipo di danno in Energia"
         },
         "_descriptor": {
-            "en": "Electrified {{name}}",
+            "en": "Shock {{name}}",
             "it": "{{name}} Fulminante"
         }
     },
@@ -151,7 +151,7 @@
             "it": "+1 DC, ottiene Persistente"
         },
         "_descriptor": {
-            "en": "Extra Flames {{name}}",
+            "en": "Searing {{name}}",
             "it": "{{name}} Rovente"
         }
     },
@@ -163,7 +163,7 @@
             "it": "+2 DC di danno, il tipo di danno diventa Energia"
         },
         "_descriptor": {
-            "en": "Heating {{name}}",
+            "en": "Heated {{name}}",
             "it": "{{name}} Bruciante"
         }
     },
@@ -175,7 +175,7 @@
             "it": "+1 DC di danno, il tipo di danno diventa Energia"
         },
         "_descriptor": {
-            "en": "Heating {{name}}",
+            "en": "Heated {{name}}",
             "it": "{{name}} Bruciante"
         }
     },
@@ -211,7 +211,7 @@
             "it": "+2 DC"
         },
         "_descriptor": {
-            "en": "Balanced {{name}}",
+            "en": "Weighted {{name}}",
             "it": "{{name}} Bilanciata"
         }
     },
@@ -235,7 +235,7 @@
             "it": "+2 DC"
         },
         "_descriptor": {
-            "en": "Leaded {{name}}",
+            "en": "Lead-lined {{name}}",
             "it": "{{name}} Piombato"
         }
     },
@@ -247,7 +247,7 @@
             "it": "+2 DC di danno"
         },
         "_descriptor": {
-            "en": "Punctured {{name}}",
+            "en": "Puncturing {{name}}",
             "it": "{{name}} Pungente"
         }
     },
@@ -259,8 +259,8 @@
             "it": "+1 DC di danno, ottiene Penetrante 1"
         },
         "_descriptor": {
-            "en": "Punctured {{name}}",
-            "it": "{{name}} Puntuto"
+            "en": "Puncturing {{name}}",
+            "it": "{{name}} Pungente"
         }
     },
     "modPuncturingBoxingGlove": {
@@ -271,8 +271,8 @@
             "it": "+1 DC di danno, ottiene Penetrante 1"
         },
         "_descriptor": {
-            "en": "Punctured {{name}}",
-            "it": "{{name}} Puntuto"
+            "en": "Puncturing {{name}}",
+            "it": "{{name}} Pungente"
         }
     },
     "modPuncturingPowerFist": {
@@ -283,8 +283,8 @@
             "it": "+2 DC di danno, ottiene Penetrante 1"
         },
         "_descriptor": {
-            "en": "Punctured {{name}}",
-            "it": "{{name}} Puntuto"
+            "en": "Puncturing {{name}}",
+            "it": "{{name}} Pungente"
         }
     },
     "modPuncturingSledgehammer": {
@@ -295,7 +295,7 @@
             "it": "+1 DC di danno, ottiene Penetrante 1"
         },
         "_descriptor": {
-            "en": "Punctured {{name}}",
+            "en": "Puncturing {{name}}",
             "it": "{{name}} Pungente"
         }
     },
@@ -307,7 +307,7 @@
             "it": "+2 DC di danno, ottiene Penetrante 1"
         },
         "_descriptor": {
-            "en": "Punctured {{name}}",
+            "en": "Puncturing {{name}}",
             "it": "{{name}} Pungente"
         }
     },
@@ -379,7 +379,7 @@
             "it": "+2 DC di danno, ottiene Persistente"
         },
         "_descriptor": {
-            "en": "Sharp {{name}}",
+            "en": "Bladed {{name}}",
             "it": "{{name}} Tagliente"
         }
     },
@@ -427,7 +427,7 @@
             "it": "+1 DC di danno, ottiene Persistente"
         },
         "_descriptor": {
-            "en": "Sharp {{name}}",
+            "en": "Bladed {{name}}",
             "it": "{{name}} Tagliente"
         }
     },
@@ -511,7 +511,7 @@
             "it": "+1 DC di danno, ottiene Penetrante 1"
         },
         "_descriptor": {
-            "en": "Spiked {{name}}",
+            "en": "Barbed {{name}}",
             "it": "{{name}} Chiodato"
         }
     },
@@ -535,7 +535,7 @@
             "it": "+3 DC di danno, il tipo di danno diventa Energia, ottiene Stordente"
         },
         "_descriptor": {
-            "en": "Stunning {{name}}",
+            "en": "Stun {{name}}",
             "it": "{{name}} Stordente"
         }
     },
@@ -672,27 +672,27 @@
         }
     },
     "modSpikedPuncturing": {
-        "en": "Spiked Puncturing",
-        "it": "Pungente",
+        "en": "Spiked",
+        "it": "Chiodata",
         "_description": {
             "en": "+1 damage CD, gains Vicious, +1 weight.",
             "it": "+1 DC di danno, ottiene Violento, +1 peso."
         },
         "_descriptor": {
-            "en": "Spiked {{name}}",
-            "it": "{{name}} con Punte"
+            "en": "Puncturing {{name}}",
+            "it": "{{name}} Pungente"
         }
     },
     "modBladedSharp": {
-        "en": "Bladed Sharp",
-        "it": "Lama Affilata",
+        "en": "Bladed",
+        "it": "Tagliente",
         "_description": {
             "en": "+1 damage CD, gains Persistent, +1 weight.",
             "it": "+1 DC di danno, ottiene Persistente, +1 peso."
         },
         "_descriptor": {
-            "en": "Bladed {{name}}",
-            "it": "{{name}} con Lama"
+            "en": "Sharp {{name}}",
+            "it": "{{name}} Affilata"
         }
     },
     "modHeavyClub": {
@@ -715,8 +715,8 @@
             "it": "+1 DC di danno, +3 peso."
         },
         "_descriptor": {
-            "en": "Weighty {{name}}",
-            "it": "{{name}} Extra Pesante"
+            "en": "Heavy {{name}}",
+            "it": "{{name}} Pesante"
         }
     },
     "modPartyFavor": {
@@ -727,8 +727,92 @@
             "it": "Cambia il tipo di arma in Esplosivi, +3 DC di danno, ottiene Esplosiva e Da Lancio (M)."
         },
         "_descriptor": {
-            "en": "Party Favor {{name}}",
-            "it": "{{name}} Fuoco d'Artificio"
+            "en": "Surprising {{name}}",
+            "it": "{{name}} Sorprendente"
+        }
+    },
+    "modElectrifiedBladeAssaultronBlade": {
+        "en": "Electrified Blade",
+        "it": "Lama Elettrificata",
+        "_description": {
+            "en": "+1 damage CD, damage type becomes Energy",
+            "it": "+1 DC di danno, il tipo di danno diventa Energia"
+        },
+        "_descriptor": {
+            "en": "Electrified {{name}}",
+            "it": "{{name}} Elettrificata"
+        }
+    },
+    "modSpikedRubberChicken": {
+        "en": "Spiked",
+        "it": "Chiodato",
+        "_description": {
+            "en": "+1 damage CD, gains Vicious, +1 weight.",
+            "it": "+1 DC di danno, ottiene Violento, +1 peso."
+        },
+        "_descriptor": {
+            "en": "Puncturing {{name}}",
+            "it": "{{name}} Pungente"
+        }
+    },
+    "modBladedJugglingPin": {
+        "en": "Bladed",
+        "it": "Tagliente",
+        "_description": {
+            "en": "+1 damage CD, gains Persistent, +1 weight.",
+            "it": "+1 DC di danno, ottiene Persistente, +1 peso."
+        },
+        "_descriptor": {
+            "en": "Sharp {{name}}",
+            "it": "{{name}} Affilato"
+        }
+    },
+    "modSerratedBladeBladedGauntlet": {
+        "en": "Serrated Blade",
+        "it": "Guanto con Lame Seghettato",
+        "_description": {
+            "en": "+1 damage CD, gains Persistent",
+            "it": "+1 DC di danno, ottiene Persistente"
+        },
+        "_descriptor": {
+            "en": "Serrated {{name}}",
+            "it": "{{name}} Seghettato"
+        }
+    },
+    "modBalancedHandleHatchet": {
+        "en": "Balanced Handle",
+        "it": "Manico Bilanciato",
+        "_description": {
+            "en": "+1 damage CD, gains Thrown (C)",
+            "it": "+1 DC di danno, ottiene Da Lancio (C)"
+        },
+        "_descriptor": {
+            "en": "Throwing {{name}}",
+            "it": "{{name}} da Lancio"
+        }
+    },
+    "modOverchargeZapGlove": {
+        "en": "Overcharge",
+        "it": "Sovraccarico",
+        "_description": {
+            "en": "+1 damage CD",
+            "it": "+1 DC di danno"
+        },
+        "_descriptor": {
+            "en": "Overcharged {{name}}",
+            "it": "{{name}} Sovraccaricato"
+        }
+    },
+    "modUnstableEnergyCellZapGlove": {
+        "en": "Unstable Energy Cell",
+        "it": "Cella Energetica Instabile",
+        "_description": {
+            "en": "Gains Arc",
+            "it": "Ottiene Arco"
+        },
+        "_descriptor": {
+            "en": "Shocking {{name}}",
+            "it": "{{name}} Folgorante"
         }
     }
 }

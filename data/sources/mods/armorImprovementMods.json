@@ -96,26 +96,26 @@
     }
   },
   "modLeaded": {
-    "en": "Leaded",
+    "en": "Lead Lined",
     "it": "Piombata",
     "_description": {
       "en": "+3 Radiation Resistance",
       "it": "+3 Resistenza ai Danni da Radiazioni"
     },
     "_descriptor": {
-      "en": "Leaded {{name}}",
+      "en": "Lead Lined {{name}}",
       "it": "{{name}} Piombata"
     }
   },
   "modLightweight": {
-    "en": "Lightweight",
+    "en": "Lighter Build",
     "it": "Leggera",
     "_description": {
       "en": "Reduces armor weight",
       "it": "Riduce il peso dell'armatura"
     },
     "_descriptor": {
-      "en": "Lightweight {{name}}",
+      "en": "Lighter Build {{name}}",
       "it": "{{name}} Leggera"
     }
   },
@@ -192,14 +192,14 @@
     }
   },
   "modUltralight": {
-    "en": "Ultralight",
+    "en": "Ultra-Light Build",
     "it": "Ultraleggera",
     "_description": {
       "en": "Significantly reduces armor weight",
       "it": "Riduce significativamente il peso dell'armatura"
     },
     "_descriptor": {
-      "en": "Ultralight {{name}}",
+      "en": "Ultra-Light Build {{name}}",
       "it": "{{name}} Ultraleggera"
     }
   }

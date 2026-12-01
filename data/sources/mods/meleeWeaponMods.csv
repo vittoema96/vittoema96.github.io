@@ -47,16 +47,23 @@ modPuncturingKnuckles,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPierc
 modBladedKnuckles,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0,5,repair,"[""perkBlacksmith:1""]",Uncommon,2,Corebook
 modSpikedLeadPipe,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",0.5,4,repair,[],Common,1,Corebook
 modHeavyLeadPipe,mod,modSlotMelee,"[""damageAdd:2""]",1,11,repair,"[""perkBlacksmith:2""]",Uncommon,3,Corebook
-modElectrified,mod,modSlotMelee,"[""damageAdd:1"",""damageTypeSet:energy""]",0,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",,2,
-modBurning,mod,modSlotMelee,"[""damageTypeSet:energy"",""effectAdd:effectPersistent"",""tagAdd:fire""]",0,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",,2,Wanderers DLC
-modPoisoned,mod,modSlotMelee,"[""effectAdd:effectPersistent""]",0,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",,2,Wanderers DLC
-modTurbo,mod,modSlotMelee,"[""effectAdd:effectTurbo""]",1,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",,2,Wanderers DLC
-modDualBar,mod,modSlotMelee,"[""damageAdd:2""]",0.5,30,repair,"[""perkBlacksmith:2""]",,2,Wanderers DLC
-modBowBar,mod,modSlotMelee,"[""effectAdd:effectPiercing:1""]",1,45,repair,"[""perkBlacksmith:3""]",,2,Wanderers DLC
-modLongBowBar,mod,modSlotMelee,"[""effectAdd:effectPersistent""]",1.5,60,repair,"[""perkBlacksmith:3""]",,2,Wanderers DLC
-modFlamer,mod,modSlotMelee,"[""damageAdd:1"",""damageTypeSet:energy"",""tagAdd:fire""]",1,90,repair,"[""perkBlacksmith:3"",""perkGunNut:1""]",,2,
+modElectrified,mod,modSlotMelee,"[""damageAdd:1"",""damageTypeSet:energy""]",0,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",Uncommon,4,
+modBurning,mod,modSlotMelee,"[""damageTypeSet:energy"",""effectAdd:effectPersistent"",""tagAdd:fire""]",0,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",Uncommon,3,Wanderers DLC
+modPoisoned,mod,modSlotMelee,"[""effectAdd:effectPersistent""]",0,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",Uncommon,3,Wanderers DLC
+modTurbo,mod,modSlotMelee,"[""effectAdd:effectTurbo""]",1,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",Uncommon,4,Wanderers DLC
+modDualBar,mod,modSlotMelee,"[""damageAdd:2""]",0.5,30,repair,"[""perkBlacksmith:2""]",Uncommon,3,Wanderers DLC
+modBowBar,mod,modSlotMelee,"[""effectAdd:effectPiercing:1""]",1,45,repair,"[""perkBlacksmith:3""]",Uncommon,3,Wanderers DLC
+modLongBowBar,mod,modSlotMelee,"[""effectAdd:effectPersistent""]",1.5,60,repair,"[""perkBlacksmith:3""]",Uncommon,4,Wanderers DLC
+modFlamer,mod,modSlotMelee,"[""damageAdd:1"",""damageTypeSet:energy"",""tagAdd:fire""]",1,90,repair,"[""perkBlacksmith:3"",""perkGunNut:1""]",Uncommon,4,
 modSpikedPuncturing,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectVicious""]",0.5,7,repair,"[""perkBlacksmith:3""]",,-,Royal Flush DLC
 modBladedSharp,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0.5,6,repair,"[""perkBlacksmith:2""]",,-,Royal Flush DLC
 modHeavyClub,mod,modSlotMelee,"[""damageAdd:1""]",0.5,4,repair,"[""perkBlacksmith:1""]",,-,Royal Flush DLC
 modExtraWeighty,mod,modSlotMelee,"[""damageAdd:1""]",1.5,4,repair,"[""perkBlacksmith:2""]",,-,Royal Flush DLC
 modPartyFavor,mod,modSlotMelee,"[""categorySet:explosives"",""damageAdd:3"",""qualityAdd:qualityBlast"",""qualityAdd:qualityThrown""]",0.5,4,repair,"[""perkDemolitionExpert:1"",""perkBlacksmith:1""]",,-,Royal Flush DLC
+modElectrifiedBladeAssaultronBlade,mod,modSlotMelee,"[""damageAdd:1"",""damageTypeSet:energy""]",0,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",Uncommon,4,
+modSpikedRubberChicken,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectVicious""]",0.5,7,repair,"[""perkBlacksmith:3""]",,-,Royal Flush DLC
+modBladedJugglingPin,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0.5,6,repair,"[""perkBlacksmith:2""]",,-,Royal Flush DLC
+modSerratedBladeBladedGauntlet,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0,25,repair,"[""perkBlacksmith:2""]",Uncommon,3,New Vegas DLC
+modBalancedHandleHatchet,mod,modSlotMelee,"[""damageAdd:1"",""qualityAdd:qualityThrown""]",0,10,repair,"[""perkBlacksmith:1""]",Uncommon,1,New Vegas DLC
+modOverchargeZapGlove,mod,modSlotMelee,"[""damageAdd:1""]",0,25,science,"[""perkBlacksmith:1"",""perkScience:1""]",Uncommon,3,New Vegas DLC
+modUnstableEnergyCellZapGlove,mod,modSlotMelee,"[""effectAdd:effectArc""]",0,40,science,"[""perkBlacksmith:1"",""perkScience:2""]",Uncommon,4,New Vegas DLC

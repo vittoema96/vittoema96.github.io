@@ -58,5 +58,53 @@
       "en": "Shrouded {{name}}",
       "it": "{{name}} con Copertura"
     }
+  },
+  "modReinforcedScoutArmor": {
+    "en": "Reinforced Scout Armor",
+    "it": "Armatura da Ricognitore Rinforzata",
+    "_description": {
+      "en": "+1 Physical Resistance, +1 Energy Resistance",
+      "it": "+1 Resistenza ai Danni Fisici, +1 Resistenza ai Danni da Energia"
+    },
+    "_descriptor": {
+      "en": "Reinforced {{name}}",
+      "it": "{{name}} Rinforzato"
+    }
+  },
+  "modShadowedScoutArmor": {
+    "en": "Shadowed Scout Armor",
+    "it": "Armatura da Ricognitore Ombrata",
+    "_description": {
+      "en": "+1 Physical Resistance, +1 Energy Resistance, Shadowed",
+      "it": "+1 Resistenza ai Danni Fisici, +1 Resistenza ai Danni da Energia, Ombrato"
+    },
+    "_descriptor": {
+      "en": "Shadowed {{name}}",
+      "it": "{{name}} Ombrato"
+    }
+  },
+  "modFiberglassScoutArmor": {
+    "en": "Fiberglass Scout Armor",
+    "it": "Armatura da Ricognitore in Fibra di Vetro",
+    "_description": {
+      "en": "+2 Physical Resistance, +2 Energy Resistance",
+      "it": "+2 Resistenza ai Danni Fisici, +2 Resistenza ai Danni da Energia"
+    },
+    "_descriptor": {
+      "en": "Fiberglass {{name}}",
+      "it": "{{name}} Fibra di Vetro"
+    }
+  },
+  "modPolymerScoutArmor": {
+    "en": "Polymer Scout Armor",
+    "it": "Armatura da Ricognitore in Polimeri",
+    "_description": {
+      "en": "+3 Physical Resistance, +3 Energy Resistance",
+      "it": "+3 Resistenza ai Danni Fisici, +3 Resistenza ai Danni da Energia"
+    },
+    "_descriptor": {
+      "en": "Polymer {{name}}",
+      "it": "{{name}} In Polimeri"
+    }
   }
 }

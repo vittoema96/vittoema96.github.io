@@ -1,50 +1,51 @@
-ID,TYPE,CATEGORY,EFFECTS,WEIGHT,COST,SKILL,PERKS,RARITY,SOURCE
-modBayonet,mod,modSlotMuzzle,"[""qualityAdd:qualitySpecialAdds:weaponBayonet""]",1,10,repair,[],2,Corebook
-modCompensator,mod,modSlotMuzzle,"[""qualityRemove:qualityInaccurate""]",0.5,15,repair,"[""perkGunNut:1""]",3,Corebook
-modSuppressor,mod,modSlotMuzzle,"[""qualityAdd:qualitySuppressed""]",1,45,repair,"[""perkGunNut:2""]",4,Corebook
-modFullStock,mod,modSlotStock,"[""qualityAdd:qualityTwoHanded"",""qualityRemove:qualityInaccurate"",""tagRemove:pistol"",""tagAdd:rifle""]",0.5,10,repair,[],2,Corebook
-modMarksmansStock,mod,modSlotStock,"[""qualityAdd:qualityTwoHanded"",""qualityRemove:qualityInaccurate"",""qualityAdd:qualityAccurate"",""tagRemove:pistol"",""tagAdd:rifle""]",1,20,repair,"[""perkGunNut:2""]",4,Corebook
-modRecoilCompensatingStock,mod,modSlotStock,"[""qualityAdd:qualityTwoHanded"",""qualityRemove:qualityInaccurate"",""fireRateAdd:1"",""tagRemove:pistol"",""tagAdd:rifle""]",1,3,repair,"[""perkGunNut:3""]",5,Corebook
-modFinnedBarrel,mod,modSlotBarrel,"[""damageAdd:1"",""rangeAdd:1""]",1,15,repair,"[""perkGunNut:2""]",4,Corebook
-modPortedBarrel,mod,modSlotBarrel,"[""rangeAdd:1"",""fireRateAdd:1""]",0.5,35,repair,"[""perkGunNut:4""]",6,Corebook
-modLongBarrel,mod,modSlotBarrel,"[""rangeAdd:1"",""tagRemove:pistol"",""tagAdd:rifle""]",0.5,20,repair,"[""perkGunNut:1""]",3,Corebook
-modSawedOffBarrel,mod,modSlotBarrel,"[""qualityRemove:qualityTwoHanded"",""qualityAdd:qualityCloseQuarters""]",-1,3,repair,[],2,Corebook
-modSnubnoseBarrel,mod,modSlotBarrel,"[""qualityAdd:qualityInaccurate""]",-0.5,0,repair,[],2,Corebook
-modShieldedBarrel,mod,modSlotBarrel,"[""damageAdd:1""]",0,37,repair,"[""perkGunNut:3""]",3,Corebook
-modBullBarrel,mod,modSlotBarrel,"[""qualityAdd:qualityReliable""]",0,10,repair,"[""perkGunNut:3""]",5,Corebook
-modVentedBarrel,mod,modSlotBarrel,"[""rangeAdd:1"",""fireRateAdd:1"",""qualityAdd:qualityReliable""]",0.5,36,repair,"[""perkGunNut:4""]",6,Corebook
-modLargeMagazine,mod,modSlotMagazine,"[""fireRateAdd:1"",""qualityAdd:qualityUnreliable""]",0.5,8,repair,"[""perkGunNut:2""]",4,Corebook
-modLargeQuickMagazine,mod,modSlotMagazine,"[""fireRateAdd:1""]",0.5,23,repair,"[""perkGunNut:2""]",5,Corebook
-modQuickMagazine,mod,modSlotMagazine,"[""qualityAdd:qualityReliable""]",0,8,repair,"[""perkGunNut:1""]",5,Corebook
-modAutomatic,mod,modSlotReceiver,"[""damageAdd:-1"",""fireRateAdd:2"",""effectAdd:effectBurst"",""qualityAdd:qualityInaccurate""]",0.5,30,repair,"[""perkGunNut:1""]",3,Corebook
-modAdvanced,mod,modSlotReceiver,"[""damageAdd:3"",""fireRateAdd:1""]",1,35,repair,"[""perkGunNut:2""]",5,Corebook
-modCalibrated,mod,modSlotReceiver,"[""effectAdd:effectVicious""]",0,25,repair,[],2,Corebook
-mod308Receiver,mod,modSlotReceiver,"[""damageSet:7"",""ammoSet:ammo308Rounds""]",2,40,repair,"[""perkGunNut:4""]",6,Corebook
-mod38Receiver,mod,modSlotReceiver,"[""damageSet:4"",""ammoSet:ammo38Rounds""]",1.5,20,repair,"[""perkGunNut:4""]",6,Corebook
-mod45Receiver,mod,modSlotReceiver,"[""damageSet:4"",""fireRateAdd:1"",""ammoSet:ammo45Rounds""]",1,19,repair,"[""perkGunNut:2""]",4,Corebook
-mod50Receiver,mod,modSlotReceiver,"[""damageSet:8"",""effectAdd:effectVicious"",""ammoSet:ammo50""]",2,30,repair,"[""perkGunNut:4""]",6,Corebook
-modAutomaticPistonReceiver,mod,modSlotReceiver,"[""fireRateAdd:2"",""rangeAdd:-1""]",1,75,repair,"[""perkGunNut:2""]",4,Corebook
-modHairTrigger,mod,modSlotReceiver,"[""fireRateAdd:1""]",0,20,repair,"[""perkGunNut:2""]",4,Corebook
-modPowerful,mod,modSlotReceiver,"[""damageAdd:2""]",0.5,25,repair,"[""perkGunNut:1""]",3,Corebook
-modHardenedReceiver,mod,modSlotReceiver,"[""damageAdd:1""]",0,20,repair,[],2,Corebook
-modFullCapacitor,mod,modSlotCapacitor,"[""effectAdd:effectVicious""]",0,37,repair,"[""perkGunNut:3"",""perkScience:2""]",3,
-modBoostedCoilCapacitor,mod,modSlotCapacitor,"[""damageAdd:1"",""effectAdd:effectVicious""]",1,82,repair,"[""perkGunNut:4"",""perkScience:3""]",4,
-modComfortGrip,mod,modSlotGrip,"[""qualityRemove:qualityInaccurate""]",0,6,repair,[],2,Corebook
-modSharpshootersGrip,mod,modSlotGrip,"[""qualityRemove:qualityInaccurate"",""effectAdd:effectPiercing:1""]",0,10,repair,"[""perkGunNut:1""]",3,Corebook
-modShortScope,mod,modSlotSight,"[""qualityAdd:qualityAccurate""]",0.5,11,repair,[],2,Corebook
-modShortNightVisionScope,mod,modSlotSight,"[""qualityAdd:qualityAccurate"",""qualityAdd:qualityNightVision""]",0.5,38,repair,"[""perkScience:2""]",4,Corebook
-modReconScope,mod,modSlotSight,"[""qualityAdd:qualityAccurate"",""qualityAdd:qualityRecon""]",0.5,59,repair,"[""perkScience:3""]",5,Corebook
-modLongScope,mod,modSlotSight,"[""rangeAdd:1"",""qualityAdd:qualityAccurate""]",0.5,29,repair,"[""perkScience:2""]",4,Corebook
-modLongNightVisionScope,mod,modSlotSight,"[""qualityAdd:qualityAccurate"",""qualityAdd:qualityNightVision"",""rangeAdd:1""]",0.5,50,repair,"[""perkScience:3""]",5,Corebook
-modReflexSight,mod,modSlotSight,"[""rerollHitLocation:true""]",0,14,repair,[],2,Corebook
-modArmorPiercing,mod,modSlotReceiver,"[""effectAdd:effectPiercing:1""]",0,3,repair,"[""perkGunNut:1""]",3,Wanderers DLC
-modArmorPiercingAutomatic,mod,modSlotReceiver,"[""damageAdd:-1"",""effectAdd:effectBurst"",""fireRateAdd:2"",""effectAdd:effectPiercing:1"",""qualityAdd:qualityInaccurate""]",0.5,40,repair,"[""perkGunNut:3""]",4,Wanderers DLC
-modHardenedAutomatic,mod,modSlotReceiver,"[""effectAdd:effectBurst"",""fireRateAdd:2"",""qualityAdd:qualityInaccurate""]",1,58,repair,"[""perkGunNut:3""]",4,Wanderers DLC
-modRapidAutomatic,mod,modSlotReceiver,"[""damageAdd:-1"",""effectAdd:effectBurst"",""fireRateAdd:3"",""qualityAdd:qualityInaccurate""]",1,63,repair,"[""perkGunNut:4""]",4,Wanderers DLC
-modCalibratedPowerful,mod,modSlotReceiver,"[""damageAdd:2"",""effectAdd:effectVicious""]",1.5,68,repair,"[""perkGunNut:4""]",4,Wanderers DLC
-modPowerfulAutomatic,mod,modSlotReceiver,"[""damageAdd:1"",""effectAdd:effectBurst"",""fireRateAdd:2"",""qualityAdd:qualityInaccurate""]",2,88,repair,"[""perkGunNut:4""]",4,Wanderers DLC
-modHardenedPiercingAuto,mod,modSlotReceiver,"[""effectAdd:effectBurst"",""fireRateAdd:2"",""effectAdd:effectPiercing:1"",""qualityAdd:qualityInaccurate""]",1.5,78,repair,"[""perkGunNut:4""]",5,Wanderers DLC
-mod9mmReceiver,mod,modSlotReceiver,"[""damageSet:3"",""ammoSet:ammo9mm"",""fireRateAdd:1""]",-0.5,10,repair,"[""perkGunNut:2""]",3,Wanderers DLC
-mod357Receiver,mod,modSlotReceiver,"[""damageSet:5"",""ammoSet:ammo357Magnum"",""effectAdd:effectVicious""]",0.5,35,repair,"[""perkGunNut:3""]",3,Wanderers DLC
-modLongBarrelM79GrenadeLauncher,mod,modSlotBarrel,"[""rangeAdd:1""]",1,40,repair,"[""perkGunNut:1""]",1,Settlers DLC
-modMuzzleBreak,mod,modSlotMuzzle,"[""qualityRemove:qualityInaccurate"",""fireRateAdd:1""]",0.5,30,repair,"[""perkGunNut:1""]",3,Corebook
+ID,TYPE,CATEGORY,EFFECTS,WEIGHT,COST,SKILL,PERKS,RARITY,RARITY_TO_FIND,SOURCE
+modBayonet,mod,modSlotMuzzle,"[""qualityAdd:qualitySpecialAdds:weaponBayonet""]",1,10,repair,[],2,Common,Corebook
+modCompensator,mod,modSlotMuzzle,"[""qualityRemove:qualityInaccurate""]",0.5,15,repair,"[""perkGunNut:1""]",3,Uncommon,Corebook
+modSuppressor,mod,modSlotMuzzle,"[""qualityAdd:qualitySuppressed""]",1,45,repair,"[""perkGunNut:2""]",4,Uncommon,Corebook
+modFullStock,mod,modSlotStock,"[""qualityAdd:qualityTwoHanded"",""qualityRemove:qualityInaccurate"",""tagRemove:pistol"",""tagAdd:rifle""]",0.5,10,repair,[],2,Common,Corebook
+modMarksmansStock,mod,modSlotStock,"[""qualityAdd:qualityTwoHanded"",""qualityRemove:qualityInaccurate"",""qualityAdd:qualityAccurate"",""tagRemove:pistol"",""tagAdd:rifle""]",1,20,repair,"[""perkGunNut:2""]",4,Uncommon,Corebook
+modRecoilCompensatingStock,mod,modSlotStock,"[""qualityAdd:qualityTwoHanded"",""qualityRemove:qualityInaccurate"",""fireRateAdd:1"",""tagRemove:pistol"",""tagAdd:rifle""]",1,3,repair,"[""perkGunNut:3""]",5,Uncommon,Corebook
+modFinnedBarrel,mod,modSlotBarrel,"[""damageAdd:1"",""rangeAdd:1""]",1,15,repair,"[""perkGunNut:2""]",4,Uncommon,Corebook
+modPortedBarrel,mod,modSlotBarrel,"[""rangeAdd:1"",""fireRateAdd:1""]",0.5,35,repair,"[""perkGunNut:4""]",6,Uncommon,Corebook
+modLongBarrel,mod,modSlotBarrel,"[""rangeAdd:1"",""tagRemove:pistol"",""tagAdd:rifle""]",0.5,20,repair,"[""perkGunNut:1""]",3,Uncommon,Corebook
+modSawedOffBarrel,mod,modSlotBarrel,"[""qualityRemove:qualityTwoHanded"",""qualityAdd:qualityCloseQuarters""]",-1,3,repair,[],2,Common,Corebook
+modSnubnoseBarrel,mod,modSlotBarrel,"[""qualityAdd:qualityInaccurate""]",-0.5,0,repair,[],2,Common,Corebook
+modShieldedBarrel,mod,modSlotBarrel,"[""damageAdd:1""]",0,37,repair,"[""perkGunNut:3""]",3,,Corebook
+modBullBarrel,mod,modSlotBarrel,"[""qualityAdd:qualityReliable""]",0,10,repair,"[""perkGunNut:3""]",5,Uncommon,Corebook
+modVentedBarrel,mod,modSlotBarrel,"[""rangeAdd:1"",""fireRateAdd:1"",""qualityAdd:qualityReliable""]",0.5,36,repair,"[""perkGunNut:4""]",6,Uncommon,Corebook
+modLargeMagazine,mod,modSlotMagazine,"[""fireRateAdd:1"",""qualityAdd:qualityUnreliable""]",0.5,8,repair,"[""perkGunNut:2""]",4,Uncommon,Corebook
+modLargeQuickMagazine,mod,modSlotMagazine,"[""fireRateAdd:1""]",0.5,23,repair,"[""perkGunNut:2""]",5,Uncommon,Corebook
+modQuickMagazine,mod,modSlotMagazine,"[""qualityAdd:qualityReliable""]",0,8,repair,"[""perkGunNut:1""]",5,Uncommon,Corebook
+modAutomatic,mod,modSlotReceiver,"[""damageAdd:-1"",""fireRateAdd:2"",""effectAdd:effectBurst"",""qualityAdd:qualityInaccurate""]",0.5,30,repair,"[""perkGunNut:1""]",3,Uncommon,Corebook
+modAdvanced,mod,modSlotReceiver,"[""damageAdd:3"",""fireRateAdd:1""]",1,35,repair,"[""perkGunNut:2""]",5,Uncommon,Corebook
+modCalibrated,mod,modSlotReceiver,"[""effectAdd:effectVicious""]",0,25,repair,[],2,Common,Corebook
+mod308Receiver,mod,modSlotReceiver,"[""damageSet:7"",""ammoSet:ammo308Rounds""]",2,40,repair,"[""perkGunNut:4""]",6,Uncommon,Corebook
+mod38Receiver,mod,modSlotReceiver,"[""damageSet:4"",""ammoSet:ammo38Rounds""]",1.5,20,repair,"[""perkGunNut:4""]",6,Uncommon,Corebook
+mod45Receiver,mod,modSlotReceiver,"[""damageSet:4"",""fireRateAdd:1"",""ammoSet:ammo45Rounds""]",1,19,repair,"[""perkGunNut:2""]",4,Uncommon,Corebook
+mod50Receiver,mod,modSlotReceiver,"[""damageSet:8"",""effectAdd:effectVicious"",""ammoSet:ammo50""]",2,30,repair,"[""perkGunNut:4""]",6,Uncommon,Corebook
+modAutomaticPistonReceiver,mod,modSlotReceiver,"[""fireRateAdd:2"",""rangeAdd:-1""]",1,75,repair,"[""perkGunNut:2""]",4,Uncommon,Corebook
+modHairTrigger,mod,modSlotReceiver,"[""fireRateAdd:1""]",0,20,repair,"[""perkGunNut:2""]",4,Uncommon,Corebook
+modPowerful,mod,modSlotReceiver,"[""damageAdd:2""]",0.5,25,repair,"[""perkGunNut:1""]",3,Uncommon,Corebook
+modHardenedReceiver,mod,modSlotReceiver,"[""damageAdd:1""]",0,20,repair,[],2,Common,Corebook
+modFullCapacitor,mod,modSlotCapacitor,"[""effectAdd:effectVicious""]",0,37,repair,"[""perkGunNut:3"",""perkScience:2""]",3,,Corebook
+modBoostedCoilCapacitor,mod,modSlotCapacitor,"[""damageAdd:1"",""effectAdd:effectVicious""]",1,82,repair,"[""perkGunNut:4"",""perkScience:3""]",4,,Corebook
+modComfortGrip,mod,modSlotGrip,"[""qualityRemove:qualityInaccurate""]",0,6,repair,[],2,Common,Corebook
+modSharpshootersGrip,mod,modSlotGrip,"[""qualityRemove:qualityInaccurate"",""effectAdd:effectPiercing:1""]",0,10,repair,"[""perkGunNut:1""]",3,Uncommon,Corebook
+modShortScope,mod,modSlotSight,"[""qualityAdd:qualityAccurate""]",0.5,11,repair,[],2,Common,Corebook
+modShortNightVisionScope,mod,modSlotSight,"[""qualityAdd:qualityAccurate"",""qualityAdd:qualityNightVision""]",0.5,38,repair,"[""perkScience:2""]",4,Uncommon,Corebook
+modReconScope,mod,modSlotSight,"[""qualityAdd:qualityAccurate"",""qualityAdd:qualityRecon""]",0.5,59,repair,"[""perkScience:3""]",5,Uncommon,Corebook
+modLongScope,mod,modSlotSight,"[""rangeAdd:1"",""qualityAdd:qualityAccurate""]",0.5,29,repair,"[""perkScience:2""]",4,Uncommon,Corebook
+modLongNightVisionScope,mod,modSlotSight,"[""qualityAdd:qualityAccurate"",""qualityAdd:qualityNightVision"",""rangeAdd:1""]",0.5,50,repair,"[""perkScience:3""]",5,Uncommon,Corebook
+modReflexSight,mod,modSlotSight,"[""rerollHitLocation:true""]",0,14,repair,[],2,Common,Corebook
+modArmorPiercing,mod,modSlotReceiver,"[""effectAdd:effectPiercing:1""]",0,3,repair,"[""perkGunNut:1""]",3,Uncommon,Wanderers DLC
+modArmorPiercingAutomatic,mod,modSlotReceiver,"[""damageAdd:-1"",""effectAdd:effectBurst"",""fireRateAdd:2"",""effectAdd:effectPiercing:1"",""qualityAdd:qualityInaccurate""]",0.5,40,repair,"[""perkGunNut:3""]",4,Uncommon,Wanderers DLC
+modHardenedAutomatic,mod,modSlotReceiver,"[""effectAdd:effectBurst"",""fireRateAdd:2"",""qualityAdd:qualityInaccurate""]",1,58,repair,"[""perkGunNut:3""]",4,Uncommon,Wanderers DLC
+modRapidAutomatic,mod,modSlotReceiver,"[""damageAdd:-1"",""effectAdd:effectBurst"",""fireRateAdd:3"",""qualityAdd:qualityInaccurate""]",1,63,repair,"[""perkGunNut:4""]",4,Uncommon,Wanderers DLC
+modCalibratedPowerful,mod,modSlotReceiver,"[""damageAdd:2"",""effectAdd:effectVicious""]",1.5,68,repair,"[""perkGunNut:4""]",4,Uncommon,Wanderers DLC
+modPowerfulAutomatic,mod,modSlotReceiver,"[""damageAdd:1"",""effectAdd:effectBurst"",""fireRateAdd:2"",""qualityAdd:qualityInaccurate""]",2,88,repair,"[""perkGunNut:4""]",4,Uncommon,Wanderers DLC
+modHardenedPiercingAuto,mod,modSlotReceiver,"[""effectAdd:effectBurst"",""fireRateAdd:2"",""effectAdd:effectPiercing:1"",""qualityAdd:qualityInaccurate""]",1.5,78,repair,"[""perkGunNut:4""]",5,Uncommon,Wanderers DLC
+mod9mmReceiver,mod,modSlotReceiver,"[""damageSet:3"",""ammoSet:ammo9mm"",""fireRateAdd:1""]",-0.5,10,repair,"[""perkGunNut:2""]",3,Uncommon,Wanderers DLC
+mod357Receiver,mod,modSlotReceiver,"[""damageSet:5"",""ammoSet:ammo357Magnum"",""effectAdd:effectVicious""]",0.5,35,repair,"[""perkGunNut:3""]",3,Uncommon,Wanderers DLC
+modLongBarrelM79GrenadeLauncher,mod,modSlotBarrel,"[""rangeAdd:1""]",1,40,repair,"[""perkGunNut:1""]",1,,Settlers DLC
+modMuzzleBreak,mod,modSlotMuzzle,"[""qualityRemove:qualityInaccurate"",""fireRateAdd:1""]",0.5,30,repair,"[""perkGunNut:1""]",3,Uncommon,Corebook
+modFullStockM79,mod,modSlotStock,"[""qualityAdd:qualityTwoHanded"",""qualityRemove:qualityInaccurate""]",0.5,10,repair,[],-,,Settlers DLC

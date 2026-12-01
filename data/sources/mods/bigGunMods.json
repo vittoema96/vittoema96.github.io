@@ -7,7 +7,7 @@
       "it": "+1 DC, +1 Cadenza di Fuoco, riduce la Gittata di 1 grado"
     },
     "_descriptor": {
-      "en": "Accelerated {{name}}",
+      "en": "High-Speed {{name}}",
       "it": "{{name}} Ad Alta Velocità"
     }
   },
@@ -19,7 +19,7 @@
       "it": "Arma da mischia, infligge 4 DC di danno Fisico Penetrante 1"
     },
     "_descriptor": {
-      "en": "{{name}} with Bayonet",
+      "en": "Bayoneted Shredding {{name}}",
       "it": "{{name}} Con Baionetta Triturante"
     }
   },
@@ -79,7 +79,7 @@
       "it": "Ottiene Persistente (Energia)"
     },
     "_descriptor": {
-      "en": "Ignition {{name}}",
+      "en": "Flaming {{name}}",
       "it": "{{name}} Infuocato"
     }
   },
@@ -91,7 +91,7 @@
       "it": "+1 DC"
     },
     "_descriptor": {
-      "en": "Compression {{name}}",
+      "en": "Compressed {{name}}",
       "it": "{{name}} Compresso"
     }
   },
@@ -103,8 +103,8 @@
       "it": "Ottiene Violento, cambia il tipo di danno in Energia"
     },
     "_descriptor": {
-      "en": "Electrification {{name}}",
-      "it": "{{name}} a Elettrificazione"
+      "en": "Electrified {{name}}",
+      "it": "{{name}} Elettrificato"
     }
   },
   "modGunnerSight": {
@@ -115,7 +115,7 @@
       "it": "Può ritirare il dado del Punto di Impatto"
     },
     "_descriptor": {
-      "en": "Gunner {{name}}",
+      "en": "Tactical {{name}}",
       "it": "{{name}} Tattico"
     }
   },
@@ -127,7 +127,7 @@
       "it": "Può ritirare il dado del Punto di Impatto"
     },
     "_descriptor": {
-      "en": "Gunner {{name}}",
+      "en": "Tactical {{name}}",
       "it": "{{name}} Tattico"
     }
   },
@@ -139,7 +139,7 @@
       "it": "Rimuove Imprecisa"
     },
     "_descriptor": {
-      "en": "Gunner {{name}}",
+      "en": "Tactical {{name}}",
       "it": "{{name}} Tattico"
     }
   },
@@ -151,7 +151,7 @@
       "it": "+2 Cadenza di Fuoco"
     },
     "_descriptor": {
-      "en": "Huge {{name}}",
+      "en": "Max. Capacity {{name}}",
       "it": "{{name}} Massima Capacità"
     }
   },
@@ -163,7 +163,7 @@
       "it": "+1 Cadenza di Fuoco"
     },
     "_descriptor": {
-      "en": "Large {{name}}",
+      "en": "High Capacity {{name}}",
       "it": "{{name}} Alta Capacità"
     }
   },
@@ -216,7 +216,7 @@
     }
   },
   "modPhotonicAgitatorGatlingLaser": {
-    "en": "Photonic Agitator",
+    "en": "Photon Agitator",
     "it": "Agitatore Fotonico",
     "_description": {
       "en": "+1 damage CD, gains Vicious",
@@ -235,7 +235,7 @@
       "it": "Ottiene Violento"
     },
     "_descriptor": {
-      "en": "Exciter {{name}}",
+      "en": "Excited {{name}}",
       "it": "{{name}} Eccitato"
     }
   },
@@ -247,7 +247,7 @@
       "it": "+2 Cadenza di Fuoco"
     },
     "_descriptor": {
-      "en": "Quad {{name}}",
+      "en": "Quad Barrel {{name}}",
       "it": "{{name}} A Canna Quadrupla"
     }
   },
@@ -259,7 +259,7 @@
       "it": "+1 Cadenza di Fuoco"
     },
     "_descriptor": {
-      "en": "Recoil Compensating {{name}}",
+      "en": "Recoil Compensated {{name}}",
       "it": "{{name}} A Rinculo Compensato"
     }
   },
@@ -283,7 +283,7 @@
       "it": "Ottiene Di Precisione"
     },
     "_descriptor": {
-      "en": "{{name}} with Scope",
+      "en": "Scoped {{name}}",
       "it": "{{name}} Con Mirino"
     }
   },
@@ -295,7 +295,7 @@
       "it": "Arma da mischia, infligge un numero di DC di danno Fisico pari alla Cadenza di Fuoco"
     },
     "_descriptor": {
-      "en": "Shredder {{name}}",
+      "en": "Bayoneted Shredding {{name}}",
       "it": "{{name}} Con Baionetta Triturante"
     }
   },
@@ -307,7 +307,7 @@
       "it": "Ottiene Penetrante 1"
     },
     "_descriptor": {
-      "en": "{{name}} with Flash Hider",
+      "en": "Muzzled {{name}}",
       "it": "{{name}} Con Rompifiamma"
     }
   },
@@ -331,7 +331,7 @@
       "it": "+1 Cadenza di Fuoco"
     },
     "_descriptor": {
-      "en": "Triple {{name}}",
+      "en": "Triple Barrel {{name}}",
       "it": "{{name}} A Canna Tripla"
     }
   },
@@ -343,7 +343,7 @@
       "it": "+2 DC, -2 Cadenza di Fuoco"
     },
     "_descriptor": {
-      "en": "Tri-Barrel {{name}}",
+      "en": "High-Powered {{name}}",
       "it": "{{name}} Ad Alta Potenza"
     }
   },
@@ -355,7 +355,7 @@
       "it": "+1 DC, Violento"
     },
     "_descriptor": {
-      "en": "Vaporization {{name}}",
+      "en": "Vaporizing {{name}}",
       "it": "{{name}} Vaporizzante"
     }
   },
@@ -780,8 +780,8 @@
     }
   },
   "modReflexTacticalCryolator": {
-    "en": "Reflex Tactical",
-    "it": "Mirino Tattico Reflex",
+    "en": "Reflex",
+    "it": "Mirino Reflex",
     "_description": {
       "en": "May re-roll hit location die",
       "it": "Può ritirare il dado del Punto di Impatto"
@@ -849,6 +849,30 @@
     "_descriptor": {
       "en": "Scoped {{name}}",
       "it": "{{name}} con Mirino"
+    }
+  },
+  "modMentatChowK9000": {
+    "en": "Mentat Chow",
+    "it": "Crocchette ai Mentat",
+    "_description": {
+      "en": "+1 Fire Rate",
+      "it": "+1 Cadenza di Fuoco"
+    },
+    "_descriptor": {
+      "en": "Rapid {{name}}",
+      "it": "{{name}} Rapido"
+    }
+  },
+  "modReslaRoilK9000": {
+    "en": "Resla Roil",
+    "it": "Resla Roil",
+    "_description": {
+      "en": "+1 CD, damage type becomes Energy",
+      "it": "+1 DC, il tipo di danno diventa Energia"
+    },
+    "_descriptor": {
+      "en": "Ruh Roh {{name}}",
+      "it": "{{name}} Ruh Roh"
     }
   }
 }

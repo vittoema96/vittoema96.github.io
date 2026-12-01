@@ -31,7 +31,7 @@ weaponMissileLauncherBayonet,weapon,meleeWeapons,4,"[""effectPiercing:1""]","[""
 weaponShredder,weapon,meleeWeapons,5,[],"[""physical""]",-,rangeR,[],-,-,-,na,[],"[""bladed"",""unacquirable""]",Corebook
 weaponBuzzSawArm,weapon,meleeWeapons,3,"[""effectPiercing:1""]","[""physical""]",-,rangeR,"[""qualityMrHandyOnly""]",0,-,-,na,[],"[""bladed""]",Corebook
 weaponPincerArm,weapon,unarmed,2,[],"[""physical""]",-,rangeR,"[""qualityMrHandyOnly""]",0,-,-,na,[],[],Corebook
-weaponAssaultronBlade,weapon,meleeWeapons,4,"[""effectPiercing:1""]","[""physical""]",0,rangeR,[],1.5,50,3,na,"[""modElectrified""]","[""bladed""]",Wanderers DLC
+weaponAssaultronBlade,weapon,meleeWeapons,4,"[""effectPiercing:1""]","[""physical""]",0,rangeR,[],1.5,50,3,na,"[""modElectrifiedBladeAssaultronBlade""]","[""bladed""]",Wanderers DLC
 weaponAutoAxe,weapon,meleeWeapons,5,"[""effectVicious""]","[""physical""]",0,rangeR,"[""qualityTwoHanded""]",10.0,100,3,na,"[""modElectrified"",""modBurning"",""modPoisoned"",""modTurbo""]","[""bladed""]",Wanderers DLC
 weaponBallisticFist,weapon,unarmed,6,"[""effectStun"",""effectVicious""]","[""physical""]",0,rangeR,"[""qualitySlowLoad""]",3.0,150,4,ammoShotgunShell,[],[],Wanderers DLC
 weaponBumperSword,weapon,meleeWeapons,6,"[""effectPiercing:1""]","[""physical""]",0,rangeR,"[""qualityRecoil:7"",""qualityTwoHanded""]",6.0,125,2,na,[],"[""bladed""]",Wanderers DLC
@@ -46,15 +46,15 @@ weaponProtonAxe,weapon,meleeWeapons,5,"[""effectPiercing:1""]","[""energy""]",0,
 weaponWarDrum,weapon,meleeWeapons,5,"[""effectStun""]","[""physical""]",0,rangeR,"[""qualityTwoHanded"", ""qualitySpecialNoisy""]",10.0,115,3,na,[],[],Wanderers DLC
 weaponThermicLance,weapon,meleeWeapons,9,"[""effectPiercing:2"",""effectVicious""]","[""energy""]",0,rangeR,"[""qualityTwoHanded"",""qualityParry""]",12.5,500,5,na,[],[],New Vegas DLC
 weaponGolfClub,weapon,meleeWeapons,4,[],"[""physical""]",-,rangeR,"[""qualityTwoHanded""]",1.0,50,1,na,"[""modSpikedPuncturing"",""modBladedSharp"",""modHeavyClub""]",[],RoyalFlush DLC
-weaponWeightedRubberChicken,weapon,meleeWeapons,2,[],"[""physical""]",-,rangeR,[],0.5,10,3,na,"[""modSpikedPuncturing"",""modExtraWeighty""]",[],RoyalFlush DLC
+weaponWeightedRubberChicken,weapon,meleeWeapons,2,[],"[""physical""]",-,rangeR,[],0.5,10,3,na,"[""modSpikedRubberChicken"", ""modExtraWeighty""]",[],RoyalFlush DLC
 weaponTheSplayer,weapon,meleeWeapons,5,"[""effectVicious"",""effectPersistent""]","[""physical""]",-,rangeR,"[""qualityDebilitating""]",4.5,75,2,na,[],"[""bladed""]",RoyalFlush DLC
-weaponHatchet,weapon,meleeWeapons,4,[],"[""physical""]",-,rangeR,[],1.5,20,1,na,[],[],New Vegas DLC
+weaponHatchet,weapon,meleeWeapons,4,[],"[""physical""]",-,rangeR,[],1.5,20,1,na,"[""modBalancedHandleHatchet""]",[],New Vegas DLC
 weaponKatana,weapon,meleeWeapons,5,"[""effectPiercing:2""]","[""physical""]",-,rangeR,"[""qualityParry""]",1.5,75,3,na,"[""modStunPackSword"", ""modElectrifiedBladeSword"", ""modSerratedBladeSword"", ""modElectrifiedSerratedBladeSword""]",[],New Vegas DLC
 weaponMacheteGladius,weapon,meleeWeapons,4,"[""effectPiercing:1""]","[""physical""]",-,rangeR,"[""qualityParry""]",2,40,3,na,"[""modSerratedBladeMachete""]",[],New Vegas DLC
 weaponRebarClub,weapon,meleeWeapons,5,"[""effectStun"", ""effectBreaking""]","[""physical""]",-,rangeR,"[""qualityTwoHanded""]",7.5,20,1,na,[],[],New Vegas DLC
 weaponStraightRazor,weapon,meleeWeapons,3,"[""effectVicious""]","[""physical""]",-,rangeR,"[""qualityConcealed""]",0.5,40,2,na,[],[],New Vegas DLC
 weaponFigaro,weapon,meleeWeapons,2,"[""effectVicious"", ""effectPiercing:1""]","[""physical""]",-,rangeR,"[""qualityConcealed"",""qualitySpecialFigaro""]",0.5,-,-,na,[],[],New Vegas DLC
-weaponBladedGauntlet,weapon,unarmed,3,"[""effectPiercing:1""]","[""physical""]",-,rangeR,[],5,60,3,na,[],[],New Vegas DLC
-weaponZapGlove,weapon,unarmed,5,"[""effectStun""]","[""energy""]",-,rangeR,"[""qualitySurge""]",1.5,215,4,na,[],[],New Vegas DLC
+weaponBladedGauntlet,weapon,unarmed,3,"[""effectPiercing:1""]","[""physical""]",-,rangeR,[],5,60,3,na,"[""modSerratedBladeBladedGauntlet""]",[],New Vegas DLC
+weaponZapGlove,weapon,unarmed,5,"[""effectStun""]","[""energy""]",-,rangeR,"[""qualitySurge""]",1.5,215,4,na,"[""modOverchargeZapGlove"", ""modUnstableEnergyCellZapGlove""]",[],New Vegas DLC
 weaponGreasedLightning,weapon,unarmed,3,"[""effectStun""]","[""physical""]",-,rangeR,"[""qualitySpecialGreasedLightning""]",2,-,-,na,[],[],New Vegas DLC
 weaponGoldenGloves,weapon,unarmed,2,"[""effectStun""]","[""physical""]",-,rangeR,"[""qualitySpecialGoldenGloves""]",0.5,-,-,na,[],[],New Vegas DLC

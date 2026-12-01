@@ -48,7 +48,7 @@
     }
   },
   "modBoostedCoilCapacitor": {
-    "en": "Boosted Coil Capacitor",
+    "en": "Capacitor Boosting Coil",
     "it": "Condensatore con Bobina Potenziata",
     "_description": {
       "en": "+1 damage CD, gains Vicious",
@@ -108,7 +108,7 @@
     }
   },
   "modFullCapacitor": {
-    "en": "Full Capacitor",
+    "en": "Full Capacitors",
     "it": "Condensatore Completo",
     "_description": {
       "en": "Gains Vicious",
@@ -156,7 +156,7 @@
     }
   },
   "modLargeQuickMagazine": {
-    "en": "Large Quick Magazine",
+    "en": "Large Quick-Eject Magazine",
     "it": "Caricatore Grande Rapido",
     "_description": {
       "en": "+1 Fire Rate",
@@ -264,7 +264,7 @@
     }
   },
   "modQuickMagazine": {
-    "en": "Quick Magazine",
+    "en": "Quick-Eject Magazine",
     "it": "Caricatore Rapido",
     "_description": {
       "en": "Gains Reliable",
@@ -391,7 +391,7 @@
       "it": "Ottiene Imprecisa"
     },
     "_descriptor": {
-      "en": "Snubnose {{name}}",
+      "en": "Snub-noses {{name}}",
       "it": "{{name}} Ridotto"
     }
   },
@@ -583,8 +583,20 @@
       "it": "Rimuove Imprecisa, +1 Cadenza di Fuoco"
     },
     "_descriptor": {
-      "en": "Muzzle Break {{name}}",
+      "en": "Muzzled {{name}}",
       "it": "{{name}} con Freno di Bocca"
+    }
+  },
+  "modFullStockM79": {
+    "en": "Full Stock",
+    "it": "Calcio Completo",
+    "_description": {
+      "en": "Gain Two-Handed, Remove Inaccurate",
+      "it": "Ottiene A Due Mani, rimuove Imprecisa"
+    },
+    "_descriptor": {
+      "en": "{{name}}",
+      "it": "{{name}}"
     }
   }
 }

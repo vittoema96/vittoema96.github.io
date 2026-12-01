@@ -6,8 +6,8 @@ modBetaWaveTunerGatlingLaser,mod,modSlotCapacitor,"[""effectAdd:effectPersistent
 modPhotonExciterGatlingLaser,mod,modSlotCapacitor,"[""effectAdd:effectVicious""]",0.5,19,science,"[""perkScience:3""]",Uncommon,6,Corebook
 modReflexSightGatlingLaser,mod,modSlotSight,"[""qualityRemove:qualityInaccurate""]",0.5,169,science,"[""perkScience:4""]",Uncommon,7,Corebook
 modBeamFocuserGatlingLaser,mod,modSlotMuzzle,"[""effectAdd:effectPiercing:1"",""rangeAdd:1""]",0,22,science,[],Common,4,Corebook
-modIgnitionModule,mod,modSlotFuel,"[""effectAdd:effectPersistent""]",0.5,130,repair,"[""perkGunNut:3"",""perkScience:1""]",Uncommon,7,Corebook
-modElectrificationModule,mod,modSlotFuel,"[""damageTypeSet:energy"",""effectAdd:effectVicious""]",0.5,70,repair,"[""perkGunNut:2"",""perkScience:1""]",Uncommon,6,Corebook
+modIgnitionModule,mod,modSlotMuzzle,"[""effectAdd:effectPersistent""]",0.5,130,repair,"[""perkGunNut:3"",""perkScience:1""]",Uncommon,7,Corebook
+modElectrificationModule,mod,modSlotMuzzle,"[""damageTypeSet:energy"",""effectAdd:effectVicious""]",0.5,70,repair,"[""perkGunNut:2"",""perkScience:1""]",Uncommon,6,Corebook
 modRecoilCompensatingStockJunkJet,mod,modSlotStock,"[""fireRateAdd:1""]",1,40,repair,[],Common,2,Corebook
 modLongBarrelJunkJet,mod,modSlotBarrel,"[""rangeAdd:1""]",1,20,repair,"[""perkGunNut:1""]",Uncommon,3,Corebook
 modGunnerSight,mod,modSlotSight,"[""rerollHitLocation:true""]",0.5,5,repair,[],Common,2,Corebook
@@ -28,17 +28,17 @@ modShredder,mod,modSlotMuzzle,"[""qualityAdd:qualitySpecialAdds:weaponShredder""
 modAcceleratedBarrel,mod,modSlotBarrel,"[""damageAdd:1"",""fireRateAdd:1"",""rangeAdd:-1""]",2.5,45,repair,"[""perkGunNut:3""]",Uncommon,5,Corebook
 modTriBarrelMinigun,mod,modSlotBarrel,"[""damageAdd:2"",""fireRateAdd:-2""]",1.5,75,repair,"[""perkGunNut:4""]",Uncommon,6,Corebook
 modGunnerSightMinigun,mod,modSlotSight,"[""qualityRemove:qualityInaccurate""]",0.5,68,repair,[],Common,2,Corebook
-modGammaWaveEmitterGatlingLaser,mod,modSlotCapacitor,"[""damageAdd:1"",""effectAdd:effectPersistent""]",1.5,169,science,"[""perkScience:3""]",,3,Wanderers DLC
-modMaximizedCapacitorGatlingLaser,mod,modSlotCapacitor,"[""damageAdd:2""]",1.5,207,science,"[""perkScience:4""]",,3,Wanderers DLC
-modBoostedPhotonAgitatorGatlingLaser,mod,modSlotCapacitor,"[""damageAdd:2"",""effectAdd:effectVicious""]",2.5,244,science,"[""perkScience:4""]",,4,Wanderers DLC
-modBoostedGammaWaveEmitterGatlingLaser,mod,modSlotCapacitor,"[""damageAdd:2"",""effectAdd:effectPersistent""]",2.5,282,science,"[""perkScience:4""]",,5,Wanderers DLC
-modOverchargedCapacitorGatlingLaser,mod,modSlotCapacitor,"[""damageAdd:3""]",2.5,319,science,"[""perkScience:4""]",,4,Wanderers DLC
-modHeavyBarrel,mod,modSlotBarrel,"[""damageAdd:1"",""effectAdd:effectVicious""]",1.5,35,repair,"[""perkGunNut:4""]",,2,Wanderers DLC
-modHeavyBarrelAutoGrenadeLauncher,mod,modSlotBarrel,"[""damageAdd:1"",""effectAdd:effectVicious""]",1.5,135,repair,"[""perkGunNut:4""]",,2,Wanderers DLC
-modLongBarrelAutoGrenadeLauncher,mod,modSlotBarrel,"[""rangeAdd:1""]",1,45,repair,"[""perkGunNut:4""]",,2,
-mod25mmGrenadeReceiver,mod,modSlotReceiver,"[""damageSet:4"",""fireRateAdd:2"",""ammoSet:ammo25mmGrenade""]",-1.5,135,repair,"[""perkGunNut:4""]",,2,Wanderers DLC
-modSpeedyReceiver,mod,modSlotReceiver,"[""fireRateAdd:2""]",0.5,35,repair,"[""perkGunNut:3""]",,2,Wanderers DLC
-modLongBarrelGatlingGun,mod,modSlotBarrel,"[""rangeAdd:1""]",1,158,repair,"[""perkGunNut:4""]",,2,
+modGammaWaveEmitterGatlingLaser,mod,modSlotCapacitor,"[""damageAdd:1"",""effectAdd:effectPersistent""]",1.5,169,science,"[""perkScience:3""]",Uncommon,3,Wanderers DLC
+modMaximizedCapacitorGatlingLaser,mod,modSlotCapacitor,"[""damageAdd:2""]",1.5,207,science,"[""perkScience:4""]",Uncommon,3,Wanderers DLC
+modBoostedPhotonAgitatorGatlingLaser,mod,modSlotCapacitor,"[""damageAdd:2"",""effectAdd:effectVicious""]",2.5,244,science,"[""perkScience:4""]",Uncommon,4,Wanderers DLC
+modBoostedGammaWaveEmitterGatlingLaser,mod,modSlotCapacitor,"[""damageAdd:2"",""effectAdd:effectPersistent""]",2.5,282,science,"[""perkScience:4""]",Uncommon,5,Wanderers DLC
+modOverchargedCapacitorGatlingLaser,mod,modSlotCapacitor,"[""damageAdd:3""]",2.5,319,science,"[""perkScience:4""]",Uncommon,4,Wanderers DLC
+modHeavyBarrel,mod,modSlotBarrel,"[""damageAdd:1"",""effectAdd:effectVicious""]",1.5,35,repair,"[""perkGunNut:4""]",Uncommon,4,Wanderers DLC
+modHeavyBarrelAutoGrenadeLauncher,mod,modSlotBarrel,"[""damageAdd:1"",""effectAdd:effectVicious""]",1.5,135,repair,"[""perkGunNut:4""]",Uncommon,4,Wanderers DLC
+modLongBarrelAutoGrenadeLauncher,mod,modSlotBarrel,"[""rangeAdd:1""]",1,45,repair,"[""perkGunNut:4""]",Uncommon,4,
+mod25mmGrenadeReceiver,mod,modSlotReceiver,"[""damageSet:4"",""fireRateAdd:2"",""ammoSet:ammo25mmGrenade""]",-1.5,135,repair,"[""perkGunNut:4""]",Uncommon,5,Wanderers DLC
+modSpeedyReceiver,mod,modSlotReceiver,"[""fireRateAdd:2""]",0.5,35,repair,"[""perkGunNut:3""]",Uncommon,3,Wanderers DLC
+modLongBarrelGatlingGun,mod,modSlotBarrel,"[""rangeAdd:1""]",1,158,repair,"[""perkGunNut:4""]",Uncommon,4,
 modLongBarrelBroadsider,mod,modSlotBarrel,"[""rangeAdd:1""]",1,40,repair,"[""perkGunNut:1""]",,1,Settlers DLC
 modLightBarrelBroadsider,mod,modSlotBarrel,"[""damageAdd:2"",""qualityRemove:qualityBlast""]",1.5,30,repair,"[""perkGunNut:2""]",,2,Settlers DLC
 modMultiShotCanister,mod,modSlotMagazine,"[""fireRateAdd:1"",""qualityAdd:qualityInaccurate""]",0.5,45,repair,"[""perkGunNut:3""]",,3,Settlers DLC
@@ -52,21 +52,23 @@ modFlechetteDarts,mod,modSlotMagazine,"[""effectAdd:effectSpread"",""rangeAdd:-1
 modRecoilCompensatingStockHarpoonGun,mod,modSlotStock,"[""fireRateAdd:1""]",7.5,45,repair,[],,1,Settlers DLC
 modGunnerSightHarpoonGun,mod,modSlotSight,"[""rerollHitLocation:true""]",0,17,repair,[],,1,Settlers DLC
 modShortScopeHarpoonGun,mod,modSlotSight,"[""qualityAdd:qualityAccurate""]",0.5,28,repair,"[""perkGunNut:1""]",,1,Settlers DLC
-modComfortGripGatlingGun,mod,modSlotGrip,"[""qualityRemove:qualityRecoil:6""]",1.5,90,repair,"[""perkGunNut:4""]",,2,
-modExtraLargeMagazine,mod,modSlotMagazine,"[""fireRateAdd:1"",""qualityAdd:qualityUnreliable""]",1,28,repair,"[""perkGunNut:4""]",,2,Wanderers DLC
-modFrontSightRing,mod,modSlotSight,"[""qualityRemove:qualityInaccurate""]",1,158,repair,"[""perkGunNut:4""]",,2,Wanderers DLC
-modLargeBayonet,mod,modSlotMuzzle,"[""qualityAdd:qualitySpecialAdds:weaponLargeBayonet""]",2.5,18,repair,"[""perkGunNut:4""]",,2,Wanderers DLC
-modPortedBarrelGatlingPlasma,mod,modSlotBarrel,"[""qualityRemove:qualityInaccurate""]",3,81,repair,"[""perkScience:4""]",,5,Wanderers DLC
-modComfortGripGatlingPlasma,mod,modSlotGrip,"[""qualityRemove:qualityRecoil:6""]",1.5,90,repair,"[""perkScience:4""]",,3,Wanderers DLC
-modReflexSightGatlingPlasma,mod,modSlotSight,"[""rerollHitLocation:true""]",1,50,repair,"[""perkGunNut:2""]",,4,Wanderers DLC
-modBeamSplitterGatlingPlasma,mod,modSlotNozzle,"[""effectAdd:effectSpread""]",1.5,20,repair,"[""perkScience:4""]",,5,Wanderers DLC
-modBeamFocuserGatlingPlasma,mod,modSlotNozzle,"[""rangeAdd:1""]",2,41,repair,"[""perkScience:4""]",,4,Wanderers DLC
-modTriBarrel,mod,modSlotBarrel,"[""fireRateAdd:1""]",2,91,science,"[""perkScience:1""]",,5,Wanderers DLC
-modPentaBarrel,mod,modSlotBarrel,"[""damageAdd:-1"",""rangeAdd:-1"",""fireRateAdd:2""]",6,182,science,"[""perkScience:1""]",,5,Wanderers DLC
-modTeslaCoilCapacitor,mod,modSlotCapacitor,"[""damageTypeSet:energy""]",4,91,science,"[""perkScience:1""]",,6,Wanderers DLC
-modTeslaCoilDynamo,mod,modSlotCapacitor,"[""damageTypeSet:energy"",""fireRateAdd:1""]",6,136,science,"[""perkScience:2""]",,6,Wanderers DLC
-modCalibratedCapacitor,mod,modSlotCapacitor,"[""effectAdd:effectVicious""]",1.5,140,science,"[""perkScience:4""]",,2,Wanderers DLC
-modPulseCapacitor,mod,modSlotCapacitor,"[""qualityAdd:qualitySurge""]",1.5,70,science,"[""perkScience:3""]",,2,Wanderers DLC
-modHighSpeedElectrode,mod,modSlotCapacitor,"[""fireRateAdd:1""]",1.5,105,science,"[""perkScience:3""]",,2,Wanderers DLC
-modGunnerSightGaussMinigun,mod,modSlotSight,"[""rerollHitLocation:true""]",0.5,5,repair,[],,4,Wanderers DLC
-modLongBarrelPlasmaCaster,mod,modSlotBarrel,"[""rangeAdd:1""]",2.5,128,science,"[""perkScience:4""]",,2,
+modComfortGripGatlingGun,mod,modSlotGrip,"[""qualityRemove:qualityRecoil:6""]",1.5,90,repair,"[""perkGunNut:4""]",Uncommon,3,
+modExtraLargeMagazine,mod,modSlotMagazine,"[""fireRateAdd:1"",""qualityAdd:qualityUnreliable""]",1,28,repair,"[""perkGunNut:4""]",Uncommon,3,Wanderers DLC
+modFrontSightRing,mod,modSlotSight,"[""qualityRemove:qualityInaccurate""]",1,158,repair,"[""perkGunNut:4""]",Uncommon,2,Wanderers DLC
+modLargeBayonet,mod,modSlotMuzzle,"[""qualityAdd:qualitySpecialAdds:weaponLargeBayonet""]",2.5,18,repair,"[""perkGunNut:4""]",Uncommon,2,Wanderers DLC
+modPortedBarrelGatlingPlasma,mod,modSlotBarrel,"[""qualityRemove:qualityInaccurate""]",3,81,repair,"[""perkScience:4""]",Uncommon,5,Wanderers DLC
+modComfortGripGatlingPlasma,mod,modSlotGrip,"[""qualityRemove:qualityRecoil:6""]",1.5,90,repair,"[""perkScience:4""]",Uncommon,3,Wanderers DLC
+modReflexSightGatlingPlasma,mod,modSlotSight,"[""rerollHitLocation:true""]",1,50,repair,"[""perkGunNut:2""]",Uncommon,4,Wanderers DLC
+modBeamSplitterGatlingPlasma,mod,modSlotNozzle,"[""effectAdd:effectSpread""]",1.5,20,repair,"[""perkScience:4""]",Uncommon,5,Wanderers DLC
+modBeamFocuserGatlingPlasma,mod,modSlotNozzle,"[""rangeAdd:1""]",2,41,repair,"[""perkScience:4""]",Uncommon,4,Wanderers DLC
+modTriBarrel,mod,modSlotBarrel,"[""fireRateAdd:1""]",2,91,repair,"[""perkScience:1""]",Uncommon,5,Wanderers DLC
+modPentaBarrel,mod,modSlotBarrel,"[""damageAdd:-1"",""rangeAdd:-1"",""fireRateAdd:2""]",6,182,repair,"[""perkScience:1""]",Uncommon,5,Wanderers DLC
+modTeslaCoilCapacitor,mod,modSlotCapacitor,"[""damageTypeSet:energy""]",4,91,repair,"[""perkScience:1""]",Uncommon,5,Wanderers DLC
+modTeslaCoilDynamo,mod,modSlotCapacitor,"[""damageTypeSet:energy"",""fireRateAdd:1""]",6,136,repair,"[""perkScience:2""]",Uncommon,6,Wanderers DLC
+modCalibratedCapacitor,mod,modSlotCapacitor,"[""effectAdd:effectVicious""]",1.5,140,science,"[""perkScience:4""]",Uncommon,3,Wanderers DLC
+modPulseCapacitor,mod,modSlotCapacitor,"[""qualityAdd:qualitySurge""]",1.5,70,science,"[""perkScience:3""]",Uncommon,4,Wanderers DLC
+modHighSpeedElectrode,mod,modSlotCapacitor,"[""fireRateAdd:1""]",1.5,105,science,"[""perkScience:3""]",Uncommon,5,Wanderers DLC
+modGunnerSightGaussMinigun,mod,modSlotSight,"[""rerollHitLocation:true""]",0.5,5,repair,[],Common,4,Wanderers DLC
+modLongBarrelPlasmaCaster,mod,modSlotBarrel,"[""rangeAdd:1""]",2.5,128,science,"[""perkScience:4""]",Uncommon,3,
+modMentatChowK9000,mod,modSlotReceiver,"[""fireRateAdd:1""]",0,40,science,"[""perkScience:2""]",Uncommon,2,New Vegas DLC
+modReslaRoilK9000,mod,modSlotCapacitor,"[""damageAdd:1"",""damageTypeSet:energy""]",2.5,89,science,"[""perkGunNut:2"",""perkScience:2""]",Uncommon,4,New Vegas DLC

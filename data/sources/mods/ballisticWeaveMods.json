@@ -12,51 +12,51 @@
     }
   },
   "modBallisticWeaveMk2": {
-    "en": "Ballistic Weave Mk2",
-    "it": "Trama Balistica Mk2",
+    "en": "Ballistic Weave Mk II",
+    "it": "Trama Balistica Mk II",
     "_description": {
       "en": "+3 Physical Resistance, +3 Energy Resistance",
       "it": "+3 Resistenza ai Danni Fisici, +3 Resistenza ai Danni da Energia"
     },
     "_descriptor": {
-      "en": "Ballistic Weave Mk2 {{name}}",
-      "it": "{{name}} Trama Balistica Mk2"
+      "en": "Ballistic Weave Mk II {{name}}",
+      "it": "{{name}} Trama Balistica Mk II"
     }
   },
   "modBallisticWeaveMk3": {
-    "en": "Ballistic Weave Mk3",
-    "it": "Trama Balistica Mk3",
+    "en": "Ballistic Weave Mk III",
+    "it": "Trama Balistica Mk III",
     "_description": {
       "en": "+4 Physical Resistance, +4 Energy Resistance",
       "it": "+4 Resistenza ai Danni Fisici, +4 Resistenza ai Danni da Energia"
     },
     "_descriptor": {
-      "en": "Ballistic Weave Mk3 {{name}}",
-      "it": "{{name}} Trama Balistica Mk3"
+      "en": "Ballistic Weave Mk III {{name}}",
+      "it": "{{name}} Trama Balistica Mk III"
     }
   },
   "modBallisticWeaveMk4": {
-    "en": "Ballistic Weave Mk4",
-    "it": "Trama Balistica Mk4",
+    "en": "Ballistic Weave Mk IV",
+    "it": "Trama Balistica Mk IV",
     "_description": {
       "en": "+5 Physical Resistance, +5 Energy Resistance",
       "it": "+5 Resistenza ai Danni Fisici, +5 Resistenza ai Danni da Energia"
     },
     "_descriptor": {
-      "en": "Ballistic Weave Mk4 {{name}}",
-      "it": "{{name}} Trama Balistica Mk4"
+      "en": "Ballistic Weave Mk IV {{name}}",
+      "it": "{{name}} Trama Balistica Mk IV"
     }
   },
   "modBallisticWeaveMk5": {
-    "en": "Ballistic Weave Mk5",
-    "it": "Trama Balistica Mk5",
+    "en": "Ballistic Weave Mk V",
+    "it": "Trama Balistica Mk V",
     "_description": {
       "en": "+6 Physical Resistance, +6 Energy Resistance",
       "it": "+6 Resistenza ai Danni Fisici, +6 Resistenza ai Danni da Energia"
     },
     "_descriptor": {
-      "en": "Ballistic Weave Mk5 {{name}}",
-      "it": "{{name}} Trama Balistica Mk5"
+      "en": "Ballistic Weave Mk V {{name}}",
+      "it": "{{name}} Trama Balistica Mk V"
     }
   }
 }

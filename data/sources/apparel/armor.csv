@@ -58,9 +58,9 @@ armorVaultTecSecurityArmor,apparel,vaultTecSecurity,2,0,2,"[""arms"", ""legs"", 
 armorChineseStealthArmor,apparel,armor,4,4,6,"[""head"", ""arms"", ""legs"", ""torso""]",2.5,750,6,[],[],Wanderers DLC
 armorDivingSuit,apparel,armor,3,3,9,"[""head"", ""arms"", ""legs"", ""torso""]",4,350,3,[],[],Wanderers DLC
 armorReconArmor,apparel,armor,3,3,2,"[""head"", ""arms"", ""legs"", ""torso""]",1.5,360,4,[],[],Wanderers DLC
-armorScoutChestPiece,apparel,scoutArmor,4,3,2,"[""torso""]",3.5,90,4,[],[],Wanderers DLC
-armorScoutArm,apparel,scoutArmor,4,3,2,"[""arm""]",1.5,60,4,[],[],Wanderers DLC
-armorScoutLeg,apparel,scoutArmor,4,3,2,"[""leg""]",1.5,60,4,[],[],Wanderers DLC
+armorScoutChestPiece,apparel,scoutArmor,4,3,2,"[""torso""]",3.5,90,4,"[""modReinforcedScoutArmor"", ""modShadowedScoutArmor"", ""modFiberglassScoutArmor"", ""modPolymerScoutArmor""]",[],Wanderers DLC
+armorScoutArm,apparel,scoutArmor,4,3,2,"[""arm""]",1.5,60,4,"[""modReinforcedScoutArmor"", ""modShadowedScoutArmor"", ""modFiberglassScoutArmor"", ""modPolymerScoutArmor""]",[],Wanderers DLC
+armorScoutLeg,apparel,scoutArmor,4,3,2,"[""leg""]",1.5,60,4,"[""modReinforcedScoutArmor"", ""modShadowedScoutArmor"", ""modFiberglassScoutArmor"", ""modPolymerScoutArmor""]",[],Wanderers DLC
 armorScoutMask,apparel,scoutArmor,3,2,2,"[""head""]",0.5,50,4,[],[],Wanderers DLC
 armorMarineChestPiece,apparel,marineArmor,4,4,2,"[""torso""]",9.5,150,4,"[""modWeldedMarineArmor"", ""modTemperedMarineArmor"", ""modHardenedMarineArmor"", ""modButtressedMarineArmor""]",[],Wanderers DLC
 armorMarineArm,apparel,marineArmor,4,4,2,"[""arm""]",5,115,4,"[""modWeldedMarineArmor"", ""modTemperedMarineArmor"", ""modHardenedMarineArmor"", ""modButtressedMarineArmor""]",[],Wanderers DLC

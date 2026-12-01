@@ -76,8 +76,22 @@ The source catalog has been audited in stages. A checked category means names, v
 - [x] Corebook mods: small guns, energy weapons and melee weapons
 - [x] Royal Flush melee mods
 - [x] Corebook robot armor and module catalog, including robot-part availability and duplicate-reference checks
-- [ ] Complete the manual audit of all apparel mods outside robot parts
-- [ ] Complete the manual audit of explosive, big-gun and remaining DLC mod values and availability
+- [x] Full audit (2026-12-01) of every mod table and crafting table in Corebook, Wanderers, Settlers, New Vegas, Royal Flush and GM Toolkit, plus errata. `RARITY` = complexity, `RARITY_TO_FIND` = Common/Uncommon/Rare (column added to every mod CSV). Weapon-specific mods have their own IDs (Assaultron Blade, Rubber Chicken, Juggling Pin, M79 Full Stock, Laser RCW Recycler per weapon). Added the New Vegas weapon mods and Scout Armor materials.
+- [ ] **Mod data the manuals do not give** (left as is, decide together):
+  - No crafting recipe (complexity/rarity): Shielded Barrel, Full Capacitors, Capacitor Boosting Coil (errata adds only stats), M79 Long Barrel and Full Stock, every Settlers weapon mod (Acid Soaker, Alien Blaster, Broadsider, Cryolator, Harpoon Gun), Royal Flush mods, robot Behavioral Analysis / Diagnosis / Hazard Detection / Integral Boiler mods. Existing `RARITY` values for these have no source; new rows use `-`.
+  - Laser RCW Recycler: the recipe (3, Uncommon) is printed only under the Recharger Pistol. Recharger Rifle, LAER and Laser RCW copies use `-`.
+  - New Vegas K9000 and Zap Glove mods: the manual gives no slots. Mentat Chow = receiver, Resla Roil = capacitor, Zap Glove mods = melee slot (mutually exclusive).
+- [ ] **Manual conflicts** (data unchanged):
+  - Board Bladed cost: EN +10, ITA +12 (data 12).
+  - Pipe Wrench Heavy weight: EN +7, ITA +0.5 (data 0.5).
+  - Machete Serrated Blade perk: stat table Blacksmith 2, recipe Blacksmith 1 (data 1).
+  - Chainsaw Flamer perk: stat table Blacksmith 3, recipe Blacksmith 2 (data 3).
+  - Mentat Chow perk: stat table Science! 2, recipe Science! 1 (data 2).
+  - Pocketed / Deep Pocketed perks: EN recipe `–` / Armorer 2, ITA stat table Armaiolo 1 / Armaiolo 1 (data `–` / Armorer 2).
+- [ ] **Missing items that carry mods**: wearable Robot Armor (Wanderers, own material mods), Settlers robot Claw (Shock Mod, Stun Mod), power armor (not modeled).
+- [ ] **New Vegas small guns** still have empty `AVAILABLE_MODS`.
+- [x] **English descriptors follow the manual "Name Prefix"** (48 fixed 2026-12-01; `guidebooks/tools/diff_mods.py | grep DESC` must stay empty). Two prefixes are copied as printed although they look like typos: "Snub-noses" (Snubnose Barrel) and "Bayoneted Shredding" (Minigun Shredder, Missile Launcher Bayonet; the ITA manual has "Con Baionetta Triturante" for both).
+- [ ] **Italian descriptors vs Corebook ITA "Descrittore"** (`guidebooks/tools/check_mod_descriptors_ita.py`): mostly gender agreement (manual "Lunga", data "Lungo"), plus Baton Electrified ("Fulminante" in the manual), Junk Jet Electrification Module ("Elettrificato"), Bull Barrel and Comfort Grip. Melee, armor and robot IT names are weapon-specific by design and are not compared.
 
 - [x] **Wanderers Legion and Wood materials** - Added the source-backed Legion and Wood pieces/materials. Legion torso materials currently use the same weight/cost multiplier as other torso material mods, following the general Corebook rule. Wanderers p. 88 does not repeat that clause for Legion Armor; verify whether this is an editorial omission or an intentional exception. The Survival SPECIAL pairing remains unresolved.
 

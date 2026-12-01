@@ -324,50 +324,50 @@
     }
   },
   "modRobotToxicPlatingArms": {
-    "en": "Toxic Plating",
+    "en": "Toxic Plate",
     "it": "Placcatura Tossica",
     "_description": {
       "en": "Makeshift armor made with irradiated metal plating, dangerous to living creatures nearby.",
       "it": "Armatura di fortuna realizzata con piastre di metallo irradiato, pericolose per le creature viventi vicine."
     },
     "_descriptor": {
-      "en": "Toxic Plating {{name}}",
+      "en": "Toxic Plate {{name}}",
       "it": "{{name}} Placcatura Tossica"
     }
   },
   "modRobotToxicPlatingBody": {
-    "en": "Toxic Plating",
+    "en": "Toxic Plate",
     "it": "Placcatura Tossica",
     "_description": {
       "en": "Makeshift armor made with irradiated metal plating, dangerous to living creatures nearby.",
       "it": "Armatura di fortuna realizzata con piastre di metallo irradiato, pericolose per le creature viventi vicine."
     },
     "_descriptor": {
-      "en": "Toxic Plating {{name}}",
+      "en": "Toxic Plate {{name}}",
       "it": "{{name}} Placcatura Tossica"
     }
   },
   "modRobotToxicPlatingOptics": {
-    "en": "Toxic Plating",
+    "en": "Toxic Plate",
     "it": "Placcatura Tossica",
     "_description": {
       "en": "Makeshift armor made with irradiated metal plating, dangerous to living creatures nearby.",
       "it": "Armatura di fortuna realizzata con piastre di metallo irradiato, pericolose per le creature viventi vicine."
     },
     "_descriptor": {
-      "en": "Toxic Plating {{name}}",
+      "en": "Toxic Plate {{name}}",
       "it": "{{name}} Placcatura Tossica"
     }
   },
   "modRobotToxicPlatingThrusters": {
-    "en": "Toxic Plating",
+    "en": "Toxic Plate",
     "it": "Placcatura Tossica",
     "_description": {
       "en": "Makeshift armor made with irradiated metal plating, dangerous to living creatures nearby.",
       "it": "Armatura di fortuna realizzata con piastre di metallo irradiato, pericolose per le creature viventi vicine."
     },
     "_descriptor": {
-      "en": "Toxic Plating {{name}}",
+      "en": "Toxic Plate {{name}}",
       "it": "{{name}} Placcatura Tossica"
     }
   },
@@ -420,14 +420,14 @@
     }
   },
   "modRobotRadioactiveCoils": {
-    "en": "Radioactive Coils",
+    "en": "Radiation Coils",
     "it": "Bobine Radioattive",
     "_description": {
       "en": "A series of antennae placed on the surface of the robot projects deadly radiation over a short distance to harm and repel intruders. An internal switch allows the robot to disable the coils if allies stray too near, as the radiation is just as harmful to friends.",
       "it": "Si tratta di una serie di antenne installate sulla superficie del robot che proiettano a corto raggio delle radiazioni letali, al fine di ferire e respingere eventuali malintenzionati. Un interruttore interno permette al robot di spegnere le bobine se gli alleati si avvicinano troppo, dato che le radiazioni sono altrettanto dannose anche per gli amici (se, ovviamente, si tratta di semplici umani)."
     },
     "_descriptor": {
-      "en": "Radioactive Coils {{name}}",
+      "en": "Radiation Coils {{name}}",
       "it": "{{name}} con Bobine Radioattive"
     }
   },
