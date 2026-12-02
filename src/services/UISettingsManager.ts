@@ -48,6 +48,11 @@ export const DEFAULT_WEIGHT_UNIT: WeightUnit = 'kg';
 export const DISPLAY_EFFECTS = ['on', 'noFlicker', 'off'] as const;
 export type DisplayEffect = (typeof DISPLAY_EFFECTS)[number];
 
+// ─── Sound Effects ────────────────────────────────────────────────────────────
+
+/** On by default; players can turn it off in Settings → System. */
+export const DEFAULT_SOUND_ENABLED = true;
+
 // ─── Storage ──────────────────────────────────────────────────────────────────
 
 type UISettings = {
@@ -56,6 +61,7 @@ type UISettings = {
     LANGUAGE?: Language;
     REGION?: MapRegion;
     WEIGHT_UNIT?: WeightUnit;
+    SOUND_ENABLED?: boolean;
 };
 
 const SETTINGS_KEY = 'PB3K_settings';
@@ -239,6 +245,18 @@ export class UISettingsManager {
     static setDisplayEffect(effect: DisplayEffect): DisplayEffect {
         saveSettings({ ...loadSettings(), CRT_effect: effect });
         return UISettingsManager.applyDisplayEffect(effect);
+    }
+
+    // ── Sound Effects ──────────────────────────────────────────────────────────
+
+    static getSoundEnabled(): boolean {
+        const saved = loadSettings().SOUND_ENABLED;
+        return typeof saved === 'boolean' ? saved : DEFAULT_SOUND_ENABLED;
+    }
+
+    static setSoundEnabled(enabled: boolean): boolean {
+        saveSettings({ ...loadSettings(), SOUND_ENABLED: enabled });
+        return enabled;
     }
 
     // ── Bootstrap ──────────────────────────────────────────────────────────────

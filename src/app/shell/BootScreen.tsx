@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { SoundManager } from '@/services/SoundManager.ts';
 
 
 /** Set to true to force the boot screen even in dev mode. */
@@ -8,7 +9,7 @@ const IS_PRODUCTION = !__APP_VERSION__.includes('BUILD_VERSION');
 
 /**  Hook for using the BootScreen. Appears only if is production or FORCE_BOOT_SCREEN is set. */
 export const useBootScreen = () => {
-    const [showBootScreen, setShowBootScreen] = useState(IS_PRODUCTION || FORCE_BOOT_SCREEN);
+    const [showBootScreen, setShowBootScreen] = useState<boolean>(IS_PRODUCTION || FORCE_BOOT_SCREEN);
     useEffect(() => {
         if (!showBootScreen) {
             return;
@@ -25,6 +26,10 @@ export const useBootScreen = () => {
 
 
 export default function BootScreen() {
+    useEffect(() => {
+        SoundManager.playBootSequence();
+    }, []);
+
     return (
         <div id="loader">
             <pre>

@@ -28,6 +28,7 @@ import {
 import { capitalize } from '@/shared/utils/strings.ts';
 import { MYSTERIOUS_STRANGER } from '@/features/character/feats/perks/perkMysteriousStranger.ts';
 import { CompanionData } from '@/features/character/model/companion.ts';
+import { SoundManager } from '@/services/SoundManager.ts';
 
 // Discriminated union — built from actual domain types, no invented duplicates.
 interface PlayerRollerStats
@@ -303,6 +304,7 @@ function D20Popup({
         }
 
         setInitialApCost(getApCost());
+        SoundManager.playDiceRoll(activeDiceCount);
 
         const newValues = [...diceValues];
         const newRerolled = [...diceRerolled];

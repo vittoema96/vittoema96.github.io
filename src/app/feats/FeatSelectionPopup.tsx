@@ -18,6 +18,7 @@ import { getAvailableCompanions, getPerkBlacklist } from '@/features/character/f
 import { hasPerkImplementation, hasTraitImplementation } from '@/features/character/feats/registry';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import { PerkArt } from './PerkArt.tsx';
+import { SoundManager } from '@/services/SoundManager.ts';
 
 type SortMode = 'none' | 'level' | SpecialType | 'total';
 
@@ -99,6 +100,11 @@ export function PerkSelectionPopup({
     const { character } = useCharacter();
 
     const [sortMode, setSortMode] = useState<SortMode>('none');
+    const toggleSortMode = (mode: Exclude<SortMode, 'none'>) => {
+        const turningOff = sortMode === mode;
+        SoundManager.play(turningOff ? 'sortDown' : 'sortUp');
+        setSortMode(turningOff ? 'none' : mode);
+    };
 
     const handleSelect = (id: PerkId) => {
         if (!onSelect) {
@@ -251,14 +257,14 @@ export function PerkSelectionPopup({
                 <div className="trait-perk-popup__sort">
                     <button
                         className={sortMode === 'level' ? 'active' : ''}
-                        onClick={() => setSortMode(sortMode === 'level' ? 'none' : 'level')}
+                        onClick={() => toggleSortMode('level')}
                         title={t('sortByLevel')}
                     >
                         LVL
                     </button>
                     <button
                         className={sortMode === 'strength' ? 'active' : ''}
-                        onClick={() => setSortMode(sortMode === 'strength' ? 'none' : 'strength')}
+                        onClick={() => toggleSortMode('strength')}
                         title={t('special.strength')}
                     >
                         S
@@ -266,7 +272,7 @@ export function PerkSelectionPopup({
                     <button
                         className={sortMode === 'perception' ? 'active' : ''}
                         onClick={() =>
-                            setSortMode(sortMode === 'perception' ? 'none' : 'perception')
+                            toggleSortMode('perception')
                         }
                         title={t('special.perception')}
                     >
@@ -274,14 +280,14 @@ export function PerkSelectionPopup({
                     </button>
                     <button
                         className={sortMode === 'endurance' ? 'active' : ''}
-                        onClick={() => setSortMode(sortMode === 'endurance' ? 'none' : 'endurance')}
+                        onClick={() => toggleSortMode('endurance')}
                         title={t('special.endurance')}
                     >
                         E
                     </button>
                     <button
                         className={sortMode === 'charisma' ? 'active' : ''}
-                        onClick={() => setSortMode(sortMode === 'charisma' ? 'none' : 'charisma')}
+                        onClick={() => toggleSortMode('charisma')}
                         title={t('special.charisma')}
                     >
                         C
@@ -289,7 +295,7 @@ export function PerkSelectionPopup({
                     <button
                         className={sortMode === 'intelligence' ? 'active' : ''}
                         onClick={() =>
-                            setSortMode(sortMode === 'intelligence' ? 'none' : 'intelligence')
+                            toggleSortMode('intelligence')
                         }
                         title={t('special.intelligence')}
                     >
@@ -297,21 +303,21 @@ export function PerkSelectionPopup({
                     </button>
                     <button
                         className={sortMode === 'agility' ? 'active' : ''}
-                        onClick={() => setSortMode(sortMode === 'agility' ? 'none' : 'agility')}
+                        onClick={() => toggleSortMode('agility')}
                         title={t('special.agility')}
                     >
                         A
                     </button>
                     <button
                         className={sortMode === 'luck' ? 'active' : ''}
-                        onClick={() => setSortMode(sortMode === 'luck' ? 'none' : 'luck')}
+                        onClick={() => toggleSortMode('luck')}
                         title={t('special.luck')}
                     >
                         L
                     </button>
                     <button
                         className={sortMode === 'total' ? 'active' : ''}
-                        onClick={() => setSortMode(sortMode === 'total' ? 'none' : 'total')}
+                        onClick={() => toggleSortMode('total')}
                         title={t('sortByTotal')}
                     >
                         Σ

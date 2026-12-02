@@ -25,6 +25,7 @@ import type { FeatRollAction } from '@/features/character/feats/types';
 import { getRollActions, getWeaponEffects } from '@/features/character/feats/rules';
 import { MYSTERIOUS_STRANGER_FEATS } from '@/features/character/feats/perks/perkMysteriousStranger.ts';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
+import { SoundManager } from '@/services/SoundManager.ts';
 
 export interface D6PopupProps extends GenericPopupProps {
     usingItem: CharacterItem;
@@ -343,6 +344,7 @@ function D6Popup({
         if (!spendResources(hasRolled ? 0 : ammoCost, luckCost)) {
             return;
         }
+        SoundManager.playDiceRoll(getActiveCount());
 
         // Roll damage dice
         const newValues = [...diceValues];
@@ -595,7 +597,10 @@ function D6Popup({
                     </span>
                     {canRerollHitLocation && (
                         <button
-                            onClick={() => setHitLocationRoll(rollD20())}
+                            onClick={() => {
+                                SoundManager.playDiceRoll(1);
+                                setHitLocationRoll(rollD20());
+                            }}
                             className="dice-popup__reroll"
                             title={t('rerollHitLocation')}
                         >

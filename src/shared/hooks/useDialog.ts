@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react'
+import { SoundManager, type SoundName } from '@/services/SoundManager.ts'
 
 /**
  * Custom hook for managing HTML dialog elements
@@ -22,13 +23,18 @@ export const useDialog =
 
         if (!dialog.open) {
             dialog.showModal()
+            SoundManager.play('popupOpen')
         }
     }, [dialogRef])
 
-    // Close dialog with animation
-    const closeWithAnimation = (callback: () => void = () => {}) => {
+    // Close dialog with animation; `sound` lets a confirm play its own sound instead
+    const closeWithAnimation = (
+        callback: () => void = () => {},
+        sound: SoundName = 'popupClose',
+    ) => {
         const dialog = dialogRef.current
         if (dialog?.open && !dialog.classList.contains('dialog-closing')) {
+            SoundManager.play(sound)
             dialog.classList.add('dialog-closing')
             dialog.addEventListener(
                 'animationend',

@@ -17,10 +17,12 @@ import './styles/index.css';
 import './locales/i18n';
 
 import { UISettingsManager } from '@/services/UISettingsManager';
+import { SoundManager } from '@/services/SoundManager';
 import { Root } from './Root';
 
 // Apply appearance settings as early as possible to avoid flicker.
 UISettingsManager.applyAll();
+SoundManager.init();
 
 const rootElement = document.getElementById('root');
 

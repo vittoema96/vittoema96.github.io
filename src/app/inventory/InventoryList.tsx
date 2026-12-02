@@ -14,6 +14,7 @@ import { getDisplayName } from '@/features/item/display.ts';
 import { isType } from '@/features/item/utils.ts';
 import { allItems } from '@/data';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
+import { SoundManager } from '@/services/SoundManager.ts';
 
 type SortBy = 'name' | 'number' | 'rarity';
 
@@ -192,14 +193,22 @@ function InventoryList({
     const handleSortChange = (newSort: SortBy) => {
         // If clicking the same sort button, toggle direction
         if (sortBy === newSort) {
+            SoundManager.play(isAscendingDirection ? 'sortDown' : 'sortUp')
             setIsAscendingDirection(!isAscendingDirection)
         } else {
             // New sort type, reset to ascending
+            SoundManager.play('sortUp')
             setSortBy(newSort)
             setIsAscendingDirection(true)
         }
         // Clear selection when sorting
         setSelectedItemId(undefined)
+    }
+
+    const toggleSelectedItem = (uid: string | undefined) => {
+        const deselecting = selectedItemId === uid
+        SoundManager.play(deselecting ? 'itemDeselect' : 'itemSelect')
+        setSelectedItemId(deselecting ? undefined : uid)
     }
 
     const renderItems = (itemsList: CharacterItem[]) => {
@@ -211,7 +220,7 @@ function InventoryList({
                     key={uniqueKey}
                     characterItem={characterItem}
                     isSelected={selectedItemId === uniqueKey}
-                    onSelect={() => setSelectedItemId(selectedItemId === uniqueKey ? undefined : uniqueKey)}
+                    onSelect={() => toggleSelectedItem(uniqueKey)}
                 />
             );
         });
@@ -238,7 +247,7 @@ function InventoryList({
                     key={uniqueKey}
                     characterItem={customItem}
                     isSelected={selectedItemId === uniqueKey}
-                    onSelect={() => setSelectedItemId(selectedItemId === uniqueKey ? undefined : uniqueKey)}
+                    onSelect={() => toggleSelectedItem(uniqueKey)}
                 />
             );
         });

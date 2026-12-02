@@ -52,7 +52,7 @@ function BasePopup({
                     {onConfirm && (
                         <button
                             className="confirmButton"
-                            onClick={() => closeWithAnimation(onConfirm)}
+                            onClick={() => closeWithAnimation(onConfirm, 'confirm')}
                             disabled={confirmDisabled}
                         >
                             {t(confirmLabel)}

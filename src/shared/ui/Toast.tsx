@@ -1,5 +1,6 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { SoundManager } from '@/services/SoundManager.ts'
 import './Toast.css'
 
 export type ToastVariant = 'info' | 'danger'
@@ -27,6 +28,10 @@ interface ToastProps {
 export default function Toast({ message, variant = 'info', action, onDismiss }: Readonly<ToastProps>) {
     const { t } = useTranslation()
     const [dismissing, setDismissing] = useState(false)
+
+    useEffect(() => {
+        SoundManager.play(variant === 'danger' ? 'error' : 'toast')
+    }, [variant])
 
     const handleDismiss = useCallback(() => {
         setDismissing(true)

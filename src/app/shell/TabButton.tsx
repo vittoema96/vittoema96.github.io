@@ -1,4 +1,6 @@
 
+import { SoundManager } from '@/services/SoundManager.ts';
+
 // TODO this should be calculated dynamically
 export type TabType = "companion" | "stat" | "inv" | "data" | "map" | "settings"
 
@@ -19,7 +21,12 @@ function TabButton({ tabType, active, onClick }: Readonly<TabButtonProps>) {
     return (
         <button
             className={`tab-button ${isMiniTab ? 'mini' : ''} ${active ? 'active' : ''}`}
-            onClick={onClick}
+            onClick={() => {
+                if (!active) {
+                    SoundManager.play('tab');
+                }
+                onClick();
+            }}
         >
             {isSettings && <i className="fas fa-gear" />}
             {isCompanion && <i className="fas fa-user" />}

@@ -4,6 +4,7 @@ import { GenericPopupProps } from '@/shared/ui/types.ts';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
 import useInputNumberState from '@/shared/hooks/useInputNumberState.ts';
 import { DiceProps } from '@/app/dice/dice.tsx';
+import { SoundManager } from '@/services/SoundManager.ts';
 
 interface NdXPopupProps extends GenericPopupProps {
     diceMaxValue: number;
@@ -40,6 +41,7 @@ function NdXPopup({
 
     // Handle roll
     const handleRoll = () => {
+        SoundManager.playDiceRoll(Number(diceNumber));
         const rolls = Array.from({ length: Number(diceNumber) }, () => {
             return Math.floor(Math.random() * diceMaxValue) + 1;
         });

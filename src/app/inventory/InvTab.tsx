@@ -1,9 +1,9 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useInventoryFilter } from '@/app/inventory/useInventoryFilter.ts';
 import InventoryList from '@/app/inventory/InventoryList.tsx';
 import EquippedApparel from '@/app/inventory/EquippedApparel.tsx';
 import ActiveEffectsDisplay from '@/app/character/ActiveEffectsDisplay.tsx';
+import { useSubTab } from '@/shared/hooks/useSubTab.ts';
 
 export const SUBTABS = [
     "weapon",
@@ -18,7 +18,7 @@ type SubtabType = (typeof SUBTABS)[number]
 
 function InvTab() {
     const { t } = useTranslation()
-    const [activeSubTab, setActiveSubTab] = useState<SubtabType>('weapon')
+    const [activeSubTab, selectSubTab] = useSubTab<SubtabType>('weapon')
 
     // Get filtered items for active category
     const items = useInventoryFilter(activeSubTab)
@@ -31,7 +31,7 @@ function InvTab() {
                     <button
                         key={subtab}
                         className={`subTab-button ${activeSubTab === subtab ? 'active' : ''}`}
-                        onClick={() => setActiveSubTab(subtab)}
+                        onClick={() => selectSubTab(subtab)}
                     >
                         {t(subtab).toUpperCase()}
                     </button>

@@ -12,6 +12,8 @@ import {
     WEIGHT_UNITS,
     type WeightUnit,
 } from '@/services/UISettingsManager.ts';
+import { SoundManager } from '@/services/SoundManager.ts';
+import { useSubTab } from '@/shared/hooks/useSubTab.ts';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { changeLanguage } from '@/locales/i18n.ts';
@@ -39,7 +41,7 @@ const SUBTABS = ['characters', 'system', 'party'] as const;
 type SettingsSubTab = (typeof SUBTABS)[number];
 
 function SettingsTab() {
-    const [activeSubTab, setActiveSubTab] = useState<SettingsSubTab>('characters');
+    const [activeSubTab, selectSubTab] = useSubTab<SettingsSubTab>('characters');
     const { t } = useTranslation();
 
     const [currentTheme, setCurrentTheme] = useState(UISettingsManager.getCurrentTheme);
@@ -47,6 +49,7 @@ function SettingsTab() {
     const [currentWeightUnit, setCurrentWeightUnit] = useState(
         UISettingsManager.getCurrentWeightUnit,
     );
+    const [soundEnabled, setSoundEnabled] = useState(UISettingsManager.getSoundEnabled);
     const currentRegion = useMapRegion();
     const [displayEffects, setDisplayEffects] = useDisplayEffectsState();
 
@@ -87,6 +90,12 @@ function SettingsTab() {
     const handleWeightUnitChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         const newUnit = e.target.value as WeightUnit;
         setCurrentWeightUnit(UISettingsManager.setWeightUnit(newUnit));
+    };
+
+    const handleSoundChange = (enabled: boolean) => {
+        setSoundEnabled(UISettingsManager.setSoundEnabled(enabled));
+        // Plays only when turned on: confirms that sound works.
+        SoundManager.play('confirm');
     };
 
     /** Delete a character from a slot using Zustand store action */
@@ -151,7 +160,7 @@ function SettingsTab() {
                     <button
                         key={subtab}
                         className={`subTab-button ${activeSubTab === subtab ? 'active' : ''}`}
-                        onClick={() => setActiveSubTab(subtab)}
+                        onClick={() => selectSubTab(subtab)}
                     >
                         {t(subtab).toUpperCase()}
                     </button>
@@ -378,6 +387,28 @@ function SettingsTab() {
                                     <label htmlFor={`crtDisplayEffects_${val}`}>{t(val)}</label>
                                 </div>
                             ))}
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>{t('soundEffects')}</legend>
+                        <div className="row l-spaceAround">
+                            {[true, false].map(enabled => {
+                                const val = enabled ? 'on' : 'off';
+                                return (
+                                    <div className="row u-width-auto" key={val}>
+                                        <input
+                                            type="radio"
+                                            id={`soundEffects_${val}`}
+                                            name="soundEffects"
+                                            value={val}
+                                            checked={soundEnabled === enabled}
+                                            onChange={() => handleSoundChange(enabled)}
+                                        />
+                                        <label htmlFor={`soundEffects_${val}`}>{t(val)}</label>
+                                    </div>
+                                );
+                            })}
                         </div>
                     </fieldset>
 

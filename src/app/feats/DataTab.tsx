@@ -8,6 +8,7 @@ import { originDefinitions } from '@/features/character/origins/registry';
 import type { OriginId } from '@/features/character/origins/types';
 import DialogPortal from '@/shared/ui/DialogPortal.tsx';
 import { useDialog } from '@/shared/hooks/useDialog.ts';
+import { useSubTab } from '@/shared/hooks/useSubTab.ts';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import ActionsList from '@/app/feats/ActionsList.tsx';
 
@@ -16,7 +17,7 @@ import ActionsList from '@/app/feats/ActionsList.tsx';
 export default function DataTab() {
     const { t } = useTranslation();
     const { character, updateCharacter } = useCharacter();
-    const [activeSubTab, setActiveSubTab] = useState<'character' | 'actions'>('character');
+    const [activeSubTab, selectSubTab] = useSubTab<'character' | 'actions'>('character');
     const [ levelInput, setLevelInput ] = useInputNumberState(character.level);
 
     const [ background, setBackground ] = useState(character.background ?? '');
@@ -65,13 +66,13 @@ export default function DataTab() {
             <nav aria-label={t('dataSections')}>
                 <button
                     className={`subTab-button ${activeSubTab === 'character' ? 'active' : ''}`}
-                    onClick={() => setActiveSubTab('character')}
+                    onClick={() => selectSubTab('character')}
                 >
                     {t('characterData').toUpperCase()}
                 </button>
                 <button
                     className={`subTab-button ${activeSubTab === 'actions' ? 'active' : ''}`}
-                    onClick={() => setActiveSubTab('actions')}
+                    onClick={() => selectSubTab('actions')}
                 >
                     {t('actions').toUpperCase()}
                 </button>
@@ -179,7 +180,12 @@ export default function DataTab() {
                         <footer>
                             <button
                                     className="confirmButton"
-                                    onClick={() => closeWithAnimation(() => updateCharacter({ background }))}
+                                    onClick={() =>
+                                        closeWithAnimation(
+                                            () => updateCharacter({ background }),
+                                            'confirm',
+                                        )
+                                    }
                                     disabled={ (character.background || '') === (background || '')}
                                 >
                                 {t("save")}
