@@ -1,10 +1,10 @@
 {
     "armorCaesarsOutfit": {
         "en": "Caesar's Outfit",
-        "it": "Abito di Cesare",
+        "it": "Abito di Caesar",
         "_description": {
             "en": "A finely made, comfortable, and highly stylized vision of a commander from ancient Rome, this outfit affords some of the gravitas and power of Caesar, allowing the wearer to more easily threaten and scare anyone who knows of the atrocities the Legion has committed in Caesar’s name. Special: The reputation of Caesar has spread far and wide, anyone wearing this armor may re-roll 1d20 on Speech tests aimed to threaten or scare.",
-            "it": "Un abito finemente confezionato, comodo e molto stilizzato, che riprende l'immagine di un comandante dell'antica Roma: conferisce parte della gravitas e del potere di Cesare, permettendo a chi lo indossa di intimidire più facilmente chiunque conosca le atrocità commesse dalla Legione in nome di Cesare. Speciale: la fama di Cesare si è diffusa ovunque, quindi chi indossa quest'armatura può ritirare 1d20 nelle prove di Oratoria volte a minacciare o intimidire."
+            "it": "Un abito finemente confezionato, comodo e molto stilizzato, che riprende l'immagine di un comandante dell'antica Roma: conferisce parte della gravitas e del potere di Caesar, permettendo a chi lo indossa di intimidire più facilmente chiunque conosca le atrocità commesse dalla Legione in nome di Caesar. Speciale: la fama di Caesar si è diffusa ovunque, quindi chi indossa quest'armatura può ritirare 1d20 nelle prove di Oratoria volte a minacciare o intimidire."
         }
     },
     "armorNukaGirlRocketsuit": {
@@ -73,7 +73,7 @@
     },
     "armorBrotherhoodOfSteelHood": {
         "en": "Brotherhood of Steel Hood",
-        "it": "Cappuccio della Confraternita d’Acciaio",
+        "it": "Cappuccio della Confraternita",
         "_description": {
             "en": "The matching headpiece for the Brotherhood of Steel uniform, this close-fitting hood was developed before the Great War for wearers of Power Armor. It is designed to plug into the helmet of a suit of Power Armor, providing a closer interface to the armor's systems, as well as containing an earpiece and microphone for the armor's internal radio.",
             "it": "Si tratta del copricapo abbinato all'uniforme della Confraternita d'Acciaio, un cappuccio attillato sviluppato prima della Grande Guerra per coloro che indossavano un'Armatura Atomica, progettato per connettersi al casco dell'armatura e fornire un'interfaccia più accurata con i suoi sistemi, oltre ad avere un auricolare e un microfono per la radio interna."
@@ -281,7 +281,7 @@
     },
     "armorSpacesuitHelmet": {
         "en": "Spacesuit Helmet",
-        "it": "Casco da Tuta Spaziale",
+        "it": "Casco Tuta Spaziale",
         "_description": {
             "en": "Modeled on spacesuits used by real astronauts, this shiny costume set is surprisingly functional for what is basically a Halloween costume. Special: When this costume and helmet are worn together, you can breathe underwater or in any other place where the atmosphere isn’t breathable.",
             "it": "Modellato sulle tute spaziali usate dagli astronauti veri, questo set di costume lucido è sorprendentemente funzionale per quello che è sostanzialmente un costume di Halloween. Speciale: quando questo costume e il casco sono indossati insieme, puoi respirare sott'acqua o in qualsiasi altro luogo dove l'atmosfera non è respirabile."
@@ -337,10 +337,10 @@
     },
     "armorBoomerJumpsuit": {
         "en": "Boomer Jumpsuit",
-        "it": "Tuta dei Boomer",
+        "it": "Tuta da Boomer",
         "_description": {
             "en": "A comfortable jacket to keep you warm at the highest altitudes, and a vault suit to boot! There truly is nothing like a Boomer jumpsuit for flying the skies or raining down artillery fire on ignorant savages. Special: Wearing a Boomer Jumpsuit allows you to re-roll a single d20 on a Pilot skill test you make once per scene.",
-            "it": "Una giacca comoda per tenerti al caldo alle quote più alte e, per giunta, una tuta da Vault! Non c'è niente come una Tuta dei Boomer per solcare i cieli o far piovere fuoco d'artiglieria su selvaggi ignoranti. Speciale: indossare una Tuta dei Boomer permette di ritirare un d20 in una prova di Pilotare, una volta per scena."
+            "it": "Una giacca comoda per tenerti al caldo alle quote più alte e, per giunta, una tuta da Vault! Non c'è niente come una Tuta da Boomer per solcare i cieli o far piovere fuoco d'artiglieria su selvaggi ignoranti. Speciale: indossare una Tuta da Boomer permette di ritirare un d20 in una prova di Pilotare, una volta per scena."
         }
     },
     "armorGreatKhanArmor": {
@@ -348,15 +348,15 @@
         "it": "Armatura dei Great Khan",
         "_description": {
             "en": "Light enough to sneak around under the NCR's noses, sturdy enough to handle a few bullets when you get caught. The sleeveless leather jacket of the Great Khans lets everyone know you've got the goods, if they've got the caps. Special: While wearing Great Khan Armor, characters benefit from the Chemist Perk.",
-            "it": "Abbastanza leggera da muoversi di soppiatto sotto il naso dell'NCR, abbastanza robusta da reggere qualche proiettile quando ti beccano. La giacca di pelle smanicata dei Great Khan fa sapere a tutti che hai la roba, se loro hanno i tappi. Speciale: chi indossa l'Armatura dei Great Khan beneficia del talento Chimico."
+            "it": "Abbastanza leggera da muoversi di soppiatto sotto il naso dell'RNC, abbastanza robusta da reggere qualche proiettile quando ti beccano. La giacca di pelle smanicata dei Great Khan fa sapere a tutti che hai la roba, se loro hanno i tappi. Speciale: chi indossa l'Armatura dei Great Khan beneficia del talento Chimico."
         }
     },
     "armorKingsOutfit": {
         "en": "King's Outfit",
-        "it": "Abito del King",
+        "it": "Vestito da King",
         "_description": {
             "en": "Keep Freeside free, and look sharp doing it. Nothing says taking on the devil in disguise quite like The King's signature look. Be more than a hound dog—be one of The Kings! Special: Wearing The King's Outfit allows you to re-roll a single d20 on one CHA-based test you make per scene.",
-            "it": "Tieni Freeside libera e fallo con stile. Niente dice «sfidare il diavolo travestito» come il look inconfondibile del King. Non essere un semplice cane da caccia: diventa uno dei King! Speciale: indossare l'Abito del King permette di ritirare un d20 in una prova basata su CAR, una volta per scena."
+            "it": "Tieni Freeside libera e fallo con stile. Niente dice «sfidare il diavolo travestito» come il look inconfondibile del King. Non essere un semplice cane da caccia: diventa uno dei King! Speciale: indossare il Vestito da King permette di ritirare un d20 in una prova basata su CAR, una volta per scena."
         }
     },
     "armorPowderGangerOutfit": {
@@ -364,7 +364,7 @@
         "it": "Tenuta da Powder Ganger",
         "_description": {
             "en": "Make a bang and show exactly what you think of the NCR's penal system with the Powder Ganger Outfit. Special: Wearing the Powder Ganger Outfit allows you to re-roll a single d20 on any attack using Explosives.",
-            "it": "Fai il botto e mostra cosa pensi davvero del sistema penale dell'NCR con la Tenuta da Powder Ganger. Speciale: indossare la Tenuta da Powder Ganger permette di ritirare un d20 in qualsiasi attacco con Esplosivi."
+            "it": "Fai il botto e mostra cosa pensi davvero del sistema penale dell'RNC con la Tenuta da Powder Ganger. Speciale: indossare la Tenuta da Powder Ganger permette di ritirare un d20 in qualsiasi attacco con Esplosivi."
         }
     },
     "armorRangerOutfit": {
@@ -372,7 +372,7 @@
         "it": "Tenuta da Ranger",
         "_description": {
             "en": "Show the world you're one of the best the NCR has to offer, wear the Ranger Outfit with pride! Special: Wearing the Ranger Outfit allows you to re-roll a single d20 on one CHA-based test you make per scene.",
-            "it": "Mostra al mondo che sei tra i migliori che l'NCR abbia da offrire: indossa con orgoglio la Tenuta da Ranger! Speciale: indossare la Tenuta da Ranger permette di ritirare un d20 in una prova basata su CAR, una volta per scena."
+            "it": "Mostra al mondo che sei tra i migliori che l'RNC abbia da offrire: indossa con orgoglio la Tenuta da Ranger! Speciale: indossare la Tenuta da Ranger permette di ritirare un d20 in una prova basata su CAR, una volta per scena."
         }
     },
     "armorSpacesuit": {

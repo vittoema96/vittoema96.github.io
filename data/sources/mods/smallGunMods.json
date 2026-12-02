@@ -163,7 +163,7 @@
       "it": "+1 Cadenza di Fuoco"
     },
     "_descriptor": {
-      "en": "Quick high capacity {{name}}",
+      "en": "Quick High Capacity {{name}}",
       "it": "{{name}} Alta Capacità Rapido"
     }
   },
@@ -212,7 +212,7 @@
     },
     "_descriptor": {
       "en": "Scoped {{name}}",
-      "it": "{{name}} Con Mirino"
+      "it": "{{name}} con Mirino"
     }
   },
   "modSharpshootersGrip": {
@@ -224,7 +224,7 @@
     },
     "_descriptor": {
       "en": "Sharpshooter's {{name}}",
-      "it": "{{name}} Da Tiratore Esperto"
+      "it": "{{name}} da Tiratore Esperto"
     }
   },
   "modMarksmansStock": {
@@ -236,7 +236,7 @@
     },
     "_descriptor": {
       "en": "Marksman's {{name}}",
-      "it": "{{name}} Da Tiratore Scelto"
+      "it": "{{name}} da Tiratore Scelto"
     }
   },
   "modPortedBarrel": {
@@ -332,7 +332,7 @@
     },
     "_descriptor": {
       "en": "Recoil Compensated {{name}}",
-      "it": "{{name}} A Rinculo Compensato"
+      "it": "{{name}} a Rinculo Compensato"
     }
   },
   "modReconScope": {
@@ -344,7 +344,7 @@
     },
     "_descriptor": {
       "en": "Recon {{name}}",
-      "it": "{{name}} Da Ricognizione"
+      "it": "{{name}} da Ricognizione"
     }
   },
   "modReflexSight": {
@@ -391,7 +391,7 @@
       "it": "Ottiene Imprecisa"
     },
     "_descriptor": {
-      "en": "Snub-noses {{name}}",
+      "en": "Snub-Noses {{name}}",
       "it": "{{name}} Ridotto"
     }
   },
@@ -416,7 +416,7 @@
     },
     "_descriptor": {
       "en": "Scoped {{name}}",
-      "it": "{{name}} Con Mirino"
+      "it": "{{name}} con Mirino"
     }
   },
   "modBullBarrel": {

@@ -57,7 +57,7 @@
     },
     "weaponGatlingPlasma": {
         "en": "Gatling Plasma",
-        "it": "Plasma Gatling",
+        "it": "Gatling al Plasma",
         "_description": {
             "en": "An evolution of plasma gun technology, the gatling plasma is a rare, potent, and costly weapon to use. Like smaller weapons of its kind, it inflicts damage through a combination of both physical impact and thermal transfer, and like other gatling weaponry, it inflicts this damage via a rapid-firing collection of rotating barrels that spray huge numbers of shots at the enemy. The relative scarcity of plasma cartridges, or extremely rare plasma cores, and the rate at which this weapon consumes ammunition, means that keeping the weapon supplied for use can be a full-time job. Special: Plasma weapons inflict both Physical and Energy damage. Roll damage as normal, and then reduce the total by whichever of the target's damage resistances is lower out of Physical or Energy.",
             "it": "Evoluzione della tecnologia dei cannoni al plasma, il Gatling Plasma è un'arma rara, potente e costosa da usare. Come le armi più piccole della sua categoria, infligge danni attraverso una combinazione di impatto fisico e trasferimento termico e, come le altre armi Gatling, infligge questi danni tramite una raccolta di canne rotanti a fuoco rapido che sparano un gran numero di colpi contro il nemico. La relativa scarsità delle cartucce al plasma o dei rarissimi nuclei al plasma, e la velocità con cui l'arma consuma munizioni, fanno sì che mantenerla rifornita possa essere un lavoro a tempo pieno. Speciale: le armi al plasma infliggono danni sia Fisici che da Energia. Si esegue il tiro per il danno come sempre, quindi si sottrae al risultato il valore di Resistenza ai Danni più basso del bersaglio tra Fisica o Energia."
@@ -65,10 +65,10 @@
     },
     "weaponGaussMinigun": {
         "en": "Gauss Minigun",
-        "it": "Minigun Gauss",
+        "it": "Mitragliatore a Canne Rotanti Gauss",
         "_description": {
             "en": "The Gauss Minigun is a powerful, automatic ballistic weapon that rapidly fires hypervelocity 2mm rounds that deal devastating damage. Given their scarce ammunition and the sheer rate of fire it possesses— particularly when modified—this is a powerful weapon that demands a wealthy and well-supplied owner. It can even be fitted with a Tesla coil, charging rounds with electricity as they’re fired.",
-            "it": "La Minigun a Gauss è un'arma balistica automatica potente, che spara rapidamente proiettili da 2mm ipervelocità che infliggono danni devastanti. Date le munizioni scarse e la cadenza di fuoco elevata, soprattutto una volta modificata, è un'arma potente che richiede un proprietario ricco e ben rifornito. Può persino essere dotata di una bobina Tesla, che carica i proiettili con elettricità mentre vengono sparati."
+            "it": "Il Mitragliatore a Canne Rotanti Gauss è un'arma balistica automatica potente, che spara rapidamente proiettili da 2mm ipervelocità che infliggono danni devastanti. Date le munizioni scarse e la cadenza di fuoco elevata, soprattutto una volta modificata, è un'arma potente che richiede un proprietario ricco e ben rifornito. Può persino essere dotata di una bobina Tesla, che carica i proiettili con elettricità mentre vengono sparati."
         }
     },
     "weaponBroadsider": {
@@ -81,18 +81,18 @@
     },
     "weaponCryolator": {
         "en": "Cryolator",
-        "it": "Crioiniettore",
+        "it": "Cryolator",
         "_description": {
             "en": "The cryolator, a machine designed with the ability to perform cryogenic freezing while maintaining mobility. Operating on a similar principle to a flamer, the cryolator takes pressurized nitrogen gas from a cryo cell and liquefies it, spraying the concentrated chemical element over a desired area in range.",
-            "it": "Il crioiniettore è una macchina progettata per eseguire il congelamento criogenico mantenendo la mobilità. Funziona secondo un principio simile a quello del lanciafiamme: prende azoto gassoso pressurizzato da una cella criogenica, lo liquefa e spruzza l'elemento chimico concentrato su un'area desiderata a portata."
+            "it": "Il Cryolator è una macchina progettata per eseguire il congelamento criogenico mantenendo la mobilità. Funziona secondo un principio simile a quello del lanciafiamme: prende azoto gassoso pressurizzato da una criocella, lo liquefa e spruzza l'elemento chimico concentrato su un'area desiderata a portata."
         }
     },
     "weaponHarpoonGun": {
         "en": "Harpoon Gun",
-        "it": "Fucile Arpione",
+        "it": "Spara-Arpioni",
         "_description": {
             "en": "The harpoon gun is a handheld version of the harpoon cannon, sacrificing power for mobility. A special designed chassis allows for the weapon to be portable and is adapted with a firing mechanism for convenient firing.",
-            "it": "Il fucile arpione è una versione portatile del cannone arpione, che sacrifica potenza per la mobilità. Un telaio appositamente progettato permette di rendere l'arma trasportabile, ed è dotato di un meccanismo di sparo pratico."
+            "it": "Lo Spara-Arpioni è una versione portatile del cannone arpione, che sacrifica potenza per la mobilità. Un telaio appositamente progettato permette di rendere l'arma trasportabile, ed è dotato di un meccanismo di sparo pratico."
         }
     },
     "weaponHeavyIncinerator": {
@@ -129,10 +129,10 @@
     },
     "weaponPlasmaCaster": {
         "en": "Plasma Caster",
-        "it": "Lanciatore Plasma",
+        "it": "Lancia-Plasma",
         "_description": {
             "en": "Plasma weapons technology developed further, resulting in a variety of other, smaller, and easier-to-use weapons, but some examples of the older plasma caster remained to be rediscovered after the Great War. The weapon is more damaging and has a superior fire rate to a typical plasma rifle but pays for these advantages with a higher weight and far less accuracy. Special: Plasma weapons inflict both Physical and Energy damage. Roll damage as normal, and then reduce the total by whichever of the target's damage resistances is lower out of Physical or Energy.",
-            "it": "La tecnologia delle armi al plasma si è sviluppata ulteriormente, dando vita a una varietà di altre armi più piccole e più facili da usare, ma alcuni esemplari del vecchio lanciatore plasma sono rimasti da riscoprire dopo la Grande Guerra. L'arma è più dannosa e ha una cadenza di fuoco superiore a un tipico fucile al plasma, ma paga questi vantaggi con un peso maggiore e una precisione molto inferiore. Speciale: le armi al plasma infliggono danni sia Fisici che da Energia. Si esegue il tiro per il danno come sempre, quindi si sottrae al risultato il valore di Resistenza ai Danni più basso del bersaglio tra Fisica o Energia."
+            "it": "La tecnologia delle armi al plasma si è sviluppata ulteriormente, dando vita a una varietà di altre armi più piccole e più facili da usare, ma alcuni esemplari del vecchio lancia-plasma sono rimasti da riscoprire dopo la Grande Guerra. L'arma è più dannosa e ha una cadenza di fuoco superiore a un tipico fucile al plasma, ma paga questi vantaggi con un peso maggiore e una precisione molto inferiore. Speciale: le armi al plasma infliggono danni sia Fisici che da Energia. Si esegue il tiro per il danno come sempre, quindi si sottrae al risultato il valore di Resistenza ai Danni più basso del bersaglio tra Fisica o Energia."
         }
     },
     "weaponTeslaCannon": {

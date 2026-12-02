@@ -105,10 +105,10 @@
   },
   "ammo50Ball": {
     "en": ".50 Ball",
-    "it": "Palla .50",
+    "it": "Sfera Calibro .50",
     "_description": {
       "en": ".50 caliber ball ammunition is a half-inch lead ball used in muzzleloading weapons such as old-fashioned muskets. A separate charge of black gunpowder must also be loaded, as this old-timey ammunition doesn’t contain its own propellant. Special: In game terms, the need to provide gunpowder alongside .50 ball ammunition is ignored – assume that, whenever you find .50 ball ammunition, you find an appropriate amount of gunpowder too.",
-      "it": "Le munizioni a palla calibro .50 sono una palla di piombo da mezzo pollice, usata nelle armi ad avancarica come i vecchi moschetti. Una carica separata di polvere nera va caricata a parte, perché questo proiettile antiquato non contiene una propria carica propellente. Speciale: ai fini del gioco, la necessità di fornire polvere da sparo insieme alle munizioni a palla .50 viene ignorata: supponi che, ogni volta che trovi munizioni a palla .50, trovi anche una quantità adeguata di polvere da sparo."
+      "it": "Le munizioni a sfera calibro .50 sono una palla di piombo da mezzo pollice, usata nelle armi ad avancarica come i vecchi moschetti. Una carica separata di polvere nera va caricata a parte, perché questo proiettile antiquato non contiene una propria carica propellente. Speciale: ai fini del gioco, la necessità di fornire polvere da sparo insieme alle munizioni a sfera calibro .50 viene ignorata: supponi che, ogni volta che trovi munizioni a sfera calibro .50, trovi anche una quantità adeguata di polvere da sparo."
     }
   },
   "ammo556mm": {
@@ -273,7 +273,7 @@
   },
   "ammoCryoCell": {
     "en": "Cryo Cell",
-    "it": "Cella Criogenica",
+    "it": "Criocella",
     "_description": {
       "en": "These cells are used to contain and compress nitrogen gas. Dangerous in their own right, they come with an exchange system that allows for instant liquefaction of the gas to generate liquid nitrogen if necessary.",
       "it": "Queste celle servono a contenere e comprimere azoto gassoso. Pericolose di per sé, sono dotate di un sistema di scambio che permette di liquefare istantaneamente il gas per generare azoto liquido, se necessario."
@@ -313,7 +313,7 @@
   },
   "ammoCryoArrowBolt": {
     "en": "Cryo Arrow/Bolt",
-    "it": "Freccia/Dardo Criogenica",
+    "it": "Freccia/Dardo Gelida",
     "_description": {
       "en": "With a special container of liquid nitrogen, the weapon spreads this cold element on impact. The weapon gains the Freeze damage effect.",
       "it": "Con un contenitore speciale di azoto liquido, l'arma diffonde questo elemento freddo all'impatto. L'arma ottiene l'effetto di danno Congelamento."
@@ -329,7 +329,7 @@
   },
   "ammoFlamingArrowBolt": {
     "en": "Flaming Arrow/Bolt",
-    "it": "Freccia/Dardo Incendiaria",
+    "it": "Freccia/Dardo Fiammeggiante",
     "_description": {
       "en": "With flammable materials, this arrow ignites on impact. The weapon gains the Persistent (Energy) damage effect.",
       "it": "Con materiali infiammabili, questa freccia prende fuoco all'impatto. L'arma ottiene l'effetto di danno Persistente (Energia)."

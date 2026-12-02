@@ -49,7 +49,7 @@
   },
   "weaponDynamiteBundle": {
     "en": "Dynamite Bundle",
-    "it": "Fascio di Dinamite",
+    "it": "Pacchetto di Dinamite",
     "_description": {
       "en": "A collection of dynamite sticks bundled together with a timer as a placed bomb. Dynamite bundles have the Delay (X) quality, with the rating set when the bomb is placed.",
       "it": "Un fascio di bastoncini di dinamite legati insieme, con un timer, come bomba piazzata. I fasci di dinamite hanno la qualità Ritardo (X), con il valore impostato al momento del piazzamento della bomba."

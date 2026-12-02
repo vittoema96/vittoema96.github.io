@@ -8,7 +8,7 @@
     },
     "_descriptor": {
       "en": "High-Speed {{name}}",
-      "it": "{{name}} Ad Alta Velocità"
+      "it": "{{name}} ad Alta Velocità"
     }
   },
   "modBayonetMissileLauncher": {
@@ -20,7 +20,7 @@
     },
     "_descriptor": {
       "en": "Bayoneted Shredding {{name}}",
-      "it": "{{name}} Con Baionetta Triturante"
+      "it": "{{name}} con Baionetta Triturante"
     }
   },
   "modBeamFocuserGatlingLaser": {
@@ -68,7 +68,7 @@
     },
     "_descriptor": {
       "en": "Charging {{name}}",
-      "it": "{{name}} A Caricamento"
+      "it": "{{name}} a Caricamento"
     }
   },
   "modIgnitionModule": {
@@ -248,7 +248,7 @@
     },
     "_descriptor": {
       "en": "Quad Barrel {{name}}",
-      "it": "{{name}} A Canna Quadrupla"
+      "it": "{{name}} a Canna Quadrupla"
     }
   },
   "modRecoilCompensatingStockJunkJet": {
@@ -260,7 +260,7 @@
     },
     "_descriptor": {
       "en": "Recoil Compensated {{name}}",
-      "it": "{{name}} A Rinculo Compensato"
+      "it": "{{name}} a Rinculo Compensato"
     }
   },
   "modReflexSightGatlingLaser": {
@@ -284,7 +284,7 @@
     },
     "_descriptor": {
       "en": "Scoped {{name}}",
-      "it": "{{name}} Con Mirino"
+      "it": "{{name}} con Mirino"
     }
   },
   "modShredder": {
@@ -296,7 +296,7 @@
     },
     "_descriptor": {
       "en": "Bayoneted Shredding {{name}}",
-      "it": "{{name}} Con Baionetta Triturante"
+      "it": "{{name}} con Baionetta Triturante"
     }
   },
   "modStabilizer": {
@@ -308,7 +308,7 @@
     },
     "_descriptor": {
       "en": "Muzzled {{name}}",
-      "it": "{{name}} Con Rompifiamma"
+      "it": "{{name}} con Rompifiamma"
     }
   },
   "modTargetingComputer": {
@@ -320,7 +320,7 @@
     },
     "_descriptor": {
       "en": "Targeting {{name}}",
-      "it": "{{name}} Di Puntamento"
+      "it": "{{name}} di Puntamento"
     }
   },
   "modTripleBarrel": {
@@ -332,7 +332,7 @@
     },
     "_descriptor": {
       "en": "Triple Barrel {{name}}",
-      "it": "{{name}} A Canna Tripla"
+      "it": "{{name}} a Canna Tripla"
     }
   },
   "modTriBarrelMinigun": {
@@ -344,7 +344,7 @@
     },
     "_descriptor": {
       "en": "High-Powered {{name}}",
-      "it": "{{name}} Ad Alta Potenza"
+      "it": "{{name}} ad Alta Potenza"
     }
   },
   "modVaporizationNozzle": {
@@ -517,7 +517,7 @@
   },
   "modFrontSightRing": {
     "en": "Front Sight Ring",
-    "it": "Mirino Anteriore",
+    "it": "Mirino Circolare",
     "_description": {
       "en": "Remove Inaccurate",
       "it": "Rimuove Imprecisa"
@@ -661,7 +661,7 @@
   },
   "modPulseCapacitor": {
     "en": "Pulse Capacitor",
-    "it": "Condensatore a Impulso",
+    "it": "Condensatore a Impulsi",
     "_description": {
       "en": "Gain Surge",
       "it": "Ottiene Sovraccarico"
@@ -769,7 +769,7 @@
   },
   "modRecoilCompensatingStockCryolator": {
     "en": "Recoil Compensating Stock",
-    "it": "Calcio Compensatore di Rinculo",
+    "it": "Calcio per Compensazione del Rinculo",
     "_description": {
       "en": "+1 Fire Rate",
       "it": "+1 Cadenza di Fuoco"
@@ -817,7 +817,7 @@
   },
   "modRecoilCompensatingStockHarpoonGun": {
     "en": "Recoil Compensating Stock",
-    "it": "Calcio Compensatore di Rinculo",
+    "it": "Calcio per Compensazione del Rinculo",
     "_description": {
       "en": "+1 Fire Rate",
       "it": "+1 Cadenza di Fuoco"
@@ -829,7 +829,7 @@
   },
   "modGunnerSightHarpoonGun": {
     "en": "Gunner Sight",
-    "it": "Mirino da Artigliere",
+    "it": "Mirino Gunner",
     "_description": {
       "en": "May re-roll hit location die",
       "it": "Può ritirare il dado del Punto di Impatto"

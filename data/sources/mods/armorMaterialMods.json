@@ -1,14 +1,14 @@
 {
     "modAlloyedMetal": {
         "en": "Alloyed Metal",
-        "it": "Metallo In Lega",
+        "it": "Metallo in Lega",
         "_description": {
             "en": "+3 Physical Resistance, +3 Energy Resistance",
             "it": "+3 Resistenza ai Danni Fisici, +3 Resistenza ai Danni da Energia"
         },
         "_descriptor": {
             "en": "Alloyed Metal {{name}}",
-            "it": "{{name}} Metallo In Lega"
+            "it": "{{name}} Metallo in Lega"
         }
     },
     "modTempered": {
@@ -152,7 +152,7 @@
         },
         "_descriptor": {
             "en": "Polymer {{name}}",
-            "it": "{{name}} In Polimeri"
+            "it": "{{name}} in Polimeri"
         }
     },
     "modReinforced": {

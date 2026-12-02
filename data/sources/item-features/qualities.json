@@ -256,7 +256,7 @@
         "it": "Speciale",
         "_description": {
             "en": "When dealing damage with the Golden Gloves, you may only deal a maximum of 1 damage (after accounting for damage reduction) regardless of the amount of CD rolled. However, for every Effect rolled, the target suffers 1 point of Fatigue. If the target then has Fatigue equal to their current HP, they are rendered unconscious until the end of the scene. Fatigue suffered this way is healed at the end of the scene.",
-            "it": "Quando infliggi danni con i Guantoni d'Oro, puoi infliggere al massimo 1 danno (dopo aver applicato la Resistenza ai Danni), indipendentemente da quanti DC hai tirato. Tuttavia, per ogni Effetto ottenuto, il bersaglio subisce 1 punto di Stanchezza. Se a quel punto il bersaglio ha una Stanchezza pari ai suoi HP attuali, è privo di sensi fino alla fine della scena. La Stanchezza subita in questo modo si recupera alla fine della scena."
+            "it": "Quando infliggi danni con i Guantoni Dorati, puoi infliggere al massimo 1 danno (dopo aver applicato la Resistenza ai Danni), indipendentemente da quanti DC hai tirato. Tuttavia, per ogni Effetto ottenuto, il bersaglio subisce 1 punto di Stanchezza. Se a quel punto il bersaglio ha una Stanchezza pari ai suoi HP attuali, è privo di sensi fino alla fine della scena. La Stanchezza subita in questo modo si recupera alla fine della scena."
         }
     },
     "qualitySpecialGreasedLightning": {
@@ -280,7 +280,7 @@
         "it": "Speciale",
         "_description": {
             "en": "Wearing a Boomer Jumpsuit allows you to re-roll a single d20 on a Pilot skill test you make once per scene.",
-            "it": "Indossare una Tuta dei Boomer permette di ritirare un d20 in una prova di Pilotare, una volta per scena."
+            "it": "Indossare una Tuta da Boomer permette di ritirare un d20 in una prova di Pilotare, una volta per scena."
         }
     },
     "qualitySpecialGreatKhanArmor": {

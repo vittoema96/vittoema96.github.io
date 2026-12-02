@@ -1,10 +1,10 @@
 {
     "foodAnglerMeat": {
         "en": "Angler Meat",
-        "it": "Carne di Angler",
+        "it": "Carne di Rana Pescatrice",
         "_description": {
             "en": "Raw meat butchered from an angler. Slimy and tough, it's hard to stomach uncooked. Angler Meat can be cooked to make Poached Angler.",
-            "it": "Carne cruda ricavata da un angler. Viscida e dura, è difficile da mandare giù se non cotta. La carne di angler può essere cucinata per ottenere l'Angler affogato."
+            "it": "Carne cruda ricavata da una rana pescatrice. Viscida e dura, è difficile da mandare giù se non cotta. La carne di rana pescatrice può essere cucinata per ottenere la Rana Pescatrice Affogata."
         }
     },
     "foodBakedBloatfly": {
@@ -221,7 +221,7 @@
     },
     "foodGeckoKebab": {
         "en": "Gecko Kebab",
-        "it": "Kebab di Gecko",
+        "it": "Kebab di Geco",
         "_description": {
             "en": "Slow roasted over a fire, these skewers of gecko meat are filling and not much else. Still, they’re better than having an empty stomach.",
             "it": "Spiedini di carne di geco arrostiti lentamente sul fuoco. Sono sazianti e poco più, ma meglio che avere lo stomaco vuoto."
@@ -229,15 +229,15 @@
     },
     "foodGeckoMeat": {
         "en": "Gecko Meat",
-        "it": "Carne di Gecko",
+        "it": "Carne di Geco",
         "_description": {
             "en": "Butchered from geckos, the meat of these small and abundant creatures can make for a veritable wasteland feast if a fire is at hand. Though cooking does little about the smell it at least makes the meat palatable, as uncooked it can make the stomach churn. Gecko Meat can be cooked to make Gecko Kebab.",
-            "it": "Ricavata dai gechi: la carne di queste piccole e abbondanti creature può diventare un vero banchetto nella Zona Contaminata se hai un fuoco a disposizione. La cottura non migliora molto l'odore, ma almeno rende la carne commestibile; cruda può far rivoltare lo stomaco. La carne di geco può essere cucinata per ottenere il Kebab di Gecko."
+            "it": "Ricavata dai gechi: la carne di queste piccole e abbondanti creature può diventare un vero banchetto nella Zona Contaminata se hai un fuoco a disposizione. La cottura non migliora molto l'odore, ma almeno rende la carne commestibile; cruda può far rivoltare lo stomaco. La carne di geco può essere cucinata per ottenere il Kebab di Geco."
         }
     },
     "foodGiantAntMeat": {
         "en": "Giant Ant Meat",
-        "it": "Carne di Formica Gigante",
+        "it": "Carne di Formica",
         "_description": {
             "en": "The severed abdomen of a giant ant can be considered edible if one lowers their standards enough, which is sometimes inevitable in the Wastelands. One can only hope the nourishment it brings will be enough to offset its horrendously acrid taste.",
             "it": "L'addome staccato di una formica gigante può essere considerato commestibile se si abbassano abbastanza gli standard, cosa a volte inevitabile nella Zona Contaminata. Si può solo sperare che il nutrimento compensi l'orribile sapore acre."
@@ -245,10 +245,10 @@
     },
     "foodGiantMantisForeleg": {
         "en": "Giant Mantis Foreleg",
-        "it": "Zampa Anteriore di Mantide Gigante",
+        "it": "Zampa Anteriore di Mantide",
         "_description": {
             "en": "The meat found under the hard exoskeleton of the giant mantis is surprisingly edible and nutritious, if a little plain, it makes for a good blank canvas to carry herbs or honey. Giant Mantis Foreleg can be cooked into Grilled Giant Mantis.",
-            "it": "La carne sotto il duro esoscheletro della mantide gigante è sorprendentemente commestibile e nutriente; se pure un po' insipida, fa da buona base su cui aggiungere erbe o miele. La zampa anteriore di mantide gigante può essere cucinata per ottenere la Mantide Gigante Grigliata."
+            "it": "La carne sotto il duro esoscheletro della mantide gigante è sorprendentemente commestibile e nutriente; se pure un po' insipida, fa da buona base su cui aggiungere erbe o miele. La zampa anteriore di mantide può essere cucinata per ottenere la Mantide alla Griglia."
         }
     },
     "foodGourd": {
@@ -261,10 +261,10 @@
     },
     "foodGrilledGiantMantis": {
         "en": "Grilled Giant Mantis",
-        "it": "Mantide Gigante Grigliata",
+        "it": "Mantide alla Griglia",
         "_description": {
             "en": "Glazed with honey and marinated in wine, these grilled mantis legs are fit for a raider boss. Sweet, rich, and, most importantly, filling, grilled giant mantis goes down faster than a radstag to a Fat Man, providing you don't mind insects.",
-            "it": "Glassate con miele e marinate nel vino, queste zampe di mantide alla griglia sono degne di un boss dei predoni. Dolci, ricche e, soprattutto, sazianti: la mantide gigante alla griglia scende più in fretta di un cervo radioattivo sotto un Fat Man, sempre che non ti diano fastidio gli insetti."
+            "it": "Glassate con miele e marinate nel vino, queste zampe di mantide alla griglia sono degne di un boss dei predoni. Dolci, ricche e, soprattutto, sazianti: la mantide alla griglia scende più in fretta di un cervo radioattivo sotto un Fat Man, sempre che non ti diano fastidio gli insetti."
         },
         "_effect": {
             "en": "May re-roll 1d20 on any Sneak test until the end of the scene",
@@ -344,7 +344,7 @@
         "it": "Miele",
         "_description": {
             "en": "Sweet and floral, honey takes on the flavors of the local plants and greenery. Though there is short supply in many parts of the Wasteland, anywhere bees can still be found, so can honey. One of its strangest properties however is its incredible shelf life, as, if stored correctly, it never spoils. Honey can be added as a sweetener to any food or can be cooked to make Honey Cake or Grilled Giant Mantis.",
-            "it": "Dolce e floreale, il miele assume i sapori delle piante e del verde della zona. Anche se scarseggia in molte parti della Zona Contaminata, dove ci sono api si può trovare il miele. Una delle sue proprietà più strane è la straordinaria durata: se conservato correttamente, non va mai a male. Il miele può essere aggiunto come dolcificante a qualsiasi alimento oppure cucinato per ottenere la Torta al miele o la Mantide Gigante Grigliata."
+            "it": "Dolce e floreale, il miele assume i sapori delle piante e del verde della zona. Anche se scarseggia in molte parti della Zona Contaminata, dove ci sono api si può trovare il miele. Una delle sue proprietà più strane è la straordinaria durata: se conservato correttamente, non va mai a male. Il miele può essere aggiunto come dolcificante a qualsiasi alimento oppure cucinato per ottenere la Torta al miele o la Mantide alla Griglia."
         },
         "_effect": {
             "en": "Can be added to any dish to sweeten it: that food item gains +1 AP limit until the end of the next scene",
@@ -433,26 +433,26 @@
     },
     "foodMegaSlothMeat": {
         "en": "Mega Sloth Meat",
-        "it": "Carne di Mega Bradipo",
+        "it": "Carne di Megabradipo",
         "_description": {
             "en": "Butchered from mega sloths, this meat is rich and there's plenty of it. It seems to be heavier than most other meats, but that might just be the knowledge you killed a gentle giant to get it. Mega Sloth Meat can be cooked to make Mega Sloth Steak.",
-            "it": "Ricavata dai mega bradipi, questa carne è ricca e ce n'è in abbondanza. Sembra più pesante della maggior parte delle altre carni, ma forse è solo la consapevolezza di aver ucciso un gigante gentile per averla. La carne di mega bradipo può essere cucinata per ottenere la Bistecca di mega bradipo."
+            "it": "Ricavata dai megabradipi, questa carne è ricca e ce n'è in abbondanza. Sembra più pesante della maggior parte delle altre carni, ma forse è solo la consapevolezza di aver ucciso un gigante gentile per averla. La carne di megabradipo può essere cucinata per ottenere la Bistecca di megabradipo."
         }
     },
     "foodMegaSlothMushroom": {
         "en": "Mega Sloth Mushroom",
-        "it": "Fungo di Mega Bradipo",
+        "it": "Fungo di Megabradipo",
         "_description": {
             "en": "Harvested from the back of a mega sloth, these fungi can be found nowhere else in the Wasteland. Their peculiar habitat lets them reach huge sizes, and if handled violently, can expel large clouds of spores. Mega Sloth Mushrooms can be cooked to make Mega Sloth Mushroom Soup.",
-            "it": "Raccolti dal dorso di un mega bradipo, questi funghi non si trovano da nessun'altra parte nella Zona Contaminata. Il loro habitat particolare permette loro di raggiungere dimensioni enormi e, se maneggiati con violenza, possono liberare grandi nubi di spore. I funghi di mega bradipo possono essere cucinati per ottenere la Zuppa di funghi di mega bradipo."
+            "it": "Raccolti dal dorso di un megabradipo, questi funghi non si trovano da nessun'altra parte nella Zona Contaminata. Il loro habitat particolare permette loro di raggiungere dimensioni enormi e, se maneggiati con violenza, possono liberare grandi nubi di spore. I funghi di megabradipo possono essere cucinati per ottenere la Zuppa di funghi di megabradipo."
         }
     },
     "foodMegaSlothMushroomSoup": {
         "en": "Mega Sloth Mushroom Soup",
-        "it": "Zuppa di Funghi di Mega Bradipo",
+        "it": "Zuppa di Funghi di Megabradipo",
         "_description": {
             "en": "Beautifully balanced, earthy and aromatic this soup gives you the strength and ferocity of an awakened mega sloth. You have to feel sorry for anything that gets on the wrong side of you after a bowl of this.",
-            "it": "Ben bilanciata, terrosa e aromatica, questa zuppa ti dà la forza e la ferocia di un mega bradipo risvegliato. Dopo una ciotola di questa, c'è da compatire chiunque si metta contro di te."
+            "it": "Ben bilanciata, terrosa e aromatica, questa zuppa ti dà la forza e la ferocia di un megabradipo risvegliato. Dopo una ciotola di questa, c'è da compatire chiunque si metta contro di te."
         },
         "_effect": {
             "en": "Until the end of the next scene, the target takes an additional 2 CD damage when you score a critical hit",
@@ -461,7 +461,7 @@
     },
     "foodMegaSlothSteak": {
         "en": "Mega Sloth Steak",
-        "it": "Bistecca di Mega Bradipo",
+        "it": "Bistecca di Megabradipo",
         "_description": {
             "en": "Seared and delicious, these steaks are rich, flavorful, and perfectly seasoned by a diet of mosses and leaves. You can feel the strength and resilience of these terrestrial giants flowing through you with every bite.",
             "it": "Scottate e deliziose, queste bistecche sono ricche, saporite e perfettamente condite da una dieta di muschi e foglie. Ogni morso ti fa sentire scorrere dentro la forza e la resistenza di questi giganti terrestri."
@@ -649,10 +649,10 @@
     },
     "foodPoachedAngler": {
         "en": "Poached Angler",
-        "it": "Angler Affogato",
+        "it": "Rana Pescatrice Affogata",
         "_description": {
             "en": "Poached in the waters that it once hunted, the flesh is surprisingly soft and delicate, flaking at the slightest touch and with a pleasantly fishy flavor. Anyone with the skills to procure angler meat is in for a treat if they prepare it correctly.",
-            "it": "Cotta in bianco nelle acque in cui un tempo cacciava, la carne è sorprendentemente morbida e delicata, si sfalda al minimo tocco e ha un gradevole sapore di pesce. Chi sa procurarsi la carne di angler e la prepara nel modo giusto si concede una vera prelibatezza."
+            "it": "Cotta in bianco nelle acque in cui un tempo cacciava, la carne è sorprendentemente morbida e delicata, si sfalda al minimo tocco e ha un gradevole sapore di pesce. Chi sa procurarsi la carne di rana pescatrice e la prepara nel modo giusto si concede una vera prelibatezza."
         },
         "_effect": {
             "en": "No difficulty increase for attacks and movement made underwater until the end of the scene",
@@ -825,15 +825,15 @@
     },
     "foodScorchbeastMeat": {
         "en": "Scorchbeast Meat",
-        "it": "Carne di Gran Bestia della Scoria",
+        "it": "Carne di Bestia Ardente",
         "_description": {
             "en": "The well developed flight muscles and powerful thighs of the scorchbeast make it an incredible source of meat for anyone with a death wish. If you're lucky enough to take one out then tuck in, you've earned it! Scorchbeast Meat can be cooked to make Scorchbeast Steak or Scorchbeast Stew.",
-            "it": "I muscoli del volo ben sviluppati e le cosce potenti della gran bestia della scoria ne fanno una fonte di carne incredibile per chiunque abbia voglia di morire. Se sei abbastanza fortunato da abbatterne uno, puoi gustartelo: te lo sei guadagnato! La carne di gran bestia della scoria può essere cucinata per ottenere la Bistecca di Gran Bestia della Scoria o lo Stufato di Gran Bestia della Scoria."
+            "it": "I muscoli del volo ben sviluppati e le cosce potenti della bestia ardente ne fanno una fonte di carne incredibile per chiunque abbia voglia di morire. Se sei abbastanza fortunato da abbatterne uno, puoi gustartelo: te lo sei guadagnato! La carne di bestia ardente può essere cucinata per ottenere la Bistecca di Bestia Ardente o lo Stufato di Bestia Ardente."
         }
     },
     "foodScorchbeastSteak": {
         "en": "Scorchbeast Steak",
-        "it": "Bistecca di Gran Bestia della Scoria",
+        "it": "Bistecca di Bestia Ardente",
         "_description": {
             "en": "Succulent, juicy, and available however you like it. If you're digging into this rare delicacy, you just know you're one of the luckiest people in the Wasteland.",
             "it": "Succulenta, saporita e disponibile come preferisci. Se ti stai gustando questa rara prelibatezza, sai di essere una delle persone più fortunate della Zona Contaminata."
@@ -845,10 +845,10 @@
     },
     "foodScorchbeastStew": {
         "en": "Scorchbeast Stew",
-        "it": "Stufato di Gran Bestia della Scoria",
+        "it": "Stufato di Bestia Ardente",
         "_description": {
             "en": "If steak's not to your liking or you simply want something with a few more vegetables, then scorchbeast stew is packed with flavor, fiber, and that special something that can only be gained from giant irradiated beasts.",
-            "it": "Se la bistecca non è di tuo gusto o vuoi qualcosa con qualche verdura in più, lo stufato di gran bestia della scoria è ricco di sapore, di fibre e di quel non so che che si può ottenere solo da bestie giganti e irradiate."
+            "it": "Se la bistecca non è di tuo gusto o vuoi qualcosa con qualche verdura in più, lo stufato di bestia ardente è ricco di sapore, di fibre e di quel non so che che si può ottenere solo da bestie giganti e irradiate."
         },
         "_effect": {
             "en": "+3 Radiation damage resistance until the end of the next scene",

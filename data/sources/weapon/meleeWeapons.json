@@ -9,7 +9,7 @@
     },
     "weaponAssaultronBlade": {
         "en": "Assaultron Blade",
-        "it": "Lama da Assaultron",
+        "it": "Lama di Assaultron",
         "_description": {
             "en": "The vibroblade from an Assaultron dominator, dismounted and repurposed into a usable melee weapon.",
             "it": "La lama vibrante di un dominatore Assaultron, smontata e riadattata come arma da mischia utilizzabile."
@@ -17,10 +17,10 @@
     },
     "weaponAutoAxe": {
         "en": "Auto-Axe",
-        "it": "Auto-Ascia",
+        "it": "Ascia Automatica",
         "_description": {
             "en": "Sharing some basic qualities with the Ripper but more impressive and harmful, the auto axe is a steel saw fitted with car engine parts to increase its attack damage. The original blade has been replaced or modified to resemble four axe blades arranged around the central axle.",
-            "it": "Con alcune qualità di base in comune con il Ripper, ma più impressionante e più dannosa, l'auto-ascia è una sega d'acciaio dotata di parti di motore d'auto per aumentare il danno di attacco. La lama originale è stata sostituita o modificata per assomigliare a quattro lame d'ascia disposte attorno all'asse centrale."
+            "it": "Con alcune qualità di base in comune con il Ripper, ma più impressionante e più dannosa, l'ascia automatica è una sega d'acciaio dotata di parti di motore d'auto per aumentare il danno di attacco. La lama originale è stata sostituita o modificata per assomigliare a quattro lame d'ascia disposte attorno all'asse centrale."
         }
     },
     "weaponBallisticFist": {
@@ -89,7 +89,7 @@
     },
     "weaponCattleProd": {
         "en": "Cattle Prod",
-        "it": "Pungolo per Bestiame",
+        "it": "Pungolo Elettrico",
         "_description": {
             "en": "Normally used for herding stubborn cattle, it has been repurposed as a weapon against humans. In addition to the taser-like prongs at the tip normally found on cattle prods, it has been outfitted with a thick, electrified metal coil around the striking end, hooked up to a pair of batteries taped down near the handle.",
             "it": "Normalmente usato per condurre bestiame ostinato, è stato riadattato come arma contro gli esseri umani. Oltre alle punte simili a un taser sulla punta, tipiche dei pungoli per bovini, è stato dotato di una spirale metallica spessa ed elettrificata attorno all'estremità colpente, collegata a un paio di batterie fissate con nastro adesivo vicino all'impugnatura."
@@ -113,7 +113,7 @@
     },
     "weaponDeathTambo": {
         "en": "Death Tambo",
-        "it": "Tamburello della Morte",
+        "it": "Tamburello Mortale",
         "_description": {
             "en": "Somewhere between a set of knuckledusters and a tambourine, this weapon is an odd assortment of bells and blades designed to be punched into the enemy. Note: When used to make a sneak attack, it increases the complication range by 1.",
             "it": "A metà strada tra un tirapugni e un tamburello, quest'arma è un insieme bizzarro di campanelli e lame, progettato per essere piantato nel nemico con un pugno. Nota: quando usata per un attacco furtivo, aumenta di 1 l'intervallo di complicazione."
@@ -177,7 +177,7 @@
     },
     "weaponMrHandyBuzzBlade": {
         "en": "Mr Handy Buzz Blade",
-        "it": "Braccio Sega di Mister Handy",
+        "it": "Lama Circolare di Mister Handy",
         "_description": {
             "en": "The buzzsaw arm of a Mister Handy, given new life attached to a small motor and a long haft, such as from a broom or a weed whacker.",
             "it": "Il braccio con sega rotante di un Mister Handy, riportato in vita attaccato a un piccolo motore e a un lungo manico, come quello di una scopa o di un tagliaerba."
@@ -201,10 +201,10 @@
     },
     "weaponMultiPurposeAxe": {
         "en": "Multi-Purpose Axe",
-        "it": "Ascia Multiuso",
+        "it": "Ascia Multifunzione",
         "_description": {
             "en": "A pre-War tool, the Multi-Purpose Axe is equally suited to chopping lumber or splitting heads, just make sure you’re on the right end of the swing.",
-            "it": "Uno strumento dell'anteguerra, l'ascia multiuso è adatta sia a tagliare il legname sia a spaccare teste; basta assicurarsi di essere dalla parte giusta del colpo."
+            "it": "Uno strumento dell'anteguerra, l'ascia multifunzione è adatta sia a tagliare il legname sia a spaccare teste; basta assicurarsi di essere dalla parte giusta del colpo."
         }
     },
     "weaponPipeWrench": {
@@ -337,10 +337,10 @@
     },
     "weaponWarDrum": {
         "en": "War Drum",
-        "it": "Tamburo da Guerra",
+        "it": "Tamburo di Guerra",
         "_description": {
             "en": "Consisting of a metal drum, which is mounted on a metal pole with spiked tin cans attached to the rim. The War Drum adds some percussion to all the concussions you'll cause. Special: When used to make a sneak attack, a War Drum increases the complication range by 1, due to the sound it makes.",
-            "it": "Consiste in un tamburo di metallo montato su un palo di metallo, con lattine di latta appuntite fissate sul bordo. Il Tamburo da Guerra aggiunge un po' di percussione a tutti i colpi che infliggerai. Speciale: quando usato per un attacco furtivo, un Tamburo da Guerra aumenta l'intervallo di complicazione di 1, a causa del rumore che produce."
+            "it": "Consiste in un tamburo di metallo montato su un palo di metallo, con lattine di latta appuntite fissate sul bordo. Il Tamburo di Guerra aggiunge un po' di percussione a tutti i colpi che infliggerai. Speciale: quando usato per un attacco furtivo, un Tamburo di Guerra aumenta l'intervallo di complicazione di 1, a causa del rumore che produce."
         }
     },
     "weaponGunBash": {
@@ -353,7 +353,7 @@
     },
     "weaponGunBashOneHanded": {
         "en": "Gun Bash (1H)",
-        "it": "Calcio dell'Arma (1 mano)",
+        "it": "Calcio dell'Arma (1 Mano)",
         "_description": {
             "en": "A strike with the stock of a one-handed weapon.",
             "it": "Un colpo con il calcio di un'arma a una mano."
@@ -409,7 +409,7 @@
     },
     "weaponMacheteGladius": {
         "en": "Machete Gladius",
-        "it": "Machete Gladio",
+        "it": "Machete Gladius",
         "_description": {
             "en": "Carrying one of these means you're one of Caesar’s best, or you killed ‘em. Either way, it lets people know you're not to be messed with.",
             "it": "Portarne uno significa che sei uno dei migliori di Caesar, oppure che li hai uccisi. In ogni caso fa capire a tutti che con te non si scherza."
@@ -417,7 +417,7 @@
     },
     "weaponRebarClub": {
         "en": "Rebar Club",
-        "it": "Mazza di Tondino",
+        "it": "Rebar Club",
         "_description": {
             "en": "Simplicity itself! All you need is the strength to swing it.",
             "it": "Semplicità assoluta! Serve solo la forza per brandirla."
@@ -425,7 +425,7 @@
     },
     "weaponStraightRazor": {
         "en": "Straight Razor",
-        "it": "Rasoio a Lama Dritta",
+        "it": "Rasoio Diritto",
         "_description": {
             "en": "Easily hidden and perfect for giving a close shave! A little bit of old-world elegance in your pocket.",
             "it": "Facile da nascondere e perfetto per una rasatura di precisione! Un po' di eleganza del vecchio mondo in tasca."
@@ -441,7 +441,7 @@
     },
     "weaponBladedGauntlet": {
         "en": "Bladed Gauntlet",
-        "it": "Guanto con Lama",
+        "it": "Guanto con Lame",
         "_description": {
             "en": "Ever wanted to punch and stab someone at the same time? Well, now you can!",
             "it": "Hai mai voluto colpire con un pugno e pugnalare qualcuno nello stesso tempo? Ora puoi!"
@@ -465,10 +465,10 @@
     },
     "weaponGoldenGloves": {
         "en": "Golden Gloves",
-        "it": "Guantoni d'Oro",
+        "it": "Guantoni Dorati",
         "_description": {
             "en": "Perhaps a relic from a sporting competition before the bombs dropped, the Golden Gloves are bedecked in a striking color scheme that will make you the rising star of any fight. They can be found in the bar area on the ground floor of the Lucky 38, with a copy of Boxing Times perched behind them for some light reading. Like their less sparkly counterparts, the Golden Gloves don't hit particularly hard but… look, they're in mint condition!? That has to mean something nowadays, right? Special: When dealing damage with the Golden Gloves, you may only deal a maximum of 1 damage (after accounting for damage reduction) regardless of the amount of CD rolled. However, for every Effect rolled, the target suffers 1 point of Fatigue. If the target then has Fatigue equal to their current HP, they are rendered unconscious until the end of the scene. Fatigue suffered this way is healed at the end of the scene.",
-            "it": "Forse un cimelio di qualche competizione sportiva di prima delle bombe, i Guantoni d'Oro sfoggiano colori sgargianti che faranno di te la stella nascente di ogni incontro. Si trovano nella zona bar al piano terra del Lucky 38, con una copia di Boxing Times appoggiata dietro come lettura leggera. Come i loro equivalenti meno scintillanti, non colpiscono particolarmente forte ma… guarda, sono in perfette condizioni!? Oggi vorrà pur dire qualcosa, no? Speciale: quando infliggi danni con i Guantoni d'Oro, puoi infliggere al massimo 1 danno (dopo aver applicato la Resistenza ai Danni), indipendentemente da quanti DC hai tirato. Tuttavia, per ogni Effetto ottenuto, il bersaglio subisce 1 punto di Stanchezza. Se a quel punto il bersaglio ha una Stanchezza pari ai suoi HP attuali, è privo di sensi fino alla fine della scena. La Stanchezza subita in questo modo si recupera alla fine della scena."
+            "it": "Forse un cimelio di qualche competizione sportiva di prima delle bombe, i Guantoni Dorati sfoggiano colori sgargianti che faranno di te la stella nascente di ogni incontro. Si trovano nella zona bar al piano terra del Lucky 38, con una copia di Boxing Times appoggiata dietro come lettura leggera. Come i loro equivalenti meno scintillanti, non colpiscono particolarmente forte ma… guarda, sono in perfette condizioni!? Oggi vorrà pur dire qualcosa, no? Speciale: quando infliggi danni con i Guantoni Dorati, puoi infliggere al massimo 1 danno (dopo aver applicato la Resistenza ai Danni), indipendentemente da quanti DC hai tirato. Tuttavia, per ogni Effetto ottenuto, il bersaglio subisce 1 punto di Stanchezza. Se a quel punto il bersaglio ha una Stanchezza pari ai suoi HP attuali, è privo di sensi fino alla fine della scena. La Stanchezza subita in questo modo si recupera alla fine della scena."
         }
     }
 }

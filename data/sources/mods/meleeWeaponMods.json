@@ -68,7 +68,7 @@
         },
         "_descriptor": {
             "en": "Chain-Wrapped {{name}}",
-            "it": "{{name}} Con Catena"
+            "it": "{{name}} con Catena"
         }
     },
     "modCurvedBladeRipper": {
@@ -235,7 +235,7 @@
             "it": "+2 DC"
         },
         "_descriptor": {
-            "en": "Lead-lined {{name}}",
+            "en": "Lead-Lined {{name}}",
             "it": "{{name}} Piombato"
         }
     },
@@ -643,8 +643,8 @@
             "it": "Ottiene Penetrante 1"
         },
         "_descriptor": {
-            "en": "Bow bar {{name}}",
-            "it": "{{name}} Ad Arco"
+            "en": "Bow Bar {{name}}",
+            "it": "{{name}} ad Arco"
         }
     },
     "modLongBowBar": {
@@ -655,8 +655,8 @@
             "it": "Ottiene Persistente"
         },
         "_descriptor": {
-            "en": "Long bow bar {{name}}",
-            "it": "{{name}} Ad Arco Lungo"
+            "en": "Long Bow Bar {{name}}",
+            "it": "{{name}} ad Arco Lungo"
         }
     },
     "modFlamer": {

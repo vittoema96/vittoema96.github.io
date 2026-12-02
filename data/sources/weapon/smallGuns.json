@@ -9,15 +9,15 @@
     },
     "weapon45AutoSmg": {
         "en": ".45 Auto SMG",
-        "it": "Mitra Automatico .45",
+        "it": "Mitragliatrice .45 Automatica",
         "_description": {
             "en": "Fill the air with lead with the .45 Auto SMG! With this many bullets flying, you can’t miss!",
-            "it": "Riempi l'aria di piombo con il mitra .45! Con tutti questi proiettili che volano, non puoi mancare!"
+            "it": "Riempi l'aria di piombo con la mitragliatrice .45! Con tutti questi proiettili che volano, non puoi mancare!"
         }
     },
     "weapon10mmSmg": {
         "en": "10mm SMG",
-        "it": "Mitra 10 mm",
+        "it": "Mitragliatrice 10mm",
         "_description": {
             "en": "Quantity over quality, why make every shot count when you can just pull the trigger!",
             "it": "Quantità a scapito della qualità: perché far contare ogni colpo quando puoi semplicemente premere il grilletto!"
@@ -25,10 +25,10 @@
     },
     "weapon9mmSmg": {
         "en": "9mm SMG",
-        "it": "Mitra 9 mm",
+        "it": "Mitragliatrice 9mm",
         "_description": {
             "en": "Bigger doesn't mean better. The 9mm SMG may look small, but it can send bullets flying quicker than even the most hardened raider can reload.",
-            "it": "Più grande non significa migliore. Il mitra 9 mm può sembrare piccolo, ma può far volare proiettili più in fretta di quanto anche il predone più esperto riesca a ricaricare."
+            "it": "Più grande non significa migliore. La mitragliatrice 9mm può sembrare piccola, ma può far volare proiettili più in fretta di quanto anche il predone più esperto riesca a ricaricare."
         }
     },
     "weaponBrushGun": {
@@ -41,7 +41,7 @@
     },
     "weaponCaravanShotgun": {
         "en": "Caravan Shotgun",
-        "it": "Fucile a Pompa da Carovana",
+        "it": "Fucile Caravan",
         "_description": {
             "en": "The most-trustworthy companion any trader can ask for. Never hit the road without it!",
             "it": "Il compagno più affidabile che un commerciante possa chiedere. Non metterti mai in viaggio senza!"
@@ -81,7 +81,7 @@
     },
     "weaponRiotShotgun": {
         "en": "Riot Shotgun",
-        "it": "Fucile a Pompa Antisommossa",
+        "it": "Fucile Antisommossa",
         "_description": {
             "en": "This powerful shotgun can stop a deathclaw in its tracks. Just make sure you can handle it or the recoil’ll knock you off your feet!",
             "it": "Questo fucile potente può fermare un deathclaw sul posto. Assicurati solo di riuscire a gestirlo, altrimenti il rinculo ti farà cadere per terra!"
@@ -97,7 +97,7 @@
     },
     "weaponSilenced22Pistol": {
         "en": "Silenced .22 Pistol",
-        "it": "Pistola .22 Silenziata",
+        "it": "Pistola Silenziata .22",
         "_description": {
             "en": "Silent and deadly! Don’t let the size fool you; this little baby is the perfect ace up your sleeve.",
             "it": "Silenziosa e letale! Non lasciarti ingannare dalle dimensioni: questo piccolo gioiello è l'asso perfetto nella manica."
@@ -113,7 +113,7 @@
     },
     "weaponTrailCarbine": {
         "en": "Trail Carbine",
-        "it": "Carabina da Sentiero",
+        "it": "Carabina a Ripetizione",
         "_description": {
             "en": "Pick ‘em off at a distance and get a lever on the action with this powerful rifle!",
             "it": "Falli fuori a distanza e passa all'azione a colpi di leva con questo potente fucile!"
@@ -121,15 +121,15 @@
     },
     "weaponVarmintRifle": {
         "en": "Varmint Rifle",
-        "it": "Fucile da Varmint",
+        "it": "Fucile Varmint",
         "_description": {
             "en": "Perfect for tackling a roach infestation or some pesky geckos, just don’t expect it to deal with raiders quite so easily.",
-            "it": "Perfetto per affrontare un'infestazione di scarafaggi o qualche gecko fastidioso, ma non aspettarti che se la cavi con i predoni con la stessa facilità."
+            "it": "Perfetto per affrontare un'infestazione di scarafaggi o qualche geco fastidioso, ma non aspettarti che se la cavi con i predoni con la stessa facilità."
         }
     },
     "weapon127mmPistol": {
         "en": "12.7mm Pistol",
-        "it": "Pistola 12,7 mm",
+        "it": "Pistola 12.7mm",
         "_description": {
             "en": "A heavy-duty single-shot weapon with exceptional stopping power. Most known examples are believed to have been imported from overseas before the war. Given the weapon’s punishing recoil, it can be tricky to use for those not prepared for its kick.",
             "it": "Un'arma pesante a colpo singolo, con una potenza d'arresto eccezionale. Si ritiene che la maggior parte degli esemplari noti sia stata importata dall'estero prima della guerra. Dato il rinculo violento dell'arma, può essere difficile da usare per chi non è preparato al suo contraccolpo."
@@ -137,15 +137,15 @@
     },
     "weapon127mmSmg": {
         "en": "12.7mm SMG",
-        "it": "Mitra 12,7 mm",
+        "it": "Mitragliatrice 12.7mm",
         "_description": {
             "en": "An uncommon mixture of compact weapon and large-caliber round, the 12.7mm submachine gun features an unconventional top-mounted magazine, lying parallel to the weapon’s barrel. While small and lightweight itself, the weapon’s recoil and rate of fire can make it tricky to handle.",
-            "it": "Una combinazione insolita di arma compatta e proiettile di grosso calibro: il mitra da 12,7mm ha un caricatore insolito montato sopra, parallelo alla canna. Pur essendo piccolo e leggero, il rinculo e la cadenza di fuoco dell'arma possono renderla difficile da gestire."
+            "it": "Una combinazione insolita di arma compatta e proiettile di grosso calibro: la mitragliatrice 12.7mm ha un caricatore insolito montato sopra, parallelo alla canna. Pur essendo piccola e leggera, il rinculo e la cadenza di fuoco dell'arma possono renderla difficile da gestire."
         }
     },
     "weapon25mmGrenadeApw": {
         "en": "25mm Grenade APW",
-        "it": "Lanciagranate APW da 25 mm",
+        "it": "Lanciagranate APW da 25mm",
         "_description": {
             "en": "The 25mm grenade APW is a semi-automatic grenade launcher. Specifically, this weapon contains a stock magazine capacity of six grenades, a brisk rate of fire, decent accuracy and allows modifications. While the grenades are much smaller and less impactful than those found in many other grenade launchers, the weapon itself is not as cumbersome as larger grenade launchers.",
             "it": "Il lanciagranate APW da 25mm è un lanciagranate semiautomatico. In particolare, quest'arma ha un caricatore standard da sei granate, una cadenza di fuoco rapida, una precisione discreta e permette modifiche. Anche se le granate sono molto più piccole e meno potenti di quelle di molti altri lanciagranate, l'arma stessa non è ingombrante come i lanciagranate più grandi."
@@ -177,7 +177,7 @@
     },
     "weaponAntiMaterielRifle": {
         "en": "Anti-Materiel Rifle",
-        "it": "Fucile antimateriale",
+        "it": "Fucile Antimateriale",
         "_description": {
             "en": "Utilizing an ergonomic, metallic skeleton design with a free-floating barrel, the anti-materiel rifle is a bolt-action, high-caliber precision weapon intended for use against materiel and hard targets. The weapon is designed for use at long ranges and should ideally not be fired while standing up due to the heavy recoil. Rare and highly sought-after, these guns are ideal for dealing with things like deathclaws, the larger radscorpions, and other sizeable threats… so long as you’ve got time to set up the first shot.",
             "it": "Con uno scheletro metallico ergonomico e una canna a sospensione libera, il fucile anti-materiale è un'arma di precisione ad alto calibro, a otturatore, progettata per l'uso contro materiale e bersagli duri. L'arma è progettata per l'uso a lunghe distanze e dovrebbe idealmente non essere sparata in piedi, per via del forte rinculo. Rare e molto ricercate, queste armi sono ideali per affrontare cose come i deathclaw, i radscorpion più grandi e altre minacce considerevoli… purché tu abbia il tempo di preparare il primo colpo."
@@ -193,7 +193,7 @@
     },
     "weaponBattleRifle": {
         "en": "Battle Rifle",
-        "it": "Fucile da battaglia",
+        "it": "Fucile da Battaglia",
         "_description": {
             "en": "Something of a relic of old 20th-century engineering, this sturdy, gas-operated semi-automatic rifle is nevertheless a solid choice of rifle for the discerning raider or mercenary. Its old-fashioned construction makes for a durable weapon with considerable stopping power, but it isn’t easily modified.",
             "it": "Un po' un reperto dell'ingegneria del XX secolo, questo fucile semiautomatico a gas, robusto, è comunque una scelta valida per il predone o il mercenario esigente. La sua costruzione antiquata lo rende un'arma durevole, con una notevole potenza d'arresto, ma non è facile da modificare."
@@ -201,7 +201,7 @@
     },
     "weaponBlackPowderBlunderbuss": {
         "en": "Black Powder Blunderbuss",
-        "it": "Trombone a polvere nera",
+        "it": "Trombone a Polvere Nera",
         "_description": {
             "en": "An archaic percussion-cap firearm, of a kind possibly salvaged from museums or the collections of reenactors. They fire a heavy .50 musket ball propelled by gunpowder, and are only effective at very close ranges, but when they do hit, they can do a lot of damage.",
             "it": "Un'arma da fuoco arcaica a cappellotto, di un tipo forse recuperato dai musei o dalle collezioni dei rievocatori storici. Spara una pesante palla di moschetto calibro .50 spinta da polvere nera, ed è efficace solo a distanza molto ravvicinata, ma quando colpisce può fare molti danni."
@@ -209,7 +209,7 @@
     },
     "weaponBlackPowderPistol": {
         "en": "Black Powder Pistol",
-        "it": "Pistola a polvere nera",
+        "it": "Pistola a Polvere Nera",
         "_description": {
             "en": "An archaic percussion-cap firearm, of a kind possibly salvaged from museums or the collections of reenactors. Compared to the blunderbuss, the pistol is less inaccurate and has a slightly longer effective range, but it packs no less of a punch.",
             "it": "Un'arma da fuoco arcaica a cappellotto, di un tipo forse recuperato dai musei o dalle collezioni dei rievocatori storici. Rispetto al trombone, la pistola è meno imprecisa e ha una gittata efficace un po' maggiore, ma non è meno potente."
@@ -217,7 +217,7 @@
     },
     "weaponBlackPowderRifle": {
         "en": "Black Powder Rifle",
-        "it": "Fucile a polvere nera",
+        "it": "Fucile a Polvere Nera",
         "_description": {
             "en": "An archaic percussion-cap muzzle-loading rifle, of a kind possibly salvaged from museums or the collections of reenactors. The rifle’s longer barrel gives it considerably longer range and slightly more stopping power than its smaller counterparts, but while it’s fine against one or two foes, the slow rate of fire and long reload process make it inconvenient when heavily outnumbered.",
             "it": "Un fucile arcaico ad avancarica a cappellotto, di un tipo forse recuperato dai musei o dalle collezioni dei rievocatori storici. La canna più lunga gli conferisce una gittata considerevolmente maggiore e una potenza d'arresto leggermente superiore rispetto alle versioni più piccole, ma pur essendo valido contro uno o due nemici, la bassa cadenza di fuoco e il lungo processo di ricarica lo rendono scomodo quando si è in grande inferiorità numerica."
@@ -281,7 +281,7 @@
     },
     "weaponGaussShotgun": {
         "en": "Gauss Shotgun",
-        "it": "Fucile a pompa Gauss",
+        "it": "Fucile a Pompa Gauss",
         "_description": {
             "en": "Technically more of a volley gun than a shotgun, as it fires multiple shots from multiple barrels at once, the gauss shotgun is a rare and devastating weapon which peppers a target with hypervelocity rounds.",
             "it": "Tecnicamente più un'arma a canne multiple che un fucile a pompa, perché spara più colpi da più canne contemporaneamente, il fucile a pompa Gauss è un'arma rara e devastante, che bersaglia il nemico con proiettili ipervelocità."
@@ -329,7 +329,7 @@
     },
     "weaponLeverActionRifle": {
         "en": "Lever-Action Rifle",
-        "it": "Fucile a leva",
+        "it": "Fucile a Leva",
         "_description": {
             "en": "As the name suggests, a lever-action rifle uses a lever to cycle the weapon’s action; this is typically part of the trigger guard, allowing the shooter to cycle the action with minimal effort or movement. Though this slows the rate of fire, it’s a reliable design that stands up to use, time, and nuclear war.",
             "it": "Come suggerisce il nome, un fucile a leva usa una leva per azionare il meccanismo dell'arma; di solito fa parte del ponticello del grilletto, e permette a chi spara di azionarlo con il minimo sforzo o movimento. Anche se questo rallenta la cadenza di fuoco, è un design affidabile, che resiste all'uso, al tempo e alla guerra nucleare."
@@ -337,7 +337,7 @@
     },
     "weaponLightMachineGun": {
         "en": "Light Machine Gun",
-        "it": "Mitragliatrice leggera",
+        "it": "Mitragliatrice Leggera",
         "_description": {
             "en": "The light machine gun is built to provide heavy firepower in a package not much larger than a typical rifle. While certainly heavier and more cumbersome than an assault rifle, it maintains a high rate of fire and can be easily modified with parts used by a variety of similar weapons, allowing the user to customize their fire support.",
             "it": "La mitragliatrice leggera è costruita per offrire una grande potenza di fuoco in un corpo non molto più grande di un fucile tipico. Certo è più pesante e ingombrante di un fucile d'assalto, ma mantiene un'alta cadenza di fuoco ed è facilmente modificabile con componenti usati da una varietà di armi simili, permettendo a chi la usa di personalizzare il proprio supporto di fuoco."
@@ -369,7 +369,7 @@
     },
     "weaponRadiumRifle": {
         "en": "Radium Rifle",
-        "it": "Fucile al radio",
+        "it": "Fucile al Radio",
         "_description": {
             "en": "The Radium Rifle irradiates bullets as they are fired, causing ballistic damage, with an extra kick of radiation damage that is deadly to humans.",
             "it": "Il fucile al radio irradia i proiettili mentre vengono sparati, causando danni balistici, con un'ulteriore spinta di danni da radiazioni che è letale per gli esseri umani."
@@ -377,7 +377,7 @@
     },
     "weaponSniperRifle": {
         "en": "Sniper Rifle",
-        "it": "Fucile di precisione",
+        "it": "Fucile di Precisione",
         "_description": {
             "en": "A scoped rifle once designed for use by military and police forces to eliminate targets efficiently from long distances. The design incorporates many features that other weapons would be modded to have, but such built-in design means that it’s difficult to alter purpose-made sniper rifles.",
             "it": "Un fucile con mirino, un tempo progettato per essere usato dalle forze militari e di polizia per eliminare bersagli in modo efficiente da grandi distanze. Il design integra molte caratteristiche che altre armi dovrebbero ricevere con le modifiche, ma proprio questo design integrato rende difficile modificare i fucili di precisione costruiti appositamente."
@@ -401,7 +401,7 @@
     },
     "weaponTheAllAmerican": {
         "en": "The All-American",
-        "it": "The All-American",
+        "it": "All-American",
         "_description": {
             "en": "What's more American than a fully automatic carbine that spits out 5.56mm rounds faster than you can count them? Well, as far as the previous owner of this weapon was concerned, nothing. Special: When you take the Aim minor action with the All-American, increase your Physical DR by +2 until the start of your next turn.",
             "it": "Cosa c'è di più americano di una carabina automatica che sputa proiettili da 5,56 mm più velocemente di quanto riesci a contarli? Almeno per il precedente proprietario di quest'arma, nulla. Speciale: quando effettui l'azione minore Mirare con la All-American, aumenti la tua RD Fisica di +2 fino all'inizio del tuo turno successivo."

@@ -1,5 +1,5 @@
-# Guidebook data for reference in development
-guidebooks/
+# Local data / reference for development
+local_data/*
 
 # Dependencies
 node_modules/
@@ -59,6 +59,3 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
-
-# Private local data (saved characters used for testing)
-data/test_characters/

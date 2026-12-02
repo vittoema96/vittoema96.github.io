@@ -185,10 +185,10 @@
     },
     "armorLegatusHelmet": {
         "en": "Legatus Helmet",
-        "it": "Casco del Legato",
+        "it": "Elmo del Legato",
         "_description": {
             "en": "All armor worn by Caesar's Legion adheres to the uniformity and military principles of ancient Rome that the Legion is modeled upon. The most basic form of Legion armor consists of sports equipment with a few scrap additions for protection. You can easily tell a legionary's rank by the additions they make to their armor, adding trophies won in battle to the point where the average Centurion will sport at least one piece of Power Armor and a super mutant helmet.",
-            "it": "Tutte le armature della Legione di Cesare seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante."
+            "it": "Tutte le armature della Legione di Caesar seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante."
         }
     },
     "armorLegionaryArm": {
@@ -196,7 +196,7 @@
         "it": "Braccio Legionario",
         "_description": {
             "en": "All armor worn by Caesar's Legion adheres to the uniformity and military principles of ancient Rome that the Legion is modeled upon. The most basic form of Legion armor consists of sports equipment with a few scrap additions for protection. You can easily tell a legionary's rank by the additions they make to their armor, adding trophies won in battle to the point where the average Centurion will sport at least one piece of Power Armor and a super mutant helmet. Legionary Recruit and Legionary armor are considered light armor.",
-            "it": "Tutte le armature della Legione di Cesare seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. Le armature da Recluta Legionario e da Legionario sono considerate armature leggere."
+            "it": "Tutte le armature della Legione di Caesar seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. Le armature da Recluta Legionario e da Legionario sono considerate armature leggere."
         }
     },
     "armorLegionaryCenturionArm": {
@@ -204,7 +204,7 @@
         "it": "Braccio da Centurione Legionario",
         "_description": {
             "en": "All armor worn by Caesar's Legion adheres to the uniformity and military principles of ancient Rome that the Legion is modeled upon. The most basic form of Legion armor consists of sports equipment with a few scrap additions for protection. You can easily tell a legionary's rank by the additions they make to their armor, adding trophies won in battle to the point where the average Centurion will sport at least one piece of Power Armor and a super mutant helmet. Legionary Centurion armor is considered heavy armor.",
-            "it": "Tutte le armature della Legione di Cesare seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. L'armatura da Centurione Legionario è considerata un'armatura pesante."
+            "it": "Tutte le armature della Legione di Caesar seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. L'armatura da Centurione Legionario è considerata un'armatura pesante."
         }
     },
     "armorLegionaryCenturionChestPiece": {
@@ -212,15 +212,15 @@
         "it": "Pettorale da Centurione Legionario",
         "_description": {
             "en": "All armor worn by Caesar's Legion adheres to the uniformity and military principles of ancient Rome that the Legion is modeled upon. The most basic form of Legion armor consists of sports equipment with a few scrap additions for protection. You can easily tell a legionary's rank by the additions they make to their armor, adding trophies won in battle to the point where the average Centurion will sport at least one piece of Power Armor and a super mutant helmet. Legionary Centurion armor is considered heavy armor.",
-            "it": "Tutte le armature della Legione di Cesare seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. L'armatura da Centurione Legionario è considerata un'armatura pesante."
+            "it": "Tutte le armature della Legione di Caesar seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. L'armatura da Centurione Legionario è considerata un'armatura pesante."
         }
     },
     "armorLegionaryCenturionHelmet": {
         "en": "Legionary Centurion Helmet",
-        "it": "Casco da Centurione Legionario",
+        "it": "Elmo da Centurione",
         "_description": {
             "en": "All armor worn by Caesar's Legion adheres to the uniformity and military principles of ancient Rome that the Legion is modeled upon. The most basic form of Legion armor consists of sports equipment with a few scrap additions for protection. You can easily tell a legionary's rank by the additions they make to their armor, adding trophies won in battle to the point where the average Centurion will sport at least one piece of Power Armor and a super mutant helmet. Legionary Centurion armor is considered heavy armor.",
-            "it": "Tutte le armature della Legione di Cesare seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. L'armatura da Centurione Legionario è considerata un'armatura pesante."
+            "it": "Tutte le armature della Legione di Caesar seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. L'armatura da Centurione Legionario è considerata un'armatura pesante."
         }
     },
     "armorLegionaryCenturionLeg": {
@@ -228,7 +228,7 @@
         "it": "Gambale da Centurione Legionario",
         "_description": {
             "en": "All armor worn by Caesar's Legion adheres to the uniformity and military principles of ancient Rome that the Legion is modeled upon. The most basic form of Legion armor consists of sports equipment with a few scrap additions for protection. You can easily tell a legionary's rank by the additions they make to their armor, adding trophies won in battle to the point where the average Centurion will sport at least one piece of Power Armor and a super mutant helmet. Legionary Centurion armor is considered heavy armor.",
-            "it": "Tutte le armature della Legione di Cesare seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. L'armatura da Centurione Legionario è considerata un'armatura pesante."
+            "it": "Tutte le armature della Legione di Caesar seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. L'armatura da Centurione Legionario è considerata un'armatura pesante."
         }
     },
     "armorLegionaryChestPiece": {
@@ -236,15 +236,15 @@
         "it": "Pettorale Legionario",
         "_description": {
             "en": "All armor worn by Caesar's Legion adheres to the uniformity and military principles of ancient Rome that the Legion is modeled upon. The most basic form of Legion armor consists of sports equipment with a few scrap additions for protection. You can easily tell a legionary's rank by the additions they make to their armor, adding trophies won in battle to the point where the average Centurion will sport at least one piece of Power Armor and a super mutant helmet. Legionary Recruit and Legionary armor are considered light armor.",
-            "it": "Tutte le armature della Legione di Cesare seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. Le armature da Recluta Legionario e da Legionario sono considerate armature leggere."
+            "it": "Tutte le armature della Legione di Caesar seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. Le armature da Recluta Legionario e da Legionario sono considerate armature leggere."
         }
     },
     "armorLegionaryHelmet": {
         "en": "Legionary Helmet",
-        "it": "Casco Legionario",
+        "it": "Elmo Legionario",
         "_description": {
             "en": "All armor worn by Caesar's Legion adheres to the uniformity and military principles of ancient Rome that the Legion is modeled upon. The most basic form of Legion armor consists of sports equipment with a few scrap additions for protection. You can easily tell a legionary's rank by the additions they make to their armor, adding trophies won in battle to the point where the average Centurion will sport at least one piece of Power Armor and a super mutant helmet. Legionary Recruit and Legionary armor are considered light armor.",
-            "it": "Tutte le armature della Legione di Cesare seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. Le armature da Recluta Legionario e da Legionario sono considerate armature leggere."
+            "it": "Tutte le armature della Legione di Caesar seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. Le armature da Recluta Legionario e da Legionario sono considerate armature leggere."
         }
     },
     "armorLegionaryLeg": {
@@ -252,7 +252,7 @@
         "it": "Gambale Legionario",
         "_description": {
             "en": "All armor worn by Caesar's Legion adheres to the uniformity and military principles of ancient Rome that the Legion is modeled upon. The most basic form of Legion armor consists of sports equipment with a few scrap additions for protection. You can easily tell a legionary's rank by the additions they make to their armor, adding trophies won in battle to the point where the average Centurion will sport at least one piece of Power Armor and a super mutant helmet. Legionary Recruit and Legionary armor are considered light armor.",
-            "it": "Tutte le armature della Legione di Cesare seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. Le armature da Recluta Legionario e da Legionario sono considerate armature leggere."
+            "it": "Tutte le armature della Legione di Caesar seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. Le armature da Recluta Legionario e da Legionario sono considerate armature leggere."
         }
     },
     "armorLegionaryRecruitArm": {
@@ -260,7 +260,7 @@
         "it": "Braccio da Recluta Legionario",
         "_description": {
             "en": "All armor worn by Caesar's Legion adheres to the uniformity and military principles of ancient Rome that the Legion is modeled upon. The most basic form of Legion armor consists of sports equipment with a few scrap additions for protection. You can easily tell a legionary's rank by the additions they make to their armor, adding trophies won in battle to the point where the average Centurion will sport at least one piece of Power Armor and a super mutant helmet. Legionary Recruit and Legionary armor are considered light armor.",
-            "it": "Tutte le armature della Legione di Cesare seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. Le armature da Recluta Legionario e da Legionario sono considerate armature leggere."
+            "it": "Tutte le armature della Legione di Caesar seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. Le armature da Recluta Legionario e da Legionario sono considerate armature leggere."
         }
     },
     "armorLegionaryRecruitChestPiece": {
@@ -268,15 +268,15 @@
         "it": "Pettorale da Recluta Legionario",
         "_description": {
             "en": "All armor worn by Caesar's Legion adheres to the uniformity and military principles of ancient Rome that the Legion is modeled upon. The most basic form of Legion armor consists of sports equipment with a few scrap additions for protection. You can easily tell a legionary's rank by the additions they make to their armor, adding trophies won in battle to the point where the average Centurion will sport at least one piece of Power Armor and a super mutant helmet. Legionary Recruit and Legionary armor are considered light armor.",
-            "it": "Tutte le armature della Legione di Cesare seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. Le armature da Recluta Legionario e da Legionario sono considerate armature leggere."
+            "it": "Tutte le armature della Legione di Caesar seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. Le armature da Recluta Legionario e da Legionario sono considerate armature leggere."
         }
     },
     "armorLegionaryRecruitHelmet": {
         "en": "Legionary Recruit Helmet",
-        "it": "Casco da Recluta Legionario",
+        "it": "Elmo da Recluta Legionario",
         "_description": {
             "en": "All armor worn by Caesar's Legion adheres to the uniformity and military principles of ancient Rome that the Legion is modeled upon. The most basic form of Legion armor consists of sports equipment with a few scrap additions for protection. You can easily tell a legionary's rank by the additions they make to their armor, adding trophies won in battle to the point where the average Centurion will sport at least one piece of Power Armor and a super mutant helmet. Legionary Recruit and Legionary armor are considered light armor.",
-            "it": "Tutte le armature della Legione di Cesare seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. Le armature da Recluta Legionario e da Legionario sono considerate armature leggere."
+            "it": "Tutte le armature della Legione di Caesar seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. Le armature da Recluta Legionario e da Legionario sono considerate armature leggere."
         }
     },
     "armorLegionaryRecruitLeg": {
@@ -284,12 +284,12 @@
         "it": "Gambale da Recluta Legionario",
         "_description": {
             "en": "All armor worn by Caesar's Legion adheres to the uniformity and military principles of ancient Rome that the Legion is modeled upon. The most basic form of Legion armor consists of sports equipment with a few scrap additions for protection. You can easily tell a legionary's rank by the additions they make to their armor, adding trophies won in battle to the point where the average Centurion will sport at least one piece of Power Armor and a super mutant helmet. Legionary Recruit and Legionary armor are considered light armor.",
-            "it": "Tutte le armature della Legione di Cesare seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. Le armature da Recluta Legionario e da Legionario sono considerate armature leggere."
+            "it": "Tutte le armature della Legione di Caesar seguono l'uniformità e i principi militari dell'antica Roma, a cui la Legione si ispira. La forma più semplice di armatura della Legione è un equipaggiamento sportivo con qualche aggiunta di rottami per protezione. Il grado di un legionario si riconosce facilmente dalle aggiunte alla sua armatura: trofei conquistati in battaglia, al punto che il centurione medio sfoggia almeno un pezzo di Armatura Atomica e un casco da supermutante. Le armature da Recluta Legionario e da Legionario sono considerate armature leggere."
         }
     },
     "armorMarineArm": {
         "en": "Marine Arm",
-        "it": "Braccio Marine",
+        "it": "Braccio da Marine",
         "_description": {
             "en": "A specialized form of combat armor favored by the United States Marine Corps before the Great War, providing considerable protection at the cost of great weight. It is commonly worn over a Marine Wetsuit, allowing for aquatic and amphibious assaults. It is considered heavy armor.",
             "it": "Una forma specializzata di armatura da combattimento preferita dal Corpo dei Marine degli Stati Uniti prima della Grande Guerra, che offre una protezione considerevole al prezzo di un peso notevole. Di solito si indossa sopra una Muta Marine, per gli assalti acquatici e anfibi. È considerata un'armatura pesante."
@@ -297,7 +297,7 @@
     },
     "armorMarineChestPiece": {
         "en": "Marine Chest Piece",
-        "it": "Pettorale Marine",
+        "it": "Pettorale da Marine",
         "_description": {
             "en": "A specialized form of combat armor favored by the United States Marine Corps before the Great War, providing considerable protection at the cost of great weight. It is commonly worn over a Marine Wetsuit, allowing for aquatic and amphibious assaults. It is considered heavy armor.",
             "it": "Una forma specializzata di armatura da combattimento preferita dal Corpo dei Marine degli Stati Uniti prima della Grande Guerra, che offre una protezione considerevole al prezzo di un peso notevole. Di solito si indossa sopra una Muta Marine, per gli assalti acquatici e anfibi. È considerata un'armatura pesante."
@@ -305,7 +305,7 @@
     },
     "armorMarineHelmet": {
         "en": "Marine Helmet",
-        "it": "Casco Marine",
+        "it": "Casco da Marine",
         "_description": {
             "en": "A specialized form of combat armor favored by the United States Marine Corps before the Great War, providing considerable protection at the cost of great weight. It is commonly worn over a Marine Wetsuit, allowing for aquatic and amphibious assaults. It is considered heavy armor.",
             "it": "Una forma specializzata di armatura da combattimento preferita dal Corpo dei Marine degli Stati Uniti prima della Grande Guerra, che offre una protezione considerevole al prezzo di un peso notevole. Di solito si indossa sopra una Muta Marine, per gli assalti acquatici e anfibi. È considerata un'armatura pesante."
@@ -313,7 +313,7 @@
     },
     "armorMarineLeg": {
         "en": "Marine Leg",
-        "it": "Gambale Marine",
+        "it": "Gambale da Marine",
         "_description": {
             "en": "A specialized form of combat armor favored by the United States Marine Corps before the Great War, providing considerable protection at the cost of great weight. It is commonly worn over a Marine Wetsuit, allowing for aquatic and amphibious assaults. It is considered heavy armor.",
             "it": "Una forma specializzata di armatura da combattimento preferita dal Corpo dei Marine degli Stati Uniti prima della Grande Guerra, che offre una protezione considerevole al prezzo di un peso notevole. Di solito si indossa sopra una Muta Marine, per gli assalti acquatici e anfibi. È considerata un'armatura pesante."
@@ -417,18 +417,18 @@
     },
     "armorNcrRangerCombatArmor": {
         "en": "NCR Ranger Combat Armor",
-        "it": "Armatura da Combattimento dei Ranger NCR",
+        "it": "Armatura da Combattimento Ranger RNC",
         "_description": {
             "en": "Long before the bombs dropped, NCR Ranger Combat Armor—more colloquially known as 'Black Armor'—served as simple riot gear. Now, however, it has taken up not only a new purpose but a dangerous reputation. Worn solely by the NCR's elite Rangers, this armor has become a sign of both hope and horror—purely dependent on the viewer's allegiance to the NCR. Special: When either the NCR Ranger Combat Armor or Ranger Helmet is worn, increase your Reputation with NCR allied groups by 1, you are not considered Exposed to hot weather conditions, and you gain +3 Poison damage resistance against any airborne or gaseous poisons and are not affected by any effects relating to gas or dust.",
-            "it": "Molto prima che cadessero le bombe, l'Armatura da Combattimento dei Ranger NCR, più nota come «Armatura Nera», era un semplice equipaggiamento antisommossa. Ora, però, ha assunto non solo un nuovo scopo ma anche una reputazione pericolosa. Indossata solo dai Ranger d'élite dell'NCR, è diventata un simbolo di speranza e di orrore, a seconda della fedeltà all'NCR di chi la guarda. Speciale: quando indossi l'Armatura da Combattimento dei Ranger NCR o il Casco dei Ranger NCR, la tua Reputazione presso i gruppi alleati dell'NCR aumenta di 1, non sei considerato Esposto al clima caldo e ottieni +3 alla Resistenza ai Danni da Veleno contro qualsiasi veleno in sospensione nell'aria o gassoso; inoltre non subisci alcun effetto legato a gas o polvere."
+            "it": "Molto prima che cadessero le bombe, l'Armatura da Combattimento dei Ranger RNC, più nota come «Armatura Nera», era un semplice equipaggiamento antisommossa. Ora, però, ha assunto non solo un nuovo scopo ma anche una reputazione pericolosa. Indossata solo dai Ranger d'élite dell'RNC, è diventata un simbolo di speranza e di orrore, a seconda della fedeltà all'RNC di chi la guarda. Speciale: quando indossi l'Armatura da Combattimento dei Ranger RNC o il Casco dei Ranger RNC, la tua Reputazione presso i gruppi alleati dell'RNC aumenta di 1, non sei considerato Esposto al clima caldo e ottieni +3 alla Resistenza ai Danni da Veleno contro qualsiasi veleno in sospensione nell'aria o gassoso; inoltre non subisci alcun effetto legato a gas o polvere."
         }
     },
     "armorNcrRangerHelmet": {
         "en": "NCR Ranger Helmet",
-        "it": "Casco dei Ranger NCR",
+        "it": "Casco da Ranger RNC",
         "_description": {
             "en": "Long before the bombs dropped, NCR Ranger Combat Armor—more colloquially known as 'Black Armor'—served as simple riot gear. Now, however, it has taken up not only a new purpose but a dangerous reputation. Worn solely by the NCR's elite Rangers, this armor has become a sign of both hope and horror—purely dependent on the viewer's allegiance to the NCR. Special: When either the NCR Ranger Combat Armor or Ranger Helmet is worn, increase your Reputation with NCR allied groups by 1, you are not considered Exposed to hot weather conditions, and you gain +3 Poison damage resistance against any airborne or gaseous poisons and are not affected by any effects relating to gas or dust.",
-            "it": "Molto prima che cadessero le bombe, l'Armatura da Combattimento dei Ranger NCR, più nota come «Armatura Nera», era un semplice equipaggiamento antisommossa. Ora, però, ha assunto non solo un nuovo scopo ma anche una reputazione pericolosa. Indossata solo dai Ranger d'élite dell'NCR, è diventata un simbolo di speranza e di orrore, a seconda della fedeltà all'NCR di chi la guarda. Speciale: quando indossi l'Armatura da Combattimento dei Ranger NCR o il Casco dei Ranger NCR, la tua Reputazione presso i gruppi alleati dell'NCR aumenta di 1, non sei considerato Esposto al clima caldo e ottieni +3 alla Resistenza ai Danni da Veleno contro qualsiasi veleno in sospensione nell'aria o gassoso; inoltre non subisci alcun effetto legato a gas o polvere."
+            "it": "Molto prima che cadessero le bombe, l'Armatura da Combattimento dei Ranger RNC, più nota come «Armatura Nera», era un semplice equipaggiamento antisommossa. Ora, però, ha assunto non solo un nuovo scopo ma anche una reputazione pericolosa. Indossata solo dai Ranger d'élite dell'RNC, è diventata un simbolo di speranza e di orrore, a seconda della fedeltà all'RNC di chi la guarda. Speciale: quando indossi l'Armatura da Combattimento dei Ranger RNC o il Casco dei Ranger RNC, la tua Reputazione presso i gruppi alleati dell'RNC aumenta di 1, non sei considerato Esposto al clima caldo e ottieni +3 alla Resistenza ai Danni da Veleno contro qualsiasi veleno in sospensione nell'aria o gassoso; inoltre non subisci alcun effetto legato a gas o polvere."
         }
     },
     "armorWoodArmorChestPiece": {
@@ -545,7 +545,7 @@
     },
     "armorScoutArm": {
         "en": "Scout Arm",
-        "it": "Braccio Scout",
+        "it": "Braccio da Scout",
         "_description": {
             "en": "Scout Armor is a refinement of military combat armor, developed by the Enclave following the Great War, and it is used mainly by Enclave covert forces. The armor is typically painted in a variety of camouflage schemes, and is designed to be worn over an Underarmor Suit. It is considered sturdy armor.",
             "it": "L'Armatura Scout è un perfezionamento dell'armatura da combattimento militare, sviluppato dall'Enclave dopo la Grande Guerra e usato soprattutto dalle sue forze segrete. Di solito è dipinta con vari schemi mimetici ed è progettata per essere indossata sopra una Sottoarmatura. È considerata un'armatura rinforzata."
@@ -553,7 +553,7 @@
     },
     "armorScoutChestPiece": {
         "en": "Scout Chest Piece",
-        "it": "Pettorale Scout",
+        "it": "Pettorale da Scout",
         "_description": {
             "en": "Scout Armor is a refinement of military combat armor, developed by the Enclave following the Great War, and it is used mainly by Enclave covert forces. The armor is typically painted in a variety of camouflage schemes, and is designed to be worn over an Underarmor Suit. It is considered sturdy armor.",
             "it": "L'Armatura Scout è un perfezionamento dell'armatura da combattimento militare, sviluppato dall'Enclave dopo la Grande Guerra e usato soprattutto dalle sue forze segrete. Di solito è dipinta con vari schemi mimetici ed è progettata per essere indossata sopra una Sottoarmatura. È considerata un'armatura rinforzata."
@@ -561,7 +561,7 @@
     },
     "armorScoutLeg": {
         "en": "Scout Leg",
-        "it": "Gambale Scout",
+        "it": "Gambale da Scout",
         "_description": {
             "en": "Scout Armor is a refinement of military combat armor, developed by the Enclave following the Great War, and it is used mainly by Enclave covert forces. The armor is typically painted in a variety of camouflage schemes, and is designed to be worn over an Underarmor Suit. It is considered sturdy armor.",
             "it": "L'Armatura Scout è un perfezionamento dell'armatura da combattimento militare, sviluppato dall'Enclave dopo la Grande Guerra e usato soprattutto dalle sue forze segrete. Di solito è dipinta con vari schemi mimetici ed è progettata per essere indossata sopra una Sottoarmatura. È considerata un'armatura rinforzata."
@@ -569,7 +569,7 @@
     },
     "armorScoutMask": {
         "en": "Scout Mask",
-        "it": "Maschera Scout",
+        "it": "Maschera da Scout",
         "_description": {
             "en": "Scout Armor is a refinement of military combat armor, developed by the Enclave following the Great War, and it is used mainly by Enclave covert forces. The armor is typically painted in a variety of camouflage schemes, and is designed to be worn over an Underarmor Suit. It is considered sturdy armor.",
             "it": "L'Armatura Scout è un perfezionamento dell'armatura da combattimento militare, sviluppato dall'Enclave dopo la Grande Guerra e usato soprattutto dalle sue forze segrete. Di solito è dipinta con vari schemi mimetici ed è progettata per essere indossata sopra una Sottoarmatura. È considerata un'armatura rinforzata."
@@ -689,34 +689,34 @@
     },
     "armorNcrHelmet": {
         "en": "NCR Helmet",
-        "it": "Casco NCR",
+        "it": "Casco RNC",
         "_description": {
             "en": "Grab your gear and let everyone know you're doing your bit to bring democracy to this harsh land with the NCR Armor. All NCR Armor material mods are installed with the Repair skill.",
-            "it": "Prendi l'equipaggiamento e fai sapere a tutti che stai facendo la tua parte per portare la democrazia in questa terra spietata con l'Armatura NCR. Tutte le mod di materiale dell'Armatura NCR si installano con l'abilità Riparare."
+            "it": "Prendi l'equipaggiamento e fai sapere a tutti che stai facendo la tua parte per portare la democrazia in questa terra spietata con l'Armatura RNC. Tutte le mod di materiale dell'Armatura RNC si installano con l'abilità Riparare."
         }
     },
     "armorNcrChestPiece": {
         "en": "NCR Chest Piece",
-        "it": "Pettorale NCR",
+        "it": "Pettorale RNC",
         "_description": {
             "en": "Grab your gear and let everyone know you're doing your bit to bring democracy to this harsh land with the NCR Armor. All NCR Armor material mods are installed with the Repair skill.",
-            "it": "Prendi l'equipaggiamento e fai sapere a tutti che stai facendo la tua parte per portare la democrazia in questa terra spietata con l'Armatura NCR. Tutte le mod di materiale dell'Armatura NCR si installano con l'abilità Riparare."
+            "it": "Prendi l'equipaggiamento e fai sapere a tutti che stai facendo la tua parte per portare la democrazia in questa terra spietata con l'Armatura RNC. Tutte le mod di materiale dell'Armatura RNC si installano con l'abilità Riparare."
         }
     },
     "armorNcrLegs": {
         "en": "NCR Legs",
-        "it": "Gambali NCR",
+        "it": "Gambali RNC",
         "_description": {
             "en": "Grab your gear and let everyone know you're doing your bit to bring democracy to this harsh land with the NCR Armor. All NCR Armor material mods are installed with the Repair skill.",
-            "it": "Prendi l'equipaggiamento e fai sapere a tutti che stai facendo la tua parte per portare la democrazia in questa terra spietata con l'Armatura NCR. Tutte le mod di materiale dell'Armatura NCR si installano con l'abilità Riparare."
+            "it": "Prendi l'equipaggiamento e fai sapere a tutti che stai facendo la tua parte per portare la democrazia in questa terra spietata con l'Armatura RNC. Tutte le mod di materiale dell'Armatura RNC si installano con l'abilità Riparare."
         }
     },
     "armorNcrArm": {
         "en": "NCR Arm",
-        "it": "Braccio NCR",
+        "it": "Braccio RNC",
         "_description": {
             "en": "Grab your gear and let everyone know you're doing your bit to bring democracy to this harsh land with the NCR Armor. All NCR Armor material mods are installed with the Repair skill.",
-            "it": "Prendi l'equipaggiamento e fai sapere a tutti che stai facendo la tua parte per portare la democrazia in questa terra spietata con l'Armatura NCR. Tutte le mod di materiale dell'Armatura NCR si installano con l'abilità Riparare."
+            "it": "Prendi l'equipaggiamento e fai sapere a tutti che stai facendo la tua parte per portare la democrazia in questa terra spietata con l'Armatura RNC. Tutte le mod di materiale dell'Armatura RNC si installano con l'abilità Riparare."
         }
     },
     "armorRiotGearHelmet": {

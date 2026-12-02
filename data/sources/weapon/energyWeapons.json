@@ -17,7 +17,7 @@
     },
     "weaponArcWelder": {
         "en": "Arc Welder",
-        "it": "Saldatrice ad arco",
+        "it": "Saldatore ad Arco",
         "_description": {
             "en": "This odd weapon can discharge a constant, high-voltage stream of electricity. While painful and damaging to living creatures, it is especially effective against robots and enemies in Power Armor, as electricity discharges into delicate components.",
             "it": "Questa strana arma può scaricare un flusso costante di elettricità ad alta tensione. Pur essendo dolorosa e dannosa per le creature viventi, è particolarmente efficace contro i robot e i nemici in Armatura Atomica, perché l'elettricità si scarica sui componenti delicati."
@@ -97,7 +97,7 @@
     },
     "weaponMicrowaveEmitter": {
         "en": "Microwave Emitter",
-        "it": "Emettitore di microonde",
+        "it": "Emettitore di Microonde",
         "_description": {
             "en": "This advanced energy weapon generates intense blasts of microwave radiation. While it won’t irradiate you—microwaves are non-ionizing radiation—it can cause intense burns as whatever is hit by the blast is heated up from the inside, boiling the water in your cells. And metal is little protection: the microwave blast can’t effectively be dispersed by metallic objects, which heat up, produce electrical sparks, and damage delicate circuitry. While extremely rare, these weapons provide a serious advantage when used against heavily armored targets.",
             "it": "Quest'arma a energia avanzata genera intense esplosioni di radiazioni a microonde. Pur non irradiandoti (le microonde sono radiazioni non ionizzanti), può causare ustioni intense, perché ciò che viene colpito dall'esplosione viene riscaldato dall'interno, facendo bollire l'acqua delle cellule. E il metallo offre poca protezione: l'esplosione a microonde non può essere dispersa efficacemente dagli oggetti metallici, che si riscaldano, producono scintille elettriche e danneggiano i circuiti delicati. Pur estremamente rare, queste armi offrono un vantaggio notevole quando vengono usate contro bersagli pesantemente corazzati."
@@ -141,7 +141,7 @@
     },
     "weaponLaserRcw": {
         "en": "Laser RCW",
-        "it": "RCW Laser",
+        "it": "Laser RCW",
         "_description": {
             "en": "Old world style meets new world tech, a match made in heaven!",
             "it": "Lo stile del vecchio mondo incontra la tecnologia del nuovo: un matrimonio perfetto!"
@@ -149,10 +149,10 @@
     },
     "weaponMultiplasRifle": {
         "en": "Multiplas Rifle",
-        "it": "Fucile Multiplasma",
+        "it": "Fucile Multiplas",
         "_description": {
             "en": "Ever wondered ‘what if my plasma gun worked like a shotgun?’ Well, grab a Multiplas Rifle and wonder no more!",
-            "it": "Ti sei mai chiesto «e se il mio fucile al plasma funzionasse come un fucile a pompa?». Bene, prendi un Fucile Multiplasma e smetti di chiedertelo!"
+            "it": "Ti sei mai chiesto «e se il mio fucile al plasma funzionasse come un fucile a pompa?». Bene, prendi un Fucile Multiplas e smetti di chiedertelo!"
         }
     },
     "weaponRechargerPistol": {
@@ -165,10 +165,10 @@
     },
     "weaponRechargerRifle": {
         "en": "Recharger Rifle",
-        "it": "Fucile Ricaricatore",
+        "it": "Fucile Auto-Ricaricante",
         "_description": {
             "en": "Pistols not your style, but still want the latest tech? Pick up a Recharger Rifle and never worry about ammunition again!",
-            "it": "Le pistole non fanno per te, ma vuoi la tecnologia più recente? Prendi un Fucile Ricaricatore e non preoccuparti mai più delle munizioni!"
+            "it": "Le pistole non fanno per te, ma vuoi la tecnologia più recente? Prendi un Fucile Auto-Ricaricante e non preoccuparti mai più delle munizioni!"
         }
     },
     "weaponAer14Prototype": {

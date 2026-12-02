@@ -25,7 +25,7 @@
   },
   "modHardenedMarineArmor": {
     "en": "Hardened Marine Armor",
-    "it": "Materiale Marine Indurito",
+    "it": "Materiale Marine Temprato",
     "_description": {
       "en": "+3 Physical Resistance, +3 Energy Resistance, +3 Radiation Resistance.",
       "it": "+3 Resistenza ai Danni Fisici, +3 Resistenza ai Danni da Energia, +3 Resistenza ai Danni da Radiazioni."
@@ -37,7 +37,7 @@
   },
   "modButtressedMarineArmor": {
     "en": "Buttressed Marine Armor",
-    "it": "Materiale Marine Rinforzato con Costoloni",
+    "it": "Materiale Marine Indurito",
     "_description": {
       "en": "+4 Physical Resistance, +4 Energy Resistance, +4 Radiation Resistance.",
       "it": "+4 Resistenza ai Danni Fisici, +4 Resistenza ai Danni da Energia, +4 Resistenza ai Danni da Radiazioni."
