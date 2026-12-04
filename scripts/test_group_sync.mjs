@@ -115,6 +115,17 @@ test('version stamps strictly increase even when the clock does not move', () =>
     assert.equal(third, 5002);
 });
 
+test('relay created_at is strictly increasing, even within one second', () => {
+    const first = sync.nextCreatedAt(0, 5_000);
+    const second = sync.nextCreatedAt(first, 5_400); // same second as the first publish
+    const third = sync.nextCreatedAt(second, 5_600);
+    const later = sync.nextCreatedAt(third, 9_000);
+    assert.equal(first, 5);
+    assert.equal(second, 6);
+    assert.equal(third, 7);
+    assert.equal(later, 9);
+});
+
 test('publish retries grow exponentially and are capped', () => {
     assert.equal(sync.publishRetryDelayMs(0), 1000);
     assert.equal(sync.publishRetryDelayMs(3), 8000);

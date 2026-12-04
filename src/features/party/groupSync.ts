@@ -146,6 +146,15 @@ export function nextStamp(previous: number, now: number = Date.now()): number {
     return Math.max(now, previous + 1);
 }
 
+/**
+ * Relay `created_at` (seconds) for a replaceable event: the current second, but always larger than
+ * the previous one from this device. Relays keep the lowest event id when two versions share a
+ * second, so two publishes in the same second could leave the older value on the relay.
+ */
+export function nextCreatedAt(previous: number, nowMs: number = Date.now()): number {
+    return Math.max(Math.floor(nowMs / 1000), previous + 1);
+}
+
 /** Exponential backoff for publishing, capped. */
 export function publishRetryDelayMs(attempt: number): number {
     return Math.min(PUBLISH_MAX_MS, PUBLISH_BASE_MS * 2 ** Math.min(attempt, 16));

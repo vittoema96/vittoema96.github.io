@@ -472,10 +472,101 @@ function migrateToVersion2(save: RawObject): RawObject {
     };
 }
 
+/** 2026-12-04 (version 3): item IDs aligned with their English names. */
+export const ITEM_RENAMES_V3: Readonly<Record<string, string>> = {
+    miscLocksmithTools: 'miscLockPickSet',
+    miscDeluxeToolbox: 'miscDeluxeToolkit',
+    miscElectronicLockpick: 'miscElectronicLockpicker',
+    miscFlare: 'miscSignalFlare',
+};
+
+/** 2026-12-04 (version 3): mod IDs aligned with their English names. */
+export const MOD_RENAMES_V3: Readonly<Record<string, string>> = {
+    modPhotonicAgitator: 'modPhotonAgitator',
+    modPhotonicAgitatorGatlingLaser: 'modPhotonAgitatorGatlingLaser',
+    modPhotonicStimulator: 'modPhotonExciter',
+    modThreeChargeCapacitor: 'modThreeCrankCapacitor',
+    modFourChargeCapacitor: 'modFourCrankCapacitor',
+    modFiveChargeCapacitor: 'modFiveCrankCapacitor',
+    modSixChargeCapacitor: 'modSixCrankCapacitor',
+    modShortReinforcedBarrel: 'modBracketedShortBarrel',
+    modLongReinforcedBarrel: 'modBracketedLongBarrel',
+    modCompensatingLens: 'modGyroCompensatingLens',
+    modRobotToxicPlatingOptics: 'modRobotToxicPlateOptics',
+    modRobotToxicPlatingBody: 'modRobotToxicPlateBody',
+    modRobotToxicPlatingArms: 'modRobotToxicPlateArms',
+    modRobotToxicPlatingThrusters: 'modRobotToxicPlateThrusters',
+    modRobotRadioactiveCoils: 'modRobotRadiationCoils',
+    modLightweight: 'modLighterBuild',
+    modUltralight: 'modUltraLightBuild',
+    modLeaded: 'modLeadLined',
+    modBoostedCoilCapacitor: 'modCapacitorBoostingCoil',
+    modAutomatic: 'modAutomaticReceiver',
+    modAdvanced: 'modAdvancedReceiver',
+    modCalibrated: 'modCalibratedReceiver',
+    modPowerful: 'modPowerfulReceiver',
+    modArmorPiercing: 'modArmorPiercingReceiver',
+    modArmorPiercingAutomatic: 'modArmorPiercingAutomaticReceiver',
+    modHardenedAutomatic: 'modHardenedAutomaticReceiver',
+    modRapidAutomatic: 'modRapidAutomaticReceiver',
+    modCalibratedPowerful: 'modCalibratedPowerfulReceiver',
+    modPowerfulAutomatic: 'modPowerfulAutomaticReceiver',
+    modHardenedPiercingAuto: 'modHardenedPiercingAutoReceiver',
+    modQuickMagazine: 'modQuickEjectMagazine',
+    modLargeQuickMagazine: 'modLargeQuickEjectMagazine',
+    modFullCapacitor: 'modFullCapacitors',
+    modRobotIntegralBoiler: 'modRobotIntegralBoilerMod',
+};
+
+function renameItemV3(item: unknown): unknown {
+    if (!isObject(item)) {
+        return item;
+    }
+    const id = item['id'];
+    const mods = item['mods'];
+    return {
+        ...item,
+        ...(typeof id === 'string' ? { id: ITEM_RENAMES_V3[id] ?? id } : {}),
+        ...(Array.isArray(mods)
+            ? {
+                  mods: mods.map(mod =>
+                      typeof mod === 'string' ? (MOD_RENAMES_V3[mod] ?? mod) : mod,
+                  ),
+              }
+            : {}),
+    };
+}
+
+const renameItemsV3 = (items: unknown) => (Array.isArray(items) ? items.map(renameItemV3) : items);
+
+/** Step to version 3: renames item and mod IDs, in the character's and companions' items. */
+function migrateToVersion3(save: RawObject): RawObject {
+    const companions = save['companions'];
+    return {
+        ...save,
+        ...(save['items'] === undefined ? {} : { items: renameItemsV3(save['items']) }),
+        ...(isObject(companions)
+            ? {
+                  companions: Object.fromEntries(
+                      Object.entries(companions).map(([id, data]) => [
+                          id,
+                          isObject(data) && data['items'] !== undefined
+                              ? { ...data, items: renameItemsV3(data['items']) }
+                              : data,
+                      ]),
+                  ),
+              }
+            : {}),
+    };
+}
+
 type MigrationStep = { to: number; migrate: (save: RawObject) => RawObject };
 
 /** Ordered steps; each `to` is one above the previous one. */
-const MIGRATION_STEPS: readonly MigrationStep[] = [{ to: 2, migrate: migrateToVersion2 }];
+const MIGRATION_STEPS: readonly MigrationStep[] = [
+    { to: 2, migrate: migrateToVersion2 },
+    { to: 3, migrate: migrateToVersion3 },
+];
 
 /** Version of a raw save: missing, invalid or the retired 0/1 marker all mean "pre-version" (0). */
 export function readSaveVersion(input: RawObject): number {
@@ -495,4 +586,3 @@ export function runMigrations(input: RawObject): RawObject {
     );
     return { ...migrated, saveVersion: SAVE_VERSION };
 }
-

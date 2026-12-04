@@ -1,5 +1,5 @@
 {
-  "modAdvanced": {
+  "modAdvancedReceiver": {
     "en": "Advanced Receiver",
     "it": "Castello Avanzato",
     "_description": {
@@ -11,7 +11,7 @@
       "it": "{{name}} Avanzato"
     }
   },
-  "modAutomatic": {
+  "modAutomaticReceiver": {
     "en": "Automatic Receiver",
     "it": "Castello Automatico",
     "_description": {
@@ -47,7 +47,7 @@
       "it": "{{name}} con Baionetta"
     }
   },
-  "modBoostedCoilCapacitor": {
+  "modCapacitorBoostingCoil": {
     "en": "Capacitor Boosting Coil",
     "it": "Condensatore con Bobina Potenziata",
     "_description": {
@@ -59,7 +59,7 @@
       "it": "{{name}} Capacità Massima"
     }
   },
-  "modCalibrated": {
+  "modCalibratedReceiver": {
     "en": "Calibrated Receiver",
     "it": "Castello Calibrato",
     "_description": {
@@ -107,7 +107,7 @@
       "it": "{{name}} Alettata"
     }
   },
-  "modFullCapacitor": {
+  "modFullCapacitors": {
     "en": "Full Capacitors",
     "it": "Condensatore Completo",
     "_description": {
@@ -155,7 +155,7 @@
       "it": "{{name}} Alta Capacità"
     }
   },
-  "modLargeQuickMagazine": {
+  "modLargeQuickEjectMagazine": {
     "en": "Large Quick-Eject Magazine",
     "it": "Caricatore Grande Rapido",
     "_description": {
@@ -251,7 +251,7 @@
       "it": "{{name}} Forata"
     }
   },
-  "modPowerful": {
+  "modPowerfulReceiver": {
     "en": "Powerful Receiver",
     "it": "Castello Potente",
     "_description": {
@@ -263,7 +263,7 @@
       "it": "{{name}} Potente"
     }
   },
-  "modQuickMagazine": {
+  "modQuickEjectMagazine": {
     "en": "Quick-Eject Magazine",
     "it": "Caricatore Rapido",
     "_description": {
@@ -467,7 +467,7 @@
       "it": "{{name}} Temprato"
     }
   },
-  "modArmorPiercing": {
+  "modArmorPiercingReceiver": {
     "en": "Armor Piercing Receiver",
     "it": "Castello Penetrante",
     "_description": {
@@ -479,7 +479,7 @@
       "it": "{{name}} Penetrante"
     }
   },
-  "modArmorPiercingAutomatic": {
+  "modArmorPiercingAutomaticReceiver": {
     "en": "Armor Piercing Automatic Receiver",
     "it": "Castello Automatico Penetrante",
     "_description": {
@@ -491,7 +491,7 @@
       "it": "{{name}} Auto PA"
     }
   },
-  "modHardenedAutomatic": {
+  "modHardenedAutomaticReceiver": {
     "en": "Hardened Automatic Receiver",
     "it": "Castello Automatico Temprato",
     "_description": {
@@ -503,7 +503,7 @@
       "it": "{{name}} Temprato Automatico"
     }
   },
-  "modRapidAutomatic": {
+  "modRapidAutomaticReceiver": {
     "en": "Rapid Automatic Receiver",
     "it": "Castello Automatico Rapido",
     "_description": {
@@ -515,7 +515,7 @@
       "it": "{{name}} Rapido"
     }
   },
-  "modCalibratedPowerful": {
+  "modCalibratedPowerfulReceiver": {
     "en": "Calibrated Powerful Receiver",
     "it": "Castello Calibrato Potente",
     "_description": {
@@ -527,7 +527,7 @@
       "it": "{{name}} Calibrato Potente"
     }
   },
-  "modPowerfulAutomatic": {
+  "modPowerfulAutomaticReceiver": {
     "en": "Powerful Automatic Receiver",
     "it": "Castello Automatico Potente",
     "_description": {
@@ -539,7 +539,7 @@
       "it": "{{name}} Potente Automatico"
     }
   },
-  "modHardenedPiercingAuto": {
+  "modHardenedPiercingAutoReceiver": {
     "en": "Hardened Piercing Auto Receiver",
     "it": "Castello Automatico Temprato Penetrante",
     "_description": {

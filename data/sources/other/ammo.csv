@@ -13,7 +13,7 @@ ammo45Rounds,ammo,ammo,0,3,2,Corebook,8+4CD
 ammo50,ammo,ammo,0,4,3,Corebook,4+2CD
 ammo2mmec,ammo,ammo,0,10,5,Corebook,6+3CD
 ammoRailwaySpike,ammo,ammo,0,1,2,Corebook,6+3CD
-ammo44Magnum,ammo,ammo,0,3,2,Corebook,4+2CD
+ammo44Magnum,ammo,ammo,0,3,3,Corebook,4+2CD
 ammo10mmRound,ammo,ammo,0,2,0,Corebook,8+4CD
 ammo38Rounds,ammo,ammo,0,1,0,Corebook,10+5CD
 ammo22Lr,ammo,ammo,0,1,2,New Vegas DLC,7+3CD
@@ -45,3 +45,13 @@ ammoSerratedArrowBolt,ammo,arrowType,0,4,1,Wanderers DLC,
 ammoPlasmaArrowBolt,ammo,arrowType,0,9,4,Wanderers DLC,
 ammoPoisonArrowBolt,ammo,arrowType,0,3,1,Wanderers DLC,
 ammoCazadoresSting,ammo,syringerAmmo,0,75,3,Wanderers DLC,
+ammoSyringerBerserk,ammo,syringerAmmo,0,50,2,Corebook,
+ammoSyringerBleedOut,ammo,syringerAmmo,0,17,2,Corebook,
+ammoSyringerBloatflyLarva,ammo,syringerAmmo,0,10,2,Corebook,
+ammoSyringerEndangerol,ammo,syringerAmmo,0,60,2,Corebook,
+ammoSyringerLockJoint,ammo,syringerAmmo,0,40,2,Corebook,
+ammoSyringerMindCloud,ammo,syringerAmmo,0,73,2,Corebook,
+ammoSyringerPax,ammo,syringerAmmo,0,39,2,Corebook,
+ammoSyringerRadscorpionVenom,ammo,syringerAmmo,0,65,2,Corebook,
+ammoSyringerYellowBelly,ammo,syringerAmmo,0,55,2,Corebook,
+ammoTranqAmmunition,ammo,syringerAmmo,0,15,2,RoyalFlush DLC,

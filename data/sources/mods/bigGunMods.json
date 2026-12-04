@@ -215,7 +215,7 @@
       "it": "{{name}} Visione Notturna"
     }
   },
-  "modPhotonicAgitatorGatlingLaser": {
+  "modPhotonAgitatorGatlingLaser": {
     "en": "Photon Agitator",
     "it": "Agitatore Fotonico",
     "_description": {

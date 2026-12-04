@@ -366,5 +366,85 @@
       "en": "The weapon adds +2 CD damage and gains the Persistent (Poison) damage effect.",
       "it": "L'arma aggiunge +2 DC di danno e ottiene l'effetto di danno Persistente (Veleno)."
     }
+  },
+  "ammoSyringerBerserk": {
+    "en": "Berserk",
+    "it": "Berserk",
+    "_description": {
+      "en": "If one or more Effects are rolled for the weapon's damage, the target becomes frenzied and berserk, attacking the nearest living creature (friend or foe) for the remainder of the scene.",
+      "it": "Se per il danno dell'arma vengono tirati uno o più Effetti, il bersaglio impazzisce e attacca la creatura vivente più vicina (amica o nemica) per il resto della scena."
+    }
+  },
+  "ammoSyringerBleedOut": {
+    "en": "Bleed-Out",
+    "it": "Dissanguanti",
+    "_description": {
+      "en": "The weapon gains the Persistent damage effect.",
+      "it": "L'arma ottiene l'effetto di danno Persistente."
+    }
+  },
+  "ammoSyringerBloatflyLarva": {
+    "en": "Bloatfly Larva",
+    "it": "Larva di Mosca Mutante",
+    "_description": {
+      "en": "If one or more Effects are rolled for the weapon's damage, then upon the target's death, a Bloatfly emerges from their remains.",
+      "it": "Se per il danno dell'arma vengono tirati uno o più Effetti, alla morte del bersaglio dal suo cadavere emerge una mosca mutante."
+    }
+  },
+  "ammoSyringerEndangerol": {
+    "en": "Endangerol",
+    "it": "Endangerol",
+    "_description": {
+      "en": "If one or more Effects are rolled for the weapon's damage, the target's Physical damage resistance is reduced by 2 for the remainder of the scene.",
+      "it": "Se per il danno dell'arma vengono tirati uno o più Effetti, la Resistenza ai Danni Fisici del bersaglio si abbassa di 2 per il resto della scena."
+    }
+  },
+  "ammoSyringerLockJoint": {
+    "en": "Lock Joint",
+    "it": "Paralizzanti",
+    "_description": {
+      "en": "The weapon gains the Stun damage effect.",
+      "it": "L'arma ottiene l'effetto di danno Stordente."
+    }
+  },
+  "ammoSyringerMindCloud": {
+    "en": "Mind Cloud",
+    "it": "Nube Ottenebrante",
+    "_description": {
+      "en": "If one or more Effects are rolled for the weapon's damage, the target becomes confused and adds +2 difficulty to all PER tests for a number of rounds equal to the number of Effects rolled.",
+      "it": "Se per il danno dell'arma vengono tirati uno o più Effetti, il bersaglio diventa confuso e la difficoltà di tutte le sue prove di PER aumenta di 2 per un numero di round pari al numero di Effetti tirati."
+    }
+  },
+  "ammoSyringerPax": {
+    "en": "Pax",
+    "it": "Pace",
+    "_description": {
+      "en": "If one or more Effects are rolled for the weapon's damage, the target cannot take hostile or aggressive actions for a number of rounds equal to the number of Effects rolled.",
+      "it": "Se per il danno dell'arma vengono tirati uno o più Effetti, il bersaglio non può intraprendere azioni ostili o aggressive per un numero di round pari al numero di Effetti tirati."
+    }
+  },
+  "ammoSyringerRadscorpionVenom": {
+    "en": "Radscorpion Venom",
+    "it": "Veleno di Scorpione",
+    "_description": {
+      "en": "The weapon adds +1 CD damage and gains the Persistent (Poison) damage effect.",
+      "it": "L'arma aggiunge +1 DC di danno e ottiene l'effetto di danno Persistente (Veleno)."
+    }
+  },
+  "ammoSyringerYellowBelly": {
+    "en": "Yellow Belly",
+    "it": "Pancia Gialla",
+    "_description": {
+      "en": "If one or more Effects are rolled for the weapon's damage, the target must use at least one of their actions each turn to move away from all enemies by the most direct route. This lasts for a number of rounds equal to the number of Effects rolled.",
+      "it": "Se per il danno dell'arma vengono tirati uno o più Effetti, ogni turno il bersaglio deve usare almeno una delle sue azioni per allontanarsi da tutti i nemici per la via più diretta. L'effetto dura per un numero di round pari al numero di Effetti tirati."
+    }
+  },
+  "ammoTranqAmmunition": {
+    "en": "Tranq Ammunition",
+    "it": "Munizioni Tranquillanti",
+    "_description": {
+      "en": "The weapon gains +1 CD damage and the Stun damage effect. Enemies reduced to 0 HP by this ammunition are unconscious instead of dead.",
+      "it": "L'arma ottiene +1 DC di danno e l'effetto di danno Stordente. I nemici ridotti a 0 PS da queste munizioni sono svenuti invece che morti."
+    }
   }
 }

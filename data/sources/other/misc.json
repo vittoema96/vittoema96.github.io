@@ -7,8 +7,8 @@
       "it": "Disponibili in più taglie, gli zaini sono oggetti di inestimabile valore per portarsi appresso più cose. Un vero e proprio zaino permette di farlo più facilmente e in maniera più efficiente, a meno che non si abbia un bramino da soma o qualcos’altro che porti i propri carichi."
     },
     "_effect": {
-      "en": "The wearer increases maximum carry weight by 10 x STR",
-      "it": "Chi lo indossa aumenta il massimo peso Trasportabile di 5 x FOR"
+      "en": "The wearer increases maximum carry weight by STR x [[wt:5]]",
+      "it": "Chi lo indossa aumenta il massimo peso Trasportabile di FOR x [[wt:5]]"
     }
   },
   "miscBackpackSmall": {
@@ -19,8 +19,8 @@
       "it": "Disponibili in più taglie, gli zaini sono oggetti di inestimabile valore per portarsi appresso più cose. Un vero e proprio zaino permette di farlo più facilmente e in maniera più efficiente, a meno che non si abbia un bramino da soma o qualcos’altro che porti i propri carichi."
     },
     "_effect": {
-      "en": "The wearer increases maximum carry weight by 5 x STR",
-      "it": "Chi lo indossa aumenta il massimo peso Trasportabile di 2,5 x FOR"
+      "en": "The wearer increases maximum carry weight by STR x [[wt:2.5]]",
+      "it": "Chi lo indossa aumenta il massimo peso Trasportabile di FOR x [[wt:2.5]]"
     }
   },
   "miscBobbyPin": {
@@ -47,8 +47,8 @@
       "it": "Utilizzati per creare o riparare oggetti semplici"
     }
   },
-  "miscDeluxeToolbox": {
-    "en": "Deluxe Toolbox",
+  "miscDeluxeToolkit": {
+    "en": "Deluxe Toolkit",
     "it": "Cassetta degli Attrezzi Deluxe",
     "_description": {
       "en": "A heavy but technically portable metal box containing a wide range of tools for repairing various electronic and mechanical devices. With the right tool, most routine repairs become much simpler.",
@@ -71,8 +71,8 @@
       "it": "Riduce la difficoltà delle prove di Medicina di 1 (fino a un minimo di 0). Quando presti cure a lungo termine, puoi assistere fino a 2 pazienti aggiuntivi."
     }
   },
-  "miscElectronicLockpick": {
-    "en": "Electronic Lockpick",
+  "miscElectronicLockpicker": {
+    "en": "Electronic Lockpicker",
     "it": "Grimaldello Elettronico",
     "_description": {
       "en": "Hard to find in the Wasteland, the Wattz Electronics Micromanipulator is a powerful tool capable of opening mechanical and electronic locks better than a human. However, it is delicate and can break if misused.",
@@ -95,8 +95,8 @@
       "it": "Con un’azione di Primo Soccorso che ha avuto successo, guarisce +2 HP"
     }
   },
-  "miscFlare": {
-    "en": "Flare",
+  "miscSignalFlare": {
+    "en": "Signal Flare",
     "it": "Razzo Segnalatore",
     "_description": {
       "en": "A small pyrotechnic device which burns brightly, generating a bright light for a short while. They’re also extremely hot and can be used to ignite flammable substances and materials if placed close enough. These are larger and bulkier than the flares fired from a flare gun.",
@@ -167,8 +167,8 @@
       "it": "Genera una forte luce a distanza Ravvicinata, che diventa fioca a Media distanza"
     }
   },
-  "miscLocksmithTools": {
-    "en": "Locksmith Tools",
+  "miscLockPickSet": {
+    "en": "Lock Pick Set",
     "it": "Attrezzi da Scassinatore",
     "_description": {
       "en": "A rolled leather case containing a variety of lockpicks and tension wrenches for opening mechanical locks. It is more durable than improvised counterparts but can become useless if too many components break.",
@@ -180,7 +180,7 @@
     }
   },
   "miscMultitool": {
-    "en": "Multitool",
+    "en": "Multi-Tool",
     "it": "Multiutensile",
     "_description": {
       "en": "A handy little device, containing a set of pliers, some wire cutters, a variety of small wrenches and screw drivers, and other small tools, all built into a single tool. Different parts fold out of the handles as needed. Ideal for someone who needs basic tools but is still travelling light.",
@@ -261,6 +261,110 @@
     "_effect": {
       "en": "Used to craft or repair advanced items",
       "it": "Utilizzati per creare o riparare oggetti avanzati"
+    }
+  },
+  "miscCampingTent": {
+    "en": "Camping Tent",
+    "it": "Tenda da Campeggio",
+    "_description": {
+      "en": "A portable tent that keeps the wind, rain and worse off two campers.",
+      "it": "Una tenda portatile che ripara due campeggiatori da vento, pioggia e di peggio."
+    },
+    "_effect": {
+      "en": "Provides the Shelter feature for two characters while camping.",
+      "it": "Fornisce la caratteristica Riparo a due personaggi durante il campeggio."
+    }
+  },
+  "miscBedroll": {
+    "en": "Bedroll",
+    "it": "Sacco a Pelo",
+    "_description": {
+      "en": "A rolled-up sleeping mat. Better than sleeping on the bare ground.",
+      "it": "Un materassino arrotolabile. Meglio che dormire sulla nuda terra."
+    },
+    "_effect": {
+      "en": "Provides the Comfortable Bedding feature for one character while camping.",
+      "it": "Fornisce la caratteristica Giaciglio Comodo a un personaggio durante il campeggio."
+    }
+  },
+  "miscPortableStove": {
+    "en": "Portable Stove",
+    "it": "Fornello Portatile",
+    "_description": {
+      "en": "A compact camping stove for cooking a hot meal away from home.",
+      "it": "Un fornello compatto da campeggio per cucinare un pasto caldo lontano da casa."
+    },
+    "_effect": {
+      "en": "Provides the Cooking Station feature for a camp. Comes with enough fuel to be used 3 CD times.",
+      "it": "Fornisce la caratteristica Stazione di Cucina a un accampamento. Ha carburante sufficiente per 3 DC utilizzi."
+    }
+  },
+  "miscCamouflageKit": {
+    "en": "Camouflage Kit",
+    "it": "Kit Mimetico",
+    "_description": {
+      "en": "Nets, tarps and paint matched to a specific environment, to keep a camp out of sight.",
+      "it": "Reti, teloni e vernice adatti a un ambiente specifico, per tenere un accampamento lontano da occhi indiscreti."
+    },
+    "_effect": {
+      "en": "Each Camouflage Kit has a subtype linked to an environment (e.g. Ruins, Plains) and provides the Concealed Site feature to a camp of four or fewer characters.",
+      "it": "Ogni Kit Mimetico ha un sottotipo legato a un ambiente (ad es. Rovine, Pianure) e fornisce la caratteristica Sito Nascosto a un accampamento di quattro personaggi o meno."
+    }
+  },
+  "miscDripPurifier": {
+    "en": "Drip Purifier",
+    "it": "Depuratore a Goccia",
+    "_description": {
+      "en": "A basic filtration system is better than none: it creates 1 CD +1 units of Purified Water every eight hours.",
+      "it": "Un sistema di filtraggio semplice è meglio di niente: produce 1 DC +1 unità di Acqua Depurata ogni otto ore."
+    },
+    "_effect": {
+      "en": "Provides one instance of the Water Purifier feature for a camp.",
+      "it": "Fornisce un'istanza della caratteristica Depuratore d'Acqua a un accampamento."
+    }
+  },
+  "miscCritterTraps": {
+    "en": "Critter Traps",
+    "it": "Trappole per Bestiole",
+    "_description": {
+      "en": "With a few cleverly placed traps, the camp can provide dinner for you: 1 CD +1 units of Critter Meat.",
+      "it": "Con qualche trappola ben piazzata, l'accampamento ti procura la cena: 1 DC +1 unità di Carne di Bestiola."
+    },
+    "_effect": {
+      "en": "Provides one instance of the Hunting Traps feature for a camp.",
+      "it": "Fornisce un'istanza della caratteristica Trappole da Caccia a un accampamento."
+    }
+  },
+  "miscCampingKit": {
+    "en": "Camping Kit",
+    "it": "Kit da Campeggio",
+    "_description": {
+      "en": "Rope, stakes, a hatchet and all the bits that make setting up camp quicker.",
+      "it": "Corde, picchetti, un'accetta e tutto il necessario per allestire un accampamento più in fretta."
+    },
+    "_effect": {
+      "en": "When setting up camp, a character equipped with a Camping Kit generates 1 AP that can only be spent on skill tests linked to the camp or to add features to it.",
+      "it": "Quando si allestisce un accampamento, un personaggio con un Kit da Campeggio genera 1 PA spendibile solo in prove di abilità legate all'accampamento o per aggiungervi caratteristiche."
+    }
+  },
+  "miscNightstalkerEggs": {
+    "en": "Nightstalker Eggs",
+    "it": "Uova di Nightstalker",
+    "_description": {
+      "en": "Rare commodities, thanks to the danger of hunting nightstalkers. Highly sought after for certain Wasteland recipes, such as Mushroom Cloud.",
+      "it": "Merce rara, visto il pericolo di cacciare i nightstalker. Molto ricercate per alcune ricette della Zona Contaminata, come il Fungo Atomico."
+    }
+  },
+  "miscNightstalkerBlood": {
+    "en": "Nightstalker Blood",
+    "it": "Sangue di Nightstalker",
+    "_description": {
+      "en": "Rare and highly sought after, thanks to the danger of hunting nightstalkers.",
+      "it": "Raro e molto ricercato, visto il pericolo di cacciare i nightstalker."
+    },
+    "_effect": {
+      "en": "May be used as a Rare material when crafting chems.",
+      "it": "Può essere usato come materiale Raro per creare chem."
     }
   }
 }

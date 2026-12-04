@@ -7,7 +7,7 @@ const traitMrHandyAutomaticPistol: TraitImplementation = {
             id: 'weapon10mmPistol',
             quantity: 1,
             equipped: false,
-            mods: ['modAutomatic', 'modMrHandyArm'],
+            mods: ['modAutomaticReceiver', 'modMrHandyArm'],
         },
     ],
 };

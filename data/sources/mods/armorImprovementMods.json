@@ -95,7 +95,7 @@
       "it": "{{name}} Alta Densità"
     }
   },
-  "modLeaded": {
+  "modLeadLined": {
     "en": "Lead Lined",
     "it": "Piombata",
     "_description": {
@@ -107,7 +107,7 @@
       "it": "{{name}} Piombata"
     }
   },
-  "modLightweight": {
+  "modLighterBuild": {
     "en": "Lighter Build",
     "it": "Leggera",
     "_description": {
@@ -191,7 +191,7 @@
       "it": "{{name}} Aerodinamica"
     }
   },
-  "modUltralight": {
+  "modUltraLightBuild": {
     "en": "Ultra-Light Build",
     "it": "Ultraleggera",
     "_description": {

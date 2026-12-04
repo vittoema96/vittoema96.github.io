@@ -5,6 +5,7 @@ import {
     GROUP_RELAYS,
     MEMBER_TAG,
     memberDTag,
+    nextCreatedAt,
     parseMemberPayload,
     serializeMemberPayload,
     type GroupMemberPayload,
@@ -14,6 +15,8 @@ const READ_TIMEOUT_MS = 4000;
 const WRITE_TIMEOUT_MS = 5000;
 
 let pool: SimplePool | null = null;
+/** Last `created_at` this device used, so every publish is strictly newer (see nextCreatedAt). */
+let lastCreatedAt = 0;
 const getPool = () => (pool ??= new SimplePool());
 
 /** True when at least one relay currently has an open connection. */
@@ -45,10 +48,11 @@ export async function publishMember(
     memberId: string,
     payload: GroupMemberPayload,
 ): Promise<number> {
+    lastCreatedAt = nextCreatedAt(lastCreatedAt);
     const event = finalizeEvent(
         {
             kind: GROUP_EVENT_KIND,
-            created_at: Math.floor(Date.now() / 1000),
+            created_at: lastCreatedAt,
             tags: [
                 ['d', memberDTag(memberId)],
                 ['t', MEMBER_TAG],

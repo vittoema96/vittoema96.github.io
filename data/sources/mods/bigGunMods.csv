@@ -1,6 +1,6 @@
 ID,TYPE,CATEGORY,EFFECTS,WEIGHT,COST,SKILL,PERKS,RARITY_TO_FIND,RARITY,SOURCE
 modChargingBarrels,mod,modSlotBarrel,"[""damageAdd:4"",""fireRateAdd:-3"",""rangeAdd:1""]",5,357,science,"[""perkScience:4""]",Uncommon,7,Corebook
-modPhotonicAgitatorGatlingLaser,mod,modSlotCapacitor,"[""damageAdd:1"",""effectAdd:effectVicious""]",1.5,132,science,"[""perkScience:3""]",Uncommon,6,Corebook
+modPhotonAgitatorGatlingLaser,mod,modSlotCapacitor,"[""damageAdd:1"",""effectAdd:effectVicious""]",1.5,132,science,"[""perkScience:3""]",Uncommon,6,Corebook
 modBoostedCapacitorGatlingLaser,mod,modSlotCapacitor,"[""damageAdd:1""]",0.5,94,science,[],Common,4,Corebook
 modBetaWaveTunerGatlingLaser,mod,modSlotCapacitor,"[""effectAdd:effectPersistent""]",0.5,57,science,[],Common,4,Corebook
 modPhotonExciterGatlingLaser,mod,modSlotCapacitor,"[""effectAdd:effectVicious""]",0.5,19,science,"[""perkScience:3""]",Uncommon,6,Corebook

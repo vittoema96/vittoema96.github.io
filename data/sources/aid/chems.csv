@@ -32,3 +32,5 @@ chemSuperStimpak,aid,chems,durationInstant,8,,0,0,90,4,Corebook
 chemUltraJet,aid,chems,durationShort,,,3,0,67,2,Corebook
 chemXCell,aid,chems,durationLasting,,,1,0,60,4,Corebook
 chemHealingPowder,aid,chems,durationLasting,2,,0,0.5,5,1,Custom
+chemSuperChemMkI,aid,chems,durationLasting,,,0,0,-,-,Wanderers DLC
+chemSurvivalSyringe,aid,chems,durationLasting,4,,0,0,-,-,Wanderers DLC

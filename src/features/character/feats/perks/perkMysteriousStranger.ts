@@ -8,7 +8,7 @@ export const MYSTERIOUS_44_MAGNUM: CharacterItem = {
     id: 'weapon44Pistol', // Mysterious Stranger's signature weapon
     quantity: 1,
     equipped: true,
-    mods: ['modSharpshootersGrip', 'modPowerful'],
+    mods: ['modSharpshootersGrip', 'modPowerfulReceiver'],
 };
 /** Combat profile only: no save-schema dependency in an eagerly discovered feat. */
 export const MYSTERIOUS_STRANGER: Pick<

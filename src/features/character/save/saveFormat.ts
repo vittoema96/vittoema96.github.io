@@ -32,8 +32,9 @@ export function toStoredSave(save: RawCharacter): RawCharacter {
  *
  * History: 2 is the first versioned format (2026-11-28). Saves without a version, or with the
  * retired `saveVersion: 0 | 1` marker of 2026-10-15, are "pre-version" saves.
+ * 3 (2026-12-04): item and mod IDs renamed to match their English names.
  */
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 // Fills all missing special with value 4. Validates 4 <= SPECIAL <= 12
 const SpecialMapSchema = z.object(

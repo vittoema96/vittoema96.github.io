@@ -18,10 +18,10 @@ modRobotNoxiousPlateOptics,mod,modSlotRobotArmor,"[""physicalResAdd:2"",""carryW
 modRobotNoxiousPlateBody,mod,modSlotRobotArmor,"[""physicalResAdd:2"",""carryWeightAdd:-10"",""effectAdd:effectPoisonous""]",0,30,3,Uncommon,repair,"[""perkArmorer:1""]",robotPartBody,Corebook
 modRobotNoxiousPlateArms,mod,modSlotRobotArmor,"[""physicalResAdd:2"",""carryWeightAdd:-5"",""effectAdd:effectPoisonous""]",0,15,3,Uncommon,repair,"[""perkArmorer:1""]",robotPartArms,Corebook
 modRobotNoxiousPlateThrusters,mod,modSlotRobotArmor,"[""physicalResAdd:2"",""carryWeightAdd:-5"",""effectAdd:effectPoisonous""]",0,15,3,Uncommon,repair,"[""perkArmorer:1""]",thrusters,Corebook
-modRobotToxicPlatingOptics,mod,modSlotRobotArmor,"[""physicalResAdd:2"",""carryWeightAdd:-5"",""effectAdd:effectToxic""]",0,15,5,Uncommon,repair,"[""perkArmorer:3""]",optics,Corebook
-modRobotToxicPlatingBody,mod,modSlotRobotArmor,"[""physicalResAdd:2"",""carryWeightAdd:-10"",""effectAdd:effectToxic""]",0,30,5,Uncommon,repair,"[""perkArmorer:3""]",robotPartBody,Corebook
-modRobotToxicPlatingArms,mod,modSlotRobotArmor,"[""physicalResAdd:2"",""carryWeightAdd:-5"",""effectAdd:effectToxic""]",0,15,5,Uncommon,repair,"[""perkArmorer:3""]",robotPartArms,Corebook
-modRobotToxicPlatingThrusters,mod,modSlotRobotArmor,"[""physicalResAdd:2"",""carryWeightAdd:-5"",""effectAdd:effectToxic""]",0,15,5,Uncommon,repair,"[""perkArmorer:3""]",thrusters,Corebook
+modRobotToxicPlateOptics,mod,modSlotRobotArmor,"[""physicalResAdd:2"",""carryWeightAdd:-5"",""effectAdd:effectToxic""]",0,15,5,Uncommon,repair,"[""perkArmorer:3""]",optics,Corebook
+modRobotToxicPlateBody,mod,modSlotRobotArmor,"[""physicalResAdd:2"",""carryWeightAdd:-10"",""effectAdd:effectToxic""]",0,30,5,Uncommon,repair,"[""perkArmorer:3""]",robotPartBody,Corebook
+modRobotToxicPlateArms,mod,modSlotRobotArmor,"[""physicalResAdd:2"",""carryWeightAdd:-5"",""effectAdd:effectToxic""]",0,15,5,Uncommon,repair,"[""perkArmorer:3""]",robotPartArms,Corebook
+modRobotToxicPlateThrusters,mod,modSlotRobotArmor,"[""physicalResAdd:2"",""carryWeightAdd:-5"",""effectAdd:effectToxic""]",0,15,5,Uncommon,repair,"[""perkArmorer:3""]",thrusters,Corebook
 modRobotActuatedFrameOptics,mod,modSlotRobotArmor,"[""physicalResAdd:1"",""energyResAdd:1"",""carryWeightAdd:5""]",0,15,2,Common,repair,[],optics,Corebook
 modRobotActuatedFrameBody,mod,modSlotRobotArmor,"[""physicalResAdd:1"",""energyResAdd:1"",""carryWeightAdd:10""]",0,30,2,Common,repair,[],robotPartBody,Corebook
 modRobotActuatedFrameArms,mod,modSlotRobotArmor,"[""physicalResAdd:1"",""energyResAdd:1"",""carryWeightAdd:5"",""effectAdd:effectActivationArms""]",0,15,2,Common,repair,[],robotPartArms,Corebook
@@ -34,9 +34,9 @@ modRobotHydraulicFrameOptics,mod,modSlotRobotArmor,"[""physicalResAdd:3"",""ener
 modRobotHydraulicFrameBody,mod,modSlotRobotArmor,"[""physicalResAdd:3"",""energyResAdd:3"",""carryWeightAdd:5""]",0,60,5,Uncommon,repair,"[""perkArmorer:3""]",robotPartBody,Corebook
 modRobotHydraulicFrameArms,mod,modSlotRobotArmor,"[""physicalResAdd:3"",""energyResAdd:3"",""carryWeightAdd:2.5"",""effectAdd:effectHydraulic""]",0,30,5,Uncommon,repair,"[""perkArmorer:3""]",robotPartArms,Corebook
 modRobotHydraulicFrameThrusters,mod,modSlotRobotArmor,"[""physicalResAdd:3"",""energyResAdd:3"",""carryWeightAdd:2.5""]",0,30,5,Uncommon,repair,"[""perkArmorer:3""]",thrusters,Corebook
-modRobotRadioactiveCoils,mod,modSlotRobotModule,[],-5,50,5,Uncommon,science,"[""perkRoboticsExpert:1""]",robotPartBody,Corebook
+modRobotRadiationCoils,mod,modSlotRobotModule,[],-5,50,5,Uncommon,science,"[""perkRoboticsExpert:1""]",robotPartBody,Corebook
 modRobotTeslaCoils,mod,modSlotRobotModule,"[""effectAdd:qualitySpecialRobotTeslaCoils""]",-12.5,100,5,Rare,science,"[""perkRoboticsExpert:2"",""perkScience:1""]",robotPartBody,Corebook
-modRobotIntegralBoiler,mod,modSlotRobotModule,[],-5,15,1,Common,science,[],robotPartBody,Corebook
+modRobotIntegralBoilerMod,mod,modSlotRobotModule,[],-5,15,1,Common,science,[],robotPartBody,Corebook
 modRobotResistanceField,mod,modSlotRobotModule,"[""effectAdd:qualitySpecialRobotResistanceField""]",-10,75,4,Uncommon,science,"[""perkRoboticsExpert:1"",""perkScience:1""]",robotPartBody,Corebook
 modRobotRegenerationField,mod,modSlotRobotModule,[],-12.5,125,4,Rare,science,"[""perkRoboticsExpert:2"",""perkScience:2""]",robotPartBody,Corebook
 modRobotStealthField,mod,modSlotRobotModule,"[""effectAdd:qualitySpecialRobotStealthField""]",-10,50,5,Rare,science,"[""perkRoboticsExpert:1""]",robotPartBody,Corebook

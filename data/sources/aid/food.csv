@@ -117,3 +117,7 @@ foodFreshMelon,aid,food,durationInstant,3,0,,0.5,6,2,Corebook
 foodFreshMutfruit,aid,food,durationInstant,3,0,,0,8,1,Corebook
 foodPreservedSalisburySteak,aid,food,durationInstant,5,0,,0,20,1,Corebook
 foodPreservedSugarBombs,aid,food,durationInstant,4,0,,0,11,1,Corebook
+foodBighornerMeat,aid,food,durationInstant,4,1,,0.5,5,1,New Vegas DLC
+foodBighornerSteak,aid,food,durationInstant,8,0,,0.5,15,1,New Vegas DLC
+foodMushroomCloud,aid,food,durationInstant,10,0,,0.5,50,3,New Vegas DLC
+foodCritterMeat,aid,food,durationInstant,4,1,,0,8,1,RoyalFlush DLC

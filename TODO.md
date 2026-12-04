@@ -107,10 +107,33 @@ The source catalog has been audited in stages. A checked category means names, v
 
 - [ ] **Unsupported mod effects** - `meleeResAdd`, `explosiveResAdd`, `fallDamageResAdd`, and `unarmedDamageAdd` remain explicit source effects but need dedicated character schema/calculation fields. Robot effects such as `effectActivationArms`, `effectActivationThrusters`, `effectAimDamageBonus`, `effectHydraulic`, `effectKnurled`, `effectMeleeBonusAP`, `effectPersistentImmunity`, `effectStunResistance`, and `effectVoltaic` are retained/displayed as tokens but do not yet have complete gameplay consumers.
 
+## Food, Drinks and Chems
+
+- [x] Full audit (2026-12-03) of every food, drink, chem and "other consumables" table in Corebook, Wanderers, Settlers, New Vegas and Royal Flush, plus errata: HP, irradiated, addictive, duration, weight (halved), cost, rarity and effects. All existing items match. Preserved/fresh variants follow the Corebook rule (not irradiated, rarity +1). `durationShort` is the manual's "Brief".
+- [x] **Added (2026-12-03)**: Bighorner Meat, Bighorner Steak, Mushroom Cloud ("Fungo Atomico", New Vegas IT name), Critter Meat (Royal Flush), Super Chem Mk I and Survival Syringe (Wanderers perk recipes: cost and rarity `-`, so a rarity filter hides them). Their IT texts are our own translation, except Bighorner and Fungo Atomico, which follow the New Vegas IT names. The perks that unlock the two chems (Brawling Chemist, Survival Shortcut) are not in the app.
+- [x] **Not consumables**: New Vegas Nightstalker Eggs/Blood and the Royal Flush camping gear were added as gear (see "Ammo and Other Gear" below).
+- [ ] **Manual conflicts** (data unchanged):
+  - Stimpak Diffuser: EN chem table cost 200, weight <1; EN "other consumables" table and ITA table cost 100, weight 1 lb (data 100 / 0.5).
+  - Wanderers Gecko Meat: irradiated printed as "CD" with no number (data 1).
+  - Marklee Magic heals "2 CD" HP: the HP column cannot hold dice, so data has HP 0 and the heal in the effect text.
+
+## Ammo and Other Gear
+
+- [x] Audit (2026-12-03) of the ammo tables (Corebook, Wanderers, Settlers, New Vegas, Royal Flush) and the Corebook tools/utility and "other consumables" tables, EN and ITA. Weight, cost and rarity match, except the fixes below.
+- [x] **Fixed**: .44 Magnum rarity 2 → 3 (EN and ITA agree). EN gear names aligned with the Corebook (IDs unchanged): Lock Pick Set, Deluxe Toolkit, Electronic Lockpicker, Signal Flare, Multi-Tool.
+- [x] **Added**: the 9 Corebook Syringer rounds (Berserk, Bleed-Out, Bloatfly Larva, Endangerol, Lock Joint, Mind Cloud, Pax, Radscorpion Venom, Yellow Belly; official ITA names and effects), Royal Flush Tranq Ammunition, Royal Flush camping gear (Camping Tent, Bedroll, Portable Stove, Camouflage Kit, Drip Purifier, Critter Traps, Camping Kit), New Vegas Nightstalker Eggs and Nightstalker Blood. The manual prints no per-round rarity: the rounds use rarity 2 from the Corebook "Syringer Ammo" row. IT names of the DLC items are our own translation.
+- [ ] **Syringer rounds are inventory-only**: the Syringer still fires the generic "Syringer Ammo"; picking a round and applying its effect (Persistent, Stun, +CD) is not modeled.
+- [ ] **Not added**: Wanderers loot tables (ITEM | COMPONENTS | WEIGHT | COST, e.g. Medical Equipment p.129: Bandages, Bone Saw, Scalpel…) are junk to scrap, not gear.
+- [ ] **Manual conflicts** (data unchanged):
+  - 40mm Grenade Round cost: Settlers 2, Wanderers and New Vegas 20 (data 20).
+  - Generic "Syringer Ammo" cost: manual "Varies" (data `?`).
+  - Cazadores Sting rarity 3 (data): the Wanderers table prints no rarity.
+- [x] Backpack effect texts use `STR x [[wt:N]]` (2.5 / 5 kg internal scale) in both languages, so they follow the weight unit setting.
+
 - [ ] **Robot effect model** - Before implementation, define separate semantics for item-local effects, part-conditional effects, robot-wide aggregate effects, auras, attack-context rules and turn/scene rules. Decide whether unsupported rules should use localized `_effect` text and/or a typed capability model rather than unrestricted `ifArms:` strings.
 
 ## 🔥 High Priority
-- [ ] **CryoJet** - Cryojet is a robot only weapon, should not be visible to normal users
+- [x] **CryoJet** - Cryojet is a robot only weapon, should not be visible to normal users (done: tagged `unacquirable` in `energyWeapons.csv`)
 
 ### Game Features
 - [ ] **qualityAccurate effect** - Implement accurate weapon quality
@@ -141,7 +164,7 @@ The source catalog has been audited in stages. A checked category means names, v
 ## 🔮 Low Priority / Future
 
 ### Syringer ammo
-Syringer does not have all ammo implemented. The Corebook lists 9 Syringer rounds with full stats and official IT names: add them to `data/sources/other/ammo.*`.
+- [x] The 9 Corebook Syringer rounds are in `data/sources/other/ammo.*` (2026-12-03). Their effects on the weapon are not modeled yet (see "Ammo and Other Gear").
 
 ### Special qualities (`qualitySpecial*`)
 New Vegas specials are shown as text-only qualities: Figaro, Maria, Golden Gloves, Greased Lightning, Riot Gear helmet, Boomer Jumpsuit, Great Khan Armor, Powder Ganger Outfit. Their rules are readable in the tag tooltip, but the effects are not applied automatically yet: implement them.

@@ -1,11 +1,11 @@
 ID,TYPE,CATEGORY,WEIGHT,COST,RARITY,SOURCE
-miscLocksmithTools,other,misc,1,150,2,Corebook
+miscLockPickSet,other,misc,1,150,2,Corebook
 miscDoctorsBag,other,misc,5,300,3,Corebook
 miscPackBrahmin,other,misc,0,200,3,Corebook
-miscDeluxeToolbox,other,misc,10,150,3,Corebook
+miscDeluxeToolkit,other,misc,10,150,3,Corebook
 miscGeigerCounter,other,misc,4,325,3,Corebook
 miscBobbyPin,other,misc,0,1,0,Corebook
-miscElectronicLockpick,other,misc,2,375,4,Corebook
+miscElectronicLockpicker,other,misc,2,375,4,Corebook
 miscFirstAidKit,other,misc,2,200,2,Corebook
 miscLantern,other,misc,1.5,15,2,Corebook
 miscHolotapePlayer,other,misc,1.5,250,2,Corebook
@@ -14,10 +14,19 @@ miscHolotag,other,misc,0,5,2,Corebook
 miscFlashlight,other,misc,1,100,3,Corebook
 miscPipBoy,other,misc,0,0,0,Corebook
 miscRadio,other,misc,1,75,2,Corebook
-miscFlare,other,misc,0,10,1,Corebook
+miscSignalFlare,other,misc,0,10,1,Corebook
 miscTorch,other,misc,0.5,10,1,Corebook
 miscBackpackLarge,other,misc,0,60,2,Corebook
 miscBackpackSmall,other,misc,0,30,1,Corebook
 miscCommonJunkMaterials,other,junk,0.5,1,0,Corebook
 miscUncommonJunkMaterials,other,junk,0.5,3,1,Corebook
 miscRareJunkMaterials,other,junk,0.5,5,2,Corebook
+miscCampingTent,other,misc,5,30,2,RoyalFlush DLC
+miscBedroll,other,misc,2.5,15,1,RoyalFlush DLC
+miscPortableStove,other,misc,2.5,50,4,RoyalFlush DLC
+miscCamouflageKit,other,misc,10,80,3,RoyalFlush DLC
+miscDripPurifier,other,misc,1.5,70,3,RoyalFlush DLC
+miscCritterTraps,other,misc,2.5,35,1,RoyalFlush DLC
+miscCampingKit,other,misc,5,40,2,RoyalFlush DLC
+miscNightstalkerEggs,other,misc,1,45,3,New Vegas DLC
+miscNightstalkerBlood,other,misc,0,25,2,New Vegas DLC

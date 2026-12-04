@@ -1106,5 +1106,45 @@
             "en": "Gain +1 AP at start of next scene",
             "it": "+1 PA all'inizio della scena successiva"
         }
+    },
+    "foodBighornerMeat": {
+        "en": "Bighorner Meat",
+        "it": "Carne di Bighorner",
+        "_description": {
+            "en": "A plentiful cut in the Mojave, bighorner meat is thick and juicy. When prepared correctly, it makes fantastic steaks. Bighorner Meat can be cooked to make Bighorner Steak.",
+            "it": "Un taglio abbondante nel Mojave, la carne di bighorner è spessa e succosa. Se preparata nel modo giusto, diventa una bistecca fantastica. La carne di bighorner può essere cucinata per ottenere la Bistecca di Bighorner."
+        }
+    },
+    "foodBighornerSteak": {
+        "en": "Bighorner Steak",
+        "it": "Bistecca di Bighorner",
+        "_description": {
+            "en": "A thick, juicy steak made from bighorner meat. Bighorner Steaks can be crafted at a Cooking Station.",
+            "it": "Una bistecca spessa e succosa ricavata dalla carne di bighorner. Le bistecche di bighorner si preparano a una Stazione di Cucina."
+        },
+        "_effect": {
+            "en": "May re-roll 1d20 on all STR tests until the end of the next scene",
+            "it": "Permette di ritirare 1d20 su tutte le prove di FOR fino alla fine della scena successiva"
+        }
+    },
+    "foodMushroomCloud": {
+        "en": "Mushroom Cloud",
+        "it": "Fungo Atomico",
+        "_description": {
+            "en": "A sweet treat made with gum drops, Sugar Bombs and a nightstalker egg. Mushroom Cloud can be crafted at a Cooking Station.",
+            "it": "Un dolce preparato con caramelle gommose, Sugar Bomb e un uovo di nightstalker. Il Fungo Atomico si prepara a una Stazione di Cucina."
+        },
+        "_effect": {
+            "en": "Until the end of the scene, extra actions cost you 1 less AP",
+            "it": "Fino alla fine della scena, le azioni extra costano 1 PA in meno"
+        }
+    },
+    "foodCritterMeat": {
+        "en": "Critter Meat",
+        "it": "Carne di Bestiola",
+        "_description": {
+            "en": "Meat from the small critters caught by a camp's Hunting Traps. With a few cleverly placed traps, the camp can provide dinner for you!",
+            "it": "Carne delle piccole bestiole catturate dalle Trappole da Caccia di un accampamento. Con qualche trappola piazzata con astuzia, l'accampamento può procurarti la cena!"
+        }
     }
 }

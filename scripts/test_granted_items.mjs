@@ -126,7 +126,7 @@ const MR_HANDY_ARMS = {
     AutomaticPistol: {
         legacyId: 'weaponMrHandyAutomaticPistol',
         id: 'weapon10mmPistol',
-        mods: ['modAutomatic', 'modMrHandyArm'],
+        mods: ['modAutomaticReceiver', 'modMrHandyArm'],
     },
     LaserEmitter: {
         legacyId: 'weaponMrHandyLaserEmitter',
@@ -165,7 +165,7 @@ test('item effects apply sets, then adds, then removals', () => {
 
     const modified = utils.getModdedItemData(
         item('weaponAlienBlaster', {
-            mods: ['modFusionMagAlienBlaster', 'modPowerful'],
+            mods: ['modFusionMagAlienBlaster', 'modPowerfulReceiver'],
         }),
     );
     assert.equal(modified.DAMAGE_RATING, 5);
@@ -194,7 +194,9 @@ test('contradictory weapon qualities cancel after all effects are applied', () =
     utils.normalizeWeaponQualities(weapon);
     assert.deepEqual(weapon.QUALITIES, ['qualityAccurate']);
 
-    const modified = utils.getModdedItemData(item('weaponPipeGun', { mods: ['modQuickMagazine'] }));
+    const modified = utils.getModdedItemData(
+        item('weaponPipeGun', { mods: ['modQuickEjectMagazine'] }),
+    );
     assert.ok(!modified.QUALITIES.includes('qualityReliable'));
     assert.ok(!modified.QUALITIES.includes('qualityUnreliable'));
 });
@@ -825,7 +827,7 @@ test('Imports, all persisted slots and legacy storage keys migrate without trans
         origin: 'survivor',
         currentHp: 1,
         perks: ['perkIronFist'],
-        items: [item('weaponIronFist', { mods: ['modCalibrated'] })],
+        items: [item('weaponIronFist', { mods: ['modCalibratedReceiver'] })],
     });
     saves.getState().importSlot(1, robot);
     assert.equal(saves.getState().slots[1].currentHp, 2);
@@ -1016,7 +1018,9 @@ test('Loading, importing, switching and rehydrating never grant transition heali
 });
 
 test('Companion map edits preserve other companions and the legacy import format', async () => {
-    const { createDefaultCompanion } = await server.ssrLoadModule('/src/features/character/companions.ts');
+    const { createDefaultCompanion } = await server.ssrLoadModule(
+        '/src/features/character/companions.ts',
+    );
     const dog = createDefaultCompanion('dog');
     const robot = createDefaultCompanion('mrHandy');
     const prev = transitions.loadCharacter({
@@ -1037,7 +1041,9 @@ test('Companion map edits preserve other companions and the legacy import format
 });
 
 test('Companion updaters compose against latest data without overwriting other fields or companions', async () => {
-    const { createDefaultCompanion } = await server.ssrLoadModule('/src/features/character/companions.ts');
+    const { createDefaultCompanion } = await server.ssrLoadModule(
+        '/src/features/character/companions.ts',
+    );
     const prev = transitions.loadCharacter({
         ...character(),
         companions: {
@@ -1094,7 +1100,9 @@ test('Pure item mutations preserve stacking, configuration, grants and input arr
 
     // Removal addresses one stack by uid.
     const save = parse.loadSave(character({ origin: 'survivor', items: added }));
-    const manualUid = save.items.find(i => i.id === manual.id && !i.grantedBy && !i.mods.length).uid;
+    const manualUid = save.items.find(
+        i => i.id === manual.id && !i.grantedBy && !i.mods.length,
+    ).uid;
     const remove = quantity =>
         stripUids(update.applyUpdate(save, ops.removeItem(save, manualUid, quantity)).items);
     assert.deepEqual(remove(4), [{ ...manual, quantity: 1 }, grant, modified]);
@@ -1314,7 +1322,7 @@ test('Manual actions come from effective registered feats, not raw selections', 
                     usingItem: item('weapon44Pistol', {
                         uid: 'virtual:mysteriousStranger44Pistol',
                         equipped: true,
-                        mods: ['modSharpshootersGrip', 'modPowerful'],
+                        mods: ['modSharpshootersGrip', 'modPowerfulReceiver'],
                     }),
                     roller: 'mysteriousStranger',
                     requiredLuck: 1,
@@ -1362,7 +1370,7 @@ test('Registered stranger profile preserves the previous schema-derived combat s
     );
     const weapon = item('weapon44Pistol', {
         equipped: true,
-        mods: ['modSharpshootersGrip', 'modPowerful'],
+        mods: ['modSharpshootersGrip', 'modPowerfulReceiver'],
     });
     const previous = schema.RawCharacterSchema.parse({
         saveVersion: schema.SAVE_VERSION,
@@ -1374,7 +1382,10 @@ test('Registered stranger profile preserves the previous schema-derived combat s
         maxHp: 9999,
     });
     // The stranger's pistol is a virtual item: its uid matches no saved stack.
-    assert.deepEqual(MYSTERIOUS_44_MAGNUM, { ...weapon, uid: 'virtual:mysteriousStranger44Pistol' });
+    assert.deepEqual(MYSTERIOUS_44_MAGNUM, {
+        ...weapon,
+        uid: 'virtual:mysteriousStranger44Pistol',
+    });
     assert.deepEqual(
         stripUids(MYSTERIOUS_STRANGER),
         Object.fromEntries(
@@ -1707,11 +1718,51 @@ test('The Mr Handy arm mod keeps the base weapon, adds the name, the quality and
     assert.equal(utils.getCanonicalDisplayName(flamer, t), 'weaponFlamer Arm');
     // "see 10mm pistol, with an automatic receiver mod"
     const pistol = utils.getModdedItemData(
-        item('weapon10mmPistol', { mods: ['modAutomatic', 'modMrHandyArm'] }),
+        item('weapon10mmPistol', { mods: ['modAutomaticReceiver', 'modMrHandyArm'] }),
     );
     assert.equal(pistol.FIRE_RATE, data.weapon.weapon10mmPistol.FIRE_RATE + 2);
     assert.ok(pistol.EFFECTS.includes('effectBurst'));
     assert.ok(utils.isUnacquirable('modMrHandyArm'));
+});
+
+test('Version 2 saves get the item and mod IDs renamed in version 3', () => {
+    const v2 = {
+        ...character({ origin: 'survivor' }),
+        saveVersion: 2,
+        items: [
+            item('miscFlare', { quantity: 2 }),
+            item('weapon10mmPistol', { mods: ['modAutomatic', 'modLongBarrel'] }),
+        ],
+        companions: {
+            dog: {
+                type: 'dog',
+                special: { body: 5, mind: 1 },
+                skills: { melee: 2, guns: 0, other: 1 },
+                currentHp: 5,
+                items: [item('miscLocksmithTools')],
+            },
+        },
+    };
+    const migrated = migrations.runMigrations(structuredClone(v2));
+    assert.equal(migrated.saveVersion, 3);
+    assert.deepEqual(
+        migrated.items.map(i => [i.id, i.mods ?? []]),
+        [
+            ['miscSignalFlare', []],
+            ['weapon10mmPistol', ['modAutomaticReceiver', 'modLongBarrel']],
+        ],
+    );
+    assert.deepEqual(
+        migrated.companions.dog.items.map(i => i.id),
+        ['miscLockPickSet'],
+    );
+    // Every new ID exists in the game data.
+    for (const id of Object.values(migrations.ITEM_RENAMES_V3)) {
+        assert.ok(data.other[id], id);
+    }
+    for (const id of Object.values(migrations.MOD_RENAMES_V3)) {
+        assert.ok(data.mod[id], id);
+    }
 });
 
 test('Old saves migrate items, mods, companions and custom items; current saves come out equal', () => {
@@ -1763,7 +1814,7 @@ test('Old saves migrate items, mods, companions and custom items; current saves 
             ['foodFoodPaste', 3, []],
             ['chemBufftats', 1, []],
             ['weaponPipeGun', 1, ['modBullBarrel', 'modMuzzleBreak']],
-            ['weapon10mmPistol', 1, ['modAutomatic', 'modMrHandyArm', 'legendaryFreezing']],
+            ['weapon10mmPistol', 1, ['modAutomaticReceiver', 'modMrHandyArm', 'legendaryFreezing']],
         ],
     );
     assert.equal(migrated.items.find(i => i.id === 'weaponPipeGun').side, 'left');
@@ -1788,7 +1839,9 @@ test('Old saves migrate items, mods, companions and custom items; current saves 
     assert.deepEqual(migrations.runMigrations(structuredClone(migrated)), migrated);
 });
 
-test('Pre-version rename tables stay consistent with the current data', () => {
+test('Rename tables stay consistent with the current data', () => {
+    // Step 2 targets may have been renamed again by step 3: follow the chain.
+    const v3 = { ...migrations.ITEM_RENAMES_V3, ...migrations.MOD_RENAMES_V3 };
     const itemIds = new Set(Object.keys(data.allItems).filter(id => !(id in data.mod)));
     const modIds = new Set([...Object.keys(data.mod), ...Object.keys(data.legendaryEffects)]);
     const conversions = migrations.ITEM_CONVERSIONS;
@@ -1804,7 +1857,7 @@ test('Pre-version rename tables stay consistent with the current data', () => {
         ['mod', migrations.MOD_RENAMES, modIds],
     ]) {
         for (const [old, target] of Object.entries(table)) {
-            assert.ok(ids.has(target), `${kind} target ${target} missing`);
+            assert.ok(ids.has(v3[target] ?? target), `${kind} target ${target} missing`);
             // No swaps, chains or reused IDs: an old ID must never be a current one.
             assert.ok(!ids.has(old), `${kind} ${old} is still a current ID`);
         }
@@ -1816,16 +1869,26 @@ test('Pre-version rename tables stay consistent with the current data', () => {
         );
     }
     for (const [old, target] of Object.entries(migrations.LEGACY_ITEM_RENAMES)) {
-        assert.ok(itemIds.has(target), `legacy target ${target} missing`);
+        assert.ok(itemIds.has(v3[target] ?? target), `legacy target ${target} missing`);
         assert.ok(!itemIds.has(old), `legacy ${old} is still a current ID`);
         assert.ok(!(old in migrations.ITEM_RENAMES), `${old} is in both rename maps`);
+    }
+    for (const [table, ids] of [
+        [migrations.ITEM_RENAMES_V3, itemIds],
+        [migrations.MOD_RENAMES_V3, modIds],
+    ]) {
+        for (const [old, target] of Object.entries(table)) {
+            assert.ok(ids.has(target), `v3 target ${target} missing`);
+            assert.ok(!ids.has(old), `v3 ${old} is still a current ID`);
+        }
+        assert.equal(new Set(Object.values(table)).size, Object.keys(table).length);
     }
     for (const removed of migrations.REMOVED_ITEMS) {
         assert.ok(!itemIds.has(removed), `removed item ${removed} still exists`);
     }
     for (const conversion of Object.values(conversions)) {
         for (const mod of conversion.mods)
-            assert.ok(modIds.has(mod), `conversion mod ${mod} missing`);
+            assert.ok(modIds.has(v3[mod] ?? mod), `conversion mod ${mod} missing`);
     }
     const categories = new Set(
         Object.values(data.compiledData).flatMap(set => Object.values(set).map(i => i.CATEGORY)),
@@ -2007,8 +2070,24 @@ test('Inventory changes address one stack by uid', () => {
                 item('armorLeatherArm', { equipped: true, side: 'left' }),
             ],
             customItems: [
-                { customName: 'Rock', quantity: 1, COST: 0, WEIGHT: 1, RARITY: 0, CATEGORY: 'misc', TYPE: 'other' },
-                { customName: 'Rock', quantity: 2, COST: 0, WEIGHT: 1, RARITY: 0, CATEGORY: 'misc', TYPE: 'other' },
+                {
+                    customName: 'Rock',
+                    quantity: 1,
+                    COST: 0,
+                    WEIGHT: 1,
+                    RARITY: 0,
+                    CATEGORY: 'misc',
+                    TYPE: 'other',
+                },
+                {
+                    customName: 'Rock',
+                    quantity: 2,
+                    COST: 0,
+                    WEIGHT: 1,
+                    RARITY: 0,
+                    CATEGORY: 'misc',
+                    TYPE: 'other',
+                },
             ],
         }),
     );
@@ -2037,7 +2116,6 @@ test('Inventory changes address one stack by uid', () => {
     const [first, second] = save.customItems;
     const afterRemove = apply(prev => ops.removeItem(prev, second.uid, 2));
     assert.deepEqual(stripUids(afterRemove.customItems), [stripUids(first)]);
-
 });
 
 test('Item uids are never written to storage or export files', () => {
@@ -2074,7 +2152,9 @@ test('HP policy and display share one formula with the manual bonus and rads', (
 test('A quarantined slot keeps its stored data until the user reuses the slot or deletes the entry', () => {
     const saves = store.useSaveStore;
     const clearQuarantine = () => {
-        for (const key of [...storage.keys()].filter(k => k.startsWith(repository.QUARANTINE_PREFIX))) {
+        for (const key of [...storage.keys()].filter(k =>
+            k.startsWith(repository.QUARANTINE_PREFIX),
+        )) {
             storage.delete(key);
         }
     };
@@ -2110,7 +2190,10 @@ test('Startup survives storage refusing the quarantine copy', () => {
     const setItem = globalThis.localStorage.setItem;
     storage.set(
         repository.SAVES_KEY,
-        JSON.stringify({ state: { activeSlot: 1, slots: [{ saveVersion: 99 }, null] }, version: 0 }),
+        JSON.stringify({
+            state: { activeSlot: 1, slots: [{ saveVersion: 99 }, null] },
+            version: 0,
+        }),
     );
     globalThis.localStorage.setItem = (key, value) => {
         if (key.startsWith(repository.QUARANTINE_PREFIX)) {
@@ -2172,7 +2255,10 @@ test('Unreadable legacy slots keep their key and an unusable save does not stop 
             storage.delete(key);
         }
     }
-    storage.set('character_slot_0', JSON.stringify(legacyCharacter({ origin: 'survivor', name: 'Old' })));
+    storage.set(
+        'character_slot_0',
+        JSON.stringify(legacyCharacter({ origin: 'survivor', name: 'Old' })),
+    );
     storage.set('character_slot_1', '{ broken');
     storage.set('character_active_slot', '0');
     saves.getState().reload();

@@ -1,9 +1,9 @@
 ID,TYPE,CATEGORY,EFFECTS,WEIGHT,COST,SKILL,PERKS,RARITY,RARITY_TO_FIND,ARMOR_LOCATIONS,SOURCE
-modLightweight,mod,modSlotImprovement,[],-0.5,1,repair,[],2,Common,"[""torso"",""arm"",""leg""]",
+modLighterBuild,mod,modSlotImprovement,[],-0.5,1,repair,[],2,Common,"[""torso"",""arm"",""leg""]",
 modPocketed,mod,modSlotImprovement,"[""carryWeightAdd:5""]",0.5,1,repair,[],2,Uncommon,"[""torso"",""arm"",""leg""]",Corebook
 modDeepPocketed,mod,modSlotImprovement,"[""carryWeightAdd:10""]",1,5,repair,"[""perkArmorer:2""]",4,Uncommon,"[""torso"",""arm"",""leg""]",Corebook
-modLeaded,mod,modSlotImprovement,"[""radiationResAdd:3""]",1,5,repair,"[""perkArmorer:4"",""perkScience:1""]",5,Uncommon,"[""torso"",""arm"",""leg""]",
-modUltralight,mod,modSlotImprovement,[],-1.5,7,repair,"[""perkArmorer:3""]",5,Uncommon,"[""torso"",""arm"",""leg""]",
+modLeadLined,mod,modSlotImprovement,"[""radiationResAdd:3""]",1,5,repair,"[""perkArmorer:4"",""perkScience:1""]",5,Uncommon,"[""torso"",""arm"",""leg""]",
+modUltraLightBuild,mod,modSlotImprovement,[],-1.5,7,repair,"[""perkArmorer:3""]",5,Uncommon,"[""torso"",""arm"",""leg""]",
 modDense,mod,modSlotImprovement,"[""explosiveResAdd:4""]",2,7,repair,"[""perkArmorer:3""]",6,Uncommon,"[""torso""]",
 modBioCommMesh,mod,modSlotImprovement,"[""effectAdd:effectChemDuration""]",1,9,repair,"[""perkArmorer:4"",""perkScience:2""]",7,Uncommon,"[""torso""]",Corebook
 modPadded,mod,modSlotImprovement,"[""explosiveResAdd:2""]",2,1,repair,[],3,Common,"[""torso""]",Corebook

@@ -394,5 +394,29 @@
             "en": "The first d20 bought on any test is free",
             "it": "Il primo d20 acquistato su qualsiasi prova è gratis"
         }
+    },
+    "chemSuperChemMkI": {
+        "en": "Super Chem Mk I",
+        "it": "Super Chem Mk I",
+        "_description": {
+            "en": "This potent stimulant comes with no risk of withdrawal or addiction, and lasts for several minutes, but the serum is only useful for a few hours after creation. Its recipe is learned with the Brawling Chemist perk (Wanderers).",
+            "it": "Questo potente stimolante non comporta alcun rischio di astinenza o dipendenza e dura diversi minuti, ma il siero resta utilizzabile solo per poche ore dopo la preparazione. La ricetta si impara con il talento Brawling Chemist (Wanderers)."
+        },
+        "_effect": {
+            "en": "Re-roll 1d20 on STR tests, +2 CD to melee damage, +3 Physical damage resistance",
+            "it": "Permette di ritirare 1d20 sulle prove di FOR, +2 DC ai danni in mischia, +3 alla Resistenza ai Danni Fisici"
+        }
+    },
+    "chemSurvivalSyringe": {
+        "en": "Survival Syringe",
+        "it": "Siringa di Sopravvivenza",
+        "_description": {
+            "en": "This potent medicine seems to cure most ailments, and even abates hunger and thirst, but the serum is only useful for a few hours after creation. Its recipe is learned with the Survival Shortcut perk (Wanderers).",
+            "it": "Questo potente medicinale sembra curare quasi ogni male e placa perfino fame e sete, ma il siero resta utilizzabile solo per poche ore dopo la preparazione. La ricetta si impara con il talento Survival Shortcut (Wanderers)."
+        },
+        "_effect": {
+            "en": "Heals 4 HP (as Stimpak), cures all illnesses, restores Hunger and Thirst to full",
+            "it": "Ripristina 4 PS (come uno Stimpak), cura tutte le malattie, riporta Fame e Sete al massimo"
+        }
     }
 }

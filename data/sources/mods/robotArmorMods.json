@@ -323,7 +323,7 @@
       "it": "{{name}} Placcatura Velenosa"
     }
   },
-  "modRobotToxicPlatingArms": {
+  "modRobotToxicPlateArms": {
     "en": "Toxic Plate",
     "it": "Placcatura Tossica",
     "_description": {
@@ -335,7 +335,7 @@
       "it": "{{name}} Placcatura Tossica"
     }
   },
-  "modRobotToxicPlatingBody": {
+  "modRobotToxicPlateBody": {
     "en": "Toxic Plate",
     "it": "Placcatura Tossica",
     "_description": {
@@ -347,7 +347,7 @@
       "it": "{{name}} Placcatura Tossica"
     }
   },
-  "modRobotToxicPlatingOptics": {
+  "modRobotToxicPlateOptics": {
     "en": "Toxic Plate",
     "it": "Placcatura Tossica",
     "_description": {
@@ -359,7 +359,7 @@
       "it": "{{name}} Placcatura Tossica"
     }
   },
-  "modRobotToxicPlatingThrusters": {
+  "modRobotToxicPlateThrusters": {
     "en": "Toxic Plate",
     "it": "Placcatura Tossica",
     "_description": {
@@ -419,7 +419,7 @@
       "it": "{{name}} Telaio Voltaico"
     }
   },
-  "modRobotRadioactiveCoils": {
+  "modRobotRadiationCoils": {
     "en": "Radiation Coils",
     "it": "Bobine Radioattive",
     "_description": {
@@ -443,7 +443,7 @@
       "it": "{{name}} con Bobine Tesla"
     }
   },
-  "modRobotIntegralBoiler": {
+  "modRobotIntegralBoilerMod": {
     "en": "Integral Boiler Mod",
     "it": "Bollitore Integrato",
     "_description": {
