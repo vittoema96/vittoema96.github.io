@@ -183,3 +183,24 @@ perkMissFortune,3,"{""luck"": 6, ""level"": 10}",5,New Vegas DLC
 perkOldWorldGourmet,1,"{""endurance"": 6, ""level"": 2}",,New Vegas DLC
 perkSuperSlam,2,"{""strength"": 6, ""level"": 8}",6,New Vegas DLC
 perkJunkRounds,2,"{""luck"": 6, ""level"": 6}",4,New Vegas DLC
+perkAmmoFactory,1,"{""level"": 5, ""rarePerk"": true}",,Wanderers DLC
+perkArmsBreaking,3,"{""level"": 7, ""rarePerk"": true}",6,Wanderers DLC
+perkBloodSacrifice,3,"{""level"": 6, ""rarePerk"": true}",6,Wanderers DLC
+perkBotanyBuddy,1,"{""level"": 6, ""rarePerk"": true}",,Wanderers DLC
+perkBrawlingChemist,3,"{""level"": 11, ""rarePerk"": true}",5,Wanderers DLC
+perkCollateralDamage,1,"{""level"": 9, ""rarePerk"": true}",,Wanderers DLC
+perkDetonationContagion,1,"{""level"": 9, ""rarePerk"": true}",,Wanderers DLC
+perkElectricAbsorption,3,"{""level"": 9, ""rarePerk"": true}",9,Wanderers DLC
+perkExplodingPalm,3,"{""level"": 9, ""rarePerk"": true}",9,Wanderers DLC
+perkFarFlungFireworks,1,"{""level"": 9, ""rarePerk"": true}",,Wanderers DLC
+perkFollowThrough,3,"{""level"": 8, ""rarePerk"": true}",8,Wanderers DLC
+perkFunkyDuds,3,"{""level"": 7, ""rarePerk"": true}",7,Wanderers DLC
+perkHackAndSlash,3,"{""level"": 8, ""rarePerk"": true}",8,Wanderers DLC
+perkMasterInfiltrator,3,"{""level"": 8, ""rarePerk"": true}",8,Wanderers DLC
+perkNuclearProliferator,3,"{""level"": 11, ""rarePerk"": true}",6,Wanderers DLC
+perkPowerArmorReboot,1,"{""level"": 10, ""rarePerk"": true}",,Wanderers DLC
+perkPowerSprinter,1,"{""level"": 8, ""rarePerk"": true}",,Wanderers DLC
+perkRareRetribution,3,"{""level"": 12, ""rarePerk"": true}",6,Wanderers DLC
+perkSizzlingStyle,1,"{""level"": 7, ""rarePerk"": true}",,Wanderers DLC
+perkSurvivalShortcut,3,"{""level"": 11, ""rarePerk"": true}",5,Wanderers DLC
+perkWhatRads,1,"{""level"": 9, ""rarePerk"": true}",,Wanderers DLC

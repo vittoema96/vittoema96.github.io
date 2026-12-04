@@ -150,6 +150,7 @@ export const RawCharacterSchema = z.object({
     specialties: z.array(z.enum(SKILLS)).default([] as SkillType[]),
     traits: z.array(z.enum(Object.values(traits).map(t => t.ID))).default([]),
     perks: z.array(z.enum(Object.values(perks).map(p => p.ID))).default([]),
+    unlockedRarePerks: z.array(z.enum(Object.values(perks).map(p => p.ID))).default([]),
 
     // TODO: enforce non-negative resource values after the legacy migration window.
     currentHp: z.number().optional(),

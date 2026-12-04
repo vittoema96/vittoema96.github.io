@@ -70,6 +70,14 @@
       "json": "other/misc.json"
     },
     {
+      "csv": "other/magazines.csv",
+      "json": "other/magazines.json"
+    },
+    {
+      "csv": "other/rareBooks.csv",
+      "json": "other/rareBooks.json"
+    },
+    {
       "csv": "mods/smallGunMods.csv",
       "json": "mods/smallGunMods.json"
     },

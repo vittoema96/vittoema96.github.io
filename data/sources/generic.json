@@ -763,6 +763,38 @@
     "en": "Junk Materials",
     "it": "Materiali"
   },
+  "magazine": {
+    "en": "Magazines",
+    "it": "Riviste"
+  },
+  "magazinePerkLearned": {
+    "en": "If learned",
+    "it": "Se appreso"
+  },
+  "magazinePerkTemporary": {
+    "en": "Temporary perk",
+    "it": "Talento temporaneo"
+  },
+  "rareBook": {
+    "en": "Rare Books",
+    "it": "Libri Rari"
+  },
+  "rareBookPerk": {
+    "en": "Rare perk",
+    "it": "Talento raro"
+  },
+  "rareBookAlreadyUnlocked": {
+    "en": "Already unlocked: reading it again unlocks nothing new.",
+    "it": "Già sbloccato: leggerlo di nuovo non sblocca nulla."
+  },
+  "rareBookReadConfirm": {
+    "en": "Spend an hour reading {{book}}? The book is used up and unlocks the rare perk {{perk}}, which you can then take when you level up.",
+    "it": "Passare un’ora a leggere {{book}}? Il libro viene consumato e sblocca il talento raro {{perk}}, che potrai scegliere al prossimo avanzamento di livello."
+  },
+  "rareBookReadDone": {
+    "en": "Rare perk {{perk}} unlocked.",
+    "it": "Talento raro {{perk}} sbloccato."
+  },
   "language": {
     "en": "Language",
     "it": "Lingua"
@@ -1738,6 +1770,10 @@
   "perkRequirement_noCompanion": {
     "en": "No companion",
     "it": "Nessun compagno"
+  },
+  "perkRequirement_rarePerk": {
+    "en": "Rare book",
+    "it": "Libro raro"
   },
   "modSlotFrame": {
     "en": "Frame",

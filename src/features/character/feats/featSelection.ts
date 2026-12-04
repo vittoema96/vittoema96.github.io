@@ -8,7 +8,8 @@ import { calculateTraits } from './traits.ts';
  * are met (one entry per rank) and the traits valid for the origin, fixed ones included.
  */
 export function getFeatSelection(
-    save: Pick<RawCharacter, 'origin' | 'perks' | 'traits' | 'level' | 'special'>,
+    save: Pick<RawCharacter, 'origin' | 'perks' | 'traits' | 'level' | 'special'> &
+        Partial<Pick<RawCharacter, 'unlockedRarePerks'>>,
 ) {
     const origin = getOriginById(save.origin);
     return { origin, perks: calculatePerks(save), traits: calculateTraits(save, origin) };

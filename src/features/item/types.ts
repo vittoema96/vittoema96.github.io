@@ -40,7 +40,7 @@ export const APPAREL_CATEGORIES = [
 ] as const;
 export const AID_CATEGORIES = ['food', 'drinks', 'chems', 'misc'] as const;
 export const AMMO_CATEGORIES = ['ammo'] as const;
-export const OTHER_CATEGORIES = ['misc', 'junk', 'custom'] as const;
+export const OTHER_CATEGORIES = ['misc', 'junk', 'magazine', 'rareBook', 'custom'] as const;
 // A mod's category is the slot it occupies: one mod per category on an item.
 export const MOD_CATEGORIES = [
     'modSlotBallisticWeave',

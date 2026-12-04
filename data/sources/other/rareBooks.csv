@@ -1,0 +1,21 @@
+ID,TYPE,CATEGORY,RARE_PERK,WEIGHT,COST,RARITY,SOURCE
+rareBook101HeroicLastStands,other,rareBook,perkBloodSacrifice,0,500,4,Wanderers DLC
+rareBookAtomicCommand,other,rareBook,perkNuclearProliferator,0,500,4,Wanderers DLC
+rareBookAutomatron,other,rareBook,perkElectricAbsorption,0,500,4,Wanderers DLC
+rareBookBigBookOfScience,other,rareBook,perkBrawlingChemist,0,500,4,Wanderers DLC
+rareBookChineseArmySpecialOpsTrainingManual,other,rareBook,perkFollowThrough,0,500,4,Wanderers DLC
+rareBookDressToSurvive,other,rareBook,perkFunkyDuds,0,500,4,Wanderers DLC
+rareBookDuckAndCoverAnnual,other,rareBook,perkDetonationContagion,0,500,4,Wanderers DLC
+rareBookGrognakAndTheRubyRuins,other,rareBook,perkCollateralDamage,0,500,4,Wanderers DLC
+rareBookGunsAndBulletsAnnual,other,rareBook,perkAmmoFactory,0,500,4,Wanderers DLC
+rareBookHotSummerFashions,other,rareBook,perkSizzlingStyle,0,500,4,Wanderers DLC
+rareBookJournalOfInternalMedicine,other,rareBook,perkSurvivalShortcut,0,500,4,Wanderers DLC
+rareBookNikolaTeslaAndYou,other,rareBook,perkPowerArmorReboot,0,500,4,Wanderers DLC
+rareBookPipfall,other,rareBook,perkWhatRads,0,500,4,Wanderers DLC
+rareBookPugilismIllustrated,other,rareBook,perkExplodingPalm,0,500,4,Wanderers DLC
+rareBookRedMenace,other,rareBook,perkPowerSprinter,0,500,4,Wanderers DLC
+rareBookScoutHandbook,other,rareBook,perkBotanyBuddy,0,500,4,Wanderers DLC
+rareBookTheCollectedAdventuresOfGrognakTheBarbarian,other,rareBook,perkHackAndSlash,0,500,4,Wanderers DLC
+rareBookThePointyEndAGuideToSwords,other,rareBook,perkArmsBreaking,0,500,4,Wanderers DLC
+rareBookUSArmy30HandyFlamethrowerRecipes,other,rareBook,perkFarFlungFireworks,0,500,4,Wanderers DLC
+rareBookZetaInvaders,other,rareBook,perkRareRetribution,0,500,4,Wanderers DLC

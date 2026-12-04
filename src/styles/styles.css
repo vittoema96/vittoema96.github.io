@@ -188,9 +188,23 @@
     display: block;
     margin-bottom: var(--space-xs);
 }
+/* In a popup the preview shrinks to the space left, so a long description scrolls
+   inside the card instead of pushing the footer buttons off screen. */
 .preview-card__container {
     margin-top: 0.75rem;
     margin-bottom: var(--space-s);
+    display: flex;
+    flex-direction: column;
+    min-height: 8rem;
+}
+.preview-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+.preview-card .card-content {
+    min-height: 0;
+    overflow-y: auto;
 }
 .form-textarea {
     width: 100%;

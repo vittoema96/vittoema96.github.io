@@ -6,7 +6,12 @@ import { useTranslation } from 'react-i18next';
 import { allItems } from '@/data';
 import { isType, isUnacquirable } from '@/features/item/utils.ts';
 import { canEquipApparel } from '@/features/character/calculations/equipment.ts';
-import { equipItem as equipStack, unequipItem } from '@/features/character/save/inventoryOps.ts';
+import {
+    equipItem as equipStack,
+    getRareBookPerk,
+    readRareBook as readRareBookStack,
+    unequipItem,
+} from '@/features/character/save/inventoryOps.ts';
 
 /**
  * Custom hook for inventory actions (sell, delete, equip, use, etc.)
@@ -15,7 +20,8 @@ import { equipItem as equipStack, unequipItem } from '@/features/character/save/
 export const useInventoryActions = () => {
     const { t } = useTranslation();
     const { character, updateCharacter } = useCharacter();
-    const { showAlert, showChoice, showTradeItemPopup, showDeleteItemPopup } = usePopup();
+    const { showAlert, showChoice, showConfirm, showToast, showTradeItemPopup, showDeleteItemPopup } =
+        usePopup();
 
     const sellItem = (characterItem: CharacterItem | CustomItem) => {
         // Validate if item can be sold
@@ -71,6 +77,30 @@ export const useInventoryActions = () => {
         }
     };
 
+    /** Asks to spend an hour reading the rare book, then uses it up and unlocks its rare perk. */
+    const readRareBook = (characterItem: CharacterItem) => {
+        const { uid } = characterItem;
+        const perk = getRareBookPerk(characterItem.id);
+        if (!uid || !perk) {
+            return;
+        }
+        showConfirm(
+            t('rareBookReadConfirm', { book: t(characterItem.id), perk: t(perk) }),
+            () => {
+                let read = false;
+                updateCharacter(prev => {
+                    const update = readRareBookStack(prev, uid);
+                    read = update !== null;
+                    return update ?? {};
+                });
+                showToast(
+                    read ? t('rareBookReadDone', { perk: t(perk) }) : t('itemNoLongerAvailable'),
+                    read ? 'info' : 'danger',
+                );
+            },
+        );
+    };
+
     const consumeItem = (characterItem: CharacterItem) => {
         // TODO: Implement use logic for consumables
         console.log('Use item:', characterItem.id);
@@ -82,5 +112,6 @@ export const useInventoryActions = () => {
         deleteItem,
         equipItem,
         consumeItem,
+        readRareBook,
     };
 };

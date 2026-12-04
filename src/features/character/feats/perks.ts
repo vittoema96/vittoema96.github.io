@@ -15,6 +15,7 @@ export const PERK_FLAG_REQUIREMENTS = [
     'notGhoul',
     'notRadiationImmune',
     'noCompanion',
+    'rarePerk',
 ] as const;
 export type PerkFlagRequirement = (typeof PERK_FLAG_REQUIREMENTS)[number];
 
@@ -51,11 +52,13 @@ function hasOriginRadiationImmunity(origin: Origin): boolean {
  * Flag requirements of `perk` that the character does not meet.
  * `noCompanion` is only checked when `hasCompanion` is given, i.e. when the perk is being taken:
  * a companion gained later does not switch an owned perk off.
+ * `rarePerk` is met once a rare book unlocked the perk (`unlockedRarePerks`).
  */
 export function getUnmetPerkFlags(
     perk: PerkId,
     origin: Origin,
     hasCompanion?: boolean,
+    unlockedRarePerks: readonly PerkId[] = [],
 ): PerkFlagRequirement[] {
     const requisites = (perks[perk]?.REQUISITES ?? {}) as PerkRequirements;
     return PERK_FLAG_REQUIREMENTS.filter(flag => {
@@ -71,11 +74,19 @@ export function getUnmetPerkFlags(
                 return hasOriginRadiationImmunity(origin);
             case 'noCompanion':
                 return hasCompanion === true;
+            case 'rarePerk':
+                return !unlockedRarePerks.includes(perk);
         }
     });
 }
 
-function filterPerks(perkList: PerkId[], level: number, special: SpecialMap, origin: Origin) {
+function filterPerks(
+    perkList: PerkId[],
+    level: number,
+    special: SpecialMap,
+    origin: Origin,
+    unlockedRarePerks: readonly PerkId[],
+) {
     // Each copy of a perk is one rank: the n-th copy checks the level requirement of rank n,
     // so a level that is too low only drops the ranks above it.
     const seen: Partial<Record<PerkId, number>> = {};
@@ -95,12 +106,22 @@ function filterPerks(perkList: PerkId[], level: number, special: SpecialMap, ori
             return !specialRequisite || special[stat] >= specialRequisite;
         });
 
-        const meetsFlagRequisites = getUnmetPerkFlags(perk, origin).length === 0;
+        const meetsFlagRequisites =
+            getUnmetPerkFlags(perk, origin, undefined, unlockedRarePerks).length === 0;
 
         return meetsLevelRequisites && meetsSpecialRequisites && meetsFlagRequisites;
     });
 }
 
-export function calculatePerks(raw: Pick<RawCharacter, 'perks' | 'level' | 'special' | 'origin'>) {
-    return filterPerks(raw.perks, raw.level, raw.special, getOriginById(raw.origin));
+export function calculatePerks(
+    raw: Pick<RawCharacter, 'perks' | 'level' | 'special' | 'origin'> &
+        Partial<Pick<RawCharacter, 'unlockedRarePerks'>>,
+) {
+    return filterPerks(
+        raw.perks,
+        raw.level,
+        raw.special,
+        getOriginById(raw.origin),
+        raw.unlockedRarePerks ?? [],
+    );
 }

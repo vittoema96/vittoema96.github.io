@@ -1,0 +1,1522 @@
+{
+  "magazineLaFantoma": {
+    "en": "¡La Fantoma!",
+    "it": "¡La Fantoma!",
+    "_description": {
+      "en": "An issue of a pre-War comic book, detailing the adventures of ¡La Fantoma!, a master of stealth and infiltration.",
+      "it": "È un numero di un fumetto dell’anteguerra che narra le avventure de ¡La Fantoma!, un maestro di furtività e infiltrazione."
+    },
+    "_effect": {
+      "en": "Once, when you succeed at a Sneak test to avoid notice, you may spend 1 AP to create a distraction somewhere within Medium range; the character who failed the opposed test to detect you heads towards the distraction you created.",
+      "it": "Per una volta, quando si ha successo in una prova di Furtività per evitare di essere visti, si può spendere 1 PA per creare una distrazione da qualche parte a Media distanza. L’individuo che fallisce la prova opposta per scorgere il personaggio si dirige verso la distrazione."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use it once per scene.",
+      "it": "Se si apprende il talento, lo si può utilizzare una volta per scena."
+    }
+  },
+  "magazineAstoundinglyAwesomeTalesAttackOfTheFishmen": {
+    "en": "Astoundingly Awesome Tales: Attack of the Fishmen!",
+    "it": "Racconti Incredibilmente Straordinari: L’Attacco degli Uomini-Pesce!",
+    "_description": {
+      "en": "A magazine containing thrilling short stories of daring adventure!",
+      "it": "Una rivista contenente degli emozionanti racconti brevi di avventure rocambolesche!"
+    },
+    "_effect": {
+      "en": "+1 CD on attacks vs mirelurks.",
+      "it": "+1 CD agli attacchi ai mirelurk."
+    },
+    "_learned": {
+      "en": "The bonus lasts for a single attack (made or received). If you learn this perk, it applies to all attacks.",
+      "it": "L’effetto dura solo per un attacco (effettuato o ricevuto). Se si apprende il talento, si applica a tutti gli attacchi."
+    }
+  },
+  "magazineAstoundinglyAwesomeTalesRiseOfTheMutants": {
+    "en": "Astoundingly Awesome Tales: Rise of the Mutants!",
+    "it": "Racconti Incredibilmente Straordinari: L’Ascesa dei Mutanti!",
+    "_description": {
+      "en": "A magazine containing thrilling short stories of daring adventure!",
+      "it": "Una rivista contenente degli emozionanti racconti brevi di avventure rocambolesche!"
+    },
+    "_effect": {
+      "en": "+1 CD on attacks vs super mutants.",
+      "it": "+1 CD agli attacchi ai supermutanti."
+    },
+    "_learned": {
+      "en": "The bonus lasts for a single attack (made or received). If you learn this perk, it applies to all attacks.",
+      "it": "L’effetto dura solo per un attacco (effettuato o ricevuto). Se si apprende il talento, si applica a tutti gli attacchi."
+    }
+  },
+  "magazineAstoundinglyAwesomeTalesAttackOfTheMetalMen": {
+    "en": "Astoundingly Awesome Tales: Attack of the Metal Men!",
+    "it": "Racconti Incredibilmente Straordinari: L’Attacco degli Uomini di Metallo!",
+    "_description": {
+      "en": "A magazine containing thrilling short stories of daring adventure!",
+      "it": "Una rivista contenente degli emozionanti racconti brevi di avventure rocambolesche!"
+    },
+    "_effect": {
+      "en": "+2 to Physical and Energy damage resistances vs Robots.",
+      "it": "+2 alla Resistenza ai Danni Fisici ed Energia contro i robot."
+    },
+    "_learned": {
+      "en": "The bonus lasts for a single attack (made or received). If you learn this perk, it applies to all attacks.",
+      "it": "L’effetto dura solo per un attacco (effettuato o ricevuto). Se si apprende il talento, si applica a tutti gli attacchi."
+    }
+  },
+  "magazineAstoundinglyAwesomeTalesTheMadRussiansRevenge": {
+    "en": "Astoundingly Awesome Tales: The Mad Russian’s Revenge!",
+    "it": "Racconti Incredibilmente Straordinari: La Vendetta del Folle Russo!",
+    "_description": {
+      "en": "A magazine containing thrilling short stories of daring adventure!",
+      "it": "Una rivista contenente degli emozionanti racconti brevi di avventure rocambolesche!"
+    },
+    "_effect": {
+      "en": "+2 to Poison damage resistance.",
+      "it": "+2 alla Resistenza ai Danni da Veleno."
+    },
+    "_learned": {
+      "en": "The bonus lasts for a single attack (made or received). If you learn this perk, it applies to all attacks.",
+      "it": "L’effetto dura solo per un attacco (effettuato o ricevuto). Se si apprende il talento, si applica a tutti gli attacchi."
+    }
+  },
+  "magazineAstoundinglyAwesomeTalesTheStarletSniper": {
+    "en": "Astoundingly Awesome Tales: The Starlet Sniper!",
+    "it": "Racconti Incredibilmente Straordinari: Il Cecchino di Stelle!",
+    "_description": {
+      "en": "A magazine containing thrilling short stories of daring adventure!",
+      "it": "Una rivista contenente degli emozionanti racconti brevi di avventure rocambolesche!"
+    },
+    "_effect": {
+      "en": "+1 CD on attacks with Accurate weapons.",
+      "it": "+1 CD agli attacchi con armi Di Precisione."
+    },
+    "_learned": {
+      "en": "The bonus lasts for a single attack (made or received). If you learn this perk, it applies to all attacks.",
+      "it": "L’effetto dura solo per un attacco (effettuato o ricevuto). Se si apprende il talento, si applica a tutti gli attacchi."
+    }
+  },
+  "magazineAstoundinglyAwesomeTalesCurseOfTheBurned": {
+    "en": "Astoundingly Awesome Tales: Curse of the Burned!",
+    "it": "Racconti Incredibilmente Straordinari: La Maledizione dei Bruciati",
+    "_description": {
+      "en": "A magazine containing thrilling short stories of daring adventure!",
+      "it": "Una rivista contenente degli emozionanti racconti brevi di avventure rocambolesche!"
+    },
+    "_effect": {
+      "en": "+1 CD on attacks vs Ghouls.",
+      "it": "+1 CD agli attacchi ai Ghoul."
+    },
+    "_learned": {
+      "en": "The bonus lasts for a single attack (made or received). If you learn this perk, it applies to all attacks.",
+      "it": "L’effetto dura solo per un attacco (effettuato o ricevuto). Se si apprende il talento, si applica a tutti gli attacchi."
+    }
+  },
+  "magazineAstoundinglyAwesomeTalesGiantInsectsInvade": {
+    "en": "Astoundingly Awesome Tales: Giant Insects Invade!",
+    "it": "Racconti Incredibilmente Straordinari: L’Invasione degli Insetti Giganti!",
+    "_description": {
+      "en": "A magazine containing thrilling short stories of daring adventure!",
+      "it": "Una rivista contenente degli emozionanti racconti brevi di avventure rocambolesche!"
+    },
+    "_effect": {
+      "en": "+2 to Radiation damage resistance.",
+      "it": "+2 alla Resistenza ai Danni da Radiazioni."
+    },
+    "_learned": {
+      "en": "The bonus lasts for a single attack (made or received). If you learn this perk, it applies to all attacks.",
+      "it": "L’effetto dura solo per un attacco (effettuato o ricevuto). Se si apprende il talento, si applica a tutti gli attacchi."
+    }
+  },
+  "magazineAstoundinglyAwesomeTalesDeadlyLasers": {
+    "en": "Astoundingly Awesome Tales: Deadly Lasers!",
+    "it": "Racconti Incredibilmente Straordinari: Laser Mortali!",
+    "_description": {
+      "en": "A magazine containing thrilling short stories of daring adventure!",
+      "it": "Una rivista contenente degli emozionanti racconti brevi di avventure rocambolesche!"
+    },
+    "_effect": {
+      "en": "+1 CD on attacks with Energy weapons.",
+      "it": "+1 CD agli attacchi con armi a Energia."
+    },
+    "_learned": {
+      "en": "The bonus lasts for a single attack (made or received). If you learn this perk, it applies to all attacks.",
+      "it": "L’effetto dura solo per un attacco (effettuato o ricevuto). Se si apprende il talento, si applica a tutti gli attacchi."
+    }
+  },
+  "magazineAstoundinglyAwesomeTalesScienceGoneMad": {
+    "en": "Astoundingly Awesome Tales: Science Gone Mad!",
+    "it": "Racconti Incredibilmente Straordinari: La Scienza Folle!",
+    "_description": {
+      "en": "A magazine containing thrilling short stories of daring adventure!",
+      "it": "Una rivista contenente degli emozionanti racconti brevi di avventure rocambolesche!"
+    },
+    "_effect": {
+      "en": "+2 to Energy damage resistance.",
+      "it": "+2 alla Resistenza ai Danni da Energia."
+    },
+    "_learned": {
+      "en": "The bonus lasts for a single attack (made or received). If you learn this perk, it applies to all attacks.",
+      "it": "L’effetto dura solo per un attacco (effettuato o ricevuto). Se si apprende il talento, si applica a tutti gli attacchi."
+    }
+  },
+  "magazineAstoundinglyAwesomeTalesSurroundedByTheDead": {
+    "en": "Astoundingly Awesome Tales: Surrounded by the Dead!",
+    "it": "Racconti Incredibilmente Straordinari: Circondati dai Morti!",
+    "_description": {
+      "en": "A magazine containing thrilling short stories of daring adventure!",
+      "it": "Una rivista contenente degli emozionanti racconti brevi di avventure rocambolesche!"
+    },
+    "_effect": {
+      "en": "+1 CD on attacks where you spend one or more Ammunition for bonus damage.",
+      "it": "+1 CD agli attacchi in cui si spendono munizioni per causare danni bonus."
+    },
+    "_learned": {
+      "en": "The bonus lasts for a single attack (made or received). If you learn this perk, it applies to all attacks.",
+      "it": "L’effetto dura solo per un attacco (effettuato o ricevuto). Se si apprende il talento, si applica a tutti gli attacchi."
+    }
+  },
+  "magazineBackwoodsmanGetOffMyLawn": {
+    "en": "Backwoodsman: Get Off My Lawn",
+    "it": "L’Eco del Boscaiolo: Vattene dal Mio Prato!",
+    "_description": {
+      "en": "Thrilling, true stories for rugged men! Backwoodsman is a magazine series containing articles and stories about outdoor survival, for people who like to read about surviving in the wild.",
+      "it": "Delle vere storie mozzafiato per veri uomini! L’Eco del Boscaiolo è una rivista contenente articoli e storie di sopravvivenza all’aperto, pensata per persone a cui piace parlare di sopravvivenza nella natura selvaggia."
+    },
+    "_effect": {
+      "en": "Find twice as much meat from a butchered creature.",
+      "it": "Quando si macella una creatura se ne ricava il doppio della carne."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineBackwoodsmanDownHomeCookin": {
+    "en": "Backwoodsman: Down Home Cookin’",
+    "it": "L’Eco del Boscaiolo: Cucina Casalinga",
+    "_description": {
+      "en": "Thrilling, true stories for rugged men! Backwoodsman is a magazine series containing articles and stories about outdoor survival, for people who like to read about surviving in the wild.",
+      "it": "Delle vere storie mozzafiato per veri uomini! L’Eco del Boscaiolo è una rivista contenente articoli e storie di sopravvivenza all’aperto, pensata per persone a cui piace parlare di sopravvivenza nella natura selvaggia."
+    },
+    "_effect": {
+      "en": "Add +2 CD damage to a Thrown weapon attack (other than an Explosive).",
+      "it": "Aggiunge +2 CD danni a un attacco con arma da Lancio (a eccezione delle Esplosive)."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineBackwoodsmanHomesteadingHorror": {
+    "en": "Backwoodsman: Homesteading Horror",
+    "it": "L’Eco del Boscaiolo: Orrore Domestico",
+    "_description": {
+      "en": "Thrilling, true stories for rugged men! Backwoodsman is a magazine series containing articles and stories about outdoor survival, for people who like to read about surviving in the wild.",
+      "it": "Delle vere storie mozzafiato per veri uomini! L’Eco del Boscaiolo è una rivista contenente articoli e storie di sopravvivenza all’aperto, pensata per persone a cui piace parlare di sopravvivenza nella natura selvaggia."
+    },
+    "_effect": {
+      "en": "Reduce the difficulty of crafting a weapon by 1 (min. 0).",
+      "it": "Riduce la difficoltà nel creare un’arma di 1 (fino a un minimo di 0)."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineBackwoodsmanHardyAsASasquatch": {
+    "en": "Backwoodsman: Hardy as a Sasquatch",
+    "it": "L’Eco del Boscaiolo: Tosto come un Sasquatch",
+    "_description": {
+      "en": "Thrilling, true stories for rugged men! Backwoodsman is a magazine series containing articles and stories about outdoor survival, for people who like to read about surviving in the wild.",
+      "it": "Delle vere storie mozzafiato per veri uomini! L’Eco del Boscaiolo è una rivista contenente articoli e storie di sopravvivenza all’aperto, pensata per persone a cui piace parlare di sopravvivenza nella natura selvaggia."
+    },
+    "_effect": {
+      "en": "When scavenging from plants, gain twice as much.",
+      "it": "Quando si rovista fra le piante, si ottiene il doppio."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineBackwoodsmanCarnivorousRabbitsOfAppalachia": {
+    "en": "Backwoodsman: Carnivorous Rabbits of Appalachia",
+    "it": "L’Eco del Boscaiolo: Conigli Carnivori degli Appalachi",
+    "_description": {
+      "en": "Thrilling, true stories for rugged men! Backwoodsman is a magazine series containing articles and stories about outdoor survival, for people who like to read about surviving in the wild.",
+      "it": "Delle vere storie mozzafiato per veri uomini! L’Eco del Boscaiolo è una rivista contenente articoli e storie di sopravvivenza all’aperto, pensata per persone a cui piace parlare di sopravvivenza nella natura selvaggia."
+    },
+    "_effect": {
+      "en": "Add +2 CD damage to an attack against a Mammal or Lizard.",
+      "it": "Aggiunge +2 CD danni a un attacco contro un Mammifero o una Lucertola."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineBackwoodsmanTheAppalachiaSquirrelMassacre": {
+    "en": "Backwoodsman: The Appalachia Squirrel Massacre",
+    "it": "L’Eco del Boscaiolo: Il Massacro degli Scoiattoli degli Appalachi",
+    "_description": {
+      "en": "Thrilling, true stories for rugged men! Backwoodsman is a magazine series containing articles and stories about outdoor survival, for people who like to read about surviving in the wild.",
+      "it": "Delle vere storie mozzafiato per veri uomini! L’Eco del Boscaiolo è una rivista contenente articoli e storie di sopravvivenza all’aperto, pensata per persone a cui piace parlare di sopravvivenza nella natura selvaggia."
+    },
+    "_effect": {
+      "en": "One item of cooked food you make and eat heals +3 HP.",
+      "it": "Un cibo cotto, cucinato e mangiato con le proprie mani ripristina +3 PS."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineBackwoodsmanArtOfTheTomahawk": {
+    "en": "Backwoodsman: Art of the Tomahawk",
+    "it": "L’Eco del Boscaiolo: L’Arte del Tomahawk",
+    "_description": {
+      "en": "Thrilling, true stories for rugged men! Backwoodsman is a magazine series containing articles and stories about outdoor survival, for people who like to read about surviving in the wild.",
+      "it": "Delle vere storie mozzafiato per veri uomini! L’Eco del Boscaiolo è una rivista contenente articoli e storie di sopravvivenza all’aperto, pensata per persone a cui piace parlare di sopravvivenza nella natura selvaggia."
+    },
+    "_effect": {
+      "en": "Reduce the difficulty of a test to resist catching a disease by 1 (min. 0).",
+      "it": "Riduce la difficoltà di una prova per evitare di prendere una malattia di 1 (fino a un minimo di 0)."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineBackwoodsmanTheGunsmithOfHarpersFerry": {
+    "en": "Backwoodsman: The Gunsmith of Harper’s Ferry",
+    "it": "L’Eco del Boscaiolo: L’Armaiolo di Harper’s Ferry",
+    "_description": {
+      "en": "Thrilling, true stories for rugged men! Backwoodsman is a magazine series containing articles and stories about outdoor survival, for people who like to read about surviving in the wild.",
+      "it": "Delle vere storie mozzafiato per veri uomini! L’Eco del Boscaiolo è una rivista contenente articoli e storie di sopravvivenza all’aperto, pensata per persone a cui piace parlare di sopravvivenza nella natura selvaggia."
+    },
+    "_effect": {
+      "en": "When you find ammo, you find +2 CD more shots.",
+      "it": "Quando si trovano munizioni, si trovano +2 CD colpi in più."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineBackwoodsmanTheOhioRiverHermit": {
+    "en": "Backwoodsman: The Ohio River Hermit",
+    "it": "L’Eco del Boscaiolo: L’Eremita del Fiume Ohio",
+    "_description": {
+      "en": "Thrilling, true stories for rugged men! Backwoodsman is a magazine series containing articles and stories about outdoor survival, for people who like to read about surviving in the wild.",
+      "it": "Delle vere storie mozzafiato per veri uomini! L’Eco del Boscaiolo è una rivista contenente articoli e storie di sopravvivenza all’aperto, pensata per persone a cui piace parlare di sopravvivenza nella natura selvaggia."
+    },
+    "_effect": {
+      "en": "Reduce the difficulty of repairing a damaged item by 1 (min. 0).",
+      "it": "Riduce la difficoltà per riparare un oggetto danneggiato di 1 (fino a un minimo di 0)."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineBackwoodsmanNightmareInTheGarden": {
+    "en": "Backwoodsman: Nightmare in the Garden",
+    "it": "L’Eco del Boscaiolo: Incubi nel Giardino",
+    "_description": {
+      "en": "Thrilling, true stories for rugged men! Backwoodsman is a magazine series containing articles and stories about outdoor survival, for people who like to read about surviving in the wild.",
+      "it": "Delle vere storie mozzafiato per veri uomini! L’Eco del Boscaiolo è una rivista contenente articoli e storie di sopravvivenza all’aperto, pensata per persone a cui piace parlare di sopravvivenza nella natura selvaggia."
+    },
+    "_effect": {
+      "en": "Heal +2 HP when you consume an Alcoholic drink.",
+      "it": "Quando si beve un alcolico, si ripristinano +2 PS."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineBoxingTimes": {
+    "en": "Boxing Times",
+    "it": "Tempi di Boxe",
+    "_description": {
+      "en": "A pre-War magazine aimed at fans of boxing, often containing features on noteworthy or up-and-coming boxers, discussions of technique and equipment, and in-depth reporting on the sport.",
+      "it": "Una rivista risalente a prima della guerra pensata per gli amanti della boxe, spesso contenente articoli su pugili emergenti o degni di nota, discussioni su stili e attrezzature e approfondimenti in generale sullo sport."
+    },
+    "_effect": {
+      "en": "Once, when you succeed at an Unarmed attack, if you spend any AP to increase the damage you dealt, you may add the Stun damage effect to your attack.",
+      "it": "Per una volta, quando si ha successo in un attacco Senza Armi, se si spende un numero qualsiasi di PA per aumentare il danno inflitto, si può aggiungere all’attacco l’effetto del danno Stordente."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this on any successful Unarmed attack.",
+      "it": "Se si apprende il talento, lo si può usare su qualsiasi attacco Senza Armi."
+    }
+  },
+  "magazineDuckAndCover": {
+    "en": "Duck and Cover!",
+    "it": "Tutti Giù!",
+    "_description": {
+      "en": "A pre-War book about the manufacture, use, and disarming of explosives.",
+      "it": "Un libro risalente a prima della Guerra su come produrre, usare e disinnescare esplosivi."
+    },
+    "_effect": {
+      "en": "Once, when you are affected by a Blast weapon, you may choose to fall prone. If you do so, you add +3 to all damage resistances against the damage caused by that Blast.",
+      "it": "Per una volta, quando si subiscono gli effetti di un’arma Esplosiva, si può scegliere di cadere Proni. Se lo si fa, si aumenta di +3 tutte le Resistenze ai Danni contro il danno causato dall’esplosione."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use it whenever you are affected by a Blast weapon by spending 1 AP.",
+      "it": "Se si apprende il talento, spendendo 1 PA lo si può usare ogni volta che si subiscono gli effetti di un’arma Esplosiva."
+    }
+  },
+  "magazineFixinThings": {
+    "en": "Fixin’ Things",
+    "it": "Riparare le Cose",
+    "_description": {
+      "en": "A magazine for those dedicated to fixing things themselves, each issue contains a wealth of information on how to mend and repair a variety of objects and materials, reviews of the best tools to use, and examples of repairs sent in by readers.",
+      "it": "Una rivista dedicata a coloro che amano riparare le cose da soli: ogni numero contiene una vasta gamma di informazioni su come aggiustare e riparare una serie di oggetti e materiali, recensioni su quali siano i migliori utensili ed esempi di riparazioni spedite dai lettori."
+    },
+    "_effect": {
+      "en": "Once, when you attempt to repair an item, halve the amounts of the materials needed to complete the repair (round up).",
+      "it": "Per una volta, quando si prova a riparare un oggetto, si può dimezzare la quantità di materiali necessari per completare la lavorazione (arrotondati per eccesso)."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this whenever you attempt repairs.",
+      "it": "Se si apprende il talento, lo si può usare ogni volta che si prova a riparare qualcosa."
+    }
+  },
+  "magazineFutureWeaponsToday": {
+    "en": "Future Weapons Today",
+    "it": "Armi del Futuro Oggi",
+    "_description": {
+      "en": "A magazine for enthusiasts of energy weaponry, featuring articles on new technologies, reviews of new weapons, and true stories about energy weapons in action.",
+      "it": "Una rivista per entusiasti delle armi a energia, con articoli sulle nuove tecnologie, recensioni delle nuove armi e storie autentiche di armi a energia in uso."
+    },
+    "_effect": {
+      "en": "Once, when you make an attack with an Energy Weapon, you may overcharge it: increase the damage by +2 CD for that attack. The weapon cannot be used to make an attack in the turn after an overcharged attack as it cools down.",
+      "it": "Per una volta, quando si effettua un attacco con un’arma a Energia, la si può sovraccaricare: il danno aumenta di +2 CD per quell’attacco. Il turno successivo l’arma non può essere utilizzata per sparare perché deve raffreddarsi."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may overcharge an Energy Weapon once per scene.",
+      "it": "Se si apprende il talento, una volta per scena si può sovraccaricare un’arma a Energia."
+    }
+  },
+  "magazineGrognakTheBarbarianBloodOnTheHarp": {
+    "en": "Grognak the Barbarian: Blood on the Harp",
+    "it": "Grognak il Barbaro: Sangue sull’Arpa",
+    "_description": {
+      "en": "A series of comic books published by Hubris Comics before the Great War. The comics depict the action-packed adventures of the title character in a prehistoric world.",
+      "it": "Una serie a fumetti edita dalla Hubris Comics prima della Grande Guerra, che narra le avventure colme d’azione del protagonista in un mondo preistorico."
+    },
+    "_effect": {
+      "en": "One successful melee attack you make inflicts +2 CD damage.",
+      "it": "Un attacco in mischia che ha successo infligge +2 CD danni."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineGrognakTheBarbarianComethTheTrickster": {
+    "en": "Grognak the Barbarian: Cometh the Trickster",
+    "it": "Grognak il Barbaro: Cometh l’Imbroglione",
+    "_description": {
+      "en": "A series of comic books published by Hubris Comics before the Great War. The comics depict the action-packed adventures of the title character in a prehistoric world.",
+      "it": "Una serie a fumetti edita dalla Hubris Comics prima della Grande Guerra, che narra le avventure colme d’azione del protagonista in un mondo preistorico."
+    },
+    "_effect": {
+      "en": "Add +1 to the difficulty of another character’s skill test to detect you.",
+      "it": "Aumenta di 1 la difficoltà della prova di abilità di altri per individuare il personaggio."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineGrognakTheBarbarianJungleOfTheBatBabies": {
+    "en": "Grognak the Barbarian: Jungle of the Bat-Babies",
+    "it": "Grognak il Barbaro: La Giungla dei Bambini Pipistrello",
+    "_description": {
+      "en": "A series of comic books published by Hubris Comics before the Great War. The comics depict the action-packed adventures of the title character in a prehistoric world.",
+      "it": "Una serie a fumetti edita dalla Hubris Comics prima della Grande Guerra, che narra le avventure colme d’azione del protagonista in un mondo preistorico."
+    },
+    "_effect": {
+      "en": "When you suffer Poison damage, gain +3 Poison damage resistance.",
+      "it": "Quando si subiscono danni da Veleno, si aumenta di 3 la Resistenza ai Danni da Veleno."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineGrognakTheBarbarianInTheBosomOfTheCorsairQueen": {
+    "en": "Grognak the Barbarian: In the Bosom of the Corsair Queen",
+    "it": "Grognak il Barbaro: In Seno alla Regina Corsara",
+    "_description": {
+      "en": "A series of comic books published by Hubris Comics before the Great War. The comics depict the action-packed adventures of the title character in a prehistoric world.",
+      "it": "Una serie a fumetti edita dalla Hubris Comics prima della Grande Guerra, che narra le avventure colme d’azione del protagonista in un mondo preistorico."
+    },
+    "_effect": {
+      "en": "One successful melee attack you make automatically inflicts a Critical Hit.",
+      "it": "Un attacco in mischia che ha successo infligge un Danno Critico automaticamente."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineGrognakTheBarbarianDemonSlavesDemonSands": {
+    "en": "Grognak the Barbarian: Demon Slaves, Demon Sands",
+    "it": "Grognak il Barbaro: Schiavi Demoniaci, Sabbie Demoniache",
+    "_description": {
+      "en": "A series of comic books published by Hubris Comics before the Great War. The comics depict the action-packed adventures of the title character in a prehistoric world.",
+      "it": "Una serie a fumetti edita dalla Hubris Comics prima della Grande Guerra, che narra le avventure colme d’azione del protagonista in un mondo preistorico."
+    },
+    "_effect": {
+      "en": "One attack against Ghouls inflicts +2 CD damage.",
+      "it": "Un attacco contro i Ghoul infligge +2 CD danni."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineGrognakTheBarbarianEnterMaulaWarMaidenOfMars": {
+    "en": "Grognak the Barbarian: Enter Maula: War Maiden of Mars",
+    "it": "Grognak il Barbaro: Arriva Maula: Vergine Guerriera da Marte",
+    "_description": {
+      "en": "A series of comic books published by Hubris Comics before the Great War. The comics depict the action-packed adventures of the title character in a prehistoric world.",
+      "it": "Una serie a fumetti edita dalla Hubris Comics prima della Grande Guerra, che narra le avventure colme d’azione del protagonista in un mondo preistorico."
+    },
+    "_effect": {
+      "en": "When you make a melee attack with a Two-Handed melee weapon, gain the Piercing 1 damage effect (or +1 to any existing Piercing effect).",
+      "it": "Quando si effettua un attacco in mischia con un’arma a due mani si ottiene l’effetto danno Penetrante 1 (o +1 a qualsiasi effetto Penetrante esistente)."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineGrognakTheBarbarianFatherlessCur": {
+    "en": "Grognak the Barbarian: Fatherless Cur!",
+    "it": "Grognak il Barbaro: Cane Bastardo Orfano!",
+    "_description": {
+      "en": "A series of comic books published by Hubris Comics before the Great War. The comics depict the action-packed adventures of the title character in a prehistoric world.",
+      "it": "Una serie a fumetti edita dalla Hubris Comics prima della Grande Guerra, che narra le avventure colme d’azione del protagonista in un mondo preistorico."
+    },
+    "_effect": {
+      "en": "Ignore one complication on a melee attack.",
+      "it": "Si ignora una complicazione su un attacco in mischia."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineGrognakTheBarbarianLostInTheSnowsOfLust": {
+    "en": "Grognak the Barbarian: Lost in the Snows of Lust",
+    "it": "Grognak il Barbaro: Perso nelle Nevi della Lussuria",
+    "_description": {
+      "en": "A series of comic books published by Hubris Comics before the Great War. The comics depict the action-packed adventures of the title character in a prehistoric world.",
+      "it": "Una serie a fumetti edita dalla Hubris Comics prima della Grande Guerra, che narra le avventure colme d’azione del protagonista in un mondo preistorico."
+    },
+    "_effect": {
+      "en": "Gain +2 Physical damage resistance against one attack.",
+      "it": "La Resistenza ai Danni Fisici aumenta di +2 contro un attacco."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineGrognakTheBarbarianTheLairOfTheVirginEaters": {
+    "en": "Grognak the Barbarian: The Lair of the Virgin Eaters",
+    "it": "Grognak il Barbaro: La Tana dei Mangiatori di Vergini",
+    "_description": {
+      "en": "A series of comic books published by Hubris Comics before the Great War. The comics depict the action-packed adventures of the title character in a prehistoric world.",
+      "it": "Una serie a fumetti edita dalla Hubris Comics prima della Grande Guerra, che narra le avventure colme d’azione del protagonista in un mondo preistorico."
+    },
+    "_effect": {
+      "en": "Gain +10 Carry weight for one scene.",
+      "it": "Per una scena, il peso Trasportabile aumenta di +5."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineGrognakTheBarbarianWhatSorceryIsThis": {
+    "en": "Grognak the Barbarian: What Sorcery is This?",
+    "it": "Grognak il Barbaro: Che Stregoneria è Mai Questa?",
+    "_description": {
+      "en": "A series of comic books published by Hubris Comics before the Great War. The comics depict the action-packed adventures of the title character in a prehistoric world.",
+      "it": "Una serie a fumetti edita dalla Hubris Comics prima della Grande Guerra, che narra le avventure colme d’azione del protagonista in un mondo preistorico."
+    },
+    "_effect": {
+      "en": "Gain +2 Energy damage resistance against one attack.",
+      "it": "La Resistenza ai Danni da Energia aumenta di +2 contro un attacco."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineGunsAndBulletsTheFutureOfHunting": {
+    "en": "Guns and Bullets: The Future of Hunting?",
+    "it": "Pistole e Proiettili: Il Futuro della Caccia?",
+    "_description": {
+      "en": "A magazine series catering to weapons enthusiasts, with articles dedicated to hunting, weapons, gun law, and the portrayal of practical use of firearms.",
+      "it": "Una rivista che si rivolge agli amanti delle armi, con articoli su caccia, armi e relative leggi, oltre a descrivere l’uso pratico delle armi da fuoco."
+    },
+    "_effect": {
+      "en": "One attack against Robots inflicts +2 CD damage.",
+      "it": "Un attacco contro i Robot infligge +2 CD danni."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineGunsAndBulletsLasersAndHuntingAcceptableOverkill": {
+    "en": "Guns and Bullets: Lasers & Hunting: Acceptable Overkill",
+    "it": "Pistole e Proiettili: Laser e Caccia: Un’Esagerazione Mortale Accettabile",
+    "_description": {
+      "en": "A magazine series catering to weapons enthusiasts, with articles dedicated to hunting, weapons, gun law, and the portrayal of practical use of firearms.",
+      "it": "Una rivista che si rivolge agli amanti delle armi, con articoli su caccia, armi e relative leggi, oltre a descrivere l’uso pratico delle armi da fuoco."
+    },
+    "_effect": {
+      "en": "One attack with a Laser weapon gains the Vicious damage effect if it didn’t already have it.",
+      "it": "Un attacco con un’arma laser ottiene l’effetto danno Violento, se non ne era già dotato."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineGunsAndBulletsLittleGunsForLittleLadies": {
+    "en": "Guns and Bullets: Little Guns for Little Ladies",
+    "it": "Pistole e Proiettili: Piccole Pistole per Piccole Lady",
+    "_description": {
+      "en": "A magazine series catering to weapons enthusiasts, with articles dedicated to hunting, weapons, gun law, and the portrayal of practical use of firearms.",
+      "it": "Una rivista che si rivolge agli amanti delle armi, con articoli su caccia, armi e relative leggi, oltre a descrivere l’uso pratico delle armi da fuoco."
+    },
+    "_effect": {
+      "en": "One attack with a Small Guns weapon gains the Vicious damage effect if it didn’t have it already.",
+      "it": "Un attacco con una Pistola Leggera ottiene l’effetto danno Violento, se non ne era già dotato."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineGunsAndBulletsStreetGunsOfDetroit": {
+    "en": "Guns and Bullets: Street Guns of Detroit",
+    "it": "Pistole e Proiettili: Pistole da Strada di Detroit",
+    "_description": {
+      "en": "A magazine series catering to weapons enthusiasts, with articles dedicated to hunting, weapons, gun law, and the portrayal of practical use of firearms.",
+      "it": "Una rivista che si rivolge agli amanti delle armi, con articoli su caccia, armi e relative leggi, oltre a descrivere l’uso pratico delle armi da fuoco."
+    },
+    "_effect": {
+      "en": "Gain an extra 2 AP after one successful attack. This AP must be spent immediately: it cannot be saved.",
+      "it": "Dopo un attacco che ha avuto successo, si ottengono 2 PA in più, che devono essere spesi immediatamente poiché non possono essere conservati."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineGunsAndBulletsAvoidThosePeskyGunLaws": {
+    "en": "Guns and Bullets: Avoid Those Pesky Gun Laws!",
+    "it": "Pistole e Proiettili: Evita Quelle Fastidiose Legislazioni Sulle Armi!",
+    "_description": {
+      "en": "A magazine series catering to weapons enthusiasts, with articles dedicated to hunting, weapons, gun law, and the portrayal of practical use of firearms.",
+      "it": "Una rivista che si rivolge agli amanti delle armi, con articoli su caccia, armi e relative leggi, oltre a descrivere l’uso pratico delle armi da fuoco."
+    },
+    "_effect": {
+      "en": "When you salvage a weapon, gain 2 AP which may only be spent to salvage additional units of materials.",
+      "it": "Quando si razzia un’arma si ottengono 2 PA che possono essere spesi solo per razziare ulteriori unità di materiali."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineGunsAndBulletsTheMoonACommunistDoomsdayDevice": {
+    "en": "Guns and Bullets: The Moon: A Communist Doomsday Device?!",
+    "it": "Pistole e Proiettili: La Luna: un’Arma Apocalittica Comunista?",
+    "_description": {
+      "en": "A magazine series catering to weapons enthusiasts, with articles dedicated to hunting, weapons, gun law, and the portrayal of practical use of firearms.",
+      "it": "Una rivista che si rivolge agli amanti delle armi, con articoli su caccia, armi e relative leggi, oltre a descrivere l’uso pratico delle armi da fuoco."
+    },
+    "_effect": {
+      "en": "Gain +2 to Physical or Energy damage resistance against one attack at night.",
+      "it": "La Resistenza ai Danni Fisici o da Energia aumenta di +2 su un attacco notturno."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineGunsAndBulletsTakeAimArmyStyle": {
+    "en": "Guns and Bullets: Take Aim, Army Style",
+    "it": "Pistole e Proiettili: Prendi la Mira, Stile Militare",
+    "_description": {
+      "en": "A magazine series catering to weapons enthusiasts, with articles dedicated to hunting, weapons, gun law, and the portrayal of practical use of firearms.",
+      "it": "Una rivista che si rivolge agli amanti delle armi, con articoli su caccia, armi e relative leggi, oltre a descrivere l’uso pratico delle armi da fuoco."
+    },
+    "_effect": {
+      "en": "One aimed attack made with a weapon which lacks the Accurate quality inflicts +2 CD damage.",
+      "it": "Un attacco mirato eseguito con un’arma che non possiede la caratteristica Di Precisione infligge +2 CD danni."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineGunsAndBulletsBearProofingYourCampsite": {
+    "en": "Guns and Bullets: Bear-Proofing your Campsite",
+    "it": "Pistole e Proiettili: Il Tuo Campeggio a Prova di Orso",
+    "_description": {
+      "en": "A magazine series catering to weapons enthusiasts, with articles dedicated to hunting, weapons, gun law, and the portrayal of practical use of firearms.",
+      "it": "Una rivista che si rivolge agli amanti delle armi, con articoli su caccia, armi e relative leggi, oltre a descrivere l’uso pratico delle armi da fuoco."
+    },
+    "_effect": {
+      "en": "One attack against Yao Guai inflicts +3 CD damage.",
+      "it": "Un attacco contro Yao Guai infligge +3 CD danni."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineGunsAndBulletsPlasmaTheWeaponOfTomorrow": {
+    "en": "Guns and Bullets: Plasma: The Weapon of Tomorrow",
+    "it": "Pistole e Proiettili: Plasma: Le Armi del Domani",
+    "_description": {
+      "en": "A magazine series catering to weapons enthusiasts, with articles dedicated to hunting, weapons, gun law, and the portrayal of practical use of firearms.",
+      "it": "Una rivista che si rivolge agli amanti delle armi, con articoli su caccia, armi e relative leggi, oltre a descrivere l’uso pratico delle armi da fuoco."
+    },
+    "_effect": {
+      "en": "One attack with a Plasma weapon gains the Vicious damage effect if it didn’t already have it.",
+      "it": "Un attacco con arma al Plasma ottiene l’effetto danno Violento, se non ne era già dotato."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineGunsAndBulletsGuideToHuntingCommies": {
+    "en": "Guns and Bullets: Guide to Hunting Commies!",
+    "it": "Pistole e Proiettili: Guida su Come Cacciare i Comunisti!",
+    "_description": {
+      "en": "A magazine series catering to weapons enthusiasts, with articles dedicated to hunting, weapons, gun law, and the portrayal of practical use of firearms.",
+      "it": "Una rivista che si rivolge agli amanti delle armi, con articoli su caccia, armi e relative leggi, oltre a descrivere l’uso pratico delle armi da fuoco."
+    },
+    "_effect": {
+      "en": "One attack against an enemy with a lower level than you inflicts +2 CD damage.",
+      "it": "Un attacco contro un nemico di livello inferiore al proprio infligge +2 CD danni."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineLiveAndLoveLifeLongBestFriends": {
+    "en": "Live & Love: Life Long Best Friends!",
+    "it": "Vivi e Ama!: Migliori Amiche da Tutta La Vita!",
+    "_description": {
+      "en": "A pre-War magazine series dedicated to lifestyle and relationships, often covering cultural events, health advice, diet tips, relationship advice, and more.",
+      "it": "Una rivista dell’anteguerra dedicata agli stili di vita e alle relazioni, che spesso si occupava di eventi culturali, consigli di salute, diete, rapporti e molto più."
+    },
+    "_effect": {
+      "en": "+1 Maximum Health Points to all party members for one scene.",
+      "it": "Per una scena i Punti Salute massimi del gruppo aumentano di +1."
+    },
+    "_learned": {
+      "en": "The benefit lasts for a single scene. If you learn this perk, you may use this benefit constantly.",
+      "it": "Il beneficio dura per una sola scena. Se si apprende il talento, se ne beneficia costantemente."
+    }
+  },
+  "magazineLiveAndLoveNukeTheMan": {
+    "en": "Live & Love: Nuke-the-Man!",
+    "it": "Vivi e Ama!: Bombardalo!",
+    "_description": {
+      "en": "A pre-War magazine series dedicated to lifestyle and relationships, often covering cultural events, health advice, diet tips, relationship advice, and more.",
+      "it": "Una rivista dell’anteguerra dedicata agli stili di vita e alle relazioni, che spesso si occupava di eventi culturali, consigli di salute, diete, rapporti e molto più."
+    },
+    "_effect": {
+      "en": "+1 CD damage to attacks from all party members for one scene.",
+      "it": "+1 CD danni a tutti gli attacchi del gruppo per una scena."
+    },
+    "_learned": {
+      "en": "The benefit lasts for a single scene. If you learn this perk, you may use this benefit constantly.",
+      "it": "Il beneficio dura per una sola scena. Se si apprende il talento, se ne beneficia costantemente."
+    }
+  },
+  "magazineLiveAndLoveTrimTheFat": {
+    "en": "Live & Love: Trim the Fat!",
+    "it": "Vivi e Ama!: Elimina il Grasso!",
+    "_description": {
+      "en": "A pre-War magazine series dedicated to lifestyle and relationships, often covering cultural events, health advice, diet tips, relationship advice, and more.",
+      "it": "Una rivista dell’anteguerra dedicata agli stili di vita e alle relazioni, che spesso si occupava di eventi culturali, consigli di salute, diete, rapporti e molto più."
+    },
+    "_effect": {
+      "en": "Regain twice as many HP from fruit or vegetables eaten in one scene.",
+      "it": "Per una scena si risanano il doppio dei PS ottenuti dalla frutta o verdura mangiata."
+    },
+    "_learned": {
+      "en": "The benefit lasts for a single scene. If you learn this perk, you may use this benefit constantly.",
+      "it": "Il beneficio dura per una sola scena. Se si apprende il talento, se ne beneficia costantemente."
+    }
+  },
+  "magazineLiveAndLoveTheSecretaryCharmer": {
+    "en": "Live & Love: The Secretary Charmer",
+    "it": "Vivi e Ama!: Il Segretario Ammaliatore",
+    "_description": {
+      "en": "A pre-War magazine series dedicated to lifestyle and relationships, often covering cultural events, health advice, diet tips, relationship advice, and more.",
+      "it": "Una rivista dell’anteguerra dedicata agli stili di vita e alle relazioni, che spesso si occupava di eventi culturali, consigli di salute, diete, rapporti e molto più."
+    },
+    "_effect": {
+      "en": "At the start of one scene, add +1 AP to the group pool.",
+      "it": "All’inizio di una scena aggiunge +1 PA alla riserva del gruppo."
+    },
+    "_learned": {
+      "en": "The benefit lasts for a single scene. If you learn this perk, you may use this benefit constantly.",
+      "it": "Il beneficio dura per una sola scena. Se si apprende il talento, se ne beneficia costantemente."
+    }
+  },
+  "magazineLiveAndLoveTalkYourselfSober": {
+    "en": "Live & Love: Talk Yourself Sober",
+    "it": "Vivi e Ama!: Parlati da Sobrio",
+    "_description": {
+      "en": "A pre-War magazine series dedicated to lifestyle and relationships, often covering cultural events, health advice, diet tips, relationship advice, and more.",
+      "it": "Una rivista dell’anteguerra dedicata agli stili di vita e alle relazioni, che spesso si occupava di eventi culturali, consigli di salute, diete, rapporti e molto più."
+    },
+    "_effect": {
+      "en": "Gain 1 Luck point (lost at the end of the scene if not used) when you consume an Alcoholic drink.",
+      "it": "Quando si assume una bevanda alcolica si ottiene 1 punto Fortuna (che, se non viene speso, va perso alla fine della scena)."
+    },
+    "_learned": {
+      "en": "The benefit lasts for a single scene. If you learn this perk, you may use this benefit constantly.",
+      "it": "Il beneficio dura per una sola scena. Se si apprende il talento, se ne beneficia costantemente."
+    }
+  },
+  "magazineLiveAndLoveAdviceFromMarriedMen": {
+    "en": "Live & Love: Advice from Married Men",
+    "it": "Vivi e Ama!: Consigli per Uomini Sposati",
+    "_description": {
+      "en": "A pre-War magazine series dedicated to lifestyle and relationships, often covering cultural events, health advice, diet tips, relationship advice, and more.",
+      "it": "Una rivista dell’anteguerra dedicata agli stili di vita e alle relazioni, che spesso si occupava di eventi culturali, consigli di salute, diete, rapporti e molto più."
+    },
+    "_effect": {
+      "en": "+1 Physical damage resistance to all party members for one scene.",
+      "it": "Per una scena la Resistenza ai Danni Fisici di tutto il gruppo aumenta di +1."
+    },
+    "_learned": {
+      "en": "The benefit lasts for a single scene. If you learn this perk, you may use this benefit constantly.",
+      "it": "Il beneficio dura per una sola scena. Se si apprende il talento, se ne beneficia costantemente."
+    }
+  },
+  "magazineLiveAndLoveBewareTheManHandler": {
+    "en": "Live & Love: Beware the Man Handler",
+    "it": "Vivi e Ama!: Attenti alla Comanda Uomini",
+    "_description": {
+      "en": "A pre-War magazine series dedicated to lifestyle and relationships, often covering cultural events, health advice, diet tips, relationship advice, and more.",
+      "it": "Una rivista dell’anteguerra dedicata agli stili di vita e alle relazioni, che spesso si occupava di eventi culturali, consigli di salute, diete, rapporti e molto più."
+    },
+    "_effect": {
+      "en": "The group AP pool may contain 1 AP more than normal for one scene.",
+      "it": "Per una scena la riserva di PA del gruppo può contenere 1 PA in più del solito."
+    },
+    "_learned": {
+      "en": "The benefit lasts for a single scene. If you learn this perk, you may use this benefit constantly.",
+      "it": "Il beneficio dura per una sola scena. Se si apprende il talento, se ne beneficia costantemente."
+    }
+  },
+  "magazineLiveAndLoveAnExperienceToRemember": {
+    "en": "Live & Love: An Experience to Remember",
+    "it": "Vivi e Ama!: Un’Esperienza da Ricordare",
+    "_description": {
+      "en": "A pre-War magazine series dedicated to lifestyle and relationships, often covering cultural events, health advice, diet tips, relationship advice, and more.",
+      "it": "Una rivista dell’anteguerra dedicata agli stili di vita e alle relazioni, che spesso si occupava di eventi culturali, consigli di salute, diete, rapporti e molto più."
+    },
+    "_effect": {
+      "en": "Choose one other Magazine perk you have previously used but not learned; that now takes effect.",
+      "it": "Scegliere un altro talento di Rivista precedentemente usato ma non appreso, questo si attiva immediatamente."
+    },
+    "_learned": {
+      "en": "The benefit lasts for a single scene. If you learn this perk, you may use this benefit constantly.",
+      "it": "Il beneficio dura per una sola scena. Se si apprende il talento, se ne beneficia costantemente."
+    }
+  },
+  "magazineLiveAndLoveIMarriedARobot": {
+    "en": "Live & Love: I Married a Robot",
+    "it": "Vivi e Ama!: Ho Sposato un Robot",
+    "_description": {
+      "en": "A pre-War magazine series dedicated to lifestyle and relationships, often covering cultural events, health advice, diet tips, relationship advice, and more.",
+      "it": "Una rivista dell’anteguerra dedicata agli stili di vita e alle relazioni, che spesso si occupava di eventi culturali, consigli di salute, diete, rapporti e molto più."
+    },
+    "_effect": {
+      "en": "+2 to all damage resistances against Robots for one scene.",
+      "it": "Per una scena tutte le Resistenze ai Danni contro Robot aumentano di +2."
+    },
+    "_learned": {
+      "en": "The benefit lasts for a single scene. If you learn this perk, you may use this benefit constantly.",
+      "it": "Il beneficio dura per una sola scena. Se si apprende il talento, se ne beneficia costantemente."
+    }
+  },
+  "magazineMassachusettsSurgicalJournal": {
+    "en": "Massachusetts Surgical Journal",
+    "it": "Giornale di Chirurgia del Massachusetts",
+    "_description": {
+      "en": "A periodical medical journal originating from pre-War Massachusetts, a region now known as the Commonwealth. It contains detailed discussions of advances in medical science and technology, published studies on unusual diseases, and a host of other useful medical knowledge.",
+      "it": "Una rivista periodica proveniente da quello che, prima della Guerra, era il Massachusetts, lo stato noto ora come Commonwealth. Contiene discussioni dettagliate sui progressi della scienza e tecnologia medica, studi pubblicati su malattie rare, oltre a riportare altre conoscenze mediche utili."
+    },
+    "_effect": {
+      "en": "Once, when you provide medical attention to another character and assist their END + Survival test to heal Injuries, you may treat your assistance die as if it had rolled a 1.",
+      "it": "Per una volta, quando si prestano cure mediche a un altro personaggio fornendo assistenza nella sua prova di COS + Sopravvivenza per guarire ferite, si può considerare il proprio dado di assistenza come se avesse fatto 1."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may do this once per session.",
+      "it": "Se si apprende il talento, lo si può fare una volta per sessione."
+    }
+  },
+  "magazineMeetingPeople": {
+    "en": "Meeting People",
+    "it": "Incontrare Persone",
+    "_description": {
+      "en": "A magazine aimed at those who lack social grace. Meeting People magazine advertises itself as a primer for social interaction, giving tips on how to find and make friends, dating advice, and guidance on building confidence and spotting social cues.",
+      "it": "Una rivista pensata per coloro che non sono bravi in società. Si definisce come un innesco per l’interazione sociale, fornendo suggerimenti su come trovare e farsi degli amici, consigli sugli appuntamenti e una guida su come essere più sicuri e riconoscere i segnali sociali."
+    },
+    "_effect": {
+      "en": "Once, when you roll one or more complications on a Speech test, you may ignore those complications.",
+      "it": "Per una volta, quando si ottengono una o più complicazioni su una prova di Oratoria, le si possono ignorare."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may do this once per scene.",
+      "it": "Se si apprende il talento, lo si può fare una volta per scena."
+    }
+  },
+  "magazineProgrammersDigest": {
+    "en": "Programmer’s Digest",
+    "it": "Raccolta del Programmatore",
+    "_description": {
+      "en": "A magazine aimed at computer aficionados, discussing programming languages, encryption and decryption techniques, and the latest software.",
+      "it": "Una rivista pensata per i fanatici dei computer che affronta i linguaggi di programmazione, tecniche di codifica e decodifica e gli ultimi software."
+    },
+    "_effect": {
+      "en": "Once, when you fail a Science test to hack into a computer terminal and would be locked out (prevented from trying again), you may choose not to be locked out, allowing you to make another attempt.",
+      "it": "Per una volta, quando si fallisce una prova per hackerare un computer e viene negato l’accesso (senza poter provare di nuovo), si può scegliere di non perdere l’accesso e fare un altro tentativo."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may do this whenever you are locked out of a computer.",
+      "it": "Se si apprende il talento, lo si può fare ogni volta che viene negato l’accesso a un computer."
+    }
+  },
+  "magazineTalesOfAJunktownJerkyVendor": {
+    "en": "Tales of a Junktown Jerky Vendor",
+    "it": "Racconti di un Venditore di Carne di Junktown",
+    "_description": {
+      "en": "One example of a post-War magazine, Tales of a Junktown Jerky Vendor is a collection of short, handmade books written by an unknown vendor of jerky from Junktown. Copies have spread across the wasteland and can be found from California (near Junktown itself) to the Commonwealth.",
+      "it": "Esempio di una rivista post-guerra, Racconti di un Venditore di Carne di Junktown è una raccolta di piccoli libri scritti a mano da un ignoto venditore di carne essiccata a Junktown. Le copie si sono diffuse per la Zona Contaminata e si trovano dalla California (vicina a Junktown) fino al Commonwealth."
+    },
+    "_effect": {
+      "en": "Once, when you succeed or fail at a Barter test to haggle on the price of a trade, you may spend 1 Luck point to shift the price 10% in your favor.",
+      "it": "Per una volta, quando si ha successo o si fallisce una prova di Commercio per contrattare un prezzo, si può spendere 1 punto Fortuna per spostare il prezzo di un 10% in proprio favore."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may do this on any Barter test to haggle, though you must spend one additional Luck point each extra time you use it during a session (1 for the first time, 2 for the second, 3 for the third, etc.).",
+      "it": "Se si apprende il talento, lo si può fare in ogni prova di Commercio, anche se si deve spendere 1 ulteriore punto Fortuna ogni volta che lo si usa nuovamente all’interno di una sessione (1 per la prima, 2 per la seconda, 3 per la terza e così via)."
+    }
+  },
+  "magazineTeslaScienceMagazineWillRobotsRuleTheWorld": {
+    "en": "Tesla Science Magazine: Will Robots Rule the World?",
+    "it": "La Scienza di Tesla: I Robot Domineranno il Mondo?",
+    "_description": {
+      "en": "An informational magazine covering topics such as rocket science, robotics, laser technology, and other cutting-edge fields of science and technology.",
+      "it": "Un giornale d’informazione su temi quali astrofisica, robotica, tecnologia laser e altri campi all’avanguardia di scienza e tecnologia."
+    },
+    "_effect": {
+      "en": "+2 to Physical and Energy damage resistances vs Robots.",
+      "it": "+2 alla Resistenza ai Danni Fisici e da Energia contro i Robot."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineTeslaScienceMagazineWhatIsPlasmaAnyway": {
+    "en": "Tesla Science Magazine: What is Plasma, anyway?",
+    "it": "La Scienza di Tesla: Che Cos’è il Plasma, Comunque?",
+    "_description": {
+      "en": "An informational magazine covering topics such as rocket science, robotics, laser technology, and other cutting-edge fields of science and technology.",
+      "it": "Un giornale d’informazione su temi quali astrofisica, robotica, tecnologia laser e altri campi all’avanguardia di scienza e tecnologia."
+    },
+    "_effect": {
+      "en": "+2 to Physical and Energy damage resistances vs Plasma weapons.",
+      "it": "+2 alla Resistenza ai Danni Fisici e da Energia contro le armi al Plasma."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineTeslaScienceMagazineRocketScienceForToddlers": {
+    "en": "Tesla Science Magazine: Rocket Science for Toddlers",
+    "it": "La Scienza di Tesla: Scienza Missilistica per i Più Piccoli",
+    "_description": {
+      "en": "An informational magazine covering topics such as rocket science, robotics, laser technology, and other cutting-edge fields of science and technology.",
+      "it": "Un giornale d’informazione su temi quali astrofisica, robotica, tecnologia laser e altri campi all’avanguardia di scienza e tecnologia."
+    },
+    "_effect": {
+      "en": "+2 CD damage inflicted by one attack with a Blast weapon.",
+      "it": "+2 CD danni inflitti su un attacco con un’arma Esplosiva."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineTeslaScienceMagazineTomorrowsTechnologyForTodaysSuperSoldiers": {
+    "en": "Tesla Science Magazine: Tomorrow’s Technology for Today’s Super Soldiers",
+    "it": "La Scienza di Tesla: La Tecnologia del Domani per i Super Soldati di Oggi",
+    "_description": {
+      "en": "An informational magazine covering topics such as rocket science, robotics, laser technology, and other cutting-edge fields of science and technology.",
+      "it": "Un giornale d’informazione su temi quali astrofisica, robotica, tecnologia laser e altri campi all’avanguardia di scienza e tecnologia."
+    },
+    "_effect": {
+      "en": "After spending a fusion core charge, you may spend 1 Luck point: if you do so the charge is not spent.",
+      "it": "Dopo aver consumato una carica di un nucleo di fusione si può spendere 1 punto Fortuna: se lo si fa, la carica non viene spesa."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineTeslaScienceMagazineGiantSuperWeapons": {
+    "en": "Tesla Science Magazine: Giant Super Weapons!",
+    "it": "La Scienza di Tesla: Super Armi Giganti!",
+    "_description": {
+      "en": "An informational magazine covering topics such as rocket science, robotics, laser technology, and other cutting-edge fields of science and technology.",
+      "it": "Un giornale d’informazione su temi quali astrofisica, robotica, tecnologia laser e altri campi all’avanguardia di scienza e tecnologia."
+    },
+    "_effect": {
+      "en": "Once, when you fire a Gatling weapon, you consume ammunition at 8x the rate, rather than 10x the rate.",
+      "it": "Quando si spara con un’arma Gatling, per una volta le munizioni vengono spese a una velocità 8 volte superiore al normale, invece che 10."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineTeslaScienceMagazineGeckosAndGammaRadiation": {
+    "en": "Tesla Science Magazine: Geckos and Gamma Radiation",
+    "it": "La Scienza di Tesla: Gechi e Radiazioni Gamma",
+    "_description": {
+      "en": "An informational magazine covering topics such as rocket science, robotics, laser technology, and other cutting-edge fields of science and technology.",
+      "it": "Un giornale d’informazione su temi quali astrofisica, robotica, tecnologia laser e altri campi all’avanguardia di scienza e tecnologia."
+    },
+    "_effect": {
+      "en": "+2 CD damage inflicted on one attack against a Mutated creature.",
+      "it": "+2 CD danni a un attacco contro una creatura Mutata."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineTeslaScienceMagazineUSArmyGoesToSpace": {
+    "en": "Tesla Science Magazine: U.S. Army Goes to Space",
+    "it": "La Scienza di Tesla: L’Esercito Americano Va nello Spazio",
+    "_description": {
+      "en": "An informational magazine covering topics such as rocket science, robotics, laser technology, and other cutting-edge fields of science and technology.",
+      "it": "Un giornale d’informazione su temi quali astrofisica, robotica, tecnologia laser e altri campi all’avanguardia di scienza e tecnologia."
+    },
+    "_effect": {
+      "en": "On a single attack with an Energy weapon, you inflict a Critical Hit if you inflict 3 or more damage after damage resistance (rather than the normal 5 or more damage).",
+      "it": "Su un singolo attacco con un’arma a Energia, si infligge un Danno Critico se si infliggono 3 o più danni dopo la resistenza del bersaglio (invece dei soliti 5 o più)."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineTeslaScienceMagazine10Number1HitsRockOBotTakesTheNationByStorm": {
+    "en": "Tesla Science Magazine: 10 Number 1 Hits!!! Rock-o-bot Takes the Nation by Storm!!",
+    "it": "La Scienza di Tesla: 10 Successi Numero 1!!! Rock-o-bot Prende d’Assalto la Nazione!!",
+    "_description": {
+      "en": "An informational magazine covering topics such as rocket science, robotics, laser technology, and other cutting-edge fields of science and technology.",
+      "it": "Un giornale d’informazione su temi quali astrofisica, robotica, tecnologia laser e altri campi all’avanguardia di scienza e tecnologia."
+    },
+    "_effect": {
+      "en": "Once, when you inflict a Critical Hit, increase the total damage inflicted by +2.",
+      "it": "Quando si infligge un Danno Critico, per una volta si può aumentare il danno totale inflitto di +2."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineTeslaScienceMagazineFutureOfWarfare": {
+    "en": "Tesla Science Magazine: Future of Warfare?",
+    "it": "La Scienza di Tesla: Il Futuro della Guerra?",
+    "_description": {
+      "en": "An informational magazine covering topics such as rocket science, robotics, laser technology, and other cutting-edge fields of science and technology.",
+      "it": "Un giornale d’informazione su temi quali astrofisica, robotica, tecnologia laser e altri campi all’avanguardia di scienza e tecnologia."
+    },
+    "_effect": {
+      "en": "On a single attack with a Big Gun, you inflict a Critical Hit if you inflict 3 or more damage after damage resistance (rather than the normal 5 or more damage).",
+      "it": "Su un singolo attacco con un’arma Pesante, si infligge un Danno Critico se si infliggono 3 o più danni dopo la resistenza del bersaglio (invece dei soliti 5 o più)."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineTruePoliceStories": {
+    "en": "True Police Stories",
+    "it": "Storie Vere di Polizia",
+    "_description": {
+      "en": "True Police Stories was a pre-War pulp magazine boasting “20 pages—a single issue” that was dedicated to editorialized stories on famous criminal investigations and busts of the time.",
+      "it": "Storie Vere di Polizia era una rivista pulp dell’anteguerra il cui slogan recitava “20 pagine, un unico numero”. Pubblicava storie riguardo indagini criminali e arresti famosi del tempo."
+    },
+    "_effect": {
+      "en": "Once, when you roll the damage of an attack, you may spend a Luck point to turn up to three CD to any face, rather than rolling them.",
+      "it": "Per una volta, quando si tira per il danno di un attacco, si può spendere un punto Fortuna per girare fino a tre CD su una faccia qualsiasi, invece che tirarli."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may do this once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineTumblersTodayMysteriesOfTheMasterKeyExposed": {
+    "en": "Tumblers Today: Mysteries of the Master Key Exposed!",
+    "it": "Scassinatore Moderno: Svelati i Misteri del Passepartout!",
+    "_description": {
+      "en": "Tumblers Today is a pre-War magazine containing information about the clandestine art of lockpicking and the latest in mechanical locks found in safes, footlockers, and doors. The cover art depicts imagery from each issue, highlighting its topic and technique.",
+      "it": "Si tratta di una rivista risalente a prima della Guerra contenente informazioni sull’arte clandestina dello scassinare e sulle ultime novità in fatto di serrature meccaniche per casseforti, armadietti e porte. L’immagine di copertina raffigura gli argomenti e le tecniche trattate in quel numero."
+    },
+    "_effect": {
+      "en": "You may re-roll 1d20 on a single Lockpicking test.",
+      "it": "Si può ripetere il tiro di 1d20 in una prova di Scassinare."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineTumblersTodayBobbyPinsMoreEffectiveThanLockpicks": {
+    "en": "Tumblers Today: Bobby Pins: More Effective Than Lockpicks?",
+    "it": "Scassinatore Moderno: Forcine: Più Efficaci dei Grimaldelli?",
+    "_description": {
+      "en": "Tumblers Today is a pre-War magazine containing information about the clandestine art of lockpicking and the latest in mechanical locks found in safes, footlockers, and doors. The cover art depicts imagery from each issue, highlighting its topic and technique.",
+      "it": "Si tratta di una rivista risalente a prima della Guerra contenente informazioni sull’arte clandestina dello scassinare e sulle ultime novità in fatto di serrature meccaniche per casseforti, armadietti e porte. L’immagine di copertina raffigura gli argomenti e le tecniche trattate in quel numero."
+    },
+    "_effect": {
+      "en": "When using a Bobby Pin, reduce the difficulty of a Lockpicking test by a further 1 (min. 0).",
+      "it": "Quando si usa una forcina, la difficoltà di una prova di Scassinare viene ulteriormente ridotta di 1 (fino a un minimo di 0)."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineTumblersTodayConfessionsOfAHousebreaker": {
+    "en": "Tumblers Today: Confessions of a Housebreaker",
+    "it": "Scassinatore Moderno: Confessioni di uno Svaligiatore",
+    "_description": {
+      "en": "Tumblers Today is a pre-War magazine containing information about the clandestine art of lockpicking and the latest in mechanical locks found in safes, footlockers, and doors. The cover art depicts imagery from each issue, highlighting its topic and technique.",
+      "it": "Si tratta di una rivista risalente a prima della Guerra contenente informazioni sull’arte clandestina dello scassinare e sulle ultime novità in fatto di serrature meccaniche per casseforti, armadietti e porte. L’immagine di copertina raffigura gli argomenti e le tecniche trattate in quel numero."
+    },
+    "_effect": {
+      "en": "When scavenging or looting, spend 1 Luck point to find 2+2 CD Bobby Pins.",
+      "it": "Quando si rovista o saccheggia, spendere 1 punto Fortuna per trovare 2 + 2 CD forcine."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineTumblersTodayOpenAnyLockIn5SecondsFlat": {
+    "en": "Tumblers Today: Open Any Lock in 5 Seconds Flat",
+    "it": "Scassinatore Moderno: Apri Ogni Serratura in 5 Secondi Netti",
+    "_description": {
+      "en": "Tumblers Today is a pre-War magazine containing information about the clandestine art of lockpicking and the latest in mechanical locks found in safes, footlockers, and doors. The cover art depicts imagery from each issue, highlighting its topic and technique.",
+      "it": "Si tratta di una rivista risalente a prima della Guerra contenente informazioni sull’arte clandestina dello scassinare e sulle ultime novità in fatto di serrature meccaniche per casseforti, armadietti e porte. L’immagine di copertina raffigura gli argomenti e le tecniche trattate in quel numero."
+    },
+    "_effect": {
+      "en": "When you successfully pick a lock, you may use the Reduce Time AP option without spending AP.",
+      "it": "Quando si scassina con successo una serratura, si può usare l’opzione di spesa PA per Ridurre il Tempo necessario senza spendere PA."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineTumblersTodayLocksmithCertificationSpecialPassWithFlyingColors": {
+    "en": "Tumblers Today: Locksmith Certification Special—Pass with Flying Colors",
+    "it": "Scassinatore Moderno: Certificazione Speciale Serraturieri: Passata col Massimo dei Voti!",
+    "_description": {
+      "en": "Tumblers Today is a pre-War magazine containing information about the clandestine art of lockpicking and the latest in mechanical locks found in safes, footlockers, and doors. The cover art depicts imagery from each issue, highlighting its topic and technique.",
+      "it": "Si tratta di una rivista risalente a prima della Guerra contenente informazioni sull’arte clandestina dello scassinare e sulle ultime novità in fatto di serrature meccaniche per casseforti, armadietti e porte. L’immagine di copertina raffigura gli argomenti e le tecniche trattate in quel numero."
+    },
+    "_effect": {
+      "en": "When you suffer one or more complications on a Lockpicking test, spend 1 Luck point to ignore those complications.",
+      "it": "Quando si soffrono una o più complicazioni su una prova di Scassinare, permette di spendere 1 punto Fortuna per ignorarle tutte."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineUnstoppablesDrBrainwashAndHisArmyOfDeCapitalists": {
+    "en": "Unstoppables: Dr. Brainwash and His Army of De-Capitalists!",
+    "it": "Gli Inarrestabili: Il Dr. Brainwash e il Suo Esercito di De-Capitalisti!",
+    "_description": {
+      "en": "Unstoppables is a comic book published by Hubris Comics prior to the Great War. The series follows an ensemble cast of characters from the Hubris Comics roster, including the Silver Shroud, Mistress of Mystery, The Inspector, Manta Man and Grognak the Barbarian. Together, they form the titular Unstoppables.",
+      "it": "Un fumetto edito dalla Hubris Comics prima della Grande Guerra. La serie narra la storia di diversi personaggi dell’universo Hubris come Silver Shroud, La Signora del Mistero, L’Ispettore, Manta Man e Grognak il Barbaro: insieme, formano gli Inarrestabili del titolo."
+    },
+    "_effect": {
+      "en": "Spend 3 Luck points to avoid all damage from a single attack or hazard.",
+      "it": "Evita ogni danno derivante da un singolo attacco o pericolo spendendo 3 punti Fortuna."
+    },
+    "_learned": {
+      "en": "You may benefit from this once. If you learn this perk, you may use it as often as you have Luck points to spend on it.",
+      "it": "Lo si può sfruttare una volta sola. Se si apprende il talento, lo si può usare fintanto che si hanno punti Fortuna da spendere."
+    }
+  },
+  "magazineUnstoppablesWhoCanStopTheUnstoppableGrogNaRok": {
+    "en": "Unstoppables: Who Can Stop the Unstoppable Grog-Na-Rok?!",
+    "it": "Gli Inarrestabili: Chi Potrà Fermare l’Inarrestabile Grog-Na-Rok?!",
+    "_description": {
+      "en": "Unstoppables is a comic book published by Hubris Comics prior to the Great War. The series follows an ensemble cast of characters from the Hubris Comics roster, including the Silver Shroud, Mistress of Mystery, The Inspector, Manta Man and Grognak the Barbarian. Together, they form the titular Unstoppables.",
+      "it": "Un fumetto edito dalla Hubris Comics prima della Grande Guerra. La serie narra la storia di diversi personaggi dell’universo Hubris come Silver Shroud, La Signora del Mistero, L’Ispettore, Manta Man e Grognak il Barbaro: insieme, formano gli Inarrestabili del titolo."
+    },
+    "_effect": {
+      "en": "Spend 2 Luck points to avoid all damage from an attack from a Mutated Human (including Ghouls and super mutants).",
+      "it": "Evita ogni danno derivante da un singolo attacco di Umano Mutato (inclusi Ghoul e supermutanti) spendendo 2 punti Fortuna."
+    },
+    "_learned": {
+      "en": "You may benefit from this once. If you learn this perk, you may use it as often as you have Luck points to spend on it.",
+      "it": "Lo si può sfruttare una volta sola. Se si apprende il talento, lo si può usare fintanto che si hanno punti Fortuna da spendere."
+    }
+  },
+  "magazineUnstoppablesCommieKaziVsMantaMan": {
+    "en": "Unstoppables: Commie-Kazi vs. Manta Man",
+    "it": "Gli Inarrestabili: Commie-Kazi vs. Manta Man",
+    "_description": {
+      "en": "Unstoppables is a comic book published by Hubris Comics prior to the Great War. The series follows an ensemble cast of characters from the Hubris Comics roster, including the Silver Shroud, Mistress of Mystery, The Inspector, Manta Man and Grognak the Barbarian. Together, they form the titular Unstoppables.",
+      "it": "Un fumetto edito dalla Hubris Comics prima della Grande Guerra. La serie narra la storia di diversi personaggi dell’universo Hubris come Silver Shroud, La Signora del Mistero, L’Ispettore, Manta Man e Grognak il Barbaro: insieme, formano gli Inarrestabili del titolo."
+    },
+    "_effect": {
+      "en": "Spend 1 Luck point to avoid all damage from a Blast weapon.",
+      "it": "Evita ogni danno da arma Esplosiva spendendo 1 punto Fortuna."
+    },
+    "_learned": {
+      "en": "You may benefit from this once. If you learn this perk, you may use it as often as you have Luck points to spend on it.",
+      "it": "Lo si può sfruttare una volta sola. Se si apprende il talento, lo si può usare fintanto che si hanno punti Fortuna da spendere."
+    }
+  },
+  "magazineUnstoppablesTrappedInTheDimensionOfThePterrorDactyls": {
+    "en": "Unstoppables: Trapped in the Dimension of the Pterror-dactyls!",
+    "it": "Gli Inarrestabili: Intrappolati nella Dimensione degli Pterrordattili!",
+    "_description": {
+      "en": "Unstoppables is a comic book published by Hubris Comics prior to the Great War. The series follows an ensemble cast of characters from the Hubris Comics roster, including the Silver Shroud, Mistress of Mystery, The Inspector, Manta Man and Grognak the Barbarian. Together, they form the titular Unstoppables.",
+      "it": "Un fumetto edito dalla Hubris Comics prima della Grande Guerra. La serie narra la storia di diversi personaggi dell’universo Hubris come Silver Shroud, La Signora del Mistero, L’Ispettore, Manta Man e Grognak il Barbaro: insieme, formano gli Inarrestabili del titolo."
+    },
+    "_effect": {
+      "en": "Spend 1 Luck point to avoid all damage from a single melee attack.",
+      "it": "Evita ogni danno da un singolo attacco in mischia spendendo 1 punto Fortuna."
+    },
+    "_learned": {
+      "en": "You may benefit from this once. If you learn this perk, you may use it as often as you have Luck points to spend on it.",
+      "it": "Lo si può sfruttare una volta sola. Se si apprende il talento, lo si può usare fintanto che si hanno punti Fortuna da spendere."
+    }
+  },
+  "magazineUnstoppablesVisitTheUxRonGalaxy": {
+    "en": "Unstoppables: Visit the Ux-Ron Galaxy!",
+    "it": "Gli Inarrestabili: Visita la Galassia Ux-Ron!",
+    "_description": {
+      "en": "Unstoppables is a comic book published by Hubris Comics prior to the Great War. The series follows an ensemble cast of characters from the Hubris Comics roster, including the Silver Shroud, Mistress of Mystery, The Inspector, Manta Man and Grognak the Barbarian. Together, they form the titular Unstoppables.",
+      "it": "Un fumetto edito dalla Hubris Comics prima della Grande Guerra. La serie narra la storia di diversi personaggi dell’universo Hubris come Silver Shroud, La Signora del Mistero, L’Ispettore, Manta Man e Grognak il Barbaro: insieme, formano gli Inarrestabili del titolo."
+    },
+    "_effect": {
+      "en": "Spend 1 Luck point to avoid all Energy damage from a single attack.",
+      "it": "Evita ogni danno da Energia da un singolo attacco spendendo 1 punto Fortuna."
+    },
+    "_learned": {
+      "en": "You may benefit from this once. If you learn this perk, you may use it as often as you have Luck points to spend on it.",
+      "it": "Lo si può sfruttare una volta sola. Se si apprende il talento, lo si può usare fintanto che si hanno punti Fortuna da spendere."
+    }
+  },
+  "magazineUSCovertOperationsManualWhistlingInTheDark": {
+    "en": "U.S. Covert Operations Manual: FH 5-01 Whistling in the Dark",
+    "it": "Manuale Operazioni Segrete U.S.: FH 5-01 Fischi nell’Oscurità",
+    "_description": {
+      "en": "The U.S. Covert Operations Manual is a training handbook produced by the Department of the Army to train its personnel in the art of subterfuge. The manuals were not intended for public circulation and were marked “Authorized Eyes Only.” This hasn’t stopped them being found, read, and scattered across the wastelands.",
+      "it": "Si tratta di un manuale di formazione prodotto dal Dipartimento dell’Esercito per addestrare il personale nell’arte del sotterfugio. Non era stato pensato per una pubblica circolazione ed era classificato come “altamente riservato”, ma ciò non ha impedito che i volumi venissero trovati, letti e sparpagliati per la Zona Contaminata."
+    },
+    "_effect": {
+      "en": "If you are detected while sneaking, you add +2 to Physical damage resistance against the first attack you receive after being detected.",
+      "it": "Se si viene individuati mentre si sgattaiola, la Resistenza ai Danni Fisici contro il primo attacco ricevuto dopo esser stati individuati aumenta di +2."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineUSCovertOperationsManualUrbanCamouflage": {
+    "en": "U.S. Covert Operations Manual: FH 5-02 Urban Camouflage",
+    "it": "Manuale Operazioni Segrete U.S.: FH 5-02 Mimetico Urbano",
+    "_description": {
+      "en": "The U.S. Covert Operations Manual is a training handbook produced by the Department of the Army to train its personnel in the art of subterfuge. The manuals were not intended for public circulation and were marked “Authorized Eyes Only.” This hasn’t stopped them being found, read, and scattered across the wastelands.",
+      "it": "Si tratta di un manuale di formazione prodotto dal Dipartimento dell’Esercito per addestrare il personale nell’arte del sotterfugio. Non era stato pensato per una pubblica circolazione ed era classificato come “altamente riservato”, ma ciò non ha impedito che i volumi venissero trovati, letti e sparpagliati per la Zona Contaminata."
+    },
+    "_effect": {
+      "en": "Enemies suffer +1 difficulty on tests to detect you; this does not stack with any difficulty increases for poor light or darkness.",
+      "it": "La difficoltà nelle prove per individuare il personaggio da parte dei nemici aumenta di +1, non è cumulabile con ogni altro aumento di difficoltà dovuto alla cattiva luce o all’oscurità."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineUSCovertOperationsManualFacepaintFundamentals": {
+    "en": "U.S. Covert Operations Manual: FH 5-03 Facepaint Fundamentals",
+    "it": "Manuale Operazioni Segrete U.S.: FH 5-03 Fondamenti di Pittura Facciale",
+    "_description": {
+      "en": "The U.S. Covert Operations Manual is a training handbook produced by the Department of the Army to train its personnel in the art of subterfuge. The manuals were not intended for public circulation and were marked “Authorized Eyes Only.” This hasn’t stopped them being found, read, and scattered across the wastelands.",
+      "it": "Si tratta di un manuale di formazione prodotto dal Dipartimento dell’Esercito per addestrare il personale nell’arte del sotterfugio. Non era stato pensato per una pubblica circolazione ed era classificato come “altamente riservato”, ma ciò non ha impedito che i volumi venissero trovati, letti e sparpagliati per la Zona Contaminata."
+    },
+    "_effect": {
+      "en": "+1 to all damage resistances against attacks from Character NPCs.",
+      "it": "+1 a tutte le Resistenze ai Danni contro gli attacchi da PNG."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineUSCovertOperationsManualNotTheSoldiersYoureLookingFor": {
+    "en": "U.S. Covert Operations Manual: FH 5-04 Not the Soldiers You’re Looking For",
+    "it": "Manuale Operazioni Segrete U.S.: FH 5-04 Questi Non Sono i Soldati Che State Cercando",
+    "_description": {
+      "en": "The U.S. Covert Operations Manual is a training handbook produced by the Department of the Army to train its personnel in the art of subterfuge. The manuals were not intended for public circulation and were marked “Authorized Eyes Only.” This hasn’t stopped them being found, read, and scattered across the wastelands.",
+      "it": "Si tratta di un manuale di formazione prodotto dal Dipartimento dell’Esercito per addestrare il personale nell’arte del sotterfugio. Non era stato pensato per una pubblica circolazione ed era classificato come “altamente riservato”, ma ciò non ha impedito che i volumi venissero trovati, letti e sparpagliati per la Zona Contaminata."
+    },
+    "_effect": {
+      "en": "+1 CD damage inflicted by attacks against Character NPCs.",
+      "it": "Gli attacchi contro PNG infliggono +1 CD danni."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineUSCovertOperationsManualWhoGoesThere": {
+    "en": "U.S. Covert Operations Manual: FH 5-05 Who Goes There?",
+    "it": "Manuale Operazioni Segrete U.S.: FH 5-05 Chi Va Là?",
+    "_description": {
+      "en": "The U.S. Covert Operations Manual is a training handbook produced by the Department of the Army to train its personnel in the art of subterfuge. The manuals were not intended for public circulation and were marked “Authorized Eyes Only.” This hasn’t stopped them being found, read, and scattered across the wastelands.",
+      "it": "Si tratta di un manuale di formazione prodotto dal Dipartimento dell’Esercito per addestrare il personale nell’arte del sotterfugio. Non era stato pensato per una pubblica circolazione ed era classificato come “altamente riservato”, ma ciò non ha impedito che i volumi venissero trovati, letti e sparpagliati per la Zona Contaminata."
+    },
+    "_effect": {
+      "en": "When you spend a Luck point to re-roll a d20 on a PER test, instead count that die as if it had rolled a 1.",
+      "it": "Quando si spende un punto Fortuna per ripetere il tiro di 1d20 su una prova di PER, si considera il dado come se avesse fatto 1."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineUSCovertOperationsManualSqueakyFloorboardSuddenDeath": {
+    "en": "U.S. Covert Operations Manual: FH 5-06 Squeaky Floorboard, Sudden Death",
+    "it": "Manuale Operazioni Segrete U.S.: FH 5-06 Pavimento Cigolante, Morte Improvvisa",
+    "_description": {
+      "en": "The U.S. Covert Operations Manual is a training handbook produced by the Department of the Army to train its personnel in the art of subterfuge. The manuals were not intended for public circulation and were marked “Authorized Eyes Only.” This hasn’t stopped them being found, read, and scattered across the wastelands.",
+      "it": "Si tratta di un manuale di formazione prodotto dal Dipartimento dell’Esercito per addestrare il personale nell’arte del sotterfugio. Non era stato pensato per una pubblica circolazione ed era classificato come “altamente riservato”, ma ciò non ha impedito che i volumi venissero trovati, letti e sparpagliati per la Zona Contaminata."
+    },
+    "_effect": {
+      "en": "Once, when you suffer one or more Complications on a Sneak test, ignore the complications.",
+      "it": "Quando si subiscono una o più complicazioni su una prova di Furtività, per una volta le si possono ignorare."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineUSCovertOperationsManualGettingTheDropOnTheCommunists": {
+    "en": "U.S. Covert Operations Manual: FH 5-07 Getting the Drop on the Communists",
+    "it": "Manuale Operazioni Segrete U.S.: FH 5-07 Mettere Sotto Pressione i Comunisti",
+    "_description": {
+      "en": "The U.S. Covert Operations Manual is a training handbook produced by the Department of the Army to train its personnel in the art of subterfuge. The manuals were not intended for public circulation and were marked “Authorized Eyes Only.” This hasn’t stopped them being found, read, and scattered across the wastelands.",
+      "it": "Si tratta di un manuale di formazione prodotto dal Dipartimento dell’Esercito per addestrare il personale nell’arte del sotterfugio. Non era stato pensato per una pubblica circolazione ed era classificato come “altamente riservato”, ma ciò non ha impedito che i volumi venissero trovati, letti e sparpagliati per la Zona Contaminata."
+    },
+    "_effect": {
+      "en": "Once, when an enemy aims before making an attack against you, you may cause them to lose the benefits of aiming.",
+      "it": "Quando un nemico prende la mira prima di attaccare, per una volta gli si può far perdere il vantaggio di aver mirato."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineUSCovertOperationsManualBushesBoxesAndBeehivesCamouflageSpecial": {
+    "en": "U.S. Covert Operations Manual: FH 5-08 Bushes, Boxes, and Beehives: Camouflage Special",
+    "it": "Manuale Operazioni Segrete U.S.: FH 5-08 Cespugli, Scatole e Alveari: Speciale Mimetizzazione",
+    "_description": {
+      "en": "The U.S. Covert Operations Manual is a training handbook produced by the Department of the Army to train its personnel in the art of subterfuge. The manuals were not intended for public circulation and were marked “Authorized Eyes Only.” This hasn’t stopped them being found, read, and scattered across the wastelands.",
+      "it": "Si tratta di un manuale di formazione prodotto dal Dipartimento dell’Esercito per addestrare il personale nell’arte del sotterfugio. Non era stato pensato per una pubblica circolazione ed era classificato come “altamente riservato”, ma ciò non ha impedito che i volumi venissero trovati, letti e sparpagliati per la Zona Contaminata."
+    },
+    "_effect": {
+      "en": "+2 CD damage inflicted by an unarmed attack or an attack made with a knife.",
+      "it": "+2 CD danni inflitti con un attacco senza armi o con un coltello."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineUSCovertOperationsManualLookBetterInBlack": {
+    "en": "U.S. Covert Operations Manual: FH 5-09 Look Better in Black",
+    "it": "Manuale Operazioni Segrete U.S.: FH 5-09 Stai Meglio in Nero",
+    "_description": {
+      "en": "The U.S. Covert Operations Manual is a training handbook produced by the Department of the Army to train its personnel in the art of subterfuge. The manuals were not intended for public circulation and were marked “Authorized Eyes Only.” This hasn’t stopped them being found, read, and scattered across the wastelands.",
+      "it": "Si tratta di un manuale di formazione prodotto dal Dipartimento dell’Esercito per addestrare il personale nell’arte del sotterfugio. Non era stato pensato per una pubblica circolazione ed era classificato come “altamente riservato”, ma ciò non ha impedito che i volumi venissero trovati, letti e sparpagliati per la Zona Contaminata."
+    },
+    "_effect": {
+      "en": "Once, when using a Stealth Boy, it lasts for one additional turn.",
+      "it": "Quando si utilizza uno Stealth Boy, per una volta lo si può far durare un turno in più."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineUSCovertOperationsManualTiptoeThroughTheTulips": {
+    "en": "U.S. Covert Operations Manual: FH 5-10 Tiptoe Through the Tulips",
+    "it": "Manuale Operazioni Segrete U.S.: FH 5-10 In Punta di Piedi Tra i Tulipani",
+    "_description": {
+      "en": "The U.S. Covert Operations Manual is a training handbook produced by the Department of the Army to train its personnel in the art of subterfuge. The manuals were not intended for public circulation and were marked “Authorized Eyes Only.” This hasn’t stopped them being found, read, and scattered across the wastelands.",
+      "it": "Si tratta di un manuale di formazione prodotto dal Dipartimento dell’Esercito per addestrare il personale nell’arte del sotterfugio. Non era stato pensato per una pubblica circolazione ed era classificato come “altamente riservato”, ma ciò non ha impedito che i volumi venissero trovati, letti e sparpagliati per la Zona Contaminata."
+    },
+    "_effect": {
+      "en": "When you spend a Luck point to re-roll a d20 on an AGI test, instead count that die as if it had rolled a 1.",
+      "it": "Quando si spende un punto Fortuna per ripetere il tiro di un d20 per una prova di AGI, si considera il dado come se avesse fatto 1."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineWastelandSurvivalGuideFarmingTheWastes": {
+    "en": "Wasteland Survival Guide: Farming the Wastes",
+    "it": "Guida di Sopravvivenza nella Zona: Coltivare i Rifiuti",
+    "_description": {
+      "en": "The Wasteland Survival Guide is another post-War series of instructional magazines, written and illustrated with crude pen drawings. It has been copied and distributed across the wastelands but can most commonly be found in settlements near to the Capital Wasteland.",
+      "it": "La Guida di Sopravvivenza nella Zona è un’altra rivista pensata per fornire istruzioni, scritta e illustrata con dei rozzi disegni a penna. È stata copiata e distribuita per tutta la Zona Contaminata, ma di solito la si trova più facilmente negli insediamenti vicino a quella della Capitale."
+    },
+    "_effect": {
+      "en": "Consuming a fruit or vegetable food item heals twice as many HP.",
+      "it": "Consumare un frutto o una verdura ripristina il doppio dei PS."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineWastelandSurvivalGuideInsectRepellentSpecial": {
+    "en": "Wasteland Survival Guide: Insect Repellent Special",
+    "it": "Guida di Sopravvivenza nella Zona: Speciale Repellente per Insetti",
+    "_description": {
+      "en": "The Wasteland Survival Guide is another post-War series of instructional magazines, written and illustrated with crude pen drawings. It has been copied and distributed across the wastelands but can most commonly be found in settlements near to the Capital Wasteland.",
+      "it": "La Guida di Sopravvivenza nella Zona è un’altra rivista pensata per fornire istruzioni, scritta e illustrata con dei rozzi disegni a penna. È stata copiata e distribuita per tutta la Zona Contaminata, ma di solito la si trova più facilmente negli insediamenti vicino a quella della Capitale."
+    },
+    "_effect": {
+      "en": "Increase all damage resistances by +2 vs an attack from an Insect.",
+      "it": "Aumenta tutte le Resistenze ai Danni di +2 contro un attacco di Insetti."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineWastelandSurvivalGuideTheBrightSideOfRadiationPoisoning": {
+    "en": "Wasteland Survival Guide: The Bright Side of Radiation Poisoning",
+    "it": "Guida di Sopravvivenza nella Zona: Il Lato Positivo dell’Avvelenamento da Radiazioni",
+    "_description": {
+      "en": "The Wasteland Survival Guide is another post-War series of instructional magazines, written and illustrated with crude pen drawings. It has been copied and distributed across the wastelands but can most commonly be found in settlements near to the Capital Wasteland.",
+      "it": "La Guida di Sopravvivenza nella Zona è un’altra rivista pensata per fornire istruzioni, scritta e illustrata con dei rozzi disegni a penna. È stata copiata e distribuita per tutta la Zona Contaminata, ma di solito la si trova più facilmente negli insediamenti vicino a quella della Capitale."
+    },
+    "_effect": {
+      "en": "When you consume irradiated food or drink, heal additional HP equal to the roll on the CD.",
+      "it": "Quando si consumano cibi o bevande radioattivi, si ripristina un numero aggiuntivo di PS pari al tiro sui CD."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineWastelandSurvivalGuideCouponSpectacular": {
+    "en": "Wasteland Survival Guide: Coupon Spectacular",
+    "it": "Guida di Sopravvivenza nella Zona: Spettacolare Coupon del Commonwealth",
+    "_description": {
+      "en": "The Wasteland Survival Guide is another post-War series of instructional magazines, written and illustrated with crude pen drawings. It has been copied and distributed across the wastelands but can most commonly be found in settlements near to the Capital Wasteland.",
+      "it": "La Guida di Sopravvivenza nella Zona è un’altra rivista pensata per fornire istruzioni, scritta e illustrata con dei rozzi disegni a penna. È stata copiata e distribuita per tutta la Zona Contaminata, ma di solito la si trova più facilmente negli insediamenti vicino a quella della Capitale."
+    },
+    "_effect": {
+      "en": "When buying food or drink items, the price is shifted an additional 10% in your favor.",
+      "it": "Quando si comprano cibi o bevande, il prezzo si sposta a favore del personaggio di un ulteriore 10%."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineWastelandSurvivalGuideWaterAerobicsForGhouls": {
+    "en": "Wasteland Survival Guide: Water Aerobics for Ghouls",
+    "it": "Guida di Sopravvivenza nella Zona: Acquagym per Ghoul",
+    "_description": {
+      "en": "The Wasteland Survival Guide is another post-War series of instructional magazines, written and illustrated with crude pen drawings. It has been copied and distributed across the wastelands but can most commonly be found in settlements near to the Capital Wasteland.",
+      "it": "La Guida di Sopravvivenza nella Zona è un’altra rivista pensata per fornire istruzioni, scritta e illustrata con dei rozzi disegni a penna. È stata copiata e distribuita per tutta la Zona Contaminata, ma di solito la si trova più facilmente negli insediamenti vicino a quella della Capitale."
+    },
+    "_effect": {
+      "en": "Reduce the difficulty of an Athletics test to swim by 1 (min. 0).",
+      "it": "Riduce la difficoltà di una prova di Atletica per nuotare di 1 (fino a un minimo di 0)."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineWastelandSurvivalGuideSelfDefenseSecrets": {
+    "en": "Wasteland Survival Guide: Self Defense Secrets",
+    "it": "Guida di Sopravvivenza nella Zona: Segreti di Autodifesa",
+    "_description": {
+      "en": "The Wasteland Survival Guide is another post-War series of instructional magazines, written and illustrated with crude pen drawings. It has been copied and distributed across the wastelands but can most commonly be found in settlements near to the Capital Wasteland.",
+      "it": "La Guida di Sopravvivenza nella Zona è un’altra rivista pensata per fornire istruzioni, scritta e illustrata con dei rozzi disegni a penna. È stata copiata e distribuita per tutta la Zona Contaminata, ma di solito la si trova più facilmente negli insediamenti vicino a quella della Capitale."
+    },
+    "_effect": {
+      "en": "Gain +1 defense against a melee attack.",
+      "it": "La difesa contro un attacco in mischia aumenta di +1."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  },
+  "magazineWastelandSurvivalGuideHuntingInTheWastes": {
+    "en": "Wasteland Survival Guide: Hunting in the Wastes",
+    "it": "Guida di Sopravvivenza nella Zona: A Caccia nelle Distese",
+    "_description": {
+      "en": "The Wasteland Survival Guide is another post-War series of instructional magazines, written and illustrated with crude pen drawings. It has been copied and distributed across the wastelands but can most commonly be found in settlements near to the Capital Wasteland.",
+      "it": "La Guida di Sopravvivenza nella Zona è un’altra rivista pensata per fornire istruzioni, scritta e illustrata con dei rozzi disegni a penna. È stata copiata e distribuita per tutta la Zona Contaminata, ma di solito la si trova più facilmente negli insediamenti vicino a quella della Capitale."
+    },
+    "_effect": {
+      "en": "When you butcher an animal you’ve killed, and the amount of meat found can be increased by spending AP, you gain 1 bonus AP for that purpose (this AP is lost if not used).",
+      "it": "Quando si macella un animale che si è ucciso e la quantità di carne ottenuta può essere aumentata spendendo PA, si ottiene 1 PA bonus a tale scopo (che va perso se non viene speso)."
+    },
+    "_learned": {
+      "en": "If you learn this perk, you may use this benefit once per scene.",
+      "it": "Se si apprende il talento, lo si può usare una volta per scena."
+    }
+  }
+}

@@ -31,6 +31,8 @@ const ICON_MAP = {
     'other:syringerAmmo': 'syringe',
     'other:misc': 'toolbox',
     'other:junk': 'cardboard-box-closed',
+    'other:magazine': 'newspaper',
+    'other:rareBook': 'book-cover',
     'aid:misc': 'medical-pack',
 };
 

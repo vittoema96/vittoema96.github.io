@@ -287,6 +287,11 @@
     padding: 0 0.4rem;
 }
 
+/* A long description scrolls inside the selected card instead of covering the list */
+.inventory-list__selected .card-description-overlay__text {
+    max-height: 35svh;
+}
+
 /* Shared subtab buttons used by Inventory and Data tabs */
 .subTab-button {
     /* Override button behaviour */
@@ -695,6 +700,15 @@
 .card-description-overlay__text p {
     margin: 0;
     white-space: pre-wrap;
+}
+
+/* "Other" card with an action (rare books): text on the left, buttons on the right */
+.other-card--with-actions {
+    flex-direction: row;
+    align-items: flex-start;
+}
+.other-card__actions {
+    flex: 0 0 auto;
 }
 
 .delete-button {

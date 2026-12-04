@@ -39,7 +39,25 @@ export default defineConfig({
 
   // Build configuration
   build: {
-    sourcemap: true // Helpful for debugging
+    sourcemap: true, // Helpful for debugging
+    rollupOptions: {
+      output: {
+        // Translations and game data in their own chunks: the main bundle stays under the
+        // 2 MiB the service worker precaches per file, and a code-only release does not
+        // invalidate the text.
+        manualChunks(id) {
+          const file = id.replaceAll('\\', '/')
+          if (!file.endsWith('.json')) {
+            return undefined
+          }
+          const locale = /\/src\/locales\/(\w+)\.json$/.exec(file)
+          if (locale) {
+            return `locale-${locale[1]}`
+          }
+          return file.includes('/src/data/') ? 'game-data' : undefined
+        }
+      }
+    }
   },
 
   // Ensure all assets are copied (only csv is non-standard)

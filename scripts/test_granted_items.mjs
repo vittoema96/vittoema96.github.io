@@ -1152,6 +1152,19 @@ test('Currency updates preserve direction, partial amounts and no-currency opera
     assert.deepEqual(initial, snapshot);
 });
 
+test('Trade price rates apply to the whole stack, rounded down once, at least 1 cap', () => {
+    assert.equal(inventory.getTradeTotal(100, 1, 1.2), 120);
+    assert.equal(inventory.getTradeTotal(100, 1, 1), 100);
+    assert.equal(inventory.getTradeTotal(10, 1, 0.7), 7);
+    assert.equal(inventory.getTradeTotal(3, 5, 1.1), 16);
+    assert.equal(inventory.getTradeTotal(1, 1, 1.2), 1);
+    assert.equal(inventory.getTradeTotal(4, 10, 0), 0);
+    // House rule: a trade worth anything costs at least 1 cap.
+    assert.equal(inventory.getTradeTotal(1, 1, 0.9), 1);
+    assert.equal(inventory.getTradeTotal(1, 1, 0.1), 1);
+    assert.equal(inventory.getTradeTotal(0, 1, 1), 0);
+});
+
 test('Typed feat helpers preserve ranks and membership without runtime module dependencies', async () => {
     const helpers = await server.ssrLoadModule('/src/features/character/feats/utils.ts');
     const perks = Object.freeze(['perkIronFist', 'perkIronFist', 'perkStrongBack']);
@@ -2275,4 +2288,52 @@ test('Unreadable legacy slots keep their key and an unusable save does not stop 
             storage.delete(key);
         }
     }
+});
+
+test('Every rare book unlocks an existing perk flagged rarePerk', () => {
+    const rareBooks = Object.values(data.other).filter(itemData => itemData.CATEGORY === 'rareBook');
+    assert.equal(rareBooks.length, 20);
+    for (const book of rareBooks) {
+        const perk = data.perks[book.RARE_PERK];
+        assert.ok(perk, `${book.ID} points to a missing perk ${book.RARE_PERK}`);
+        assert.equal(perk.REQUISITES.rarePerk, true, `${book.RARE_PERK} is not flagged rarePerk`);
+    }
+});
+
+test('Reading a rare book uses up one copy and unlocks its perk without taking it', () => {
+    const save = parse.loadSave(
+        character({ origin: 'survivor', items: [item('rareBookPugilismIllustrated', { quantity: 2 })] }),
+    );
+    assert.deepEqual(save.unlockedRarePerks, []);
+    const uid = save.items[0].uid;
+
+    const read = update.applyUpdate(save, ops.readRareBook(save, uid));
+    assert.deepEqual(read.unlockedRarePerks, ['perkExplodingPalm']);
+    assert.equal(read.items[0].quantity, 1);
+    assert.deepEqual(read.perks, save.perks);
+
+    // A second copy unlocks nothing new and the last copy disappears
+    const again = update.applyUpdate(read, ops.readRareBook(read, read.items[0].uid));
+    assert.deepEqual(again.unlockedRarePerks, ['perkExplodingPalm']);
+    assert.equal(again.items.length, 0);
+
+    // Not a rare book, or a stack that is gone: nothing happens
+    const other = parse.loadSave(character({ origin: 'survivor', items: [item('miscBobbyPin')] }));
+    assert.equal(ops.readRareBook(other, other.items[0].uid), null);
+    assert.equal(ops.readRareBook(save, 'missing-uid'), null);
+});
+
+test('A rare perk is only active once a rare book has unlocked it', () => {
+    const base = { origin: 'survivor', level: 20, perks: ['perkExplodingPalm'] };
+    assert.deepEqual(calculatePerks(character(base)), []);
+    assert.deepEqual(
+        calculatePerks(character({ ...base, unlockedRarePerks: ['perkExplodingPalm'] })),
+        ['perkExplodingPalm'],
+    );
+});
+
+test('Unlocked rare perks are saved, exported and loaded back', () => {
+    const save = parse.loadSave(character({ origin: 'survivor', unlockedRarePerks: ['perkWhatRads'] }));
+    const stored = schema.toStoredSave(save);
+    assert.deepEqual(parse.loadSave(stored).unlockedRarePerks, ['perkWhatRads']);
 });

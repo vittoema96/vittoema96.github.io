@@ -1,0 +1,162 @@
+{
+  "rareBook101HeroicLastStands": {
+    "en": "101 Heroic Last Stands",
+    "it": "101 Eroiche Ultime Resistenze",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  },
+  "rareBookAtomicCommand": {
+    "en": "Atomic Command (Holotape)",
+    "it": "Atomic Command (olonastro)",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  },
+  "rareBookAutomatron": {
+    "en": "Automatron (Holotape)",
+    "it": "Automatron (olonastro)",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  },
+  "rareBookBigBookOfScience": {
+    "en": "Big Book of Science",
+    "it": "Il Grande Libro della Scienza",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  },
+  "rareBookChineseArmySpecialOpsTrainingManual": {
+    "en": "Chinese Army: Special Ops Training Manual",
+    "it": "Esercito Cinese: Manuale di Addestramento Operazioni Speciali",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  },
+  "rareBookDressToSurvive": {
+    "en": "Dress to Survive",
+    "it": "Vestirsi per Sopravvivere",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  },
+  "rareBookDuckAndCoverAnnual": {
+    "en": "Duck and Cover Annual",
+    "it": "Annuario di Tutti Giù!",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  },
+  "rareBookGrognakAndTheRubyRuins": {
+    "en": "Grognak and the Ruby Ruins (Holotape)",
+    "it": "Grognak e le Rovine di Rubino (olonastro)",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  },
+  "rareBookGunsAndBulletsAnnual": {
+    "en": "Guns and Bullets Annual",
+    "it": "Annuario di Pistole e Proiettili",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  },
+  "rareBookHotSummerFashions": {
+    "en": "Hot Summer Fashions",
+    "it": "Moda Estiva Bollente",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  },
+  "rareBookJournalOfInternalMedicine": {
+    "en": "Journal of Internal Medicine",
+    "it": "Giornale di Medicina Interna",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  },
+  "rareBookNikolaTeslaAndYou": {
+    "en": "Nikola Tesla and You",
+    "it": "Nikola Tesla e Te",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  },
+  "rareBookPipfall": {
+    "en": "Pipfall (Holotape)",
+    "it": "Pipfall (olonastro)",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  },
+  "rareBookPugilismIllustrated": {
+    "en": "Pugilism Illustrated",
+    "it": "Pugilato Illustrato",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  },
+  "rareBookRedMenace": {
+    "en": "Red Menace (Holotape)",
+    "it": "Red Menace (olonastro)",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  },
+  "rareBookScoutHandbook": {
+    "en": "Scout Handbook",
+    "it": "Manuale dello Scout",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  },
+  "rareBookTheCollectedAdventuresOfGrognakTheBarbarian": {
+    "en": "The Collected Adventures of Grognak the Barbarian",
+    "it": "Le Avventure Complete di Grognak il Barbaro",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  },
+  "rareBookThePointyEndAGuideToSwords": {
+    "en": "The Pointy End: A Guide to Swords",
+    "it": "La Parte Appuntita: Guida alle Spade",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  },
+  "rareBookUSArmy30HandyFlamethrowerRecipes": {
+    "en": "U.S. Army: 30 Handy Flamethrower Recipes",
+    "it": "Esercito U.S.: 30 Pratiche Ricette col Lanciafiamme",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  },
+  "rareBookZetaInvaders": {
+    "en": "Zeta Invaders (Holotape)",
+    "it": "Zeta Invaders (olonastro)",
+    "_description": {
+      "en": "A rare pre-War publication, sometimes found as a holotape. Reading it takes an hour and grants access to a rare perk, one not normally available when levelling up: once you have access, you may select that perk when you next level up.",
+      "it": "Una rara pubblicazione dell’anteguerra, a volte sotto forma di olonastro. Leggerla richiede un’ora e dà accesso a un talento raro, normalmente non disponibile quando si sale di livello: una volta ottenuto l’accesso, si può scegliere quel talento al prossimo avanzamento di livello."
+    }
+  }
+}

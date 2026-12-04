@@ -174,7 +174,12 @@ export function PerkSelectionPopup({
             // TODO Should we check for a companion rather than a perk that gives a companion?
             const hasCompanion =
                 getAvailableCompanions(activePerks, character.traits, character.origin).length > 0;
-            const unmetFlags = getUnmetPerkFlags(id, character.origin, hasCompanion);
+            const unmetFlags = getUnmetPerkFlags(
+                id,
+                character.origin,
+                hasCompanion,
+                character.unlockedRarePerks,
+            );
             return !failsSpecialReq && unmetFlags.length === 0;
         },
         [character, getRequirements, prev],

@@ -110,6 +110,7 @@ export function calculateCharacter(raw: RawCharacter): Character {
         level,
         traits,
         perks,
+        unlockedRarePerks: raw.unlockedRarePerks,
         mapCodes: raw.mapCodes,
         companion,
         companions,

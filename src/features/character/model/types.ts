@@ -92,6 +92,8 @@ export interface RawCharacter {
     specialties: SkillType[];
     traits: TraitId[];
     perks: PerkId[];
+    /** Rare perks unlocked by reading a rare book: they can be taken, not owned yet. */
+    unlockedRarePerks: PerkId[];
 
     currentLuck?: number | undefined;
     currentHp?: number | undefined;

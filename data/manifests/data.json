@@ -25,7 +25,9 @@
     "other/ammo.csv"
   ],
   "other": [
-    "other/misc.csv"
+    "other/misc.csv",
+    "other/magazines.csv",
+    "other/rareBooks.csv"
   ],
   "mod": [
     "mods/smallGunMods.csv",

@@ -10,6 +10,7 @@
  */
 import type { CharacterItem, CustomItem, RawCharacter } from '@/features/character/model/types.ts';
 import type { Side } from '@/features/item/types.ts';
+import type { PerkId } from '@/features/character/feats/perks.ts';
 import { allItems, mod } from '@/data';
 import { isType } from '@/features/item/utils.ts';
 import { hasApparelConflict } from '@/features/item/apparel.ts';
@@ -49,6 +50,37 @@ export function removeItem(
     return {
         items: removeQuantity(save.items, uid, quantity),
         customItems: removeQuantity(save.customItems, uid, quantity),
+    };
+}
+
+/** The rare perk a rare book unlocks (its `RARE_PERK`), or undefined for any other item. */
+export function getRareBookPerk(itemId: string): PerkId | undefined {
+    const itemData = allItems[itemId];
+    if (itemData?.CATEGORY !== 'rareBook' || !('RARE_PERK' in itemData)) {
+        return undefined;
+    }
+    return itemData.RARE_PERK as PerkId;
+}
+
+/**
+ * Reads one copy of the rare book `uid`: the copy is used up and its rare perk is unlocked,
+ * so it can be taken when levelling up (it is not taken here). Returns null, changing nothing,
+ * when the stack is gone or is not a rare book.
+ */
+export function readRareBook(
+    save: RawCharacter,
+    uid: string,
+): Pick<RawCharacter, 'items' | 'customItems' | 'unlockedRarePerks'> | null {
+    const stack = save.items.find(item => item.uid === uid);
+    const perk = stack && getRareBookPerk(stack.id);
+    if (!perk) {
+        return null;
+    }
+    return {
+        ...removeItem(save, uid, 1),
+        unlockedRarePerks: save.unlockedRarePerks.includes(perk)
+            ? save.unlockedRarePerks
+            : [...save.unlockedRarePerks, perk],
     };
 }
 

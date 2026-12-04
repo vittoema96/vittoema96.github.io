@@ -25,7 +25,7 @@ export interface AddItemPopupProps extends GenericPopupProps {
 
 type RarityOperator = '=' | '>=' | '<=';
 
-const BUY_MAX_QUANTITY = 99;
+const BUY_MAX_QUANTITY = 999;
 
 function AddItemPopup({ onClose, itemType }: Readonly<AddItemPopupProps>) {
     const { t } = useTranslation();

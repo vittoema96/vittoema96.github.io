@@ -10,6 +10,7 @@ import { ChangeEventHandler, useMemo, useState } from 'react';
 
 import { allItems } from '@/data';
 import { useItemManagement } from '@/app/inventory/useItemManagement.ts';
+import { getTradeTotal } from '@/features/character/save/currency.ts';
 
 type TradeMode = 'sell' | 'buy';
 
@@ -41,19 +42,21 @@ function TradeItemPopup({
         itemData = characterItem
     }
 
-    const maxTradeQuantity = isBuying ? (maxQuantity ?? 99) : characterItem.quantity
+    const maxTradeQuantity = isBuying ? (maxQuantity ?? 999) : characterItem.quantity
     const startingQuantity = isBuying ? (initialQuantity ?? 1) : characterItem.quantity
 
     const [quantity, setQuantity] = useInputNumberState(startingQuantity)
     const [rate, setRate] = useState(1)
     const basePrice = useMemo(() => Number(itemData.COST) || 0, [itemData.COST])
-    const [price, setPrice] = useInputNumberState(() => {
-        return Math.round(basePrice * rate * 100) / 100
-    })
+    // Unit price shown in the input, to the cent. The total uses the rate on the whole stack.
+    const [price, setPrice] = useState<number | ''>(basePrice)
+    // An item with no list price has no rate: the typed unit price is used as is.
+    const getTotal = (count: number, unitPrice: number) =>
+        basePrice > 0 ? getTradeTotal(count, basePrice, rate) : getTradeTotal(count, unitPrice, 1)
 
     const handleConfirm = () => {
         if (quantity && price !== '') {
-            const total = Math.floor(quantity * price)
+            const total = getTotal(quantity, price)
 
             if (isBuying) {
                 if (!('id' in characterItem)) {
@@ -106,8 +109,7 @@ function TradeItemPopup({
         const value = e.target.value
 
         // Allow empty string
-
-        const val = Number.parseInt(value)
+        const val = Number.parseFloat(value)
         if (Number.isNaN(val) || value === '') {
             setPrice('')
             setRate(0)
@@ -127,7 +129,7 @@ function TradeItemPopup({
         && quantity <= maxTradeQuantity
     )
     const isPriceValid = price !== '' && price >= 0
-    const total = isQuantityValid && isPriceValid ? Math.floor(quantity * price) : 0
+    const total = isQuantityValid && isPriceValid ? getTotal(quantity, price) : 0
     const canAfford = !isBuying || character.caps >= total
     const isFormValid = isQuantityValid && isPriceValid && canAfford
 

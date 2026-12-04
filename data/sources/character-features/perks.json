@@ -1470,5 +1470,173 @@
             "en": "When at a workbench, you can craft up to rarity 1 ammunition by expending 5 Junk items and 10 minutes of work. At Rank 2, you can craft up to rarity 2 ammunition in the same manner. Attacks made with ammunition made in this way increase their complication range by 1. Each time you take this perk, increase its level requirement by 4.",
             "it": "Quando sei a un banco da lavoro, puoi costruire munizioni fino a rarità 1 spendendo 5 oggetti Spazzatura e 10 minuti di lavoro. Al grado 2 puoi costruire munizioni fino a rarità 2 nello stesso modo. Gli attacchi fatti con munizioni costruite in questo modo aumentano il loro intervallo di complicazione di 1. Ogni volta che prendi questo talento, aumenta il suo requisito di livello di 4."
         }
+    },
+    "perkAmmoFactory": {
+        "en": "Ammo Factory",
+        "it": "Fabbrica di Munizioni",
+        "_description": {
+            "en": "When you craft ammunition, double the amount of ammunition you produce.",
+            "it": "Quando fabbrichi munizioni, la quantità che produci raddoppia."
+        }
+    },
+    "perkArmsBreaking": {
+        "en": "Arms Breaking",
+        "it": "Spezza Armi",
+        "_description": {
+            "en": "When you succeed at a melee attack, if you are wearing Power Armor or are a super mutant, you may spend 3 AP to break a weapon your target was wielding. The broken weapon can no longer be used until repaired. At rank 2, the cost to do this is reduced to 2 AP. At rank 3, the cost to do this is reduced to 1 AP. Each time you take this perk, the level requirement increases by 6.",
+            "it": "Quando hai successo in un attacco in mischia, se indossi un’Armatura Atomica o sei un supermutante, puoi spendere 3 PA per rompere un’arma impugnata dal bersaglio. L’arma rotta non può più essere usata finché non viene riparata. Al grado 2 il costo scende a 2 PA. Al grado 3 scende a 1 PA. Ogni volta che prendi questo talento, il requisito di livello aumenta di 6."
+        }
+    },
+    "perkBloodSacrifice": {
+        "en": "Blood Sacrifice!",
+        "it": "Sacrificio di Sangue!",
+        "_description": {
+            "en": "When you are reduced to 0 HP, all other party members and companions gain +2 to Physical and Energy damage resistance, and immediately regain 4 HP. At rank 2, increase the amount of HP regained by 2. At rank 3, increase the Physical and Energy damage resistance to +3 each, and increase the amount of HP regained by a further +2. Each time you take this perk, the level requirement increases by 6.",
+            "it": "Quando scendi a 0 PS, tutti gli altri membri del gruppo e i compagni ottengono +2 alla Resistenza ai Danni Fisici e da Energia e recuperano immediatamente 4 PS. Al grado 2 i PS recuperati aumentano di 2. Al grado 3 la Resistenza ai Danni Fisici e da Energia sale a +3 ciascuna e i PS recuperati aumentano di altri 2. Ogni volta che prendi questo talento, il requisito di livello aumenta di 6."
+        }
+    },
+    "perkBotanyBuddy": {
+        "en": "Botany Buddy",
+        "it": "Amico della Botanica",
+        "_description": {
+            "en": "When you forage for food (using the Foraging table, Core Rulebook p.202), you may spend 1 Luck point. If you do so, you and your allies (including companions) immediately regain 4 HP and add +2 to their Physical damage resistance until the end of the next scene.",
+            "it": "Quando cerchi cibo (usando la tabella Foraggiamento, Manuale Base pag. 202), puoi spendere 1 punto Fortuna. Se lo fai, tu e i tuoi alleati (compagni inclusi) recuperate immediatamente 4 PS e ottenete +2 alla Resistenza ai Danni Fisici fino alla fine della scena successiva."
+        }
+    },
+    "perkBrawlingChemist": {
+        "en": "Brawling Chemist",
+        "it": "Chimico Attaccabrighe",
+        "_description": {
+            "en": "You’ve discovered the recipe to a potent combat stimulant, Super Chem Mk I (re-roll 1d20 on STR tests, +2 CD melee damage, +3 Physical damage resistance; Lasting, not addictive; Science, complexity 3: 1 Stimpak, 1 Buffout, 2 Hubflower). The mixture becomes useless after a matter of hours: at rank 1, each dose becomes useless 6 hours after being created. At rank 2, this increases to 12 hours. At rank 3, this increases to 24 hours. Each time you take this perk, the level requirement increases by 5.",
+            "it": "Hai scoperto la ricetta di un potente stimolante da combattimento, il Super Chem Mk I (ripeti 1d20 nelle prove di FOR, +2 CD ai danni in mischia, +3 alla Resistenza ai Danni Fisici; Duraturo, non dà dipendenza; Scienza, complessità 3: 1 Stimpak, 1 Buffout, 2 Hubflower). La miscela diventa inutile nel giro di qualche ora: al grado 1 ogni dose diventa inutile 6 ore dopo essere stata creata. Al grado 2 sale a 12 ore. Al grado 3 sale a 24 ore. Ogni volta che prendi questo talento, il requisito di livello aumenta di 5."
+        }
+    },
+    "perkCollateralDamage": {
+        "en": "Collateral Damage",
+        "it": "Danni Collaterali",
+        "_description": {
+            "en": "When you kill an enemy with a melee weapon, you may spend a Luck point to make them explode. If they explode, roll a number of CD equal to half your melee weapon’s damage rating (round down). For each Effect rolled, one creature within Close range of the exploding enemy (starting with the closest, GM’s discretion) suffers Physical damage equal to the total rolled on the CD.",
+            "it": "Quando uccidi un nemico con un’arma da mischia, puoi spendere un punto Fortuna per farlo esplodere. Se esplode, tira un numero di CD pari alla metà del danno della tua arma da mischia (arrotondato per difetto). Per ogni Effetto ottenuto, una creatura a distanza Ravvicinata dal nemico che esplode (partendo dalla più vicina, a discrezione del GM) subisce danni Fisici pari al totale ottenuto sui CD."
+        }
+    },
+    "perkDetonationContagion": {
+        "en": "Detonation Contagion",
+        "it": "Contagio Esplosivo",
+        "_description": {
+            "en": "When you kill an enemy with a thrown explosive weapon, you may spend a Luck point to make them explode. If they explode, roll a number of CD equal to half your explosive weapon’s damage rating (round down). For each Effect rolled, one creature within Close range of the exploding enemy (starting with the closest, GM’s discretion) suffers Physical damage equal to the total rolled on the CD. Resolve exploding enemies after you finish resolving the attack with the explosive weapon.",
+            "it": "Quando uccidi un nemico con un’arma esplosiva da lancio, puoi spendere un punto Fortuna per farlo esplodere. Se esplode, tira un numero di CD pari alla metà del danno della tua arma esplosiva (arrotondato per difetto). Per ogni Effetto ottenuto, una creatura a distanza Ravvicinata dal nemico che esplode (partendo dalla più vicina, a discrezione del GM) subisce danni Fisici pari al totale ottenuto sui CD. Risolvi le esplosioni dopo aver finito di risolvere l’attacco con l’arma esplosiva."
+        }
+    },
+    "perkElectricAbsorption": {
+        "en": "Electric Absorption",
+        "it": "Assorbimento Elettrico",
+        "_description": {
+            "en": "Once per scene, if you are a robot or wearing power armor, when you are hit by an attack dealing Energy damage, you may spend a Luck point to absorb that attack. An absorbed attack deals no damage. Instead, you regain HP (if in power armor, Armor HP on the location hit) equal to the number of Effects rolled on the attack’s damage roll. In addition, power armor regains one charge to its fusion core. At higher ranks, this perk may be used a number of times per scene equal to its rank. Each time you take this perk, the level requirement increases by 9.",
+            "it": "Una volta per scena, se sei un robot o indossi un’armatura atomica, quando vieni colpito da un attacco che infligge danni da Energia puoi spendere un punto Fortuna per assorbirlo. Un attacco assorbito non infligge danni: recuperi invece PS (se sei in armatura atomica, PS dell’armatura nella locazione colpita) pari al numero di Effetti ottenuti nel tiro per i danni dell’attacco. Inoltre l’armatura atomica recupera una carica del nucleo di fusione. Ai gradi superiori puoi usare questo talento un numero di volte per scena pari al grado. Ogni volta che prendi questo talento, il requisito di livello aumenta di 9."
+        }
+    },
+    "perkExplodingPalm": {
+        "en": "Exploding Palm",
+        "it": "Palmo Esplosivo",
+        "_description": {
+            "en": "When you succeed at a melee attack with an Unarmed weapon, you may spend 1 AP for the attack to be an Exploding Palm strike: each Effect rolled causes one enemy within Close range of the target (starting with those within Reach of the initial target, excluding yourself) to suffer 3 CD Physical damage. At rank 2, the explosion damage increases to 4 CD. At rank 3, this increases to 5 CD. Each time you take this perk, the level requirement increases by 9.",
+            "it": "Quando hai successo in un attacco in mischia con un’arma Senza Armi, puoi spendere 1 PA per renderlo un colpo Palmo Esplosivo: ogni Effetto ottenuto fa subire 3 CD danni Fisici a un nemico a distanza Ravvicinata dal bersaglio (partendo da quelli a portata del bersaglio iniziale, escluso te stesso). Al grado 2 il danno dell’esplosione sale a 4 CD. Al grado 3 sale a 5 CD. Ogni volta che prendi questo talento, il requisito di livello aumenta di 9."
+        }
+    },
+    "perkFarFlungFireworks": {
+        "en": "Far-Flung Fireworks",
+        "it": "Fuochi d’Artificio a Distanza",
+        "_description": {
+            "en": "When you kill an enemy with a ranged weapon, you may spend 1 Luck point to make them explode. If they explode, roll a number of CD equal to half your ranged weapon’s damage rating (round down). For each Effect rolled, one creature within Close range of the exploding enemy (starting with the closest, GM’s discretion) suffers Physical damage equal to the total rolled on the CD.",
+            "it": "Quando uccidi un nemico con un’arma a distanza, puoi spendere 1 punto Fortuna per farlo esplodere. Se esplode, tira un numero di CD pari alla metà del danno della tua arma a distanza (arrotondato per difetto). Per ogni Effetto ottenuto, una creatura a distanza Ravvicinata dal nemico che esplode (partendo dalla più vicina, a discrezione del GM) subisce danni Fisici pari al totale ottenuto sui CD."
+        }
+    },
+    "perkFollowThrough": {
+        "en": "Follow-Through",
+        "it": "Incalzare",
+        "_description": {
+            "en": "When you succeed at a ranged sneak attack against an enemy, all attacks against that enemy until the start of your next turn inflict +1 CD damage. At rank 2, this increases to +2 CD. At rank 3, this increases to +3 CD. Each time you take this perk, the level requirement increases by 8.",
+            "it": "Quando hai successo in un attacco furtivo a distanza contro un nemico, tutti gli attacchi contro quel nemico fino all’inizio del tuo turno successivo infliggono +1 CD danni. Al grado 2 sale a +2 CD. Al grado 3 sale a +3 CD. Ogni volta che prendi questo talento, il requisito di livello aumenta di 8."
+        }
+    },
+    "perkFunkyDuds": {
+        "en": "Funky Duds",
+        "it": "Vestiti Stravaganti",
+        "_description": {
+            "en": "When you are wearing a full set of a single type of armor (for example all Sturdy Leather Armor, all Heavy Combat Armor or all T-51 Power Armor, on all the locations which can have a piece of that type), you gain an additional +5 Poison damage resistance. At rank 2, this increases to +8. At rank 3, this increases to +10. Each time you take this perk, the level requirement increases by 7.",
+            "it": "Quando indossi un set completo di un solo tipo di armatura (per esempio tutta Armatura di Cuoio Rinforzato, tutta Armatura da Combattimento Pesante o tutta Armatura Atomica T-51, su tutte le locazioni che possono averne un pezzo), ottieni un ulteriore +5 alla Resistenza ai Danni da Veleno. Al grado 2 sale a +8. Al grado 3 sale a +10. Ogni volta che prendi questo talento, il requisito di livello aumenta di 7."
+        }
+    },
+    "perkHackAndSlash": {
+        "en": "Hack and Slash",
+        "it": "Fendi e Squarta",
+        "_description": {
+            "en": "At rank 1, when you succeed at a melee attack, you may spend AP to have one additional enemy within Reach also take the attack’s full damage: the AP required is the Defense of the additional target. At rank 2, you may affect up to two additional enemies this way, spending AP for each. At rank 3, you may affect up to three additional enemies, and the AP cost to affect them is reduced by 1, to a minimum of 1. Each time you take this perk, the level requirement increases by 8.",
+            "it": "Al grado 1, quando hai successo in un attacco in mischia, puoi spendere PA perché un ulteriore nemico a portata subisca anch’esso tutti i danni dell’attacco: i PA richiesti sono pari alla Difesa del bersaglio aggiuntivo. Al grado 2 puoi colpire così fino a due nemici aggiuntivi, spendendo PA per ciascuno. Al grado 3 fino a tre nemici aggiuntivi, e il costo in PA per ciascuno si riduce di 1, fino a un minimo di 1. Ogni volta che prendi questo talento, il requisito di livello aumenta di 8."
+        }
+    },
+    "perkMasterInfiltrator": {
+        "en": "Master Infiltrator",
+        "it": "Maestro Infiltratore",
+        "_description": {
+            "en": "When you attempt to unlock a lock using a Lockpick test, or attempt to hack a terminal with a Science test, you may spend 1 Luck point to automatically succeed at a test of a certain difficulty or lower. At rank 1, you may automatically succeed at difficulty 1 tests. At rank 2, at difficulty 2 or lower tests. At rank 3, at difficulty 3 or lower tests. Each time you take this perk, the level requirement increases by 8.",
+            "it": "Quando provi ad aprire una serratura con una prova di Scassinare, o a hackerare un terminale con una prova di Scienza, puoi spendere 1 punto Fortuna per superare automaticamente una prova fino a una certa difficoltà. Al grado 1 superi automaticamente le prove con difficoltà 1. Al grado 2 quelle con difficoltà 2 o inferiore. Al grado 3 quelle con difficoltà 3 o inferiore. Ogni volta che prendi questo talento, il requisito di livello aumenta di 8."
+        }
+    },
+    "perkNuclearProliferator": {
+        "en": "Nuclear Proliferator",
+        "it": "Proliferatore Nucleare",
+        "_description": {
+            "en": "You’ve discovered the plans for a Lightweight Mini-Nuke (Explosive, 6 CD Physical, Radioactive, Blast, Thrown (M), weight 1; Explosives, complexity 2: 1 Frag Grenade, 2 Radioactive Material). The radioactive material decays very quickly: at rank 1, each device becomes useless 6 hours after being created. At rank 2, this increases to 12 hours. At rank 3, this increases to 24 hours. Each time you take this perk, the level requirement increases by 6.",
+            "it": "Hai scoperto i progetti di una Mini-Nuke Leggera (arma Esplosiva, 6 CD Fisici, Radioattivo, qualità Esplosiva e Da Lancio (M), peso 1; Esplosivi, complessità 2: 1 Granata a Frammentazione, 2 Materiale Radioattivo). Il materiale radioattivo decade molto in fretta: al grado 1 ogni ordigno diventa inutile 6 ore dopo essere stato creato. Al grado 2 sale a 12 ore. Al grado 3 sale a 24 ore. Ogni volta che prendi questo talento, il requisito di livello aumenta di 6."
+        }
+    },
+    "perkPowerArmorReboot": {
+        "en": "Power Armor Reboot",
+        "it": "Riavvio Armatura Atomica",
+        "_description": {
+            "en": "Once per day, if you are reduced to 0 HP while wearing Power Armor, you may spend 1 Luck point to immediately be revived, regaining all your HP and half of any HP lost on your power armor.",
+            "it": "Una volta al giorno, se scendi a 0 PS mentre indossi un’Armatura Atomica, puoi spendere 1 punto Fortuna per tornare subito in te, recuperando tutti i tuoi PS e metà dei PS persi dall’armatura atomica."
+        }
+    },
+    "perkPowerSprinter": {
+        "en": "Power Sprinter",
+        "it": "Velocista Atomico",
+        "_description": {
+            "en": "While you’re wearing Power Armor, when you move through difficult terrain or over obstacles, reduce the AP cost to do so by 2, to a minimum of 0.",
+            "it": "Mentre indossi un’Armatura Atomica, quando ti muovi su terreno difficile o superi ostacoli, il costo in PA per farlo si riduce di 2, fino a un minimo di 0."
+        }
+    },
+    "perkRareRetribution": {
+        "en": "Retribution",
+        "it": "Retribuzione",
+        "_description": {
+            "en": "When you use the Defend action, and an enemy misses you with a melee attack, you regain 2 HP and add 1 AP to the group pool. At rank 2, increase this to 3 HP and 2 AP. At rank 3, increase this to 4 HP and 3 AP. Each time you take this perk, the level requirement increases by 6.",
+            "it": "Quando usi l’azione Difendere e un nemico ti manca con un attacco in mischia, recuperi 2 PS e aggiungi 1 PA alla riserva del gruppo. Al grado 2 diventano 3 PS e 2 PA. Al grado 3 diventano 4 PS e 3 PA. Ogni volta che prendi questo talento, il requisito di livello aumenta di 6."
+        }
+    },
+    "perkSizzlingStyle": {
+        "en": "Sizzling Style",
+        "it": "Stile Rovente",
+        "_description": {
+            "en": "When you are wearing a full set of a single type of armor (for example all Sturdy Leather Armor, all Heavy Combat Armor or all T-51 Power Armor, on all the locations which can have a piece of that type), you gain an additional +5 Energy damage resistance, which only applies against fire (such as attacks from Flamers, or Persistent damage from incendiary attacks).",
+            "it": "Quando indossi un set completo di un solo tipo di armatura (per esempio tutta Armatura di Cuoio Rinforzato, tutta Armatura da Combattimento Pesante o tutta Armatura Atomica T-51, su tutte le locazioni che possono averne un pezzo), ottieni un ulteriore +5 alla Resistenza ai Danni da Energia, che vale solo contro il fuoco (per esempio gli attacchi dei Lanciafiamme o i danni Persistenti degli attacchi incendiari)."
+        }
+    },
+    "perkSurvivalShortcut": {
+        "en": "Survival Shortcut",
+        "it": "Scorciatoia di Sopravvivenza",
+        "_description": {
+            "en": "You’ve discovered the recipe to a potent medicine, the Survival Syringe (heals 4 HP as a Stimpak, cures all illnesses, restores Hunger and Thirst to full; not addictive; Science, complexity 3: 1 Stimpak, 1 Nuka-Cola, 1 Antibiotics). The drug becomes useless after a matter of hours: at rank 1, each dose becomes useless 6 hours after being created. At rank 2, this increases to 12 hours. At rank 3, this increases to 24 hours. Each time you take this perk, the level requirement increases by 5.",
+            "it": "Hai scoperto la ricetta di una potente medicina, la Siringa della Sopravvivenza (cura 4 PS come uno Stimpak, cura tutte le malattie, riporta Fame e Sete al massimo; non dà dipendenza; Scienza, complessità 3: 1 Stimpak, 1 Nuka-Cola, 1 Antibiotici). Il farmaco diventa inutile nel giro di qualche ora: al grado 1 ogni dose diventa inutile 6 ore dopo essere stata creata. Al grado 2 sale a 12 ore. Al grado 3 sale a 24 ore. Ogni volta che prendi questo talento, il requisito di livello aumenta di 5."
+        }
+    },
+    "perkWhatRads": {
+        "en": "What Rads?",
+        "it": "Quali Rad?",
+        "_description": {
+            "en": "Your Radiation damage resistance is increased by +5. You also heal 1 Radiation damage each time you heal one or more HP.",
+            "it": "La tua Resistenza ai Danni da Radiazioni aumenta di +5. Inoltre curi 1 danno da Radiazioni ogni volta che recuperi uno o più PS."
+        }
     }
 }

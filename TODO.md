@@ -181,7 +181,10 @@ Intended, do not change: Laser Musket and Assaultron capacitors (`fireRateAdd`),
 The Shredder deals damage equal to the minigun's Fire Rate, which mods can change. `weaponShredder` has a fixed 5 CD (the base minigun Fire Rate): derive it from the host weapon's modified Fire Rate in code.
 
 ### Rare perks (Wanderers DLC)
-The Wanderers DLC "Rare book" / "Rare perk" perks (Ammo Factory, Blood Sacrifice!, Detonation Contagion, What Rads? and the others from the rare perks chapter) are not in the data yet. They need a requirement type for "rare book / rare perk" before they can be added.
+The 21 rare perks are in `perks.csv` with `"rarePerk": true` in REQUISITES (Retribution is `perkRareRetribution`, because Settlers already has a different `perkRetribution`). The flag shows a "Rare book" badge and is met once the perk is in `unlockedRarePerks` (saved on the character). Reading a rare book from its card (`readRareBook` in `inventoryOps.ts`) uses up one copy and adds its perk there; it does not take the perk. Rare books (`data/sources/other/rareBooks.csv`) point to their perk through `RARE_PERK`. Master Infiltrator is a rare perk with no rare book in the table. None of the rare perks has mechanics yet.
+
+### Magazine perks
+Magazine issues are items (`data/sources/other/magazines.csv`, one per issue, text in `_effect` and `_learned`). Missing: a "read" action, saved state per issue (read / used / learned, needs a `SAVE_VERSION` bump), learned perks as feats, Comprehension and Scrounger re-rolls.
 
 ### Polish & Enhancement
 - [ ] **Image optimization** - Serve images as WebP instead of JPG

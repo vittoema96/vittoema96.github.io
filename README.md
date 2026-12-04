@@ -379,9 +379,9 @@ Aid items cannot currently be consumed with a working one-click action. Automati
 
 Dedicated power armor data and rule support are not implemented.
 
-### Magazines
+### Magazines and rare books
 
-Magazine data and rule support are not implemented.
+Every Corebook magazine issue and every Wanderers rare book is in the item list (Other → Magazines / Rare Books), with its temporary and learned perk text. A rare book can be read from its card: after confirming the hour spent reading, the book is used up and its rare perk is unlocked. The Wanderers rare perks are in the perk list with a "Rare book" requirement and can be taken once unlocked. Reading magazines, tracking used or learned magazine perks, and the rare perks' mechanics are not implemented yet.
 
 ## ...and will not be implemented anytime soon
 
@@ -826,7 +826,7 @@ GitHub Actions replaces `BUILD_VERSION` with the workflow's **`github.run_number
 
 | Asset | Source | License |
 |---|---|---|
-| Map marker and item icons (game-icons:*) | [game-icons.net](https://game-icons.net) — Lorc, Delapouite & contributors | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| Map marker, item and action icons (game-icons:*) | [game-icons.net](https://game-icons.net) — Lorc, Delapouite & contributors | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | UI icons (fa6-solid:*) | [Font Awesome Free](https://fontawesome.com) — Fonticons, Inc. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | UI icons (mdi:*) | [Material Design Icons](https://materialdesignicons.com) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | Fonts (Fira Code, Roboto Mono, Share Tech Mono) | Google Fonts / Fontsource | SIL OFL 1.1 |
