@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 
 import AlertPopup from '@/shared/ui/AlertPopup.tsx';
 import D20Popup, { D20PopupProps } from '@/app/dice/D20Popup.tsx';
@@ -20,6 +20,18 @@ interface ActivePopup {
     props: any;
 }
 
+export interface ToastOptions {
+    id?: string;
+    onDismiss?: () => void;
+}
+
+interface ToastState extends ToastOptions {
+    message: React.ReactNode;
+    variant: ToastVariant;
+    /** New for every toast, kept when a toast with the same id updates it: remounts Toast. */
+    key: number;
+}
+
 // Utility to avoid writing Omit<T, 'onClose'> every time
 type OmitOnClose<T> = Omit<T, 'onClose'>;
 
@@ -31,7 +43,12 @@ export interface PopupContextValue {
     close: (identifier?: string | React.ComponentType<any>) => void;
 
     showAlert: (content: string) => void;
-    showToast: (content: string, variant?: ToastVariant) => void;
+    /**
+     * Shows a toast, replacing the current one. A toast with an `id` can be shown again with the
+     * same id to update its content; its `onDismiss` runs when it is closed or replaced by
+     * another toast.
+     */
+    showToast: (content: React.ReactNode, variant?: ToastVariant, options?: ToastOptions) => void;
     showConfirm: (content: string, onConfirm: () => void) => void;
     showChoice: <S extends string>(
         content: string,
@@ -60,16 +77,30 @@ export const usePopup = () => {
 
 export function PopupProvider({ children }: Readonly<React.PropsWithChildren>) {
     const [stack, setStack] = useState<ActivePopup[]>([]);
-    const [toastState, setToastState] = useState<{ message: string; variant: ToastVariant } | null>(
-        null,
-    );
+    const [toastState, setToastState] = useState<ToastState | null>(null);
+    const toastRef = useRef<ToastState | null>(null);
+    const toastCount = useRef(0);
 
     const showToast: PopupContextValue['showToast'] = useCallback(
-        (content, variant: ToastVariant = 'danger') => {
-            setToastState({ message: content, variant });
+        (content, variant: ToastVariant = 'danger', options: ToastOptions = {}) => {
+            const previous = toastRef.current;
+            const isUpdate = previous !== null && !!options.id && previous.id === options.id;
+            if (previous && !isUpdate) {
+                previous.onDismiss?.(); // replaced by another toast
+            }
+            const key = isUpdate && previous ? previous.key : ++toastCount.current;
+            const next = { message: content, variant, ...options, key };
+            toastRef.current = next;
+            setToastState(next);
         },
         [],
     );
+
+    const dismissToast = useCallback(() => {
+        toastRef.current?.onDismiss?.();
+        toastRef.current = null;
+        setToastState(null);
+    }, []);
 
     const close = useCallback((identifier?: string | React.ComponentType<any>) => {
         setStack(prev => {
@@ -205,9 +236,10 @@ export function PopupProvider({ children }: Readonly<React.PropsWithChildren>) {
 
             {toastState && (
                 <Toast
+                    key={toastState.key}
                     message={toastState.message}
                     variant={toastState.variant}
-                    onDismiss={() => setToastState(null)}
+                    onDismiss={dismissToast}
                 />
             )}
 

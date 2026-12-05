@@ -11,6 +11,7 @@ import {
 import { newMemberId, type GroupLocal } from '@/features/party/groupSync.ts';
 import { dequeueLeave, flushPendingLeaves } from '@/features/party/groupLeaves.ts';
 import { useGroup, type GroupSyncStatus, type RosterMember } from '@/app/party/useGroup.ts';
+import { useItemTransfers, type SendItem } from '@/app/party/useItemTransfers.ts';
 
 type PartyContextValue = {
     code: string | null;
@@ -24,6 +25,8 @@ type PartyContextValue = {
     create: () => void;
     join: (rawCode: string) => boolean;
     leave: () => void;
+    /** Takes items out of the inventory and sends them to another member. */
+    sendItem: SendItem;
 };
 
 const PartyContext = createContext<PartyContextValue | null>(null);
@@ -55,6 +58,7 @@ export function PartyProvider({ children }: Readonly<{ children: ReactNode }>) {
         saveLocal,
     });
     const { adjust: adjustGroup, leave: leaveGroup } = group;
+    const { sendItem } = useItemTransfers(code, self.memberId, self.name);
 
     // Retry leaves that could not be sent earlier, when the app starts and comes back online.
     useEffect(() => {
@@ -71,7 +75,7 @@ export function PartyProvider({ children }: Readonly<{ children: ReactNode }>) {
             updateCharacter({
                 partyCode: next,
                 memberId,
-                groupPA: { code: next, myPA: 0, pending: false },
+                groupPA: { code: next, myPA: 0, ap: null, pending: false },
             });
         },
         [rawCharacter.memberId, updateCharacter],
@@ -127,8 +131,20 @@ export function PartyProvider({ children }: Readonly<{ children: ReactNode }>) {
             create,
             join,
             leave,
+            sendItem,
         }),
-        [code, inParty, group.status, group.members, shownGroupAP, adjust, create, join, leave],
+        [
+            code,
+            inParty,
+            group.status,
+            group.members,
+            shownGroupAP,
+            adjust,
+            create,
+            join,
+            leave,
+            sendItem,
+        ],
     );
 
     return <PartyContext.Provider value={value}>{children}</PartyContext.Provider>;

@@ -100,7 +100,7 @@ function PartyMemberRow({ member }: Readonly<{ member: RosterMember }>) {
             }}
         >
             <div className="stack no-gap" style={{ flex: 1, minWidth: '130px' }}>
-                <span className="h4">
+                <span className="h4" style={{ overflowWrap: 'anywhere' }}>
                     {name}
                     {member.self && ` (${t('partyYou')})`}
                 </span>

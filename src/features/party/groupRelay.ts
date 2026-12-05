@@ -10,6 +10,13 @@ import {
     serializeMemberPayload,
     type GroupMemberPayload,
 } from '@/features/party/groupSync.ts';
+import {
+    parseTransferPayload,
+    recipientTag,
+    TRANSFER_TAG,
+    transferDTag,
+    type ItemTransferPayload,
+} from '@/features/party/itemTransfer.ts';
 
 const READ_TIMEOUT_MS = 4000;
 const WRITE_TIMEOUT_MS = 5000;
@@ -104,5 +111,83 @@ export function subscribeMembers(
             },
         },
     );
+    return () => closer.close();
+}
+
+/** A valid transfer offer read from the relays, with its relay time (seconds). */
+export type ReceivedTransfer = { payload: ItemTransferPayload; createdAt: number };
+
+function parseTransferEvent(event: Event | null | undefined): ReceivedTransfer | null {
+    if (!event || !verifyEvent(event)) {
+        return null;
+    }
+    const payload = parseTransferPayload(event.content);
+    const d = event.tags.find(tag => tag[0] === 'd')?.[1];
+    return payload && d === transferDTag(payload.id)
+        ? { payload, createdAt: event.created_at }
+        : null;
+}
+
+/**
+ * Writes one transfer event (an offer, or its claimed replacement). `minCreatedAt` makes a claim
+ * newer than the offer it replaces, whatever the two devices' clocks say. Resolves to the number
+ * of relays that accepted it.
+ */
+export async function publishTransfer(
+    secret: Uint8Array,
+    event: {
+        transferId: string;
+        recipientId: string;
+        content: string;
+        ttlSeconds: number;
+        minCreatedAt?: number;
+    },
+): Promise<number> {
+    lastCreatedAt = Math.max(nextCreatedAt(lastCreatedAt), event.minCreatedAt ?? 0);
+    const signed = finalizeEvent(
+        {
+            kind: GROUP_EVENT_KIND,
+            created_at: lastCreatedAt,
+            tags: [
+                ['d', transferDTag(event.transferId)],
+                ['t', TRANSFER_TAG],
+                ['t', recipientTag(event.recipientId)],
+                ['expiration', String(lastCreatedAt + event.ttlSeconds)],
+            ],
+            content: event.content,
+        },
+        secret,
+    );
+    const results = await Promise.allSettled(
+        getPool().publish(GROUP_RELAYS, signed, { maxWait: WRITE_TIMEOUT_MS }),
+    );
+    return results.filter(result => result.status === 'fulfilled').length;
+}
+
+function transferFilter(secret: Uint8Array, recipientId: string) {
+    return {
+        kinds: [GROUP_EVENT_KIND],
+        authors: [getPublicKey(secret)],
+        '#t': [recipientTag(recipientId)],
+    };
+}
+
+/**
+ * Calls `onTransfer` for every offer addressed to `recipientId`: first those stored on the relays
+ * (the filter has no `since`), then new ones as they arrive. Claimed ones are skipped.
+ */
+export function subscribeTransfers(
+    secret: Uint8Array,
+    recipientId: string,
+    onTransfer: (transfer: ReceivedTransfer) => void,
+): () => void {
+    const closer = getPool().subscribeMany(GROUP_RELAYS, transferFilter(secret, recipientId), {
+        onevent(event) {
+            const parsed = parseTransferEvent(event);
+            if (parsed) {
+                onTransfer(parsed);
+            }
+        },
+    });
     return () => closer.close();
 }

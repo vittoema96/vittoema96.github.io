@@ -1810,5 +1810,41 @@
   "itemNoLongerAvailable": {
     "en": "This item is no longer in the inventory: nothing was changed.",
     "it": "Questo oggetto non è più nell'inventario: non è stato modificato nulla."
+  },
+  "partySend": {
+    "en": "Send",
+    "it": "Invia"
+  },
+  "partySendItemTitle": {
+    "en": "Send item",
+    "it": "Invia oggetto"
+  },
+  "partySendTo": {
+    "en": "Send to",
+    "it": "Invia a"
+  },
+  "partySendOfflineHint": {
+    "en": "{{name}} is offline: they will receive it the next time they open the app.",
+    "it": "{{name}} è offline: lo riceverà la prossima volta che apre l'app."
+  },
+  "partyItemSendFailed": {
+    "en": "Could not reach the party relays: nothing was sent to {{name}} and the item is back in your inventory.",
+    "it": "Impossibile raggiungere i relay del party: a {{name}} non è stato inviato nulla e l'oggetto è tornato nell'inventario."
+  },
+  "partyItemsReceived": {
+    "en": "Received ({{count}})",
+    "it": "Ricevuti ({{count}})"
+  },
+  "partyItemsSent": {
+    "en": "Sent ({{count}})",
+    "it": "Inviati ({{count}})"
+  },
+  "partyFrom": {
+    "en": "From {{name}}",
+    "it": "Da {{name}}"
+  },
+  "partyTo": {
+    "en": "To {{name}}",
+    "it": "A {{name}}"
   }
 }

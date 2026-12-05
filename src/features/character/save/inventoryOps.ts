@@ -12,7 +12,7 @@ import type { CharacterItem, CustomItem, RawCharacter } from '@/features/charact
 import type { Side } from '@/features/item/types.ts';
 import type { PerkId } from '@/features/character/feats/perks.ts';
 import { allItems, mod } from '@/data';
-import { isType } from '@/features/item/utils.ts';
+import { isType, isUnacquirable } from '@/features/item/utils.ts';
 import { hasApparelConflict } from '@/features/item/apparel.ts';
 import { getFeatSelection } from '@/features/character/feats/featSelection.ts';
 import { canEquipApparel } from '@/features/character/calculations/equipment.ts';
@@ -51,6 +51,73 @@ export function removeItem(
         items: removeQuantity(save.items, uid, quantity),
         customItems: removeQuantity(save.customItems, uid, quantity),
     };
+}
+
+/** How many received transfer ids a save remembers (the oldest are forgotten first). */
+export const MAX_RECEIVED_TRANSFERS = 200;
+
+/** An item as it travels to another character: no uid, unequipped, never a grant. */
+export type TransferItem =
+    | Omit<CharacterItem, 'uid' | 'equipped' | 'side' | 'grantedBy'>
+    | Omit<CustomItem, 'uid'>;
+
+/** True for items that can move to another character (not granted by a feat, not unacquirable). */
+export function canTransferItem(item: CharacterItem | CustomItem): boolean {
+    if (!('id' in item)) {
+        return true;
+    }
+    return !item.grantedBy && allItems[item.id] !== undefined && !isUnacquirable(item.id);
+}
+
+/**
+ * Takes up to `quantity` items of the stack `uid` out of the inventory, to give them to another
+ * character. Returns the change and the items taken, or null (changing nothing) when the stack
+ * is gone or cannot be transferred.
+ */
+export function takeItem(
+    save: RawCharacter,
+    uid: string,
+    quantity: number,
+): { change: Pick<RawCharacter, 'items' | 'customItems'>; item: TransferItem } | null {
+    const stack =
+        save.items.find(entry => entry.uid === uid) ??
+        save.customItems.find(entry => entry.uid === uid);
+    const count = Math.min(Math.floor(quantity), stack?.quantity ?? 0);
+    if (!stack || count < 1 || !canTransferItem(stack)) {
+        return null;
+    }
+    let item: TransferItem;
+    if ('id' in stack) {
+        item = { id: stack.id, quantity: count, mods: [...stack.mods] };
+        if (stack.customName) {
+            item.customName = stack.customName;
+        }
+    } else {
+        item = { ...withoutUid(stack), quantity: count };
+    }
+    return { change: removeItem(save, uid, count), item };
+}
+
+/**
+ * Adds an item received from another character, once per transfer id. Returns null, changing
+ * nothing, when the transfer was already received. Items this character cannot hold (unknown or
+ * unacquirable ids) are not added, but the transfer is still recorded as received.
+ */
+export function receiveItem(
+    save: RawCharacter,
+    transferId: string,
+    item: TransferItem,
+): Partial<Pick<RawCharacter, 'items' | 'customItems' | 'receivedTransfers'>> | null {
+    if (save.receivedTransfers.includes(transferId)) {
+        return null;
+    }
+    const receivedTransfers = [...save.receivedTransfers, transferId].slice(
+        -MAX_RECEIVED_TRANSFERS,
+    );
+    const added = 'id' in item ? { ...item, equipped: false } : item;
+    return canTransferItem(added)
+        ? { ...addItem(save, added), receivedTransfers }
+        : { receivedTransfers };
 }
 
 /** The rare perk a rare book unlocks (its `RARE_PERK`), or undefined for any other item. */

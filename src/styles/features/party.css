@@ -83,3 +83,21 @@
     opacity: 1;
     color: var(--primary-color);
 }
+
+/* Toast listing the items sent and received (TransferToast) */
+.transfer-toast {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    text-align: start;
+}
+
+.transfer-toast ul {
+    margin: 0;
+    padding-left: 1.2em;
+    list-style: disc;
+}
+
+.transfer-toast ul ul {
+    list-style: circle;
+}

@@ -67,6 +67,8 @@
 .themed-svg[data-icon='weight'] { --image-url: url('/img/svg/weight.svg'); }
 .themed-svg[data-icon='armor'] { --image-url: url('/img/svg/armor.svg'); }
 .themed-svg[data-icon='read'] { --image-url: url('/img/svg/read.svg'); }
+.themed-svg[data-icon='use'] { --image-url: url('/img/svg/use.svg'); }
+.themed-svg[data-icon='consume'] { --image-url: url('/img/svg/consume.svg'); }
 /* Currency icons */
 .themed-svg[data-icon='ncrDollars'] { --image-url: url('/img/svg/ncrMoney.svg'); }
 .themed-svg[data-icon='legionDenarius'] { --image-url: url('/img/svg/denarius.svg'); }

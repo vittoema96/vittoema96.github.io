@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-let server, sync;
+let server, sync, clock;
 
 before(async () => {
     server = await createServer({
@@ -16,6 +16,7 @@ before(async () => {
         esbuild: { jsx: 'automatic' },
     });
     sync = await server.ssrLoadModule('/src/features/party/groupSync.ts');
+    clock = await server.ssrLoadModule('/src/features/party/clock.ts');
 });
 
 after(async () => {
@@ -30,6 +31,7 @@ const member = (pa, extra = {}) => ({
     seenAt: 1_000_000,
     updatedAt: 1_000_000,
     left: false,
+    ap: null,
     ...extra,
 });
 
@@ -77,9 +79,15 @@ test('malformed member payloads are rejected', () => {
 test('names and origins are trimmed and capped', () => {
     const text = JSON.stringify({
         ...JSON.parse(sync.serializeMemberPayload(member(0))),
-        name: ' ' + 'x'.repeat(80),
+        name: ' ' + 'x'.repeat(200),
     });
-    assert.equal(sync.parseMemberPayload(text).name.length, 24);
+    assert.equal(sync.parseMemberPayload(text).name.length, 64);
+});
+
+test('long character names arrive whole', () => {
+    const name = 'Jonni "Radioactive Pelvis" Vegas';
+    const text = sync.serializeMemberPayload(member(0, { name }));
+    assert.equal(sync.parseMemberPayload(text).name, name);
 });
 
 test('the group PA is the sum of contributions, and a player does not count their own stale copy', () => {
@@ -90,6 +98,76 @@ test('the group PA is the sum of contributions, and a player does not count thei
     ]);
     assert.equal(sync.sumContributions(members), 4, 'left members keep their contribution');
     assert.equal(sync.sumContributions(members, 'me'), 2, 'own entry is excluded from "others"');
+});
+
+test('the newest shared value wins, ties going to the larger member id', () => {
+    assert.equal(sync.latestSharedAP([]), null);
+    assert.deepEqual(
+        sync.latestSharedAP([
+            ['ann', { value: 2, at: 100 }],
+            ['bob', { value: 5, at: 300 }],
+            ['cid', null],
+        ]),
+        { value: 5, at: 300 },
+    );
+    assert.deepEqual(
+        sync.latestSharedAP([
+            ['bob', { value: 1, at: 300 }],
+            ['ann', { value: 4, at: 300 }],
+        ]),
+        { value: 1, at: 300 },
+    );
+});
+
+test('before anyone sets a shared value, the group keeps the legacy sum', () => {
+    const members = new Map([
+        ['me', member(9)], // stale own copy on the relays: ignored
+        ['ann', member(3)],
+        ['bob', member(-1, { left: true })],
+    ]);
+    assert.deepEqual(sync.groupAP(members, 'me', { myPA: 2, ap: null }), { value: 4, at: 0 });
+    assert.deepEqual(sync.groupAP(members, 'me', { myPA: 9, ap: null }), { value: 6, at: 0 });
+});
+
+test('once set, the newest shared value is the group PA, own local value included', () => {
+    const members = new Map([
+        ['ann', member(3, { ap: { value: 5, at: 200 } })],
+        ['bob', member(0, { left: true, ap: { value: 1, at: 100 } })],
+    ]);
+    assert.equal(sync.groupAP(members, 'me', { myPA: 2, ap: null }).value, 5);
+    assert.equal(sync.groupAP(members, 'me', { myPA: 2, ap: { value: 2, at: 300 } }).value, 2);
+    // A left member's value still counts when it is the last one set.
+    const left = new Map([['bob', member(0, { left: true, ap: { value: 1, at: 400 } })]]);
+    assert.equal(sync.groupAP(left, 'me', { myPA: 0, ap: { value: 3, at: 300 } }).value, 1);
+});
+
+test('two players adding 1 at the same moment add 1, not 2', () => {
+    const start = { value: 5, at: 1000 };
+    const annSets = { value: start.value + 1, at: sync.nextStamp(start.at, 2000) };
+    const meSets = { value: start.value + 1, at: sync.nextStamp(start.at, 2000) };
+    const members = new Map([['ann', member(0, { ap: annSets })]]);
+    assert.equal(sync.groupAP(members, 'me', { myPA: 0, ap: meSets }).value, 6);
+});
+
+test('shared values are validated, and older payloads without one are accepted', () => {
+    const base = JSON.parse(sync.serializeMemberPayload(member(0)));
+    const parse = ap => sync.parseMemberPayload(JSON.stringify({ ...base, ap }));
+    assert.equal(sync.parseMemberPayload(JSON.stringify({ ...base, ap: undefined })).ap, null);
+    assert.deepEqual(parse({ value: 3, at: 10 }).ap, { value: 3, at: 10 });
+    assert.equal(parse({ value: 7, at: 10 }), null);
+    assert.equal(parse({ value: 2.5, at: 10 }), null);
+    assert.equal(parse({ value: 2, at: -1 }), null);
+    assert.equal(parse('3'), null);
+});
+
+test('the clock offset comes from the server Date header, ignoring rounding noise', () => {
+    const sent = Date.parse('2026-12-05T10:00:00.000Z');
+    // Device clock one hour behind: the server says 11:00 while the device says 10:00.
+    const behind = clock.offsetFromDateHeader('Sat, 05 Dec 2026 11:00:00 GMT', sent, sent + 200);
+    assert.ok(Math.abs(behind - 3_600_000) <= 1000, `offset ${behind}`);
+    assert.equal(clock.offsetFromDateHeader('Sat, 05 Dec 2026 10:00:00 GMT', sent, sent + 200), 0);
+    assert.equal(clock.offsetFromDateHeader(null, sent, sent), null);
+    assert.equal(clock.offsetFromDateHeader('not a date', sent, sent), null);
 });
 
 test('group values are clamped to 0..6', () => {

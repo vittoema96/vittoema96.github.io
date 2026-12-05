@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SoundManager } from '@/services/SoundManager.ts'
 import './Toast.css'
@@ -11,7 +11,7 @@ export interface ToastAction {
 }
 
 interface ToastProps {
-    message: string
+    message: ReactNode
     variant?: ToastVariant
     action?: ToastAction
     onDismiss: () => void
@@ -29,6 +29,13 @@ export default function Toast({ message, variant = 'info', action, onDismiss }: 
     const { t } = useTranslation()
     const [dismissing, setDismissing] = useState(false)
 
+    // New content (a toast updated in place) cancels a dismissal in progress, so it is not lost.
+    const [shownMessage, setShownMessage] = useState(message)
+    if (message !== shownMessage) {
+        setShownMessage(message)
+        setDismissing(false)
+    }
+
     useEffect(() => {
         SoundManager.play(variant === 'danger' ? 'error' : 'toast')
     }, [variant])
@@ -43,7 +50,7 @@ export default function Toast({ message, variant = 'info', action, onDismiss }: 
             role="alert"
             onAnimationEnd={dismissing ? onDismiss : undefined}
         >
-            <span className="toast__message">{message}</span>
+            <div className="toast__message">{message}</div>
             <div className="toast__actions">
                 {action && (
                     <button

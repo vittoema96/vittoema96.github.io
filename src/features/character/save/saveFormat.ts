@@ -73,7 +73,7 @@ export const CharacterItemSchema = z.object({
     grantedBy: z.string().optional(),
 });
 
-const CustomItemSchema = z.object({
+export const CustomItemSchema = z.object({
     uid: UidSchema.optional(),
     customName: z.string(),
     quantity: z.number().int().min(1),
@@ -163,6 +163,10 @@ export const RawCharacterSchema = z.object({
 
     mapCodes: z.array(z.string()).default([]),
 
+    // Ids of the item transfers already received from party members (newest last, bounded), so
+    // a transfer still on the relays is never added twice.
+    receivedTransfers: z.array(z.string().max(64)).default([]),
+
     activeCompanionId: z.enum(COMPANION_IDS).optional(),
     companions: CompanionsMapSchema.default({}),
 
@@ -177,11 +181,16 @@ export const RawCharacterSchema = z.object({
         .regex(/^[a-z0-9]{1,32}$/)
         .optional(),
 
-    // This character's group state (its own PA contribution, not yet confirmed by relays).
+    // This character's group state (the group PA it last set; `pending` until relays confirm).
     groupPA: z
         .object({
             code: z.string().max(32),
             myPA: z.number().int().min(-999).max(999),
+            // Missing in saves from before shared group PA: the group then shows the old sum.
+            ap: z
+                .object({ value: z.number().int().min(0).max(99), at: z.number().min(0) })
+                .nullable()
+                .optional(),
             pending: z.boolean(),
         })
         .nullable()

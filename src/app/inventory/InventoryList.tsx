@@ -3,10 +3,7 @@ import { useState, useMemo, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { usePopup } from '@/app/shell/PopupContext.tsx';
 import InventoryRow from '@/app/inventory/InventoryRow.tsx';
-import WeaponCard from '@/app/inventory/cards/weapon/WeaponCard.tsx';
-import ApparelCard from '@/app/inventory/cards/apparel/ApparelCard.tsx';
-import AidCard from '@/app/inventory/cards/aid/AidCard.tsx';
-import OtherCard from '@/app/inventory/cards/ammo/OtherCard.tsx';
+import ItemCard from '@/app/inventory/cards/ItemCard.tsx';
 import { CharacterItem } from '@/features/character/model/types.ts';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { ITEM_TYPE_MAP, ItemCategory, ItemType } from '@/features/item/types.ts';
@@ -69,25 +66,6 @@ function InventoryList({
             categories,
             t,
         )
-    }
-
-    // Get appropriate card component for item type
-    const getCardComponent = (characterItem: CharacterItem) => {
-        const itemData = allItems[characterItem.id]
-
-        if(isType(itemData, 'weapon')) {
-            return WeaponCard
-        }
-        if(isType(itemData, 'apparel')) {
-            return ApparelCard
-        }
-        if(isType(itemData, 'aid')) {
-            return AidCard
-        }
-        if(isType(itemData, 'ammo') || isType(itemData, 'other')) {
-            return OtherCard
-        }
-        return null
     }
 
     // Filter and sort items
@@ -174,6 +152,10 @@ function InventoryList({
 
         return filtered
     }, [items, typeFilter, categoryFilter, sortBy, isAscendingDirection, character.perks, t])
+
+    const selectedItem = selectedItemId
+        ? [...processedItems, ...character.customItems].find(item => item.uid === selectedItemId)
+        : undefined
 
     // Close filter dropdown when clicking outside
     useEffect(() => {
@@ -344,34 +326,11 @@ function InventoryList({
             </div>
 
             {/* Selected Item Card Area - Outside inventory-list */}
-            {selectedItemId &&
-                (() => {
-
-                    // Handle normal database items
-                    const selectedItem = [...processedItems, ...character.customItems].find(
-                        item => item.uid === selectedItemId,
-                    );
-                    if (!selectedItem) {
-                        return null;
-                    } else if ("CATEGORY" in selectedItem) {
-                        return (
-                            <div className="inventory-list__selected">
-                                <OtherCard characterItem={selectedItem} />
-                            </div>
-                        );
-                    }
-
-                    const CardComponent = getCardComponent(selectedItem);
-                    if (!CardComponent) {
-                        return null;
-                    }
-
-                    return (
-                        <div className="inventory-list__selected">
-                            <CardComponent characterItem={selectedItem} />
-                        </div>
-                    );
-                })()}
+            {selectedItem && (
+                <div className="inventory-list__selected">
+                    <ItemCard characterItem={selectedItem} />
+                </div>
+            )}
         </div>
     );
 }

@@ -2,17 +2,18 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     clampGroupAP,
     deriveGroupSecret,
+    groupAP,
     HEARTBEAT_MS,
     isOnline,
     MAX_PUBLISH_ATTEMPTS,
     MIN_RELAY_ACCEPTS,
     nextStamp,
     publishRetryDelayMs,
-    sumContributions,
     type GroupLocal,
     type GroupMemberPayload,
+    type SharedAP,
 } from '@/features/party/groupSync.ts';
-import { MAX_PARTY_AP } from '@/features/party/partyPool.ts';
+import { now as clockNow, syncClock } from '@/features/party/clock.ts';
 import {
     anyRelayConnected,
     fetchMembers,
@@ -40,7 +41,7 @@ export type RosterMember = SelfInfo & {
 
 export type GroupState = {
     members: RosterMember[];
-    /** Group PA: sum of everyone's contributions, clamped to 0..MAX. */
+    /** Group PA: the newest value set by any member (see groupSync.ts). */
     playerAP: number;
     status: GroupSyncStatus;
     adjust: (delta: number) => void;
@@ -50,7 +51,8 @@ export type GroupState = {
 type Options = {
     code: string | null;
     self: SelfInfo;
-    local: GroupLocal | null;
+    /** Saved copy; `ap` is missing in saves from before shared group PA. */
+    local: (Omit<GroupLocal, 'ap'> & { ap?: SharedAP | null | undefined }) | null;
     saveLocal: (next: GroupLocal) => void;
 };
 
@@ -71,37 +73,43 @@ function mergeEntries(
 /**
  * Everything about the group a character sees: the roster (who is in it, online or not),
  * the group PA, and the sync status. Each character writes only its own entry; the group PA
- * is the sum of the entries, so a stale device can never overwrite another player's value.
+ * is the newest value any entry holds, so simultaneous identical changes count once.
  */
 export function useGroup({ code, self, local, saveLocal }: Options): GroupState {
     const [stored, setStored] = useState<Map<string, GroupMemberPayload>>(() => new Map());
-    const [myPA, setMyPA] = useState(0);
+    const [localView, setLocalView] = useState<Pick<GroupLocal, 'myPA' | 'ap'>>({
+        myPA: 0,
+        ap: null,
+    });
     const [status, setStatus] = useState<GroupSyncStatus>('offline');
-    const [now, setNow] = useState(() => Date.now());
+    const [now, setNow] = useState(() => clockNow());
 
     const codeRef = useRef(code);
     const selfRef = useRef(self);
     const saveRef = useRef(saveLocal);
     const localRef = useRef<GroupLocal | null>(null);
-    const othersRef = useRef(0);
+    const shownRef = useRef<SharedAP>({ value: 0, at: 0 });
     const secretRef = useRef<Uint8Array | null>(null);
     const stampRef = useRef(0);
     const attemptRef = useRef(0);
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const publishRef = useRef<() => Promise<void>>(async () => {});
 
-    const others = useMemo(() => sumContributions(stored, self.memberId), [stored, self.memberId]);
+    const shown = useMemo(
+        () => groupAP(stored, self.memberId, localView),
+        [stored, self.memberId, localView],
+    );
 
     useEffect(() => {
         codeRef.current = code;
         selfRef.current = self;
         saveRef.current = saveLocal;
-        othersRef.current = others;
+        shownRef.current = shown;
     });
 
     const writeLocal = useCallback((next: GroupLocal) => {
         localRef.current = next;
-        setMyPA(next.myPA);
+        setLocalView({ myPA: next.myPA, ap: next.ap });
         saveRef.current(next);
     }, []);
 
@@ -126,7 +134,8 @@ export function useGroup({ code, self, local, saveLocal }: Options): GroupState 
             origin: me.origin,
             level: me.level,
             pa: current.myPA,
-            seenAt: Date.now(),
+            ap: current.ap,
+            seenAt: clockNow(),
             updatedAt: nextStamp(stampRef.current),
             left: false,
         };
@@ -139,7 +148,7 @@ export function useGroup({ code, self, local, saveLocal }: Options): GroupState 
         const latest = localRef.current;
         if (accepted >= MIN_RELAY_ACCEPTS) {
             attemptRef.current = 0;
-            if (latest && latest.pending && latest.myPA === payload.pa) {
+            if (latest && latest.pending && latest.ap?.at === payload.ap?.at) {
                 writeLocal({ ...latest, pending: false });
             }
             // Read the state after the write above, so a confirmed value reports "synced".
@@ -176,15 +185,19 @@ export function useGroup({ code, self, local, saveLocal }: Options): GroupState 
         if (!code) {
             localRef.current = null;
             secretRef.current = null;
-            setMyPA(0);
+            setLocalView({ myPA: 0, ap: null });
             setStatus('offline');
             return;
         }
 
+        // Saves from before shared values have no `ap`: the group shows the legacy sum until a
+        // member changes the PA (groupAP), so the value the table had is kept.
         const initial: GroupLocal =
-            local && local.code === code ? { ...local } : { code, myPA: 0, pending: false };
+            local && local.code === code
+                ? { ...local, ap: local.ap ?? null }
+                : { code, myPA: 0, ap: null, pending: false };
         localRef.current = initial;
-        setMyPA(initial.myPA);
+        setLocalView({ myPA: initial.myPA, ap: initial.ap });
         if (initial !== local) {
             saveRef.current(initial);
         }
@@ -196,8 +209,11 @@ export function useGroup({ code, self, local, saveLocal }: Options): GroupState 
         const readRelays = async (secret: Uint8Array) => {
             const remote = await fetchMembers(secret);
             if (!cancelled) {
+                // Own entry from an earlier session: new versions must be newer than it.
+                const own = remote.get(selfRef.current.memberId);
+                stampRef.current = Math.max(stampRef.current, own?.updatedAt ?? 0);
                 setStored(prev => mergeEntries(prev, remote));
-                setNow(Date.now());
+                setNow(clockNow());
             }
         };
 
@@ -207,7 +223,8 @@ export function useGroup({ code, self, local, saveLocal }: Options): GroupState 
                 return;
             }
             secretRef.current = secret;
-            await readRelays(secret);
+            // Timestamps are only published once the clock offset is known (or given up on).
+            await Promise.all([syncClock(), readRelays(secret)]);
             if (cancelled) {
                 return;
             }
@@ -219,6 +236,7 @@ export function useGroup({ code, self, local, saveLocal }: Options): GroupState 
 
         const refresh = () => {
             if (secretRef.current && document.visibilityState !== 'hidden') {
+                void syncClock(true);
                 void readRelays(secretRef.current);
                 requestPublish(0);
                 void flushPendingLeaves();
@@ -257,11 +275,13 @@ export function useGroup({ code, self, local, saveLocal }: Options): GroupState 
             if (!codeRef.current || !current) {
                 return;
             }
-            const shown = clampGroupAP(othersRef.current + current.myPA);
-            if ((delta > 0 && shown >= MAX_PARTY_AP) || (delta < 0 && shown <= 0)) {
+            const latest = shownRef.current;
+            const value = clampGroupAP(latest.value + delta);
+            if (value === latest.value) {
                 return;
             }
-            writeLocal({ ...current, myPA: current.myPA + delta, pending: true });
+            // Newer than the value shown, even if this device's clock is a little behind.
+            writeLocal({ ...current, ap: { value, at: nextStamp(latest.at) }, pending: true });
             setStatus('pending');
             requestPublish(300); // debounce rapid taps into one write
         },
@@ -287,7 +307,8 @@ export function useGroup({ code, self, local, saveLocal }: Options): GroupState 
             origin: me.origin,
             level: me.level,
             pa: current?.myPA ?? 0,
-            seenAt: Date.now(),
+            ap: current?.ap ?? null,
+            seenAt: clockNow(),
             updatedAt: nextStamp(stampRef.current),
             left: true,
         };
@@ -305,7 +326,7 @@ export function useGroup({ code, self, local, saveLocal }: Options): GroupState 
 
     // Clock for the online/offline state. Refreshed by the heartbeat and by stored updates.
     useEffect(() => {
-        const timer = setInterval(() => setNow(Date.now()), HEARTBEAT_MS / 2);
+        const timer = setInterval(() => setNow(clockNow()), HEARTBEAT_MS / 2);
         return () => clearInterval(timer);
     }, []);
 
@@ -342,7 +363,7 @@ export function useGroup({ code, self, local, saveLocal }: Options): GroupState 
 
     return {
         members,
-        playerAP: clampGroupAP(others + myPA),
+        playerAP: shown.value,
         status,
         adjust,
         leave,

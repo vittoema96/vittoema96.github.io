@@ -660,17 +660,20 @@ On mobile, one tab is displayed at a time. On desktop-sized screens, STAT stays 
 **With a party:**
 
 1. In **Settings → Party**, create a group or enter a code shared by your table.
-2. Each character in the group keeps its own PA contribution. The group PA is the sum of these contributions, limited to **0–6**.
+2. The group PA is **one shared value** (0–6): every `+`/`-` changes it for everyone, and the latest change wins. If two players press `+` at the same moment, the pool grows by 1, not 2 (they were most likely adding the same AP). Groups from earlier versions keep the value they had: until someone changes it, the app shows the old total.
 3. The Settings → Party list shows every member, with whether they are **online** (a heartbeat in the last few minutes) or **offline** (with the last time the app was open).
 4. Changes are saved on this device at once and sent to public Nostr relays. The popup shows whether they are **synced**, **waiting to sync**, or **offline** (the value is kept on the device and sent later).
+5. **Send items (beta):** long-press an item in the inventory and tap the send button to give it (or part of a stack) to another member. The item leaves your inventory at once; if no relay can be reached it comes back. The recipient gets it as soon as their app is open, also if they were offline when it was sent. Items arrive unequipped, with their mods and custom name. Granted and unacquirable items cannot be sent.
 
 **Limits to know about:**
 
-- **Anyone with the code can join**, read the member list and change any contribution. Share the code only with your table.
-- The relays are third-party services with no guarantee of keeping data. The app also keeps a copy on each device, but if a device loses its data, its contribution is lost from the group total.
+- **Anyone with the code can join**, read the member list and change the group PA. Share the code only with your table.
+- The relays are third-party services with no guarantee of keeping data. The app also keeps a copy on each device, so the last value comes back when that device opens the app.
+- "Latest" is decided by time. The app corrects a phone clock that is wrong (it compares it with the website's server when it connects), so a wrong date or time on one phone does not break the sync. Without a network at start-up the phone clock is used as it is.
 - A phone that is locked or in the background sends no heartbeat, so it can appear **offline** while its player is still at the table.
 - Leaving a group or deleting a character is recorded on the relays only if the device is online; otherwise it is retried later.
-- **Published data:** names, origin, level, PA contribution and a heartbeat are published to the public relays above, where they can be read by anyone who has the group's code.
+- An item sent to a player who does not open the app within **30 days** is lost: the relays drop the transfer.
+- **Published data:** names, origin, level, the group PA value each member set, a heartbeat and the items sent between members are published to the public relays above, where they can be read by anyone who has the group's code.
 - Party features have not been tested on many devices or networks. Treat the group PA as a helper, not as the official record.
 
 ### Backups and transfers

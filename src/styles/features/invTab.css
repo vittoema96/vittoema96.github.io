@@ -288,7 +288,8 @@
 }
 
 /* A long description scrolls inside the selected card instead of covering the list */
-.inventory-list__selected .card-description-overlay__text {
+.inventory-list__selected .card-description-overlay__text,
+.inventory-list__selected .item-card__text {
     max-height: 35svh;
 }
 
@@ -653,27 +654,18 @@
 }
 
 .card-description-overlay__content {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 1rem;
     height: 100%;
 }
 
-.card-description-overlay__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 0.5rem;
-    border-bottom: var(--border-primary-thin);
-}
-
-.card-description-overlay__header h3 {
-    color: var(--primary-color);
-    font-size: 1rem;
-    margin: 0;
-}
-
 .card-description-overlay__close {
+    /* Top right corner, over the text, which leaves room for it */
+    position: absolute;
+    top: 0;
+    right: 0;
     background: none;
     border: none;
     color: var(--primary-color);
@@ -691,6 +683,7 @@
 
 .card-description-overlay__text {
     flex: 1;
+    padding-right: 1.75rem;
     overflow-y: auto;
     color: var(--primary-color);
     font-size: 0.85rem;
@@ -702,13 +695,37 @@
     white-space: pre-wrap;
 }
 
-/* "Other" card with an action (rare books): text on the left, buttons on the right */
-.other-card--with-actions {
-    flex-direction: row;
-    align-items: flex-start;
+/* Item card: the body of the item's kind, with the action buttons in a fixed column on the right */
+.item-card__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    align-items: center;
+    /* Space above and below even when the buttons are the tallest column */
+    padding: 0.3rem 0;
 }
-.other-card__actions {
-    flex: 0 0 auto;
+.item-card__main--actions {
+    grid-template-columns: minmax(0, 1fr) 3.5rem;
+}
+.item-card--other .item-card__main,
+.item-card--custom .item-card__main {
+    align-items: start;
+}
+
+/* Text-only body (ammo, misc, magazines, rare books, custom items) */
+.item-card__text {
+    padding: 1rem 0.6rem;
+    overflow-y: auto;
+    color: var(--primary-color);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+.item-card__text p {
+    margin: 0;
+    white-space: pre-wrap;
+}
+.item-card__text p + p {
+    margin-top: 0.75rem;
 }
 
 .delete-button {
@@ -719,17 +736,6 @@
     background-color: var(--primary-color);
     color: var(--secondary-color);
 }
-
-/***************
- *  Ammo Cards *
- ***************/
-#ammo-cards {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    font-size: 0.8rem;
-}
-/* Ammo rows now use inventory-row styles */
 
 /* Buttons moved to src/styles/app.components.css */
 
@@ -747,8 +753,10 @@
 .card-stat div {
     text-align: center;
     border: 1px solid var(--primary-color);
-    padding: 5px;
-    width: 60px;
+    padding: 5px 4px;
+    /* Grows past the minimum for long labels (Radioactive) instead of overflowing */
+    min-width: 60px;
+    white-space: nowrap;
     font-size: 0.6rem;
     font-weight: bold;
 }
@@ -763,13 +771,12 @@
     justify-content: space-between;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.2rem 0;
 }
 
-/* 4-Column Layout for Weapons */
-.card-weapon-stats--4col {
+/* 3-Column Layout for Weapons (the card adds the buttons column) */
+.card-weapon-stats--3col {
     display: grid;
-    grid-template-columns: auto auto auto 3.5rem;
+    grid-template-columns: auto auto auto;
     gap: 0.5rem;
     align-items: center;
 }
@@ -878,13 +885,12 @@
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
-    padding: 0.2rem 0;
 }
 
-/* 4-Column Layout for Apparel */
-.card-apparel-stats--4col {
+/* 3-Column Layout for Apparel (the card adds the buttons column) */
+.card-apparel-stats--3col {
     display: grid;
-    grid-template-columns: auto auto auto 3.5rem;
+    grid-template-columns: auto auto auto;
     gap: 0.5rem;
     align-items: center;
 }

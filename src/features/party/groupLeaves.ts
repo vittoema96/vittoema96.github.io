@@ -2,6 +2,7 @@
 // so a member doesn't stay in the group list forever.
 import { deriveGroupSecret, type GroupMemberPayload } from '@/features/party/groupSync.ts';
 import { publishMember } from '@/features/party/groupRelay.ts';
+import { now } from '@/features/party/clock.ts';
 
 const STORAGE_KEY = 'PB3K_party_pending_leaves';
 
@@ -63,7 +64,10 @@ export async function announceLeaveFromSlot(slot: {
     name?: string | undefined;
     origin?: string | undefined;
     level?: number | undefined;
-    groupPA?: { myPA: number } | null | undefined;
+    groupPA?:
+        | { myPA: number; ap?: { value: number; at: number } | null | undefined }
+        | null
+        | undefined;
 }): Promise<void> {
     if (!slot.partyCode || !slot.memberId) {
         return;
@@ -73,8 +77,9 @@ export async function announceLeaveFromSlot(slot: {
         origin: slot.origin ?? '',
         level: slot.level ?? 1,
         pa: slot.groupPA?.myPA ?? 0,
-        seenAt: Date.now(),
-        updatedAt: Date.now(),
+        ap: slot.groupPA?.ap ?? null,
+        seenAt: now(),
+        updatedAt: now(),
         left: true,
     };
     const secret = await deriveGroupSecret(slot.partyCode);

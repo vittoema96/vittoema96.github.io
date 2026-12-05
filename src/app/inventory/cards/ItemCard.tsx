@@ -1,0 +1,260 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { CharacterItem, CustomItem } from '@/features/character/model/types.ts';
+import {
+    canEquipApparel,
+    getSkillForWeaponCategory,
+    getSpecialForWeaponCategory,
+} from '@/features/character/calculations/equipment.ts';
+import { FitText } from '@/shared/ui/FitText.tsx';
+import Tag from '@/shared/ui/Tag.tsx';
+import { formatWeight } from '@/shared/utils/weight.ts';
+import { usePopup } from '@/app/shell/PopupContext.tsx';
+import { useCharacter } from '@/app/character/CharacterContext.tsx';
+import { useWeightUnit } from '@/app/settings/useWeightUnit.ts';
+import { useInventoryActions } from '@/app/inventory/useInventoryActions.ts';
+import { ItemView, useItemView } from '@/app/inventory/cards/itemView.ts';
+import WeaponContent from '@/app/inventory/cards/WeaponContent.tsx';
+import ApparelContent from '@/app/inventory/cards/ApparelContent.tsx';
+import AidContent from '@/app/inventory/cards/AidContent.tsx';
+import OtherContent from '@/app/inventory/cards/OtherContent.tsx';
+
+/** The large button of a card: attack, equip, read. */
+interface PrimaryAction {
+    icon: string;
+    onClick: () => void;
+    /** Drawn filled when true, outlined when false. */
+    checked: boolean;
+    disabled: boolean;
+}
+
+/** The primary action of the item's kind, if it has one. */
+function usePrimaryAction(view: ItemView | null): PrimaryAction | undefined {
+    const { character } = useCharacter();
+    const { showD20Popup } = usePopup();
+    const { equipItem, readRareBook, consumeItem } = useInventoryActions();
+
+    switch (view?.kind) {
+        case 'weapon': {
+            const { item, data, stats } = view;
+            return {
+                icon: 'attack',
+                onClick: () =>
+                    showD20Popup({
+                        skillId: getSkillForWeaponCategory(data.CATEGORY),
+                        specialOverride: getSpecialForWeaponCategory(data.CATEGORY),
+                        usingItem: item,
+                    }),
+                checked: stats.hasAmmo,
+                disabled: !stats.hasAmmo,
+                // TODO disabled for non origin compatible weapons
+            };
+        }
+        case 'apparel': {
+            const { item, data } = view;
+            const equipped = Boolean(item.equipped);
+            return {
+                icon: 'armor',
+                onClick: () => equipItem(item),
+                checked: equipped,
+                disabled:
+                    (data.CATEGORY === 'robotPart' && character.origin.isRobot) ||
+                    (!equipped &&
+                        !canEquipApparel(data, {
+                            origin: character.origin,
+                            perks: character.perks,
+                            traits: character.traits,
+                        })),
+            };
+        }
+        case 'other': {
+            // Rare books are read: the copy is used up and its rare perk unlocked (once is enough)
+            const { item, rareBook } = view;
+            if (!rareBook) {
+                return undefined;
+            }
+            return {
+                icon: 'read',
+                onClick: () => readRareBook(item),
+                checked: !rareBook.unlocked,
+                disabled: rareBook.unlocked,
+            };
+        }
+        case 'aid': {
+            // Using consumables is not implemented yet: the button is shown, disabled
+            // Food and drinks are eaten, chems and misc (stimpak, repair kits) are used
+            const { item, data } = view;
+            const isMeal = data.CATEGORY === 'food' || data.CATEGORY === 'drinks';
+            return {
+                icon: isMeal ? 'consume' : 'use',
+                onClick: () => consumeItem(item),
+                checked: false,
+                disabled: true,
+            };
+        }
+        default:
+            return undefined;
+    }
+}
+
+function ItemCardBody({ view }: Readonly<{ view: ItemView }>) {
+    switch (view.kind) {
+        case 'weapon':
+            return <WeaponContent stats={view.stats} />;
+        case 'apparel':
+            return <ApparelContent data={view.data} side={view.item.side} />;
+        case 'aid':
+            return <AidContent data={view.data} />;
+        case 'other':
+        case 'custom':
+            return <OtherContent sections={view.sections} />;
+    }
+}
+
+interface ItemCardProps {
+    characterItem: CharacterItem | CustomItem;
+    /** Off for previews: no primary action, description or modify buttons. */
+    showActions?: boolean;
+    className?: string;
+}
+
+/**
+ * Card of one inventory item: header (name, cost, weight, rarity), the body of its kind,
+ * the action buttons on the right, tags below and the description overlay.
+ */
+function ItemCard({ characterItem, showActions = true, className = '' }: Readonly<ItemCardProps>) {
+    const { t } = useTranslation();
+    const { showModifyItemPopup } = usePopup();
+    const weightUnit = useWeightUnit();
+    const [showDescription, setShowDescription] = useState(false);
+
+    const view = useItemView(characterItem);
+    const primaryAction = usePrimaryAction(view);
+
+    if (!view) {
+        return null;
+    }
+
+    // Text-only bodies already show the description
+    const hasInfo = view.kind !== 'other' && view.kind !== 'custom';
+    const modifyItem = view.isModdable && view.kind !== 'custom' ? view.item : undefined;
+    const hasActions = showActions && (primaryAction || hasInfo || modifyItem);
+    const toggleDescription = () => setShowDescription(shown => !shown);
+
+    return (
+        <div className={`card card--compact item-card item-card--${view.kind} ${className}`}>
+            <div className="card-header card-header--compact">
+                <div className="card-header__title">
+                    {view.item.quantity > 1 && (
+                        <span className="card-quantity">{view.item.quantity}x</span>
+                    )}
+                    <FitText wrap={true} minSize={10} maxSize={14}>
+                        {view.name}
+                    </FitText>
+                </div>
+                <div className="card-header__stats">
+                    <div className="card-stat-icon" title={t('cost')}>
+                        <i className="fas fa-coins"></i>
+                        <span>{view.cost}</span>
+                    </div>
+                    <div className="card-stat-icon" title={t('weight')}>
+                        <i className="fas fa-weight-hanging"></i>
+                        <span>
+                            {view.weight === '-' ? '-' : formatWeight(view.weight, weightUnit)}
+                        </span>
+                    </div>
+                    <div className="card-stat-icon" title={t('rarity')}>
+                        <i className="fas fa-star"></i>
+                        <span>{view.rarity}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div className="card-content card-content--compact">
+                <div className={`item-card__main ${hasActions ? 'item-card__main--actions' : ''}`}>
+                    <ItemCardBody view={view} />
+
+                    {hasActions && (
+                        <div className="card-content__buttons">
+                            {primaryAction && (
+                                <button
+                                    className={`card-action-btn card-action-btn--primary card-action-btn--large ${primaryAction.checked ? '' : 'disabled'}`}
+                                    onClick={primaryAction.onClick}
+                                    disabled={primaryAction.disabled}
+                                    title={primaryAction.icon}
+                                >
+                                    <div
+                                        className="themed-svg"
+                                        data-icon={primaryAction.icon}
+                                    ></div>
+                                </button>
+                            )}
+                            <div className="card-content__buttons-row">
+                                {hasInfo && (
+                                    <button
+                                        className="card-action-btn card-action-btn--info card-action-btn--small"
+                                        onClick={toggleDescription}
+                                        title={t('showDescription')}
+                                    >
+                                        <i className="fas fa-info-circle"></i>
+                                    </button>
+                                )}
+                                {modifyItem && (
+                                    <button
+                                        className="card-action-btn card-action-btn--modify card-action-btn--small"
+                                        onClick={() =>
+                                            showModifyItemPopup({ characterItem: modifyItem })
+                                        }
+                                        title={t('modify')}
+                                    >
+                                        <i className="fas fa-wrench"></i>
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+                    )}
+                </div>
+
+                {view.tags.length > 0 && (
+                    <>
+                        <hr />
+                        <div className="tags-container">
+                            {view.tags.map(tag => (
+                                <Tag
+                                    key={tag.key}
+                                    tooltipId={tag.tooltipId}
+                                    {...(tag.isEmpty ? { isEmpty: true } : {})}
+                                    {...(tag.color ? { color: tag.color } : {})}
+                                >
+                                    {tag.text}
+                                </Tag>
+                            ))}
+                        </div>
+                    </>
+                )}
+            </div>
+
+            {showDescription && (
+                <div className="card-description-overlay" onClick={toggleDescription}>
+                    <div
+                        className="card-description-overlay__content"
+                        onClick={e => e.stopPropagation()}
+                    >
+                        <button
+                            className="card-description-overlay__close"
+                            onClick={toggleDescription}
+                            title={t('close')}
+                        >
+                            <i className="fas fa-times"></i>
+                        </button>
+                        <div className="card-description-overlay__text">
+                            <p>{view.description}</p>
+                        </div>
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+}
+
+export default ItemCard;

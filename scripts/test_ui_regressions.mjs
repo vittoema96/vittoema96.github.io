@@ -87,7 +87,7 @@ import { createDefaultCompanion } from '/src/features/character/companions.ts';
 import CompanionTab from '/src/app/companion/CompanionTab.tsx';
 import D6Popup from '/src/app/dice/D6Popup.tsx';
 import ModifyItemPopup from '/src/app/inventory/ModifyItemPopup.tsx';
-import ApparelCard from '/src/app/inventory/cards/apparel/ApparelCard.tsx';
+import ItemCard from '/src/app/inventory/cards/ItemCard.tsx';
 import { useItemManagement } from '/src/app/inventory/useItemManagement.ts';
 import { useInventoryActions } from '/src/app/inventory/useInventoryActions.ts';
 import { setItemMods } from '/src/features/character/save/inventoryOps.ts';
@@ -140,7 +140,7 @@ function mount(view, props = {}) {
         {view === 'companion' && <CompanionTab />}
         {view === 'd6' && <D6Popup {...props} onClose={() => { closed++; mount('empty'); }} />}
         {view === 'modify' && <ModifyItemPopup {...props} onClose={() => { closed++; mount('empty'); }} />}
-        {view === 'apparel' && <ApparelCard {...props} />}
+        {view === 'apparel' && <ItemCard {...props} />}
         {view === 'feats' && <><PerkList /><TraitList /></>}
         {view === 'perk-selection' && <PerkSelectionPopup prev={undefined} onSelect={() => {}} onClose={() => mount('empty')} />}
         {view === 'trait-selection' && <TraitSelectionPopup prev={undefined} onSelect={() => {}} onClose={() => mount('empty')} />}

@@ -12,6 +12,7 @@ import { getDamageRatingBonus } from '@/features/character/feats/rules';
 import { useItemManagement } from '@/app/inventory/useItemManagement.ts';
 import { ITEM_ICON_URLS } from '@/app/inventory/itemIconData.ts';
 import type { CSSProperties } from 'react';
+import SendItemButton from '@/app/party/SendItemButton.tsx';
 
 
 interface InventoryRowProps {
@@ -272,6 +273,7 @@ function InventoryRow({
                             <img src="img/svg/caps.svg" alt="Sell" />
                         </button>
                     )}
+                    <SendItemButton characterItem={characterItem} onOpen={handleHideOverlay} />
                     {canSellDelete && (
                         <button
                             className="delete-button"

@@ -6,11 +6,7 @@ import { GenericPopupProps } from '@/shared/ui/types.ts';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
 import useInputNumberState from '@/shared/hooks/useInputNumberState.ts';
 import { ITEM_TYPE_MAP, ItemCategory, ItemType } from '@/features/item/types.ts';
-import ItemBaseCard from '@/app/inventory/cards/BaseCard.tsx';
-import WeaponContent from '@/app/inventory/cards/weapon/WeaponContent.tsx';
-import ApparelContent from '@/app/inventory/cards/apparel/ApparelContent.tsx';
-import AidContent from '@/app/inventory/cards/aid/AidContent.tsx';
-import OtherContent from '@/app/inventory/cards/ammo/OtherContent.tsx';
+import ItemCard from '@/app/inventory/cards/ItemCard.tsx';
 import { BaseItem } from '@/features/item/types.ts';
 import { compiledData } from '@/data';
 import { isType, isUnacquirable } from '@/features/item/utils.ts';
@@ -252,23 +248,6 @@ function AddItemFromListContent({
         };
     }, [quantity, selectedItem]);
 
-    const previewContentRenderer = useMemo(() => {
-        if (!selectedItem) {
-            return null;
-        }
-
-        if (isType(selectedItem, 'weapon')) {
-            return WeaponContent;
-        }
-        if (isType(selectedItem, 'apparel')) {
-            return ApparelContent;
-        }
-        if (isType(selectedItem, 'aid')) {
-            return AidContent;
-        }
-        return OtherContent;
-    }, [selectedItem]);
-
     return (
         <>
             {/* Category Filter */}
@@ -351,12 +330,11 @@ function AddItemFromListContent({
                 />
             </div>
 
-            {previewCharacterItem && previewContentRenderer && (
+            {previewCharacterItem && (
                 <div className="preview-card__container">
-                    <ItemBaseCard
+                    <ItemCard
                         characterItem={previewCharacterItem}
-                        action={undefined}
-                        contentRenderer={previewContentRenderer}
+                        showActions={false}
                         className="preview-card"
                     />
                 </div>

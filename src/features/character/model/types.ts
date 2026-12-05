@@ -76,7 +76,17 @@ export interface RawCharacter {
     partyCode?: string | null | undefined;
     localGroupAP?: number | undefined;
     memberId?: string | undefined;
-    groupPA?: { code: string; myPA: number; pending: boolean } | null | undefined;
+    groupPA?:
+        | {
+              code: string;
+              /** Legacy contribution (summed group PA), kept unchanged. */
+              myPA: number;
+              /** Group PA this character last set, and when (see features/party/groupSync.ts). */
+              ap?: { value: number; at: number } | null | undefined;
+              pending: boolean;
+          }
+        | null
+        | undefined;
     level: number;
     origin?: OriginId;
     background?: string | undefined;
@@ -104,6 +114,8 @@ export interface RawCharacter {
     customItems: CustomItem[];
 
     mapCodes: string[];
+    /** Ids of the item transfers already received from party members (newest last, bounded). */
+    receivedTransfers: string[];
     activeCompanionId?: CompanionId | undefined;
     companions: Partial<Record<CompanionId, CompanionData>>; // Optional companion data
 }
@@ -116,7 +128,10 @@ export interface Encumbrance {
 }
 
 export interface Character
-    extends Omit<RawCharacter, 'origin' | 'activeCompanionId' | 'saveVersion'> {
+    extends Omit<
+        RawCharacter,
+        'origin' | 'activeCompanionId' | 'saveVersion' | 'receivedTransfers'
+    > {
     origin: Origin;
 
     skillPoints: number;

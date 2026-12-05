@@ -10,7 +10,8 @@ export type PartyPoolKey = keyof PartyPool;
 export const INITIAL_PARTY_POOL: PartyPool = { groupAP: 0, overseerAP: 0 };
 
 export const MAX_PARTY_AP = 6;
-export const MAX_PLAYER_NAME_LENGTH = 24;
+// Only a sanity cap on data read from the relays: character names have no limit of their own.
+export const MAX_PLAYER_NAME_LENGTH = 64;
 export const MAX_PLAYER_LEVEL = 99;
 export const MAX_ORIGIN_LENGTH = 40;
 

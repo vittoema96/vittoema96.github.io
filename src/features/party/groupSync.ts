@@ -1,10 +1,16 @@
 // Group sync rules (pure logic, no network, so they can be unit-tested).
 //
 // Model: every character in a group publishes ONE replaceable Nostr event (NIP-78, kind 30078)
-// containing its own details, its own PA contribution and a heartbeat. Only that character's
-// device writes that event, so no device can overwrite another's data.
-// The group PA is the sum of all member contributions, clamped to 0..MAX_PARTY_AP.
+// containing its own details, a heartbeat and the group PA value it last set (`ap`). Only that
+// character's device writes that event, so no device can overwrite another's data.
+// The group PA is ONE shared value: the `ap` with the newest time wins. Two players pressing +1
+// at the same moment both write the same value, so the pool grows by 1, not 2.
+//
+// Before shared values (save groupPA without `ap`), each member published a contribution (`pa`)
+// and the group PA was their sum. Until somebody changes the PA, the group still shows that sum,
+// so updating the app keeps the value the table had; the first change starts from it.
 
+import { now as clockNow } from '@/features/party/clock.ts';
 import {
     formatPartyCode,
     MAX_ORIGIN_LENGTH,
@@ -35,12 +41,18 @@ const PUBLISH_BASE_MS = 1000;
 const PUBLISH_MAX_MS = 60_000;
 const PA_LIMIT = 999;
 
-/** Content of one member's event. `pa` is this character's own contribution (can be negative). */
+/** A group PA value set by one member, and when (corrected ms, see clock.ts). */
+export type SharedAP = { value: number; at: number };
+
+/** Content of one member's event. */
 export type GroupMemberPayload = {
     name: string;
     origin: string;
     level: number;
+    /** Legacy contribution (sum model), frozen: only read while no member has set `ap`. */
     pa: number;
+    /** Group PA this member last set, or null if it never set one. */
+    ap: SharedAP | null;
     /** Heartbeat time (ms). Used for the online/offline state. */
     seenAt: number;
     /** Version time (ms). Strictly increasing per member. */
@@ -49,10 +61,13 @@ export type GroupMemberPayload = {
     left: boolean;
 };
 
-/** Local copy kept on the character. `myPA` is this character's contribution to the group. */
+/** Local copy kept on the character. */
 export type GroupLocal = {
     code: string;
+    /** Legacy contribution (sum model), kept and published unchanged. */
     myPA: number;
+    /** Group PA this character last set, null until it sets one. */
+    ap: SharedAP | null;
     /** True while the latest value has not been accepted by enough relays. */
     pending: boolean;
 };
@@ -74,7 +89,7 @@ export function newMemberId(): string {
 }
 
 export function serializeMemberPayload(payload: GroupMemberPayload): string {
-    return JSON.stringify({ v: 2, ...payload });
+    return JSON.stringify({ v: 3, ...payload });
 }
 
 /** Validates an event's content. Anything malformed is rejected, never partly used. */
@@ -90,7 +105,9 @@ export function parseMemberPayload(content: string): GroupMemberPayload | null {
     }
     const v = parsed as Record<string, unknown>;
     const isNumber = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n);
+    const ap = parseSharedAP(v['ap']);
     if (
+        ap === undefined ||
         typeof v['name'] !== 'string' ||
         typeof v['origin'] !== 'string' ||
         !isNumber(v['level']) ||
@@ -115,7 +132,62 @@ export function parseMemberPayload(content: string): GroupMemberPayload | null {
         seenAt: v['seenAt'],
         updatedAt: v['updatedAt'],
         left: v['left'] === true,
+        ap,
     };
+}
+
+/** null when absent (older apps), undefined when malformed (the whole entry is rejected). */
+function parseSharedAP(raw: unknown): SharedAP | null | undefined {
+    if (raw === undefined || raw === null) {
+        return null;
+    }
+    if (typeof raw !== 'object') {
+        return undefined;
+    }
+    const { value, at } = raw as Record<string, unknown>;
+    const valid =
+        typeof value === 'number' &&
+        Number.isInteger(value) &&
+        value >= 0 &&
+        value <= MAX_PARTY_AP &&
+        typeof at === 'number' &&
+        Number.isFinite(at) &&
+        at >= 0;
+    return valid ? { value, at } : undefined;
+}
+
+/** The newest value among the members' `ap` (ties go to the larger member id), or null. */
+export function latestSharedAP(
+    claims: Iterable<[string, SharedAP | null | undefined]>,
+): SharedAP | null {
+    let best: { memberId: string; ap: SharedAP } | null = null;
+    for (const [memberId, ap] of claims) {
+        if (
+            ap &&
+            (!best || ap.at > best.ap.at || (ap.at === best.ap.at && memberId > best.memberId))
+        ) {
+            best = { memberId, ap };
+        }
+    }
+    return best?.ap ?? null;
+}
+
+/**
+ * The group PA: the newest shared value, own local one included (left members count too, their
+ * value was the last one set). While nobody has set one, the legacy sum of contributions, with
+ * time 0. The own entry on the relays is ignored: the local copy is the newer one.
+ */
+export function groupAP(
+    members: Map<string, GroupMemberPayload>,
+    selfId: string,
+    local: Pick<GroupLocal, 'myPA' | 'ap'>,
+): SharedAP {
+    const others = [...members].filter(([memberId]) => memberId !== selfId);
+    const latest = latestSharedAP([
+        ...others.map(([memberId, entry]) => [memberId, entry.ap] as [string, SharedAP | null]),
+        [selfId, local.ap],
+    ]);
+    return latest ?? { value: clampGroupAP(sumContributions(others) + local.myPA), at: 0 };
 }
 
 /** Sum of contributions, optionally skipping one member (usually yourself). Left members still count. */
@@ -137,12 +209,12 @@ export function clampGroupAP(value: number): number {
     return Math.max(0, Math.min(MAX_PARTY_AP, value));
 }
 
-export function isOnline(entry: GroupMemberPayload | undefined, now: number): boolean {
+export function isOnline(entry: GroupMemberPayload | undefined, now: number = clockNow()): boolean {
     return Boolean(entry && !entry.left && now - entry.seenAt < ONLINE_WINDOW_MS);
 }
 
 /** Next version stamp: the current time, but always larger than the previous one from this device. */
-export function nextStamp(previous: number, now: number = Date.now()): number {
+export function nextStamp(previous: number, now: number = clockNow()): number {
     return Math.max(now, previous + 1);
 }
 
@@ -151,7 +223,7 @@ export function nextStamp(previous: number, now: number = Date.now()): number {
  * the previous one from this device. Relays keep the lowest event id when two versions share a
  * second, so two publishes in the same second could leave the older value on the relay.
  */
-export function nextCreatedAt(previous: number, nowMs: number = Date.now()): number {
+export function nextCreatedAt(previous: number, nowMs: number = clockNow()): number {
     return Math.max(Math.floor(nowMs / 1000), previous + 1);
 }
 
