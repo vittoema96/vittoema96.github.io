@@ -7,10 +7,15 @@
     text-align: center;
     margin: var(--space-m) 0;
 }
+/* Damage type and tags sit right under the weapon name */
+.dice-popup__subtitle {
+    margin-top: -0.5rem;
+}
 .dice-popup__divider {
     margin: 0.25rem 0;
 }
-.dice-popup__tags {
+/* .row (styles.css, loaded last) sets nowrap: the double class lets the tags wrap */
+.row.dice-popup__tags {
     flex-wrap: wrap;
     gap: var(--space-xs);
 }
@@ -66,24 +71,10 @@
     min-height: 2.5rem;
 }
 .dice-popup__inline-row {
-    justify-content: space-between;
-    font-size: 0.85rem;
-    margin-bottom: var(--space-xs);
-}
-.dice-popup__summary {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    justify-content: center;
     gap: var(--space-s);
-    margin-bottom: var(--space-xs);
-}
-.dice-popup__summary-item {
-    text-align: center;
-}
-.dice-popup__summary-label {
     font-size: 0.85rem;
-}
-.dice-popup__summary-value {
-    margin: 0;
+    margin-bottom: var(--space-xs);
 }
 .dice-popup__costs {
     display: grid;
@@ -97,8 +88,17 @@
 .dice-popup__costs--ranged {
     grid-template-columns: 1fr 1fr;
 }
+/* Label and value stay together, centred in their column */
+.dice-popup__cost-column {
+    display: grid;
+    gap: var(--space-s);
+}
+.dice-popup__cost-column:empty {
+    display: none;
+}
 .dice-popup__cost-row {
-    justify-content: space-between;
+    justify-content: center;
+    gap: var(--space-xs);
 }
 .dice-popup__inline-value {
     display: inline-flex;
@@ -218,4 +218,121 @@
 }
 .d6-face-blank {
     background-image: none;
+}
+
+/* D20 popup */
+.d20-popup__die {
+    /* Same slot height for big and small dice, so the labels line up */
+    display: grid;
+    grid-template-rows: 3rem auto;
+    justify-items: center;
+    align-items: center;
+}
+.d20-popup__die-label {
+    min-height: 1.1rem;
+    font-size: 0.8rem;
+    line-height: 1.1rem;
+}
+/* Lightened so the dice colours stay readable as small text on the dark background */
+.d20-popup__critical,
+.d20-popup__complication {
+    font-size: 0.9rem;
+}
+.d20-popup__critical {
+    color: color-mix(in srgb, var(--success-color) 65%, white);
+}
+.d20-popup__complication {
+    color: color-mix(in srgb, var(--failure-color) 65%, white);
+}
+.d20-popup__stepper {
+    align-items: center;
+    gap: var(--space-s);
+}
+.d20-popup__stepper button {
+    min-width: 2rem;
+    padding: 0 var(--space-xs);
+}
+.d20-popup__stepper-value {
+    min-width: 1.5rem;
+    text-align: center;
+}
+
+/* Dice, option rows and costs sit as far apart as the dividers (popup gap + hr margin) */
+.d20-popup__dice {
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: var(--space-s);
+}
+.d20-popup__free-rerolls {
+    text-align: center;
+    font-size: 0.8rem;
+    margin-top: calc(-1 * var(--space-xs));
+    margin-bottom: var(--space-s);
+}
+.d20-popup__costs {
+    margin: var(--space-s) 0 0;
+}
+
+/* D6: extra dice show their price under them before the roll; ↻ marks a die selected for a
+   reroll in its corner, so rows of dice of the same kind stay close */
+.d6-popup__die {
+    position: relative;
+    display: grid;
+    justify-items: center;
+}
+.d6-popup__reroll-mark {
+    position: absolute;
+    top: -0.35rem;
+    right: 0;
+    font-size: 0.8rem;
+    line-height: 1;
+    pointer-events: none;
+}
+/* Extra dice: wide enough for a price label such as "2 mun." under each die */
+.dice-popup__dice-grid--priced {
+    grid-template-columns: repeat(auto-fit, 3rem);
+}
+/* A little more room between the standard dice and the extra ones */
+.dice-popup__dice-grid + .dice-popup__dice-grid,
+.dice-popup__dice-grid + .dice-popup__inline-row {
+    margin-top: var(--space-s);
+}
+.d6-popup__die-label {
+    min-height: 1.1rem;
+    font-size: 0.8rem;
+    line-height: 1.1rem;
+    white-space: nowrap;
+}
+
+/* D6 result: damage and effects in two columns, details small under each total */
+.d6-popup__result {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-s);
+    align-items: start;
+}
+.d6-popup__result-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.d6-popup__result-label {
+    font-size: 0.85rem;
+}
+.d6-popup__result-value {
+    margin: 0;
+}
+.d6-popup__result-extra {
+    font-size: 0.8rem;
+}
+.d6-popup__result-detail {
+    font-size: 0.75rem;
+}
+
+/* Rare long rolls (e.g. Fat Man: many dice and effects) scroll instead of leaving the screen */
+dialog.d6-popup[open] {
+    overflow-y: auto;
+}
+dialog.d6-popup[open] > * {
+    flex-shrink: 0;
 }

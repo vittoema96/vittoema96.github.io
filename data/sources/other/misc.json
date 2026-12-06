@@ -366,5 +366,121 @@
       "en": "May be used as a Rare material when crafting chems.",
       "it": "Può essere usato come materiale Raro per creare chem."
     }
+  },
+  "miscGlowingFungus": {
+    "en": "Glowing Fungus",
+    "it": "Fungo Luminescente",
+    "_description": {
+      "en": "A bioluminescent fungus that grows in dark, irradiated places. An ingredient in RadAway and Antibiotics.",
+      "it": "Un fungo bioluminescente che cresce in luoghi bui e irradiati. È un ingrediente del RadAway e degli Antibiotici."
+    }
+  },
+  "miscHubflower": {
+    "en": "Hubflower",
+    "it": "Girafiore",
+    "_description": {
+      "en": "A post-War flower that replicates several ingredients of pre-War combat stimulants. An ingredient in Psycho and Grape Mentats.",
+      "it": "Un fiore postbellico che replica diversi ingredienti degli stimolanti da combattimento anteguerra. È un ingrediente di Psycho e Mentat all'Uva."
+    }
+  },
+  "miscBloodleaf": {
+    "en": "Bloodleaf",
+    "it": "Foglia di Sangue",
+    "_description": {
+      "en": "A hardy red-leafed plant of the wasteland. An ingredient in Ultra Jet, Skeeto Spit and Squirrel Stew.",
+      "it": "Una pianta resistente della Zona Contaminata dalle foglie rosse. È un ingrediente di Ultra Jet, Skeeto Spit e Stufato di Scoiattolo."
+    }
+  },
+  "miscAntiseptic": {
+    "en": "Antiseptic",
+    "it": "Antisettico",
+    "_description": {
+      "en": "Antiseptic chemicals salvaged from cleaners and medical supplies. A rare material, needed to craft Stimpaks.",
+      "it": "Sostanze chimiche antisettiche recuperate da detergenti e forniture mediche. È un materiale raro, necessario per creare gli Stimpak."
+    },
+    "_effect": {
+      "en": "A specific kind of rare material.",
+      "it": "Un tipo specifico di materiale raro."
+    }
+  },
+  "miscAsbestos": {
+    "en": "Asbestos",
+    "it": "Amianto",
+    "_description": {
+      "en": "Fire-resistant mineral fibers salvaged from old insulation, chalk and extinguishers. A rare material, needed to craft Mind Cloud.",
+      "it": "Fibre minerali ignifughe recuperate da vecchi isolanti, gesso ed estintori. È un materiale raro, necessario per creare la Nube Ottenebrante."
+    },
+    "_effect": {
+      "en": "A specific kind of rare material.",
+      "it": "Un tipo specifico di materiale raro."
+    }
+  },
+  "miscBloodSac": {
+    "en": "Blood Sac",
+    "it": "Sacca Ematica",
+    "_description": {
+      "en": "A swollen sac of blood taken from a bloodsucking creature. An ingredient in Skeeto Spit.",
+      "it": "Una sacca gonfia di sangue presa da una creatura succhiasangue. È un ingrediente dello Skeeto Spit."
+    }
+  },
+  "miscBloatflyGland": {
+    "en": "Bloatfly Gland",
+    "it": "Ghiandola di Mosca Mutante",
+    "_description": {
+      "en": "A gland butchered from a dead bloatfly. An ingredient in Bloatfly Larva Syringer ammunition.",
+      "it": "Una ghiandola ricavata macellando una mosca mutante morta. È un ingrediente delle munizioni Syringer Larva di Mosca Mutante."
+    }
+  },
+  "miscStingwingBarb": {
+    "en": "Stingwing Barb",
+    "it": "Pungiglione di Stingwing",
+    "_description": {
+      "en": "The barbed stinger of a stingwing. An ingredient in Lock Joint Syringer ammunition.",
+      "it": "Il pungiglione uncinato di uno stingwing. È un ingrediente delle munizioni Syringer Paralizzanti."
+    }
+  },
+  "miscRadscorpionStinger": {
+    "en": "Radscorpion Stinger",
+    "it": "Pungiglione di Scorpione Radioattivo",
+    "_description": {
+      "en": "The venomous stinger of a radscorpion. An ingredient in Radscorpion Venom Syringer ammunition.",
+      "it": "Il pungiglione velenoso di uno scorpione radioattivo. È un ingrediente delle munizioni Syringer Veleno di Scorpione."
+    }
+  },
+  "miscCazadorStinger": {
+    "en": "Cazador Stinger",
+    "it": "Pungiglione di Cazador",
+    "_description": {
+      "en": "The stinger of a cazador, sometimes recovered when butchering one. An ingredient in Cazadores Sting Syringer ammunition.",
+      "it": "Il pungiglione di un cazador, che a volte si recupera macellandone uno. È un ingrediente delle munizioni Syringer Puntura di Cazador."
+    }
+  },
+  "miscRottenTatoSkin": {
+    "en": "Rotten Tato Skin",
+    "it": "Buccia di Tato Marcia",
+    "_description": {
+      "en": "Rotting tato peel. Fermented with Marklee Magic Mash to make Marklee Magic.",
+      "it": "Buccia di tato andata a male. Fermentata con la Poltiglia di Marklee serve a produrre la Magia di Marklee."
+    }
+  },
+  "miscMarkleeMagicMash": {
+    "en": "Marklee Magic Mash",
+    "it": "Poltiglia di Marklee",
+    "_description": {
+      "en": "A mash of razorgrain and purified water, the first step in making Marklee Magic.",
+      "it": "Una poltiglia di granolama e acqua purificata, il primo passo per produrre la Magia di Marklee."
+    }
+  },
+  "miscCookingStation": {
+    "en": "Cooking Station",
+    "it": "Cucina da Campo",
+    "_description": {
+      "en": "A small, simple cooking station that can be built almost anywhere.",
+      "it": "Una cucina da campo piccola e semplice, che si può costruire quasi ovunque."
+    },
+    "_effect": {
+      "en": "Allows crafting at a cooking station. Works for eight hours, then must be repaired with 1 Common material.",
+      "it": "Permette di creare oggetti da cucina. Funziona per otto ore, poi va riparata con 1 materiale Comune."
+    }
   }
 }

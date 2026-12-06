@@ -21,7 +21,7 @@ export function Root() {
             {showBootScreen && <BootScreen />}
             <CharacterProvider>
                 <TooltipProvider>
-                    <PopupProvider>
+                    <PopupProvider withOutlet>
                         <App />
                     </PopupProvider>
                 </TooltipProvider>

@@ -15,13 +15,37 @@ import type { SpecialMap, SpecialType } from '@/features/character/model/special
 import type { Origin } from '@/features/character/origins/types.ts';
 import type { BaseItem } from '@/features/item/types.ts';
 
+/** A button in the damage popup: a perk, trait or weapon quality that spends resources. */
 export interface FeatRollAction {
-    id: PerkId | TraitId;
+    /** Translation key of the button; `<id>Description` is its tooltip. */
+    id: PerkId | TraitId | `quality${string}`;
     isApplicable: (char: Character, item: WeaponItem) => boolean;
     getMaxUses?: (char: Character) => number;
-    cost?: { ammo?: number; luck?: number };
+    /** Cost of one use. AP come out of the group pool. */
+    cost?: { ammo?: number; luck?: number; ap?: number };
+    /**
+     * AP of one use that depend on a value the player enters (such as the target's Defense):
+     * the confirmation asks for it and uses this instead of `cost.ap`.
+     */
+    apCostInput?: { label: string; getCost: (value: number) => number };
+    /**
+     * Translation key for the number of uses spent at once: when set and more than one use is
+     * left, the confirmation lets the player choose how many (each one costs `cost`).
+     */
+    usesLabel?: string;
+    /** Used before the damage roll instead of after it. */
+    beforeRoll?: boolean;
+    /** While used, the weapon's Fire Rate (extra dice bought with ammo) is multiplied by this. */
+    fireRateMultiplier?: number;
     getContent: (t: TFunction, totalDamage: string) => string;
     modalId?: string;
+}
+
+/** One way to spend AP: its cost and what it does (a translation key with its values). */
+export interface FeatApOption {
+    ap: number;
+    text: string;
+    values?: Record<string, number>;
 }
 
 export type FeatManualAction = { label: string } & (
@@ -34,7 +58,32 @@ export type FeatManualAction = { label: string } & (
           type: 'combatDice';
           diceCount: number;
           description: string;
-          luckOnEffect: number;
+          /** Luck refunded when an Effect is rolled. */
+          luckOnEffect?: number;
+          /** AP added to the group pool when an Effect is rolled. */
+          apOnEffect?: number;
+      }
+    | {
+          /** Spends AP from the group pool; with several options the player picks one. */
+          type: 'spendAp';
+          options: FeatApOption[];
+      }
+    | {
+          /**
+           * Rolls 1d20 on a table for `luckCost` Luck, plus up to `maxApDice` more d20s at 1 AP
+           * each. Each result shows the text of the first row whose `upTo` is not below it.
+           */
+          type: 'd20Table';
+          luckCost: number;
+          maxApDice: number;
+          results: { upTo: number; text: string }[];
+      }
+    | {
+          /** Adds AP to the group pool (and heals, if `hp` is set) after a confirmation. */
+          type: 'gainAp';
+          message: string;
+          ap: number;
+          hp?: number;
       }
     | {
           type: 'skillRoll';
@@ -78,7 +127,12 @@ export interface SpecialtySkillBonus {
 
 export interface RollContext {
     hitLocation?: BodyPart;
+    /** d20s bought for this test. */
     bought?: number;
+    /** AP of those d20s paid from the group pool (Cautious Nature). */
+    apFromPool?: number;
+    /** AP of those d20s the group pool could not pay, given to the GM instead (Daring Nature). */
+    apToGm?: number;
 }
 
 export interface Toggleables {
@@ -96,7 +150,8 @@ export type GrantedItem = CharacterItem;
 
 /** Common behavior implemented by origins, perks and traits. */
 export interface FeatImplementation {
-    manualAction?: FeatManualAction;
+    /** Button in the perk/trait list; a function when it depends on the character (rank). */
+    manualAction?: FeatManualAction | ((character: Character) => FeatManualAction | undefined);
 
     getGrantedItems?: (selection: FeatSelection) => GrantedItem[];
 
@@ -130,6 +185,8 @@ export interface FeatImplementation {
     isRadiationImmune?: () => boolean;
     isPoisonImmune?: () => boolean;
     getMaxLuckBonus?: (perks: PerkId[], traits: TraitId[]) => number;
+    /** Raises the maximum AP the group pool can hold, for the whole party. */
+    getGroupApMaxBonus?: () => number;
     getMaxHpBonus?: (special: SpecialMap, perks: PerkId[], traits: TraitId[]) => number;
     getPoisonResistance?: (level: number) => number;
     getMaxWeightOverride?: (

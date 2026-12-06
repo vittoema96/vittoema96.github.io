@@ -5,14 +5,17 @@ from __future__ import annotations
 
 from collections import Counter
 
-from data_pipeline_common import DATASET_FILES, collect_dataset, format_issue
+from data_pipeline_common import DATASET_FILES, collect_dataset, format_issue, recipe_issues
 
 
 def main() -> None:
     all_issues = []
+    compiled: dict[str, dict[str, dict]] = {}
     for dataset_key, files in DATASET_FILES.items():
-        _, issues = collect_dataset(dataset_key, files)
+        rows, issues = collect_dataset(dataset_key, files)
+        compiled[dataset_key] = rows
         all_issues.extend(issues)
+    all_issues.extend(recipe_issues(compiled))
 
     error_count = sum(1 for issue in all_issues if issue.severity == "error")
     warning_count = sum(1 for issue in all_issues if issue.severity == "warning")

@@ -10,6 +10,8 @@ export type PartyPoolKey = keyof PartyPool;
 export const INITIAL_PARTY_POOL: PartyPool = { groupAP: 0, overseerAP: 0 };
 
 export const MAX_PARTY_AP = 6;
+/** Sanity cap on the pool maximum raised by members' feats (Inspirational), read from the relays. */
+export const MAX_PARTY_AP_BONUS = 6;
 // Only a sanity cap on data read from the relays: character names have no limit of their own.
 export const MAX_PLAYER_NAME_LENGTH = 64;
 export const MAX_PLAYER_LEVEL = 99;
@@ -47,8 +49,13 @@ export function generatePartyCode(
     return formatPartyCode(out);
 }
 
-/** Applies a delta to one pool counter, keeping it within 0..MAX_PARTY_AP. */
-export function adjustPool(pool: PartyPool, key: PartyPoolKey, delta: number): PartyPool {
-    const next = Math.max(0, Math.min(MAX_PARTY_AP, pool[key] + delta));
+/** Applies a delta to one pool counter, keeping it within 0..max. */
+export function adjustPool(
+    pool: PartyPool,
+    key: PartyPoolKey,
+    delta: number,
+    max: number = MAX_PARTY_AP,
+): PartyPool {
+    const next = Math.max(0, Math.min(max, pool[key] + delta));
     return next === pool[key] ? pool : { ...pool, [key]: next };
 }

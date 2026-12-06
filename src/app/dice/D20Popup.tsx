@@ -1,5 +1,5 @@
 import { getModifiedItemData } from '@/features/character/calculations/equipment.ts';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { useTranslation } from 'react-i18next';
 import { BodyPart } from '@/features/item/types.ts';
@@ -8,9 +8,22 @@ import BasePopup from '@/shared/ui/BasePopup.tsx';
 import { RollerType, usePopup } from '@/app/shell/PopupContext.tsx';
 import useDice from '@/app/dice/useDice.ts';
 import { D20Dice } from '@/app/dice/dice.tsx';
-import { isCharacterSpecial, SPECIAL, SpecialMap, SpecialType } from '@/features/character/model/special.ts';
-import { CompanionSkillType, getSpecialFromSkillCompanion, isCompanionSkill } from '@/features/character/model/companion.ts';
-import { getSpecialFromSkill, isCharacterSkill, SkillType } from '@/features/character/model/skills.ts';
+import {
+    isCharacterSpecial,
+    SPECIAL,
+    SpecialMap,
+    SpecialType,
+} from '@/features/character/model/special.ts';
+import {
+    CompanionSkillType,
+    getSpecialFromSkillCompanion,
+    isCompanionSkill,
+} from '@/features/character/model/companion.ts';
+import {
+    getSpecialFromSkill,
+    isCharacterSkill,
+    SkillType,
+} from '@/features/character/model/skills.ts';
 import { isType } from '@/features/item/utils.ts';
 
 import { TraitId } from '@/features/character/feats/traits.ts';
@@ -21,7 +34,7 @@ import {
 } from '@/features/character/model/companion.ts';
 import {
     getRollSpecial,
-    getFreeRerolls,
+    getFreeRerollSources,
     getRollComplicationModifiers,
     getRollToggleables,
 } from '@/features/character/feats/rules';
@@ -29,6 +42,7 @@ import { capitalize } from '@/shared/utils/strings.ts';
 import { MYSTERIOUS_STRANGER } from '@/features/character/feats/perks/perkMysteriousStranger.ts';
 import { CompanionData } from '@/features/character/model/companion.ts';
 import { SoundManager } from '@/services/SoundManager.ts';
+import { ApCostRow, useGroupAp } from '@/app/party/groupAp.tsx';
 
 // Discriminated union — built from actual domain types, no invented duplicates.
 interface PlayerRollerStats
@@ -45,7 +59,8 @@ interface PlayerRollerStats
     > {
     kind: 'player';
 }
-interface CompanionRollerStats extends Pick<CompanionData, 'special' | 'skills' | 'currentHp' | 'items'> {
+interface CompanionRollerStats
+    extends Pick<CompanionData, 'special' | 'skills' | 'currentHp' | 'items'> {
     kind: 'companion';
 }
 interface StrangerRollerStats {
@@ -63,19 +78,25 @@ export interface D20PopupProps {
     specialOverride?: SpecialType;
     roller?: RollerType;
     usingItem?: CharacterItem | undefined;
+    /** Starting difficulty, when the caller knows it. The player can always change it. */
+    difficulty?: number | undefined;
     onClose: () => void;
 }
+
+const MAX_DIFFICULTY = 10;
 
 function D20Popup({
     skillId,
     specialOverride,
     usingItem,
     roller,
+    difficulty: initialDifficulty,
     onClose,
 }: Readonly<D20PopupProps>) {
     const { t } = useTranslation();
     const { showD6Popup } = usePopup();
     const { character, updateCharacter } = useCharacter();
+    const groupAp = useGroupAp();
 
     const activePerks = character.perks;
 
@@ -90,9 +111,8 @@ function D20Popup({
     } as const;
     const effectiveSpecial = getRollSpecial(character, specialModifierContext);
 
-    const rollToggleables = isType(itemData, 'weapon') && !roller
-        ? getRollToggleables(character, itemData)
-        : {};
+    const rollToggleables =
+        isType(itemData, 'weapon') && !roller ? getRollToggleables(character, itemData) : {};
 
     const currentLuck = character.currentLuck;
     const isCompanion = roller === 'companion';
@@ -108,19 +128,24 @@ function D20Popup({
             const stats: StrangerRollerStats = { kind: 'stranger', ...MYSTERIOUS_STRANGER };
             return stats;
         }
-        const stats: PlayerRollerStats = { kind: 'player', ...character, special: effectiveSpecial };
+        const stats: PlayerRollerStats = {
+            kind: 'player',
+            ...character,
+            special: effectiveSpecial,
+        };
         return stats;
     })();
 
     // Traits are only available on player / stranger rollers — use the roller's own traits, not always the player's
     const rollerTraits: TraitId[] = rollerStats.kind !== 'companion' ? rollerStats.traits : [];
 
-
     // State
     const [isUsingLuck, setIsUsingLuck] = useState(false);
     const [isAiming, setIsAiming] = useState(false);
     const [isSneakAttacking, setIsSneakAttacking] = useState(false);
     const [hasRolled, setHasRolled] = useState(false);
+    // Optional: without a difficulty the popup only counts successes.
+    const [difficulty, setDifficulty] = useState<number | null>(initialDifficulty ?? null);
 
     // "Hit Torso?" checkbox for perkCenterOfMass: starts checked, locked after rolling.
     const [hitLocation, setHitLocation] = useState<BodyPart | null>(null);
@@ -135,17 +160,15 @@ function D20Popup({
     }
 
     const [diceValues, setDiceValues, diceActive, setDiceActive, diceRerolled, setDiceRerolled] =
-        useDice(
-            diceNumber,
-            roller ? diceNumber : 2,
-            roller ? diceNumber : 0,
-        );
+        useDice(diceNumber, roller ? diceNumber : 2, roller ? diceNumber : 0);
 
     const [initialApCost, setInitialApCost] = useState(0);
+    // Part of that cost the pool could not pay, given to the GM (Daring Nature)
+    const [initialApToGm, setInitialApToGm] = useState(0);
 
     // Derive default specials without 'as' — use existing type guards
-    const defaultPlayerSpecial: SpecialType = specialOverride
-        ?? (isCharacterSkill(skillId) ? getSpecialFromSkill(skillId) : 'strength');
+    const defaultPlayerSpecial: SpecialType =
+        specialOverride ?? (isCharacterSkill(skillId) ? getSpecialFromSkill(skillId) : 'strength');
     const defaultCompanionSpecial: CompanionSpecialType = isCompanionSkill(skillId)
         ? getSpecialFromSkillCompanion(skillId)
         : 'body';
@@ -154,10 +177,11 @@ function D20Popup({
         isCompanion ? defaultCompanionSpecial : defaultPlayerSpecial,
     );
     // 'luck' is itself a SpecialType, so the union stays SpecialType | CompanionSpecialType
-    const activeSpecialId: SpecialType | CompanionSpecialType = isUsingLuck ? 'luck' : selectedSpecial;
+    const activeSpecialId: SpecialType | CompanionSpecialType = isUsingLuck
+        ? 'luck'
+        : selectedSpecial;
     const encumbranceTest =
-        !roller &&
-        (activeSpecialId === 'strength' || activeSpecialId === 'agility')
+        !roller && (activeSpecialId === 'strength' || activeSpecialId === 'agility')
             ? character.encumbrance
             : null;
 
@@ -182,7 +206,7 @@ function D20Popup({
     }
 
     const targetNumber = skillValue + specialValue;
-    const criticalValue = hasSpecialty ? skillValue : 1;
+    const criticalValue = hasSpecialty ? Math.max(skillValue, 1) : 1;
 
     const extraComplications: number[] = [];
     let baseComplication = 20;
@@ -214,12 +238,47 @@ function D20Popup({
         }
         const activeDiceCount = diceActive.filter(Boolean).length;
         switch (activeDiceCount) {
-            case 5: return 6;
-            case 4: return 3;
-            case 3: return 1;
-            default: return 0;
+            case 5:
+                return 6;
+            case 4:
+                return 3;
+            case 3:
+                return 1;
+            default:
+                return 0;
         }
     };
+
+    // Free re-rolls of this roll: Aim and feats (Cautious/Daring Nature, Center of Mass…)
+    const freeRerollSources = useMemo(() => {
+        if (roller || !hasRolled) {
+            return [];
+        }
+        const sources = isAiming ? [{ id: 'actionAim', count: 1 }] : [];
+        if (isType(itemData, 'apparel')) {
+            return sources;
+        }
+        return [
+            ...sources,
+            ...getFreeRerollSources(character, itemData ?? undefined, {
+                bought: diceValues.filter(v => v !== '?').length - 2,
+                apFromPool: initialApCost - initialApToGm,
+                apToGm: initialApToGm,
+                ...(hitLocation ? { hitLocation } : {}),
+            }),
+        ];
+    }, [
+        roller,
+        hasRolled,
+        isAiming,
+        itemData,
+        character,
+        diceValues,
+        hitLocation,
+        initialApCost,
+        initialApToGm,
+    ]);
+    const totalFreeRerolls = freeRerollSources.reduce((total, source) => total + source.count, 0);
 
     const luckCost = useMemo(() => {
         if (roller) {
@@ -233,37 +292,80 @@ function D20Popup({
             const rerolledCount = diceRerolled.filter(Boolean).length;
 
             let cost = rerollingCount;
-            let discount = 0;
-            if (isAiming) { discount += 1; }
-            if (!roller && !isType(itemData, 'apparel')){
-                discount += getFreeRerolls(
-                    character,
-                    itemData ?? undefined,
-                    {
-                        bought: diceValues.filter(v => v !== '?').length - 2,
-                        ...(hitLocation ? {hitLocation} : {}),
-                    }
-                )
-            }
+            let discount = totalFreeRerolls;
             discount -= Math.min(discount, rerolledCount);
             cost -= discount;
 
             return Math.max(0, cost);
         }
         return isUsingLuck ? 1 : 0;
-    }, [roller, hasRolled, isUsingLuck, isMysteriousStranger, diceActive, diceRerolled, isAiming, itemData, character, diceValues, hitLocation]);
+    }, [
+        roller,
+        hasRolled,
+        isUsingLuck,
+        isMysteriousStranger,
+        diceActive,
+        diceRerolled,
+        totalFreeRerolls,
+    ]);
+
+    // Free re-rolls not used yet, shown under the dice after the roll
+    const freeRerollsLeft = Math.max(0, totalFreeRerolls - diceRerolled.filter(Boolean).length);
 
     // Success calculation
-    const getSuccesses = () => {
-        if (!hasRolled) { return '?'; }
-        if (encumbranceTest?.strengthAgilityTestsFail) { return 0; }
+    const autoFail = !!encumbranceTest?.strengthAgilityTestsFail;
+    const successCount = (() => {
+        if (!hasRolled || autoFail) {
+            return 0;
+        }
         let successes = 0;
         diceValues.forEach(value => {
-            const nVal = Number(value);
-            if (nVal <= targetNumber) { successes++; }
-            if (nVal <= criticalValue) { successes++; }
+            if (value === '?') {
+                return;
+            }
+            if (value <= targetNumber) {
+                successes++;
+            }
+            if (value <= criticalValue) {
+                successes++;
+            }
         });
         return successes;
+    })();
+    const isSuccess = hasRolled && difficulty !== null && !autoFail && successCount >= difficulty;
+    // Successes above the difficulty become AP for the group, on the player's own tests only
+    // (not a companion's or the Mysterious Stranger's)
+    const apGained = isSuccess && !roller ? successCount - difficulty! : 0;
+
+    // AP gained are added when the popup closes or opens the damage roll. Rerolls and difficulty
+    // changes after that add or remove only the difference.
+    const appliedApGain = useRef(0);
+    const settleApGain = () => {
+        const delta = apGained - appliedApGain.current;
+        if (delta > 0) {
+            groupAp.gain(delta);
+        } else if (delta < 0) {
+            groupAp.spend(-delta);
+        }
+        appliedApGain.current = apGained;
+    };
+
+    const getDiceLabel = (index: number) => {
+        const value = diceValues[index]!;
+        if (!hasRolled) {
+            // Price of each die bought with AP: 1, 2, 3 (6 in all)
+            return !roller && index >= 2 ? `${index - 1} ${t('ap')}` : '';
+        }
+        if (diceActive[index]) {
+            return '↻';
+        }
+        if (value === '?' || autoFail) {
+            return '';
+        }
+        if (value <= criticalValue) {
+            return '✓✓';
+        }
+        return value <= targetNumber ? '✓' : '';
     };
 
     const handleDiceClick = (index: number) => {
@@ -292,7 +394,9 @@ function D20Popup({
     };
 
     const handleRoll = () => {
-        if (roller && hasRolled) { return; }
+        if (roller && hasRolled) {
+            return;
+        }
         const activeDiceCount = diceActive.filter(Boolean).length;
         if (activeDiceCount === 0) {
             alert(t('selectDiceAlert'));
@@ -303,7 +407,17 @@ function D20Popup({
             return;
         }
 
-        setInitialApCost(getApCost());
+        if (!hasRolled) {
+            const apCost = getApCost();
+            setInitialApCost(apCost);
+            const available = groupAp.available;
+            setInitialApToGm(available !== null && !roller ? Math.max(0, apCost - available) : 0);
+            // Dice bought with AP come out of the group pool. When it has less, the rest is
+            // paid by giving AP to the GM, as the rules allow for d20s only: the pool stops at 0.
+            if (!roller) {
+                groupAp.spend(apCost);
+            }
+        }
         SoundManager.playDiceRoll(activeDiceCount);
 
         const newValues = [...diceValues];
@@ -311,7 +425,9 @@ function D20Popup({
         diceActive.forEach((isActive, index) => {
             if (isActive) {
                 newValues[index] = Math.floor(Math.random() * 20) + 1;
-                if (hasRolled) { newRerolled[index] = true; }
+                if (hasRolled) {
+                    newRerolled[index] = true;
+                }
             }
         });
 
@@ -325,13 +441,12 @@ function D20Popup({
         }
     };
 
-    if (!skillId) { return null; }
+    if (!skillId) {
+        return null;
+    }
 
     function toggleAiming(checked: boolean) {
-        if (
-            isType(itemData, 'weapon') &&
-            itemData.QUALITIES.includes('qualityInaccurate')
-        ) {
+        if (isType(itemData, 'weapon') && itemData.QUALITIES.includes('qualityInaccurate')) {
             return;
         }
         setIsAiming(checked);
@@ -341,6 +456,10 @@ function D20Popup({
         <BasePopup
             title={skillId}
             onClose={onClose}
+            beforeClose={() => {
+                settleApGain();
+                return true;
+            }}
             footerChildren={
                 <>
                     {/* Reroll button  */}
@@ -365,6 +484,7 @@ function D20Popup({
                                 if (!usingItem) {
                                     return;
                                 }
+                                settleApGain(); // damage can spend the AP this attack gained
                                 const damageItem = usingItem || {
                                     id: itemData.ID,
                                     quantity: 1,
@@ -423,9 +543,9 @@ function D20Popup({
             <hr />
 
             <div className={'stack no-gap'}>
-                <span className="h2">Target: {targetNumber}</span>
+                <span className="h2">{t('rollTargetNumber', { value: targetNumber })}</span>
                 <span className="h5">
-                    {skillValue} (Skill) + {specialValue} ({t(activeSpecialId)})
+                    {t(skillId)} {skillValue} + {t(activeSpecialId)} {specialValue}
                 </span>
                 {encumbranceTest && (
                     <span className="h5 text-warning">
@@ -437,30 +557,74 @@ function D20Popup({
                     </span>
                 )}
                 <span className="h5">
-                    Critical Hit: Roll {criticalValue > 1 ? `≤` : `=`} {criticalValue}
+                    <span className="d20-popup__critical">
+                        {t('rollCritical', { value: criticalValue })}
+                    </span>
+                    {' · '}
+                    <span className="d20-popup__complication">
+                        {t('rollComplication', { value: complicationValue })}
+                    </span>
                 </span>
             </div>
 
             <hr />
 
-            <div className={'row'} style={{ justifyContent: 'center', flexWrap: 'wrap' }}>
-                {diceValues.map((value, index) => (
-                    <D20Dice
-                        key={index}
-                        value={value}
-                        minComplication={complicationValue}
-                        maxCritical={criticalValue}
-                        isActive={diceActive[index]!}
-                        isRerolled={diceRerolled[index]!}
-                        onClick={() => handleDiceClick(index)}
-                        biggerDie={isMysteriousStranger || isCompanion || index < 2}
-                    />
-                ))}
+            <div className="row d20-popup__dice">
+                {diceValues.map((value, index) =>
+                    // Dice not bought are hidden once the roll is made
+                    hasRolled && value === '?' ? null : (
+                        <div key={index} className="d20-popup__die">
+                            <D20Dice
+                                value={value}
+                                displayValue={!hasRolled && !diceActive[index] ? '+' : undefined}
+                                minComplication={complicationValue}
+                                maxCritical={criticalValue}
+                                isActive={diceActive[index]!}
+                                isRerolled={diceRerolled[index]!}
+                                onClick={() => handleDiceClick(index)}
+                                biggerDie={isMysteriousStranger || isCompanion || index < 2}
+                            />
+                            <span className="d20-popup__die-label">{getDiceLabel(index)}</span>
+                        </div>
+                    ),
+                )}
             </div>
+            {freeRerollsLeft > 0 && (
+                <div
+                    className="d20-popup__free-rerolls"
+                    title={freeRerollSources.map(source => t(source.id)).join(', ')}
+                >
+                    {t('freeRerolls', { count: freeRerollsLeft })}
+                </div>
+            )}
 
             <div className="row l-distributed l-lastSmall">
-                <span>{t('apCost')}</span>
-                <span>{getApCost()}</span>
+                <span>{t('difficulty')}</span>
+                <div className="row d20-popup__stepper">
+                    <button
+                        type="button"
+                        onClick={() =>
+                            setDifficulty(prev => (prev === null || prev === 0 ? null : prev - 1))
+                        }
+                        disabled={difficulty === null}
+                        aria-label={`-1 ${t('difficulty')}`}
+                    >
+                        −
+                    </button>
+                    <span className="d20-popup__stepper-value">{difficulty ?? '–'}</span>
+                    <button
+                        type="button"
+                        onClick={() =>
+                            setDifficulty(prev =>
+                                prev === null ? 0 : Math.min(MAX_DIFFICULTY, prev + 1),
+                            )
+                        }
+                        disabled={difficulty === MAX_DIFFICULTY}
+                        aria-label={`+1 ${t('difficulty')}`}
+                    >
+                        +
+                    </button>
+                </div>
             </div>
 
             {!isMysteriousStranger &&
@@ -503,34 +667,55 @@ function D20Popup({
             {Object.entries(rollToggleables).map(([k, v]) => {
                 return (
                     <div key={k} className="row l-distributed l-lastSmall">
-                        <span>{t(`hit${capitalize(v[0]!)}`)}</span>{/* TODO Find a better way */}
+                        <span>{t(`hit${capitalize(v[0]!)}`)}</span>
+                        {/* TODO Find a better way */}
                         <input
                             type="checkbox"
                             className="themed-svg"
                             data-icon="attack"
-                            checked={hitLocation===v[0]}
+                            checked={hitLocation === v[0]}
                             onChange={e => setHitLocation(e.target.checked ? v[0]! : null)}
                             disabled={hasRolled}
-                        />{/* TODO use selector if v.length>1 */}
+                        />
+                        {/* TODO use selector if v.length>1 */}
                     </div>
-                )
+                );
             })}
+            {/* Costs on one row, as in the damage popup */}
             {!isCompanion && (
-                <div className="row l-distributed l-lastSmall">
-                    <span>{t('luckCost')}</span>
-                    <div className="row l-centered">
-                        <span>
-                            {luckCost} / {currentLuck}
-                        </span>
-                    </div>
+                <div
+                    className={`dice-popup__costs d20-popup__costs ${
+                        !roller ? 'dice-popup__costs--ranged' : 'dice-popup__costs--close'
+                    }`}
+                >
+                    {/* Over the pool is only a warning: the rest is given to the GM */}
+                    {!roller && <ApCostRow ap={getApCost()} warn={!hasRolled} />}
+                    {!isCompanion && (
+                        <div className="row dice-popup__cost-row">
+                            <span>{t('luck')}:</span>
+                            <span>
+                                {luckCost} / {currentLuck}
+                            </span>
+                        </div>
+                    )}
                 </div>
             )}
 
             <hr />
 
-            <span className="h3">
-                {t('successes')}: {getSuccesses()}
-            </span>
+            <div className="stack no-gap">
+                <span className="h3">
+                    {t('successes')}: {hasRolled ? successCount : '?'}
+                    {hasRolled && difficulty !== null && (
+                        <> · {t(isSuccess ? 'rollSucceeded' : 'rollFailed')}</>
+                    )}
+                </span>
+                {apGained > 0 && (
+                    <span className="h5">
+                        +{apGained} {t('ap')}
+                    </span>
+                )}
+            </div>
         </BasePopup>
     );
 }

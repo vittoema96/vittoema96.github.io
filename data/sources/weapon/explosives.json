@@ -166,5 +166,13 @@
       "en": "Smoke grenades are used as both signaling devices and to provide concealment. A chemical reaction of different agents, when mixed and ignited, produce either colored smoke as a signaling device, or a dense cloud of chemical smoke to screen for concealment. Special: When a smoke grenade detonates, it generates a cloud of smoke which fills the affected zone. Characters cannot see while within the cloud, nor can they see into or through the cloud from outside.",
       "it": "Le granate fumogene vengono usate sia come segnalatori sia per offrire copertura. Una reazione chimica tra agenti diversi, quando vengono mescolati e accesi, produce o fumo colorato come segnale oppure una densa nube di fumo chimico per schermare la visuale. Speciale: quando una granata fumogena esplode, genera una nube di fumo che riempie la zona colpita. I personaggi non possono vedere mentre si trovano nella nube, né vedere dentro o attraverso di essa dall'esterno."
     }
+  },
+  "weaponLightweightMiniNuke": {
+    "en": "Lightweight Mini-Nuke",
+    "it": "MiniNuke Leggera",
+    "_description": {
+      "en": "A compact nuclear warhead that can be thrown like a hand grenade. Its radioactive material decays fast: it becomes useless 6 hours after it is crafted (12 hours at Nuclear Proliferator rank 2, 24 hours at rank 3).",
+      "it": "Una testata nucleare compatta che si può lanciare come una granata. Il suo materiale radioattivo decade in fretta: diventa inutile 6 ore dopo la creazione (12 ore con Proliferatore Nucleare di grado 2, 24 ore al grado 3)."
+    }
   }
 }

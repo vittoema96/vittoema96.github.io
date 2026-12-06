@@ -593,7 +593,7 @@ const cases = [
         let dialog = await activateFeat('summonStranger');
         check(raw().currentLuck === 8, 'Summoning charged luck before the first roll');
         check(dialog.querySelectorAll('.d20-dice').length === 3, 'Stranger must use three d20s');
-        check(dialog.textContent.includes('Target: 16') && dialog.textContent.includes('Critical Hit: Roll \u2264 6'), 'Stranger did not use AGI 10 and tagged Small Guns 6');
+        check(dialog.textContent.includes('Target: 16') && dialog.textContent.includes('Critical \u2264 6'), 'Stranger did not use AGI 10 and tagged Small Guns 6');
         check(dialog.querySelector('select').disabled && dialog.querySelector('select').value === 'agility', 'Stranger SPECIAL selection changed');
         await finishClose(dialog);
         check(raw().currentLuck === 8, 'Cancelling the stranger roll spent luck');

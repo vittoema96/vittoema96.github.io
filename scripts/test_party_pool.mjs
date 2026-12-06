@@ -64,6 +64,7 @@ test('local pool adjustments clamp between 0 and the maximum', () => {
     assert.equal(party.adjustPool(start, 'groupAP', 3).groupAP, 3);
     const max = { groupAP: party.MAX_PARTY_AP, overseerAP: 0 };
     assert.equal(party.adjustPool(max, 'groupAP', 5).groupAP, party.MAX_PARTY_AP);
+    assert.equal(party.adjustPool(max, 'groupAP', 5, 8).groupAP, 8, 'Inspirational maximum');
     assert.equal(party.MAX_PARTY_AP, 6);
     assert.equal(party.adjustPool(start, 'overseerAP', 2).groupAP, 0, 'other pool untouched');
 });

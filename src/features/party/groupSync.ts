@@ -15,6 +15,7 @@ import {
     formatPartyCode,
     MAX_ORIGIN_LENGTH,
     MAX_PARTY_AP,
+    MAX_PARTY_AP_BONUS,
     MAX_PLAYER_LEVEL,
     MAX_PLAYER_NAME_LENGTH,
 } from '@/features/party/partyPool.ts';
@@ -53,6 +54,8 @@ export type GroupMemberPayload = {
     pa: number;
     /** Group PA this member last set, or null if it never set one. */
     ap: SharedAP | null;
+    /** How much this member raises the group PA maximum (Inspirational). 0 in older apps. */
+    apMaxBonus: number;
     /** Heartbeat time (ms). Used for the online/offline state. */
     seenAt: number;
     /** Version time (ms). Strictly increasing per member. */
@@ -106,8 +109,13 @@ export function parseMemberPayload(content: string): GroupMemberPayload | null {
     const v = parsed as Record<string, unknown>;
     const isNumber = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n);
     const ap = parseSharedAP(v['ap']);
+    const apMaxBonus = v['apMaxBonus'] ?? 0;
     if (
         ap === undefined ||
+        !isNumber(apMaxBonus) ||
+        !Number.isInteger(apMaxBonus) ||
+        apMaxBonus < 0 ||
+        apMaxBonus > MAX_PARTY_AP_BONUS ||
         typeof v['name'] !== 'string' ||
         typeof v['origin'] !== 'string' ||
         !isNumber(v['level']) ||
@@ -133,6 +141,7 @@ export function parseMemberPayload(content: string): GroupMemberPayload | null {
         updatedAt: v['updatedAt'],
         left: v['left'] === true,
         ap,
+        apMaxBonus,
     };
 }
 
@@ -149,7 +158,7 @@ function parseSharedAP(raw: unknown): SharedAP | null | undefined {
         typeof value === 'number' &&
         Number.isInteger(value) &&
         value >= 0 &&
-        value <= MAX_PARTY_AP &&
+        value <= MAX_PARTY_AP + MAX_PARTY_AP_BONUS &&
         typeof at === 'number' &&
         Number.isFinite(at) &&
         at >= 0;
@@ -181,13 +190,35 @@ export function groupAP(
     members: Map<string, GroupMemberPayload>,
     selfId: string,
     local: Pick<GroupLocal, 'myPA' | 'ap'>,
+    max: number = MAX_PARTY_AP,
 ): SharedAP {
     const others = [...members].filter(([memberId]) => memberId !== selfId);
     const latest = latestSharedAP([
         ...others.map(([memberId, entry]) => [memberId, entry.ap] as [string, SharedAP | null]),
         [selfId, local.ap],
     ]);
-    return latest ?? { value: clampGroupAP(sumContributions(others) + local.myPA), at: 0 };
+    // A value set while the maximum was higher (a member with Inspirational left) is cut down
+    return latest
+        ? { ...latest, value: clampGroupAP(latest.value, max) }
+        : { value: clampGroupAP(sumContributions(others) + local.myPA, max), at: 0 };
+}
+
+/**
+ * The group PA maximum: the base one plus every member's bonus (Inspirational), own one from the
+ * character. Members who left do not count; offline ones still do.
+ */
+export function groupMaxAP(
+    members: Map<string, GroupMemberPayload>,
+    selfId: string,
+    selfBonus: number,
+): number {
+    let bonus = selfBonus;
+    for (const [memberId, entry] of members) {
+        if (memberId !== selfId && !entry.left) {
+            bonus += entry.apMaxBonus;
+        }
+    }
+    return MAX_PARTY_AP + Math.min(MAX_PARTY_AP_BONUS, bonus);
 }
 
 /** Sum of contributions, optionally skipping one member (usually yourself). Left members still count. */
@@ -205,8 +236,8 @@ export function sumContributions(
 }
 
 /** Clamps a group value to the allowed range. */
-export function clampGroupAP(value: number): number {
-    return Math.max(0, Math.min(MAX_PARTY_AP, value));
+export function clampGroupAP(value: number, max: number = MAX_PARTY_AP): number {
+    return Math.max(0, Math.min(max, value));
 }
 
 export function isOnline(entry: GroupMemberPayload | undefined, now: number = clockNow()): boolean {

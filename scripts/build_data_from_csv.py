@@ -12,6 +12,7 @@ from data_pipeline_common import (
     OUT_ROOT,
     collect_dataset,
     format_issue,
+    recipe_issues,
 )
 
 ITEM_DATASET_KEYS = {"weapon", "apparel", "aid", "ammo", "other", "mod"}
@@ -50,6 +51,8 @@ def main() -> None:
         rows, issues = collect_dataset(dataset_key, files)
         compiled[dataset_key] = rows
         all_issues.extend(issues)
+
+    all_issues.extend(recipe_issues(compiled))
 
     error_count = sum(1 for issue in all_issues if issue.severity == "error")
     warning_count = sum(1 for issue in all_issues if issue.severity == "warning")

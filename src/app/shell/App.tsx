@@ -11,6 +11,7 @@ import { FitText } from '@/shared/ui/FitText.tsx';
 import AppHeaderData from '@/app/shell/AppHeaderData.tsx';
 import PartyHeaderSection from '@/app/party/PartyHeaderSection.tsx';
 import { PartyProvider } from '@/app/party/PartyProvider.tsx';
+import { PopupOutlet } from '@/app/shell/PopupContext.tsx';
 import useIsDesktop from '@/shared/hooks/useIsDesktop.ts';
 import { Character } from '@/features/character/model/types.ts';
 
@@ -126,6 +127,8 @@ export default function App() {
     return (
         <PartyProvider>
             <AppContent />
+            {/* Popups render inside the party, so dice rolls can change the group AP. */}
+            <PopupOutlet />
         </PartyProvider>
     );
 }

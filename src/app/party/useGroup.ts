@@ -3,6 +3,7 @@ import {
     clampGroupAP,
     deriveGroupSecret,
     groupAP,
+    groupMaxAP,
     HEARTBEAT_MS,
     isOnline,
     MAX_PUBLISH_ATTEMPTS,
@@ -29,9 +30,11 @@ export type SelfInfo = {
     name: string;
     origin: string;
     level: number;
+    /** How much this character raises the group PA maximum (Inspirational). */
+    apMaxBonus: number;
 };
 
-export type RosterMember = SelfInfo & {
+export type RosterMember = Omit<SelfInfo, 'apMaxBonus'> & {
     self: boolean;
     /** Heartbeat seen recently (or this device). */
     online: boolean;
@@ -43,6 +46,8 @@ export type GroupState = {
     members: RosterMember[];
     /** Group PA: the newest value set by any member (see groupSync.ts). */
     playerAP: number;
+    /** Most PA the group can hold: the base plus every member's bonus. */
+    maxAP: number;
     status: GroupSyncStatus;
     adjust: (delta: number) => void;
     leave: () => void;
@@ -95,16 +100,22 @@ export function useGroup({ code, self, local, saveLocal }: Options): GroupState 
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const publishRef = useRef<() => Promise<void>>(async () => {});
 
-    const shown = useMemo(
-        () => groupAP(stored, self.memberId, localView),
-        [stored, self.memberId, localView],
+    const maxAP = useMemo(
+        () => groupMaxAP(stored, self.memberId, self.apMaxBonus),
+        [stored, self.memberId, self.apMaxBonus],
     );
+    const shown = useMemo(
+        () => groupAP(stored, self.memberId, localView, maxAP),
+        [stored, self.memberId, localView, maxAP],
+    );
+    const maxRef = useRef(maxAP);
 
     useEffect(() => {
         codeRef.current = code;
         selfRef.current = self;
         saveRef.current = saveLocal;
         shownRef.current = shown;
+        maxRef.current = maxAP;
     });
 
     const writeLocal = useCallback((next: GroupLocal) => {
@@ -135,6 +146,7 @@ export function useGroup({ code, self, local, saveLocal }: Options): GroupState 
             level: me.level,
             pa: current.myPA,
             ap: current.ap,
+            apMaxBonus: me.apMaxBonus,
             seenAt: clockNow(),
             updatedAt: nextStamp(stampRef.current),
             left: false,
@@ -267,7 +279,7 @@ export function useGroup({ code, self, local, saveLocal }: Options): GroupState 
         if (code && self.memberId) {
             requestPublish(0);
         }
-    }, [code, self.memberId, self.name, self.origin, self.level, requestPublish]);
+    }, [code, self.memberId, self.name, self.origin, self.level, self.apMaxBonus, requestPublish]);
 
     const adjust = useCallback(
         (delta: number) => {
@@ -276,7 +288,7 @@ export function useGroup({ code, self, local, saveLocal }: Options): GroupState 
                 return;
             }
             const latest = shownRef.current;
-            const value = clampGroupAP(latest.value + delta);
+            const value = clampGroupAP(latest.value + delta, maxRef.current);
             if (value === latest.value) {
                 return;
             }
@@ -308,6 +320,7 @@ export function useGroup({ code, self, local, saveLocal }: Options): GroupState 
             level: me.level,
             pa: current?.myPA ?? 0,
             ap: current?.ap ?? null,
+            apMaxBonus: me.apMaxBonus,
             seenAt: clockNow(),
             updatedAt: nextStamp(stampRef.current),
             left: true,
@@ -364,6 +377,7 @@ export function useGroup({ code, self, local, saveLocal }: Options): GroupState 
     return {
         members,
         playerAP: shown.value,
+        maxAP,
         status,
         adjust,
         leave,

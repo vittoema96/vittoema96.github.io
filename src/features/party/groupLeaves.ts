@@ -78,6 +78,7 @@ export async function announceLeaveFromSlot(slot: {
         level: slot.level ?? 1,
         pa: slot.groupPA?.myPA ?? 0,
         ap: slot.groupPA?.ap ?? null,
+        apMaxBonus: 0,
         seenAt: now(),
         updatedAt: now(),
         left: true,

@@ -75,7 +75,25 @@ export const usePopup = () => {
     return context;
 };
 
-export function PopupProvider({ children }: Readonly<React.PropsWithChildren>) {
+// The open popups and the toast, for PopupOutlet.
+const PopupOutletContext = createContext<React.ReactNode>(null);
+
+/**
+ * Renders the open popups and the toast where it is placed, so they can read the contexts
+ * around it (the party, for the group AP). Used with `<PopupProvider withOutlet>`.
+ */
+export function PopupOutlet() {
+    return <>{useContext(PopupOutletContext)}</>;
+}
+
+/**
+ * Opens popups and toasts. They render right after `children`, unless `withOutlet` is set:
+ * then they render where a `PopupOutlet` is placed inside `children`.
+ */
+export function PopupProvider({
+    children,
+    withOutlet = false,
+}: Readonly<React.PropsWithChildren<{ withOutlet?: boolean }>>) {
     const [stack, setStack] = useState<ActivePopup[]>([]);
     const [toastState, setToastState] = useState<ToastState | null>(null);
     const toastRef = useRef<ToastState | null>(null);
@@ -230,10 +248,8 @@ export function PopupProvider({ children }: Readonly<React.PropsWithChildren>) {
         ],
     );
 
-    return (
-        <PopupContext.Provider value={contextValue as any}>
-            {children}
-
+    const outlet = (
+        <>
             {toastState && (
                 <Toast
                     key={toastState.key}
@@ -246,6 +262,15 @@ export function PopupProvider({ children }: Readonly<React.PropsWithChildren>) {
             {stack.map(popup => (
                 <popup.Component key={popup.id} {...popup.props} onClose={() => close(popup.id)} />
             ))}
+        </>
+    );
+
+    return (
+        <PopupContext.Provider value={contextValue as any}>
+            <PopupOutletContext.Provider value={withOutlet ? outlet : null}>
+                {children}
+            </PopupOutletContext.Provider>
+            {!withOutlet && outlet}
         </PopupContext.Provider>
     );
 }

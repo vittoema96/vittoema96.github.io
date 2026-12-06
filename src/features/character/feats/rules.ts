@@ -39,8 +39,12 @@ function collectActiveFeatValues<T>(
 export function getManualActions(character: Character): Map<string, FeatManualAction> {
     const actions = new Map<string, FeatManualAction>();
     for (const feat of getActiveFeats(character)) {
-        if (feat.id && feat.manualAction) {
-            actions.set(feat.id, feat.manualAction);
+        const action =
+            typeof feat.manualAction === 'function'
+                ? feat.manualAction(character)
+                : feat.manualAction;
+        if (feat.id && action) {
+            actions.set(feat.id, action);
         }
     }
     return actions;
@@ -199,6 +203,10 @@ export function getMaxLuckBonus(perks: PerkId[], traits: TraitId[], origin?: Ori
     );
 }
 
+export function getGroupApMaxBonus(perks: PerkId[], traits: TraitId[], origin?: Origin): number {
+    return sumActiveFeatModifiers({ perks, traits, origin }, feat => feat.getGroupApMaxBonus?.());
+}
+
 export function getMaxHpBonus(
     special: SpecialMap,
     perks: PerkId[],
@@ -347,6 +355,18 @@ export function getFreeRerolls(
     return sumActiveFeatModifiers(character, feat =>
         feat.getFreeRerolls?.(character, itemData, ctx),
     );
+}
+
+/** The feats that give free re-rolls on this roll, with how many each. */
+export function getFreeRerollSources(
+    character: Character,
+    itemData?: WeaponItem,
+    ctx?: RollContext,
+): { id: string; count: number }[] {
+    return getActiveFeats(character).flatMap(feat => {
+        const count = feat.getFreeRerolls?.(character, itemData, ctx) ?? 0;
+        return feat.id && count > 0 ? [{ id: feat.id, count }] : [];
+    });
 }
 
 export function getRollSpecial(

@@ -24,7 +24,10 @@ function PartyPopup({ onClose }: Readonly<{ onClose: () => void }>) {
                 )}
 
                 <div className="party-pa">
-                    <span className="party-pa__value">{party.pool.groupAP}</span>
+                    <span className="party-pa__value">
+                        {party.pool.groupAP}
+                        <span className="party-pa__max"> / {party.maxGroupAP}</span>
+                    </span>
                     <div className="party-pa__controls">
                         <button
                             onClick={() => party.adjust('groupAP', -1)}
@@ -40,8 +43,6 @@ function PartyPopup({ onClose }: Readonly<{ onClose: () => void }>) {
                         </button>
                     </div>
                 </div>
-
-                <p className="text-warning">{t('partyManualNotice')}</p>
             </div>
         </BasePopup>
     );

@@ -75,9 +75,7 @@ export default function ActiveEffectsDisplay() {
                                 : 'encumbranceDescription'
                         }
                         color={
-                            encumbrance.cannotMove
-                                ? 'var(--failure-color)'
-                                : 'var(--warning-color)'
+                            encumbrance.cannotMove ? 'var(--failure-color)' : 'var(--warning-color)'
                         }
                     >
                         {encumbrance.cannotMove

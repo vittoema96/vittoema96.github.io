@@ -49,11 +49,11 @@ For offline use, first load the app **while online** and allow its files to fini
 
 There are no promised completion dates. If you need a particular missing rule, [open an issue](https://github.com/vittoema96/vittoema96.github.io/issues).
 
-### Perk effects (~75% without an implementation)
+### Perk effects (~67% without an implementation)
 
-As of **2026-11-26**, the app applies the effects of **36 of 183 perks** automatically.
-**8 more are partly automated**: some of their effects work, others you must apply yourself.
-The remaining **138 perks** have no automatic effects, so you must apply them yourself.
+As of **2026-12-06**, the app applies the effects of **48 of 183 perks** automatically.
+**12 more are partly automated**: some of their effects work, others you must apply yourself.
+The remaining **123 perks** have no automatic effects, so you must apply them yourself.
 
 <details>
 <summary>Perk status list</summary>
@@ -107,8 +107,8 @@ The remaining **138 perks** have no automatic effects, so you must apply them yo
 | Contractor | Appaltatore | `perkContractor` | ❌ Manual | All of its effects |
 | Covert Operator | Operatore Coperto | `perkCovertOperator` | ✅ Automatic | – |
 | Crack Shot | Tiratore Preciso | `perkCrackShot` | ❌ Manual | All of its effects |
-| Daring Nature | Ardito | `perkDaringNature` | 🟡 Partial | The free reroll for AP bought on skill tests with GM-granted AP is not applied: apply it yourself. |
-| Dead Man Sprinting | Morto che Corre | `perkDeadManSprinting` | ❌ Manual | All of its effects |
+| Daring Nature | Ardito | `perkDaringNature` | ✅ Automatic | – |
+| Dead Man Sprinting | Morto che Corre | `perkDeadManSprinting` | 🟡 Partial | The ▶ button spends the AP; move the extra zone yourself. |
 | Demolition Expert | Esperto In Demolizione | `perkDemolitionExpert` | ✅ Automatic | – |
 | Dogmeat | Dogmeat | `perkDogmeat` | ✅ Automatic | – |
 | Dromedary | Dromedario | `perkDromedary` | ❌ Manual | All of its effects |
@@ -119,7 +119,7 @@ The remaining **138 perks** have no automatic effects, so you must apply them yo
 | Evasive | Evasivo | `perkEvasive` | ❌ Manual | All of its effects |
 | Fast Metabolism | Metabolismo Veloce | `perkFastMetabolism` | ❌ Manual | All of its effects |
 | Ferocious Loyalty | Lealtà Feroce | `perkFerociousLoyalty` | ❌ Manual | All of its effects |
-| Field Surgeon | Chirurgo sul Campo | `perkFieldSurgeon` | ❌ Manual | All of its effects |
+| Field Surgeon | Chirurgo sul Campo | `perkFieldSurgeon` | 🟡 Partial | The ▶ button spends the AP you choose and shows the extra HP or Radiation; apply them to the patient yourself. |
 | Fire in the Hole | Al Riparo! | `perkFireInTheHole` | ❌ Manual | All of its effects |
 | Fireproof | Ignifugo | `perkFireproof` | ❌ Manual | All of its effects |
 | Fortune Finder | Cercatore Fortunato | `perkFortuneFinder` | ❌ Manual | All of its effects |
@@ -128,11 +128,11 @@ The remaining **138 perks** have no automatic effects, so you must apply them yo
 | Gladiator | Gladiatore | `perkGladiator` | ✅ Automatic | – |
 | Glow Sight | Visuale Luminosa | `perkGlowSight` | ❌ Manual | All of its effects |
 | Goat Legs | Zampe di Capra | `perkGoatLegs` | ❌ Manual | All of its effects |
-| Green Thumb | Pollice Verde | `perkGreenThumb` | ❌ Manual | All of its effects |
-| Grim Reaper's Sprint | Tristo Mietitore | `perkGrimReaper` | ❌ Manual | All of its effects |
+| Green Thumb | Pollice Verde | `perkGreenThumb` | 🟡 Partial | The ▶ button spends the AP you choose and shows how many items you gather; roll on the Foraging table yourself. |
+| Grim Reaper's Sprint | Tristo Mietitore | `perkGrimReaper` | ✅ Automatic | – |
 | Gun Fu | Boom-Fu | `perkGunFu` | ✅ Automatic | – |
 | Gun Nut | Fanatico Delle Armi | `perkGunNut` | ❌ Manual | All of its effects |
-| Gun Runner | Corsaro Armato | `perkGunRunner` | ❌ Manual | All of its effects |
+| Gun Runner | Corsaro Armato | `perkGunRunner` | 🟡 Partial | The ▶ button spends the AP; move the extra zone yourself. |
 | Gunslinger | Pistolero | `perkGunslinger` | ✅ Automatic | – |
 | Hacker | Hacker | `perkHacker` | ❌ Manual | All of its effects |
 | Happy Camper | Campeggiatore Felice | `perkHappyCamper` | ❌ Manual | All of its effects |
@@ -149,7 +149,7 @@ The remaining **138 perks** have no automatic effects, so you must apply them yo
 | In Shining Armor | In Armatura Splendente | `perkInShiningArmor` | ❌ Manual | All of its effects |
 | Incisor | Incisore | `perkIncisor` | ✅ Automatic | – |
 | Infiltrator | Infiltrato | `perkInfiltrator` | ❌ Manual | All of its effects |
-| Inspirational | Fonte D’Ispirazione | `perkInspirational` | ❌ Manual | All of its effects |
+| Inspirational | Fonte D’Ispirazione | `perkInspirational` | ✅ Automatic | – |
 | Intense Training | Allenamento Intensivo | `perkIntenseTraining` | ✅ Automatic | – |
 | Iron Fist | Pugno Di Ferro | `perkIronFist` | ✅ Automatic | – |
 | Ironclad | Corazzato | `perkIronclad` | ✅ Automatic | – |
@@ -160,7 +160,7 @@ The remaining **138 perks** have no automatic effects, so you must apply them yo
 | Lead Belly | Stomaco Di Piombo | `perkLeadBelly` | ❌ Manual | All of its effects |
 | Licensed Plumber | Idraulico Autorizzato | `perkLicensedPlumber` | ✅ Automatic | – |
 | Life Giver | Donatore Di Vita | `perkLifeGiver` | ✅ Automatic | – |
-| Light Step | Passo Piumato | `perkLightStep` | ❌ Manual | All of its effects |
+| Light Step | Passo Piumato | `perkLightStep` | 🟡 Partial | The ▶ button spends the AP for the complications you ignore; the re-roll against pressure-plate traps is not applied: apply it yourself. |
 | Local Leader | Leader Locale | `perkLocalLeader` | ❌ Manual | All of its effects |
 | Lock and Load | Carica e Spara | `perkLockAndLoad` | ✅ Automatic | – |
 | Makeshift | Arrabattare | `perkMakeshift` | ❌ Manual | All of its effects |
@@ -169,7 +169,7 @@ The remaining **138 perks** have no automatic effects, so you must apply them yo
 | Mechanical Menace | Minaccia Meccanica | `perkMechanicalMenace` | ❌ Manual | All of its effects |
 | Medic | Medico | `perkMedic` | ❌ Manual | All of its effects |
 | Meltdown | Meltdown | `perkMeltdown` | ✅ Automatic | – |
-| Miss Fortune | Miss Fortuna | `perkMissFortune` | ❌ Manual | All of its effects |
+| Miss Fortune | Miss Fortuna | `perkMissFortune` | 🟡 Partial | The ▶ button spends the Luck and AP and rolls her table; once per combat is not tracked, and the results are applied to the enemy by you. |
 | Mister Sandman | Signore Dei Sogni | `perkMisterSandman` | ✅ Automatic | – |
 | Modern Renegade | Rinnegato Moderno | `perkModernRenegade` | ❌ Manual | All of its effects |
 | Moving Target | Bersaglio Mobile | `perkMovingTarget` | ❌ Manual | All of its effects |
@@ -198,15 +198,15 @@ The remaining **138 perks** have no automatic effects, so you must apply them yo
 | Power User | Esperto di Energia | `perkPowerUser` | ❌ Manual | All of its effects |
 | Psychopath | Psicopatico | `perkPsychopath` | ❌ Manual | All of its effects |
 | Pyromaniac | Piromane | `perkPyromaniac` | ✅ Automatic | – |
-| Quack Surgeon | Cerusico Improvvisato | `perkQuackSurgeon` | ❌ Manual | All of its effects |
+| Quack Surgeon | Cerusico Improvvisato | `perkQuackSurgeon` | 🟡 Partial | The ▶ button spends the AP you choose and shows the extra HP; apply the HP and the drink to the patient yourself. |
 | Quick Draw | Estrazione Rapida | `perkQuickDraw` | ❌ Manual | All of its effects |
-| Quick Hands | Mani Veloci | `perkQuickHands` | ❌ Manual | All of its effects |
+| Quick Hands | Mani Veloci | `perkQuickHands` | ✅ Automatic | – |
 | Rad Resistant | Resistente Alle Radiazioni | `perkRadResistant` | ✅ Automatic | – |
 | Radicool | Radicoool | `perkRadicool` | ❌ Manual | All of its effects |
 | Refractor | Rifrattore | `perkRefractor` | ✅ Automatic | – |
 | Rejuvenated | Ringiovanito | `perkRejuvenated` | ❌ Manual | All of its effects |
 | Responder | Soccorritore | `perkResponder` | ❌ Manual | All of its effects |
-| Retribution | Ritorsione | `perkRetribution` | ❌ Manual | All of its effects |
+| Retribution | Ritorsione | `perkRetribution` | ✅ Automatic | – |
 | Revenant | Redivivo | `perkRevenant` | ❌ Manual | All of its effects |
 | Ricochet | Rimbalzo Balistico | `perkRicochet` | ❌ Manual | All of its effects |
 | Rifleman | Fuciliere | `perkRifleman` | ✅ Automatic | – |
@@ -229,7 +229,7 @@ The remaining **138 perks** have no automatic effects, so you must apply them yo
 | Sniper | Cecchino | `perkSniper` | ❌ Manual | All of its effects |
 | Solar Powered | Energia Solare | `perkSolarPowered` | ❌ Manual | All of its effects |
 | Spiritual Healer | Guaritore Spirituale | `perkSpiritualHealer` | ❌ Manual | All of its effects |
-| Squad Maneuvers | Manovre di Squadra | `perkSquadManeuvers` | ❌ Manual | All of its effects |
+| Squad Maneuvers | Manovre di Squadra | `perkSquadManeuvers` | 🟡 Partial | The ▶ button spends the AP (2 for an extra hour, 1 to bring an ally at rank 2); the CHA + Survival test and the movement are up to you. |
 | Stabilized | Stabilizzato | `perkStabilized` | ❌ Manual | All of its effects |
 | Steady Aim | Mira Precisa | `perkSteadyAim` | ❌ Manual | All of its effects |
 | Storm Chaser | Cacciatore di Tempeste | `perkStormChaser` | ❌ Manual | All of its effects |
@@ -237,10 +237,10 @@ The remaining **138 perks** have no automatic effects, so you must apply them yo
 | Sturdy Frame | Struttura Robusta | `perkSturdyFrame` | ✅ Automatic | – |
 | Super Duper | Super Duper | `perkSuperDuper` | ❌ Manual | All of its effects |
 | Super Slam | Super Schianto | `perkSuperSlam` | ❌ Manual | All of its effects |
-| Suppressor | Soppressore | `perkSuppressor` | ❌ Manual | All of its effects |
+| Suppressor | Soppressore | `perkSuppressor` | 🟡 Partial | The button in the damage popup spends the AP; the suppressed enemy's lower damage is applied by the GM. |
 | Tag! | Specialista! | `perkTag` | ✅ Automatic | – |
-| Taking One for the Team | Farsi in Quattro | `perkTakingOneForTheTeam` | ❌ Manual | All of its effects |
-| Tenderizer | Inteneritore | `perkTenderizer` | ❌ Manual | All of its effects |
+| Taking One for the Team | Farsi in Quattro | `perkTakingOneForTheTeam` | 🟡 Partial | From rank 2 the ▶ button adds the AP; the rank 1 CD roll and the rank 3 re-rolls are not applied: apply them yourself. |
+| Tenderizer | Inteneritore | `perkTenderizer` | 🟡 Partial | The button in the damage popup spends the AP; the extra CD against the vulnerable enemy are added yourself. |
 | Terrifying Presence | Presenza Terrificante | `perkTerrifyingPresence` | ❌ Manual | All of its effects |
 | Thirst Quencher | Dissetante | `perkThirstQuencher` | ❌ Manual | All of its effects |
 | Tinkerer | Armeggiatore | `perkTinkerer` | ❌ Manual | All of its effects |
@@ -381,7 +381,7 @@ Dedicated power armor data and rule support are not implemented.
 
 ### Magazines and rare books
 
-Every Corebook magazine issue and every Wanderers rare book is in the item list (Other → Magazines / Rare Books), with its temporary and learned perk text. A rare book can be read from its card: after confirming the hour spent reading, the book is used up and its rare perk is unlocked. The Wanderers rare perks are in the perk list with a "Rare book" requirement and can be taken once unlocked. Reading magazines, tracking used or learned magazine perks, and the rare perks' mechanics are not implemented yet.
+Every Corebook magazine issue and every Wanderers rare book is in the item list (Other → Magazines / Rare Books), with its temporary and learned perk text. A rare book can be read from its card: after confirming the hour spent reading, the book is used up and its rare perk is unlocked. The Wanderers rare perks are in the perk list with a "Rare book" requirement and can be taken once unlocked. Reading magazines, tracking used or learned magazine perks, and most rare perks' mechanics are not implemented yet. Arms Breaking, Exploding Palm and Hack and Slash have a button in the damage popup that spends their AP; their effect on the enemy is applied at the table. Retribution (rare) has a ▶ button that adds its AP and HP.
 
 ## ...and will not be implemented anytime soon
 
@@ -391,13 +391,13 @@ These features are not on the near-term roadmap and may remain outside the app's
 
 ~~The app runs locally, with no backend, shared party, or connection to other players or a Game Master. There is no cloud synchronization.~~
 
-The party now exists in a limited form, but **party mechanics will be one of the last things to be implemented**. The current implementation allows **cross-party PA tracking**: players in the same group can see the shared group PA. This must be done **manually**: the app does not add or remove PA on its own, and it does not connect to a Game Master. See [Party and Action Points](#party-and-action-points-pa).
+The party now exists in a limited form, but **party mechanics will be one of the last things to be implemented**. The current implementation allows **cross-party PA tracking**: players in the same group can see the shared group PA. Dice rolls and the perk buttons in the damage popup spend and add PA on their own; everything else is changed **manually**, and the app does not connect to a Game Master. See [Party and Action Points](#party-and-action-points-pa).
 
 > **Party PA tracking is experimental (beta).** It may lose data, show stale values, or fail to sync. Do not rely on it as the official record.
 
-### Automatic Action Points tracking
+### Automatic Action Points tracking outside dice rolls
 
-Action Points are changed **manually** with the `+` and `-` buttons in the PA box. The app never gains or spends AP on its own. See [Party and Action Points](#party-and-action-points-pa).
+Dice rolls update the PA on their own: d20s bought on a test, extra damage dice bought with AP, and the AP a test generates when you set its difficulty. Perk and weapon buttons in the damage popup (Gun Fu, Suppressor, Tenderizer, Quick Hands, Disarm…) spend their AP too. Every other spend (information, extra actions, perks used outside a roll) and the GM's AP are changed **manually** with the `+` and `-` buttons in the PA box. See [Party and Action Points](#party-and-action-points-pa).
 
 ### "Scene" mechanics
 
@@ -428,7 +428,7 @@ Some effects already have **manual activation buttons** that handle part of thei
     - Unarmed strikes, gun bashes, and mod-derived attacks are calculated views, not extra saved equipment.
     - Ammunition spending preserves hidden grants and consumes the total cost once across active stacks. Weapons that use themselves as ammunition consume only the selected configuration.
 - **Integrated dice roller:**
-    - D20 skill checks with automatic target-number calculation.
+    - D20 skill checks with automatic target-number calculation, an optional difficulty and the AP it generates.
     - D6 damage rolls with supported extra hits and damage effects.
     - Selected burst ammunition is reserved until the damage popup closes; perk actions cannot spend those reserved rounds.
     - Luck options for supported rerolls and bonuses.
@@ -438,7 +438,7 @@ Some effects already have **manual activation buttons** that handle part of thei
 - **Interactive map:**
     - Zoomable and pannable **New Vegas and Commonwealth maps** (+ Capital Wasteland but markers are absent at the moment).
     - Unlock markers using the [codes below](#-map-unlock-codes).
-- **Action Points (PA):** change them manually with `+` and `-`; the app never adds or removes them on its own. Group PA sharing is **experimental (beta)**. See [Party and Action Points](#party-and-action-points-pa).
+- **Action Points (PA):** dice rolls and the damage popup's perk buttons spend and add them on their own; change them manually with `+` and `-` for everything else. Group PA sharing is **experimental (beta)**. See [Party and Action Points](#party-and-action-points-pa).
 - **Settings:**
     - English and Italian.
     - Weight displayed in kg or lb.
@@ -651,7 +651,15 @@ On mobile, one tab is displayed at a time. On desktop-sized screens, STAT stays 
 
 ### Party and Action Points (PA)
 
-> **Manual at this stage.** PA are changed only when you press `+` or `-`. The app never adds or removes PA on its own, for example after a roll, a scene change, or a GM decision. Keep the count in step with your table yourself.
+> **Partly automatic.** Dice rolls change the PA on their own:
+> - **D20:** each d20 bought costs its AP (1, 2, 3) when you roll. If the pool has fewer, it stops at 0: the rest is paid by giving AP to the GM, as the rules allow. Cautious Nature gives its free re-roll when some of that AP came from the pool, Daring Nature when some went to the GM; free re-rolls left are shown under the dice.
+> - **D20 with a difficulty:** the successes above the difficulty are added when the popup closes or opens the damage roll, on your own tests only (not a companion's or the Mysterious Stranger's). Without a difficulty the popup only counts successes.
+> - **Only d20s bought on a test can be paid by giving AP to the GM.** Every other spend below needs the AP in the pool: a die or a button the pool cannot pay stays disabled.
+> - **D6:** extra damage dice bought with AP are paid when you roll.
+> - **Perk and weapon buttons in the damage popup** (Gun Fu, Suppressor, Tenderizer, Exploding Palm, Arms Breaking, Hack and Slash, Quick Hands, Disarm): the confirmation shows the AP used against the pool and takes them out. Gun Fu and Hack and Slash let you pick how many targets at once; Hack and Slash asks for the target's Defense.
+> - **Perk ▶ buttons in DATA** (Dead Man Sprinting, Gun Runner, Squad Maneuvers, Field Surgeon, Quack Surgeon, Green Thumb, Light Step, Miss Fortune): spend the AP you choose (Miss Fortune offers only the extra d20s the pool can pay). Retribution, Retribution (rare), Taking One for the Team and Grim Reaper's Sprint add theirs.
+>
+> Everything else (a scene change, a GM decision, other spends) is changed only when you press `+` or `-`. Keep the count in step with your table yourself.
 
 **Where to find it:** the PA box to the left of the title shows the current value. Tap it to open the PA popup.
 
@@ -660,7 +668,7 @@ On mobile, one tab is displayed at a time. On desktop-sized screens, STAT stays 
 **With a party:**
 
 1. In **Settings → Party**, create a group or enter a code shared by your table.
-2. The group PA is **one shared value** (0–6): every `+`/`-` changes it for everyone, and the latest change wins. If two players press `+` at the same moment, the pool grows by 1, not 2 (they were most likely adding the same AP). Groups from earlier versions keep the value they had: until someone changes it, the app shows the old total.
+2. The group PA is **one shared value** (0–6, +1 for every member with Inspirational): every `+`/`-` changes it for everyone, and the latest change wins. If two players press `+` at the same moment, the pool grows by 1, not 2 (they were most likely adding the same AP). Groups from earlier versions keep the value they had: until someone changes it, the app shows the old total.
 3. The Settings → Party list shows every member, with whether they are **online** (a heartbeat in the last few minutes) or **offline** (with the last time the app was open).
 4. Changes are saved on this device at once and sent to public Nostr relays. The popup shows whether they are **synced**, **waiting to sync**, or **offline** (the value is kept on the device and sent later).
 5. **Send items (beta):** long-press an item in the inventory and tap the send button to give it (or part of a stack) to another member. The item leaves your inventory at once; if no relay can be reached it comes back. The recipient gets it as soon as their app is open, also if they were offline when it was sent. Items arrive unequipped, with their mods and custom name. Granted and unacquirable items cannot be sent.
@@ -673,6 +681,7 @@ On mobile, one tab is displayed at a time. On desktop-sized screens, STAT stays 
 - A phone that is locked or in the background sends no heartbeat, so it can appear **offline** while its player is still at the table.
 - Leaving a group or deleting a character is recorded on the relays only if the device is online; otherwise it is retried later.
 - An item sent to a player who does not open the app within **30 days** is lost: the relays drop the transfer.
+- A pool above 6 (Inspirational) is not seen by members on an older version of the app until they update.
 - **Published data:** names, origin, level, the group PA value each member set, a heartbeat and the items sent between members are published to the public relays above, where they can be read by anyone who has the group's code.
 - Party features have not been tested on many devices or networks. Treat the group PA as a helper, not as the official record.
 

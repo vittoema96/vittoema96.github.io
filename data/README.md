@@ -19,6 +19,7 @@ data/
 | `aid/` | Food, drinks, chems, misc aid |
 | `mods/` | Weapon, armor and robot mods, one file pair per category |
 | `other/` | Ammo and misc items |
+| `recipes/` | Crafting recipes by station (`chemistry`, `cooking`): result, complexity, skill, perks, ingredients. IDs only, no JSON |
 | `item-features/` | Effects, qualities, legendary effects (shared by items) |
 | `character-features/` | Perks, traits, companion perks, and `partialFeats.json` (warnings for partly automated feats) |
 | `generic.json` | Shared UI labels, buttons and enum values |

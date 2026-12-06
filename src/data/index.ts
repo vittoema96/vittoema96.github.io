@@ -8,6 +8,7 @@ import perksJson from './perks.json';
 import companionPerksJson from './companionPerks.json';
 import traitsJson from './traits.json';
 import legendaryEffectsJson from './legendaryEffects.json';
+import recipesJson from './recipes.json';
 import { GameDatabaseType } from '@/data/types.ts';
 
 export const weapon = weaponJson as GameDatabaseType['weapon'];
@@ -20,6 +21,7 @@ export const perks = perksJson as GameDatabaseType['perks'];
 export const companionPerks = companionPerksJson as GameDatabaseType['companionPerks'];
 export const traits = traitsJson as GameDatabaseType['traits'];
 export const legendaryEffects = legendaryEffectsJson as GameDatabaseType['legendaryEffects'];
+export const recipes = recipesJson as GameDatabaseType['recipes'];
 
 export const allItems = { ...weapon, ...apparel, ...aid, ...ammo, ...other, ...mod };
 
@@ -34,4 +36,5 @@ export const compiledData: GameDatabaseType = {
     companionPerks,
     traits,
     legendaryEffects,
+    recipes,
 };

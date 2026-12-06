@@ -193,3 +193,82 @@ def format_issue(issue: DataIssue) -> str:
 
 
 
+ITEM_DATASETS = ("weapon", "apparel", "aid", "ammo", "other", "mod")
+RECIPE_STATIONS = {"stationChemistry", "stationCooking"}
+RECIPE_SKILLS = {"science", "explosives", "survival", "repair"}
+RECIPE_RARITIES = {"common", "uncommon", "rare"}
+
+
+def _parse_ref(ref) -> tuple[str, int | None]:
+    """Split an `id:number` reference; the number is None when missing or not an integer."""
+    if not isinstance(ref, str) or ":" not in ref:
+        return str(ref), None
+    ref_id, _, raw = ref.rpartition(":")
+    return ref_id, int(raw) if _INT_RE.match(raw) else None
+
+
+def recipe_issues(compiled: dict[str, dict[str, dict]]) -> list[DataIssue]:
+    """Cross-reference checks for the recipes dataset: results, ingredients and perks must exist."""
+    recipes = compiled.get("recipes")
+    if not recipes:
+        return []
+
+    item_ids = {item_id for key in ITEM_DATASETS for item_id in compiled.get(key, {})}
+    perk_ids = set(compiled.get("perks", {}))
+    issues: list[DataIssue] = []
+
+    def issue(recipe_id: str, kind: str, detail: str) -> None:
+        issues.append(
+            DataIssue(
+                severity="error",
+                kind=kind,
+                dataset="recipes",
+                file="recipes/*.csv",
+                line=0,
+                key=recipe_id,
+                detail=detail,
+            )
+        )
+
+    for recipe_id, row in recipes.items():
+        result = row.get("RESULT")
+        if result not in item_ids:
+            issue(recipe_id, "RECIPE_UNKNOWN_RESULT", f"result '{result}' is not an item")
+        elif recipe_id != "recipe" + result[0].upper() + result[1:]:
+            issue(recipe_id, "RECIPE_ID_MISMATCH", f"ID should be recipe + result ('{result}')")
+        if not isinstance(row.get("QUANTITY"), int) or row["QUANTITY"] < 1:
+            issue(recipe_id, "RECIPE_BAD_QUANTITY", f"quantity '{row.get('QUANTITY')}'")
+        if not isinstance(row.get("COMPLEXITY"), int) or row["COMPLEXITY"] < 0:
+            issue(recipe_id, "RECIPE_BAD_COMPLEXITY", f"complexity '{row.get('COMPLEXITY')}'")
+        if row.get("STATION") not in RECIPE_STATIONS:
+            issue(recipe_id, "RECIPE_BAD_STATION", f"station '{row.get('STATION')}'")
+        if row.get("SKILL") not in RECIPE_SKILLS:
+            issue(recipe_id, "RECIPE_BAD_SKILL", f"skill '{row.get('SKILL')}'")
+        if row.get("RECIPE_RARITY") not in RECIPE_RARITIES:
+            issue(recipe_id, "RECIPE_BAD_RARITY", f"rarity '{row.get('RECIPE_RARITY')}'")
+
+        perks = row.get("PERKS")
+        if not isinstance(perks, list):
+            issue(recipe_id, "RECIPE_BAD_PERKS", "PERKS must be a JSON array")
+            perks = []
+        for perk in perks:
+            perk_id, rank = _parse_ref(perk)
+            if perk_id not in perk_ids or rank is None or rank < 1:
+                issue(recipe_id, "RECIPE_UNKNOWN_PERK", f"perk '{perk}'")
+
+        ingredients = row.get("INGREDIENTS")
+        if not isinstance(ingredients, list) or not ingredients:
+            issue(recipe_id, "RECIPE_BAD_INGREDIENTS", "INGREDIENTS must be a non-empty JSON array")
+            ingredients = []
+        seen: set[str] = set()
+        for ingredient in ingredients:
+            ingredient_id, quantity = _parse_ref(ingredient)
+            if ingredient_id not in item_ids:
+                issue(recipe_id, "RECIPE_UNKNOWN_INGREDIENT", f"ingredient '{ingredient}' is not an item")
+            if quantity is None or quantity < 1:
+                issue(recipe_id, "RECIPE_BAD_INGREDIENT_QUANTITY", f"ingredient '{ingredient}'")
+            if ingredient_id in seen:
+                issue(recipe_id, "RECIPE_DUPLICATE_INGREDIENT", f"ingredient '{ingredient_id}' listed twice")
+            seen.add(ingredient_id)
+
+    return issues

@@ -6,11 +6,13 @@ import {
     generatePartyCode,
     INITIAL_PARTY_POOL,
     isValidPartyCode,
+    MAX_PARTY_AP,
     type PartyPool,
 } from '@/features/party/partyPool.ts';
 import { newMemberId, type GroupLocal } from '@/features/party/groupSync.ts';
 import { dequeueLeave, flushPendingLeaves } from '@/features/party/groupLeaves.ts';
 import { useGroup, type GroupSyncStatus, type RosterMember } from '@/app/party/useGroup.ts';
+import { getGroupApMaxBonus } from '@/features/character/feats/rules.ts';
 import { useItemTransfers, type SendItem } from '@/app/party/useItemTransfers.ts';
 
 type PartyContextValue = {
@@ -21,6 +23,8 @@ type PartyContextValue = {
     groupStatus: GroupSyncStatus;
     members: RosterMember[];
     pool: PartyPool;
+    /** Most PA the pool can hold (raised by Inspirational, also other members'). */
+    maxGroupAP: number;
     adjust: (key: 'groupAP', delta: number) => void;
     create: () => void;
     join: (rawCode: string) => boolean;
@@ -45,6 +49,7 @@ export function PartyProvider({ children }: Readonly<{ children: ReactNode }>) {
         name: character.name ?? '',
         origin: character.origin?.id ?? '',
         level: character.level,
+        apMaxBonus: getGroupApMaxBonus(character.perks, character.traits, character.origin),
     };
 
     const saveLocal = useCallback(
@@ -101,7 +106,9 @@ export function PartyProvider({ children }: Readonly<{ children: ReactNode }>) {
 
     const inParty = code !== null;
     const localGroupAP = rawCharacter.localGroupAP ?? 0;
-    const shownGroupAP = inParty ? group.playerAP : localGroupAP;
+    const localMaxAP = MAX_PARTY_AP + self.apMaxBonus;
+    const maxGroupAP = inParty ? group.maxAP : localMaxAP;
+    const shownGroupAP = inParty ? group.playerAP : Math.min(localGroupAP, localMaxAP);
 
     const adjust = useCallback(
         (_key: 'groupAP', delta: number) => {
@@ -114,10 +121,11 @@ export function PartyProvider({ children }: Readonly<{ children: ReactNode }>) {
                     { groupAP: prev.localGroupAP ?? 0, overseerAP: INITIAL_PARTY_POOL.overseerAP },
                     'groupAP',
                     delta,
+                    localMaxAP,
                 ).groupAP,
             }));
         },
-        [inParty, adjustGroup, updateCharacter],
+        [inParty, adjustGroup, updateCharacter, localMaxAP],
     );
 
     const value = useMemo(
@@ -127,6 +135,7 @@ export function PartyProvider({ children }: Readonly<{ children: ReactNode }>) {
             groupStatus: group.status,
             members: group.members,
             pool: { groupAP: shownGroupAP, overseerAP: INITIAL_PARTY_POOL.overseerAP },
+            maxGroupAP,
             adjust,
             create,
             join,
@@ -139,6 +148,7 @@ export function PartyProvider({ children }: Readonly<{ children: ReactNode }>) {
             group.status,
             group.members,
             shownGroupAP,
+            maxGroupAP,
             adjust,
             create,
             join,
@@ -148,6 +158,11 @@ export function PartyProvider({ children }: Readonly<{ children: ReactNode }>) {
     );
 
     return <PartyContext.Provider value={value}>{children}</PartyContext.Provider>;
+}
+
+/** The party, or null outside PartyProvider (popups rendered without the app, as in tests). */
+export function useOptionalParty(): PartyContextValue | null {
+    return useContext(PartyContext);
 }
 
 export function useParty(): PartyContextValue {

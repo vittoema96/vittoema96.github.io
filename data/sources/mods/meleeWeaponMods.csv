@@ -7,11 +7,11 @@ modBarbedWalkingCane,mod,modSlotMelee,"[""effectAdd:effectPiercing:1""]",0,1,rep
 modExtraHeavyPipeWrench,mod,modSlotMelee,"[""damageAdd:3""]",1,22,repair,"[""perkBlacksmith:2""]",Uncommon,3,Corebook
 modHeavyPipeWrench,mod,modSlotMelee,"[""damageAdd:2""]",0.5,12,repair,"[""perkBlacksmith:1""]",Uncommon,2,Corebook
 modPuncturingPipeWrench,mod,modSlotMelee,"[""damageAdd:2"",""effectAdd:effectPiercing:1""]",0.5,13,repair,"[""perkBlacksmith:1""]",Uncommon,2,Corebook
-modHookedPipeWrench,mod,modSlotMelee,"[""damageAdd:1""]",0,9,repair,[],Common,1,Corebook
+modHookedPipeWrench,mod,modSlotMelee,"[""damageAdd:1"", ""qualityAdd:qualitySpecialDisarm""]",0,9,repair,[],Common,1,Corebook
 modSerratedBladeSwitchblade,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0,10,repair,"[""perkBlacksmith:1""]",Uncommon,3,Corebook
 modSerratedBladeCombatKnife,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0,12,repair,"[""perkBlacksmith:1""]",Uncommon,3,Corebook
 modStealthBladeCombatKnife,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0,18,repair,"[""perkBlacksmith:2""]",Uncommon,4,Corebook
-modExtraClawDeathclawGauntlet,mod,modSlotMelee,"[""damageAdd:1""]",1,22,repair,[],Common,1,Corebook
+modExtraClawDeathclawGauntlet,mod,modSlotMelee,"[""damageAdd:1"", ""qualityAdd:qualitySpecialDisarm""]",1,22,repair,[],Common,1,Corebook
 modSpikedBoxingGlove,mod,modSlotMelee,"[""effectAdd:effectPiercing:1""]",0,3,repair,[],Common,1,Corebook
 modPuncturingBoxingGlove,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",0,4,repair,"[""perkBlacksmith:1""]",Uncommon,2,Corebook
 modLeadLiningBoxingGlove,mod,modSlotMelee,"[""damageAdd:2""]",0.5,7,repair,"[""perkBlacksmith:1""]",Uncommon,2,Corebook
@@ -30,7 +30,7 @@ modBarbedBaseballBat,mod,modSlotMelee,"[""effectAdd:effectPiercing:1""]",0,5,rep
 modBladedBaseballBat,mod,modSlotMelee,"[""damageAdd:2"",""effectAdd:effectPersistent""]",1,12,repair,"[""perkBlacksmith:2""]",Uncommon,4,Corebook
 modPuncturingPowerFist,mod,modSlotMelee,"[""damageAdd:2"",""effectAdd:effectPiercing:1""]",0.5,45,repair,"[""perkBlacksmith:2""]",Uncommon,3,Corebook
 modHeatingCoilPowerFist,mod,modSlotMelee,"[""damageAdd:2"",""damageTypeSet:energy""]",0,100,repair,"[""perkBlacksmith:3""]",Uncommon,4,Corebook
-modCurvedBladeRipper,mod,modSlotMelee,"[""damageAdd:1""]",0.5,15,repair,[],Common,2,Corebook
+modCurvedBladeRipper,mod,modSlotMelee,"[""damageAdd:1"", ""qualityAdd:qualitySpecialDisarm""]",0.5,15,repair,[],Common,2,Corebook
 modExtendedBladeRipper,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",1.5,25,repair,"[""perkBlacksmith:3""]",Uncommon,5,Corebook
 modExtraFlameJetsShishkebab,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent"",""tagAdd:fire""]",0.5,100,repair,"[""perkBlacksmith:3""]",Uncommon,5,Corebook
 modStunPackSword,mod,modSlotMelee,"[""damageAdd:2"",""damageTypeSet:energy"",""effectAdd:effectStun""]",0,100,repair,"[""perkBlacksmith:3"",""perkScience:1""]",Uncommon,5,Corebook

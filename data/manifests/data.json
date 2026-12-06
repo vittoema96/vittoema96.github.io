@@ -56,5 +56,9 @@
   ],
   "legendaryEffects": [
     "item-features/legendaryEffects.csv"
+  ],
+  "recipes": [
+    "recipes/chemistry.csv",
+    "recipes/cooking.csv"
   ]
 }

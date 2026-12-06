@@ -1,0 +1,57 @@
+ID,RESULT,QUANTITY,STATION,COMPLEXITY,SKILL,PERKS,RECIPE_RARITY,INGREDIENTS,SOURCE
+recipeMiscCookingStation,miscCookingStation,1,stationCooking,2,survival,[],common,"[""miscCommonJunkMaterials:3""]",Corebook
+recipeDrinkDirtyWastelander,drinkDirtyWastelander,1,stationCooking,3,survival,[],rare,"[""foodMutfruit:1"", ""drinkNukaCola:1"", ""drinkWhiskey:2""]",Corebook
+recipeDrinkPurifiedWater,drinkPurifiedWater,1,stationCooking,1,survival,[],common,"[""drinkDirtyWater:3""]",Corebook
+recipeDrinkMelonJuice,drinkMelonJuice,1,stationCooking,2,survival,[],common,"[""drinkPurifiedWater:1"", ""foodMelon:1""]",Corebook
+recipeDrinkMutfruitJuice,drinkMutfruitJuice,1,stationCooking,2,survival,[],common,"[""drinkPurifiedWater:1"", ""foodMutfruit:1""]",Corebook
+recipeDrinkTarberryJuice,drinkTarberryJuice,1,stationCooking,2,survival,[],common,"[""drinkPurifiedWater:1"", ""foodTarberry:1""]",Corebook
+recipeDrinkTatoJuice,drinkTatoJuice,1,stationCooking,2,survival,[],common,"[""drinkPurifiedWater:1"", ""foodTato:1""]",Corebook
+recipeFoodBakedBloatfly,foodBakedBloatfly,1,stationCooking,1,survival,[],common,"[""foodBloatflyMeat:2""]",Corebook
+recipeFoodBloodbugSteak,foodBloodbugSteak,1,stationCooking,1,survival,[],common,"[""foodBloodbugMeat:1""]",Corebook
+recipeFoodCookedSoftshellMeat,foodCookedSoftshellMeat,1,stationCooking,1,survival,[],common,"[""foodSoftshellMirelurkMeat:2""]",Corebook
+recipeFoodCrispySquirrelBits,foodCrispySquirrelBits,1,stationCooking,1,survival,[],common,"[""foodSquirrelBits:1""]",Corebook
+recipeFoodDeathclawOmelette,foodDeathclawOmelette,1,stationCooking,2,survival,[],common,"[""drinkBloodPack:1"", ""foodDeathclawEgg:1""]",Corebook
+recipeFoodDeathclawSteak,foodDeathclawSteak,1,stationCooking,1,survival,[],common,"[""foodDeathclawMeat:1""]",Corebook
+recipeFoodGrilledRadroach,foodGrilledRadroach,1,stationCooking,1,survival,[],common,"[""foodRadroachMeat:3""]",Corebook
+recipeFoodGrilledRadstag,foodGrilledRadstag,1,stationCooking,1,survival,[],common,"[""foodRadstagMeat:1""]",Corebook
+recipeFoodIguanaOnAStick,foodIguanaOnAStick,1,stationCooking,2,survival,[],common,"[""foodIguanaBits:1"", ""miscCommonJunkMaterials:1""]",Corebook
+recipeFoodIguanaSoup,foodIguanaSoup,1,stationCooking,3,survival,[],common,"[""foodCarrot:1"", ""drinkDirtyWater:1"", ""foodIguanaBits:3""]",Corebook
+recipeFoodMirelurkCake,foodMirelurkCake,1,stationCooking,4,survival,[],rare,"[""foodMirelurkEgg:1"", ""foodMirelurkMeat:1"", ""miscUncommonJunkMaterials:1"", ""foodRazorgrain:1""]",Corebook
+recipeFoodMirelurkEggOmelette,foodMirelurkEggOmelette,1,stationCooking,2,survival,[],common,"[""drinkDirtyWater:1"", ""foodMirelurkEgg:1""]",Corebook
+recipeFoodMirelurkQueenSteak,foodMirelurkQueenSteak,1,stationCooking,1,survival,[],common,"[""foodQueenMirelurkMeat:1""]",Corebook
+recipeFoodMoleRatChunks,foodMoleRatChunks,1,stationCooking,1,survival,[],common,"[""foodMoleRatMeat:2""]",Corebook
+recipeFoodMutantHoundChops,foodMutantHoundChops,1,stationCooking,1,survival,[],common,"[""foodMutantHoundMeat:1""]",Corebook
+recipeFoodMuttChops,foodMuttChops,1,stationCooking,1,survival,[],common,"[""foodMongrelDogMeat:1""]",Corebook
+recipeFoodNoodleCup,foodNoodleCup,1,stationCooking,2,survival,[],rare,"[""drinkDirtyWater:1"", ""foodRazorgrain:1""]",Corebook
+recipeFoodRadscorpionEggOmelette,foodRadscorpionEggOmelette,1,stationCooking,2,survival,[],common,"[""drinkPurifiedWater:1"", ""foodRadscorpionEgg:1""]",Corebook
+recipeFoodRadscorpionSteak,foodRadscorpionSteak,1,stationCooking,1,survival,[],common,"[""foodRadscorpionMeat:1""]",Corebook
+recipeFoodRadstagStew,foodRadstagStew,1,stationCooking,4,survival,[],rare,"[""foodGourd:1"", ""foodRadstagMeat:1"", ""foodSiltBean:1"", ""drinkVodka:1""]",Corebook
+recipeFoodRibeyeSteak,foodRibeyeSteak,1,stationCooking,1,survival,[],common,"[""foodBrahminMeat:1""]",Corebook
+recipeFoodRoastedMirelurkMeat,foodRoastedMirelurkMeat,1,stationCooking,1,survival,[],common,"[""foodMirelurkMeat:2""]",Corebook
+recipeFoodSquirrelOnAStick,foodSquirrelOnAStick,1,stationCooking,2,survival,[],common,"[""foodSquirrelBits:1"", ""miscCommonJunkMaterials:1""]",Corebook
+recipeFoodSquirrelStew,foodSquirrelStew,1,stationCooking,5,survival,[],rare,"[""miscBloodleaf:1"", ""foodCarrot:1"", ""drinkDirtyWater:2"", ""foodSquirrelBits:1"", ""foodTato:1""]",Corebook
+recipeFoodStingwingFilet,foodStingwingFilet,1,stationCooking,1,survival,[],common,"[""foodStingwingMeat:1""]",Corebook
+recipeFoodVegetableSoup,foodVegetableSoup,1,stationCooking,3,survival,[],common,"[""foodCarrot:1"", ""drinkDirtyWater:1"", ""foodTato:1""]",Corebook
+recipeFoodYaoGuaiRibs,foodYaoGuaiRibs,1,stationCooking,1,survival,[],common,"[""foodYaoGuaiMeat:1""]",Corebook
+recipeFoodYaoGuaiRoast,foodYaoGuaiRoast,1,stationCooking,3,survival,[],rare,"[""foodCarrot:1"", ""foodTato:1"", ""foodYaoGuaiMeat:1""]",Corebook
+recipeFoodCazadorOmelet,foodCazadorOmelet,1,stationCooking,2,survival,[],common,"[""foodCazadorEgg:2"", ""drinkPurifiedWater:1""]",Wanderers DLC
+recipeFoodCrispyCaveCricket,foodCrispyCaveCricket,1,stationCooking,1,survival,[],common,"[""foodCaveCricketMeat:3""]",Wanderers DLC
+recipeFoodGeckoKebab,foodGeckoKebab,1,stationCooking,1,survival,[],common,"[""foodGeckoMeat:1"", ""miscCommonJunkMaterials:1""]",Wanderers DLC
+recipeFoodGrilledGiantMantis,foodGrilledGiantMantis,1,stationCooking,1,survival,[],common,"[""foodGiantMantisForeleg:2"", ""foodHoney:1""]",Wanderers DLC
+recipeFoodGulperSlurry,foodGulperSlurry,1,stationCooking,4,survival,[],rare,"[""drinkDirtyWater:1"", ""foodGourd:1"", ""foodGulperInnards:1"", ""foodRazorgrain:1""]",Wanderers DLC
+recipeFoodGrilledHermitCrab,foodGrilledHermitCrab,1,stationCooking,1,survival,[],uncommon,"[""foodHermitCrabMeat:1""]",Wanderers DLC
+recipeFoodHoney,foodHoney,1,stationCooking,1,survival,[],uncommon,"[""foodHoneycomb:1""]",Wanderers DLC
+recipeFoodHoneyCake,foodHoneyCake,1,stationCooking,4,survival,[],rare,"[""foodHoney:1"", ""foodHoneycomb:1"", ""foodRazorgrain:1"", ""foodMirelurkEgg:2""]",Wanderers DLC
+recipeFoodLambChops,foodLambChops,1,stationCooking,1,survival,[],rare,"[""foodSheepsquatchMeat:1""]",Wanderers DLC
+recipeFoodMegaSlothSteak,foodMegaSlothSteak,1,stationCooking,1,survival,[],uncommon,"[""foodMegaSlothMeat:1""]",Wanderers DLC
+recipeFoodMegaSlothMushroomSoup,foodMegaSlothMushroomSoup,1,stationCooking,2,survival,[],uncommon,"[""drinkDirtyWater:1"", ""foodMegaSlothMushroom:1""]",Wanderers DLC
+recipeFoodMongrelRibs,foodMongrelRibs,1,stationCooking,2,survival,[],uncommon,"[""foodMongrelDogMeat:1"", ""foodLureWeed:1""]",Wanderers DLC
+recipeFoodMuttonMeatPie,foodMuttonMeatPie,1,stationCooking,4,survival,[],rare,"[""foodSheepsquatchMeat:2"", ""foodRazorgrain:2"", ""drinkDirtyWater:1"", ""foodCarrot:2""]",Wanderers DLC
+recipeFoodPoachedAngler,foodPoachedAngler,1,stationCooking,1,survival,[],common,"[""foodAnglerMeat:2""]",Wanderers DLC
+recipeFoodRoastedRadrat,foodRoastedRadrat,1,stationCooking,1,survival,[],common,"[""foodRadratMeat:1""]",Wanderers DLC
+recipeFoodScorchbeastSteak,foodScorchbeastSteak,1,stationCooking,1,survival,[],uncommon,"[""foodScorchbeastMeat:1""]",Wanderers DLC
+recipeFoodScorchbeastStew,foodScorchbeastStew,1,stationCooking,4,survival,[],rare,"[""foodCarrot:1"", ""drinkDirtyWater:1"", ""foodScorchbeastMeat:1"", ""foodTato:1""]",Wanderers DLC
+recipeFoodSnallygasterStew,foodSnallygasterStew,1,stationCooking,3,survival,[],uncommon,"[""drinkDirtyWater:1"", ""foodSnallygasterInnards:1"", ""foodTato:1""]",Wanderers DLC
+recipeFoodBighornerSteak,foodBighornerSteak,1,stationCooking,1,survival,[],common,"[""foodBighornerMeat:1""]",New Vegas DLC
+recipeFoodMushroomCloud,foodMushroomCloud,1,stationCooking,2,survival,"[""perkChemist:1""]",rare,"[""foodGumDrops:1"", ""miscNightstalkerEggs:1"", ""foodSugarBombs:1""]",New Vegas DLC
+recipeMiscMarkleeMagicMash,miscMarkleeMagicMash,1,stationCooking,2,survival,[],uncommon,"[""drinkPurifiedWater:1"", ""foodRazorgrain:2""]",RoyalFlush DLC

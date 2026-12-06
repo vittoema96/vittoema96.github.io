@@ -1,0 +1,48 @@
+ID,RESULT,QUANTITY,STATION,COMPLEXITY,SKILL,PERKS,RECIPE_RARITY,INGREDIENTS,SOURCE
+recipeChemAntibiotics,chemAntibiotics,1,stationChemistry,4,science,"[""perkChemist:1""]",uncommon,"[""miscRareJunkMaterials:2"", ""miscGlowingFungus:3"", ""drinkPurifiedWater:2"", ""chemStimpak:3""]",Corebook
+recipeChemBerryMentats,chemBerryMentats,1,stationChemistry,3,science,[],common,"[""miscRareJunkMaterials:1"", ""chemMentats:1"", ""foodTarberry:2""]",Corebook
+recipeChemBuffjet,chemBuffjet,1,stationChemistry,2,science,[],common,"[""chemBuffout:1"", ""chemJet:1""]",Corebook
+recipeChemBufftats,chemBufftats,1,stationChemistry,2,science,[],common,"[""chemBuffout:1"", ""chemMentats:1""]",Corebook
+recipeChemRadAwayDiluted,chemRadAwayDiluted,1,stationChemistry,2,science,[],common,"[""chemRadAway:1"", ""drinkPurifiedWater:1""]",Corebook
+recipeChemRadXDiluted,chemRadXDiluted,1,stationChemistry,2,science,[],common,"[""chemRadX:1"", ""drinkPurifiedWater:1""]",Corebook
+recipeChemStimpakDiluted,chemStimpakDiluted,1,stationChemistry,2,science,[],common,"[""chemStimpak:1"", ""drinkPurifiedWater:1""]",Corebook
+recipeChemFury,chemFury,1,stationChemistry,2,science,"[""perkChemist:1""]",uncommon,"[""ammoSyringerBerserk:1"", ""chemBuffout:1""]",Corebook
+recipeDrinkGlowingBloodPack,drinkGlowingBloodPack,1,stationChemistry,3,science,[],common,"[""miscRareJunkMaterials:1"", ""drinkBloodPack:1"", ""drinkIrradiatedBlood:1""]",Corebook
+recipeChemGrapeMentats,chemGrapeMentats,1,stationChemistry,3,science,[],common,"[""miscHubflower:2"", ""chemMentats:1"", ""drinkWhiskey:1""]",Corebook
+recipeChemJet,chemJet,1,stationChemistry,2,science,[],common,"[""miscUncommonJunkMaterials:2"", ""miscCommonJunkMaterials:1""]",Corebook
+recipeChemJetFuel,chemJetFuel,1,stationChemistry,2,science,"[""perkChemist:1""]",uncommon,"[""ammoFlamerFuel:5"", ""chemJet:1""]",Corebook
+recipeChemMentats,chemMentats,1,stationChemistry,3,science,[],common,"[""miscUncommonJunkMaterials:3"", ""miscRareJunkMaterials:2"", ""foodBrainFungus:2""]",Corebook
+recipeChemOrangeMentats,chemOrangeMentats,1,stationChemistry,3,science,[],common,"[""miscUncommonJunkMaterials:1"", ""foodCarrot:3"", ""chemMentats:1""]",Corebook
+recipeChemOverdrive,chemOverdrive,1,stationChemistry,3,science,"[""perkChemist:1""]",uncommon,"[""miscRareJunkMaterials:2"", ""drinkNukaCola:1"", ""chemPsycho:1""]",Corebook
+recipeChemPsycho,chemPsycho,1,stationChemistry,4,science,[],common,"[""miscRareJunkMaterials:2"", ""miscHubflower:2"", ""chemStimpak:1""]",Corebook
+recipeChemPsychoJet,chemPsychoJet,1,stationChemistry,2,science,[],common,"[""chemJet:1"", ""chemPsycho:1""]",Corebook
+recipeChemPsychobuff,chemPsychobuff,1,stationChemistry,2,science,[],common,"[""chemBuffout:1"", ""chemPsycho:1""]",Corebook
+recipeChemRadAway,chemRadAway,1,stationChemistry,4,science,[],common,"[""miscRareJunkMaterials:2"", ""miscGlowingFungus:3"", ""miscCommonJunkMaterials:1"", ""drinkPurifiedWater:1""]",Corebook
+recipeDrinkRefreshingBeverage,drinkRefreshingBeverage,1,stationChemistry,5,science,[],common,"[""miscRareJunkMaterials:3"", ""drinkBloodPack:1"", ""drinkPurifiedWater:2"", ""chemRadAway:2"", ""chemStimpak:1""]",Corebook
+recipeAidRobotRepairKit,aidRobotRepairKit,1,stationChemistry,4,science,[],common,"[""miscRareJunkMaterials:2"", ""ammoFusionCell:4"", ""miscUncommonJunkMaterials:2"", ""miscCommonJunkMaterials:1""]",Corebook
+recipeChemSkeetoSpit,chemSkeetoSpit,1,stationChemistry,4,science,[],common,"[""miscBloodSac:1"", ""miscBloodleaf:1"", ""miscUncommonJunkMaterials:1"", ""miscCommonJunkMaterials:1""]",Corebook
+recipeChemStimpak,chemStimpak,1,stationChemistry,3,science,[],common,"[""miscAntiseptic:2"", ""drinkBloodPack:1"", ""miscCommonJunkMaterials:1""]",Corebook
+recipeChemUltraJet,chemUltraJet,1,stationChemistry,4,science,"[""perkChemist:1""]",uncommon,"[""miscBloodleaf:1"", ""miscUncommonJunkMaterials:1"", ""chemJet:1"", ""miscCommonJunkMaterials:2""]",Corebook
+recipeWeaponBaseballGrenade,weaponBaseballGrenade,1,stationChemistry,5,explosives,"[""perkDemolitionExpert:1""]",uncommon,"[""miscCommonJunkMaterials:3"", ""miscUncommonJunkMaterials:2""]",Corebook
+recipeWeaponFragGrenade,weaponFragGrenade,1,stationChemistry,5,explosives,"[""perkDemolitionExpert:1""]",uncommon,"[""miscCommonJunkMaterials:2"", ""miscUncommonJunkMaterials:3""]",Corebook
+recipeWeaponMolotovCocktail,weaponMolotovCocktail,1,stationChemistry,4,explosives,[],common,"[""miscCommonJunkMaterials:3"", ""miscUncommonJunkMaterials:2""]",Corebook
+recipeWeaponPlasmaGrenade,weaponPlasmaGrenade,1,stationChemistry,5,explosives,"[""perkDemolitionExpert:1"", ""perkScience:3""]",uncommon,"[""miscUncommonJunkMaterials:3"", ""miscRareJunkMaterials:2""]",Corebook
+recipeWeaponPulseGrenade,weaponPulseGrenade,1,stationChemistry,5,explosives,"[""perkDemolitionExpert:1"", ""perkScience:2""]",uncommon,"[""miscUncommonJunkMaterials:3"", ""miscRareJunkMaterials:2""]",Corebook
+recipeWeaponBottlecapMine,weaponBottlecapMine,1,stationChemistry,5,explosives,"[""perkDemolitionExpert:1""]",uncommon,"[""miscCommonJunkMaterials:4"", ""miscUncommonJunkMaterials:1""]",Corebook
+recipeWeaponFragMine,weaponFragMine,1,stationChemistry,5,explosives,"[""perkDemolitionExpert:1""]",uncommon,"[""miscCommonJunkMaterials:2"", ""miscUncommonJunkMaterials:3""]",Corebook
+recipeWeaponPlasmaMine,weaponPlasmaMine,1,stationChemistry,5,explosives,"[""perkDemolitionExpert:1"", ""perkScience:3""]",uncommon,"[""miscUncommonJunkMaterials:3"", ""miscRareJunkMaterials:2""]",Corebook
+recipeWeaponPulseMine,weaponPulseMine,1,stationChemistry,5,explosives,"[""perkDemolitionExpert:1"", ""perkScience:2""]",uncommon,"[""miscUncommonJunkMaterials:3"", ""miscRareJunkMaterials:2""]",Corebook
+recipeAmmoSyringerBerserk,ammoSyringerBerserk,1,stationChemistry,4,science,[],common,"[""miscUncommonJunkMaterials:1"", ""drinkBourbon:1"", ""drinkDirtyWater:1"", ""miscCommonJunkMaterials:1""]",Corebook
+recipeAmmoSyringerBleedOut,ammoSyringerBleedOut,1,stationChemistry,3,science,[],common,"[""miscUncommonJunkMaterials:2"", ""miscCommonJunkMaterials:1""]",Corebook
+recipeAmmoSyringerBloatflyLarva,ammoSyringerBloatflyLarva,1,stationChemistry,3,science,[],common,"[""miscBloatflyGland:1"", ""miscUncommonJunkMaterials:1"", ""chemPsycho:1""]",Corebook
+recipeAmmoSyringerEndangerol,ammoSyringerEndangerol,1,stationChemistry,4,science,[],common,"[""miscUncommonJunkMaterials:3"", ""chemMedX:1""]",Corebook
+recipeAmmoSyringerLockJoint,ammoSyringerLockJoint,1,stationChemistry,5,science,[],common,"[""drinkDirtyWater:1"", ""miscUncommonJunkMaterials:2"", ""miscCommonJunkMaterials:1"", ""miscStingwingBarb:1"", ""foodTarberry:2""]",Corebook
+recipeAmmoSyringerMindCloud,ammoSyringerMindCloud,1,stationChemistry,4,science,[],common,"[""miscUncommonJunkMaterials:2"", ""miscRareJunkMaterials:3"", ""miscAsbestos:2"", ""drinkPurifiedWater:1""]",Corebook
+recipeAmmoSyringerPax,ammoSyringerPax,1,stationChemistry,3,science,[],common,"[""foodMutfruit:2"", ""drinkNukaCola:1"", ""miscCommonJunkMaterials:1""]",Corebook
+recipeAmmoSyringerRadscorpionVenom,ammoSyringerRadscorpionVenom,1,stationChemistry,3,science,[],common,"[""miscUncommonJunkMaterials:1"", ""miscRadscorpionStinger:1"", ""miscCommonJunkMaterials:1""]",Corebook
+recipeAmmoSyringerYellowBelly,ammoSyringerYellowBelly,1,stationChemistry,4,science,[],common,"[""miscUncommonJunkMaterials:5""]",Corebook
+recipeAmmoCazadoresSting,ammoCazadoresSting,1,stationChemistry,3,science,[],common,"[""miscUncommonJunkMaterials:1"", ""miscCommonJunkMaterials:1"", ""miscCazadorStinger:1""]",Wanderers DLC
+recipeChemSuperChemMkI,chemSuperChemMkI,1,stationChemistry,3,science,"[""perkBrawlingChemist:1""]",rare,"[""chemStimpak:1"", ""chemBuffout:1"", ""miscHubflower:2""]",Wanderers DLC
+recipeWeaponLightweightMiniNuke,weaponLightweightMiniNuke,1,stationChemistry,2,explosives,"[""perkNuclearProliferator:1""]",rare,"[""weaponFragGrenade:1"", ""miscRareJunkMaterials:2""]",Wanderers DLC
+recipeChemSurvivalSyringe,chemSurvivalSyringe,1,stationChemistry,3,science,"[""perkSurvivalShortcut:1""]",rare,"[""chemStimpak:1"", ""drinkNukaCola:1"", ""chemAntibiotics:1""]",Wanderers DLC
+recipeDrinkMarkleeMagic,drinkMarkleeMagic,1,stationChemistry,4,science,"[""perkChemist:1""]",rare,"[""miscMarkleeMagicMash:1"", ""miscRottenTatoSkin:1""]",RoyalFlush DLC

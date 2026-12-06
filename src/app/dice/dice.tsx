@@ -35,6 +35,7 @@ export function BaseDice({
 
 export function D20Dice({
     value,
+    displayValue,
     isActive,
     isRerolled,
     minComplication=20,
@@ -42,6 +43,8 @@ export function D20Dice({
     biggerDie=true,
     onClick,
 }: Readonly<DiceProps & {
+    /** Shown in place of the value, e.g. '+' on a die that can be bought. */
+    displayValue?: string | undefined;
     minComplication?: number;
     maxCritical?: number;
     biggerDie?: boolean;
@@ -60,11 +63,13 @@ export function D20Dice({
     return (
         <BaseDice
             value={value}
+            {...(displayValue === undefined ? {} : { displayValue })}
             baseClass={'d20-dice'}
             getClassFromValue={getDiceClass}
             isActive={isActive}
             isRerolled={isRerolled}
-            extraStyle={biggerDie ? {} : { transform: 'scale(0.8)' }}
+            // Sized, not scaled: a transform keeps the full size in the layout and spaces dice unevenly
+            extraStyle={biggerDie ? {} : { minWidth: '2.4rem', fontSize: '1.2rem' }}
             onClick={onClick}
         />
     );
@@ -91,14 +96,18 @@ export const getFaceClass = (value: number | '?') => {
 };
 export function D6Dice({
     value,
+    displayValue,
     isActive,
     isRerolled,
     onClick,
-}: Readonly<DiceProps>) {
+}: Readonly<DiceProps & {
+    /** Shown in place of the face, e.g. '+' on a die that can be bought. */
+    displayValue?: string | undefined;
+}>) {
     return (
         <BaseDice
             value={value}
-            displayValue={value === '?' ? '?' : ''}
+            displayValue={displayValue ?? (value === '?' ? '?' : '')}
             baseClass={'d6-dice'}
             getClassFromValue={getFaceClass}
             isActive={isActive}

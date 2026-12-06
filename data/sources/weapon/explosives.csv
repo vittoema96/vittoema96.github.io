@@ -20,3 +20,4 @@ weaponFragGrenadeMirv,weapon,explosives,5,"[""effectSpread""]","[""physical""]",
 weaponPlasticExplosives,weapon,explosives,10,"[""effectBreaking"",""effectPiercing:1""]","[""physical""]",0,-,"[""qualityBlast"",""qualityDelay:X"",""qualityPlaced""]",1.0,200,4,self,[],[],Wanderers DLC
 weaponPowderCharge,weapon,explosives,4,[],"[""physical""]",0,-,"[""qualityBlast"",""qualityMine""]",0.5,25,1,self,[],[],Wanderers DLC
 weaponSmokeGrenade,weapon,explosives,0,[],[],0,rangeM,"[""qualityBlast"",""qualityThrown""]",0.5,40,2,self,[],[],Wanderers DLC
+weaponLightweightMiniNuke,weapon,explosives,6,"[""effectRadioactive""]","[""physical""]",-,rangeM,"[""qualityBlast"",""qualityThrown""]",0.5,-,-,self,[],[],Wanderers DLC

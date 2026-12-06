@@ -17,30 +17,18 @@ function StatTab() {
     const { showNd6Popup, showNd20Popup } = usePopup();
 
     // THIS SHOULD BE THE CORRECT WAY TO HANDLE SORTING USING DIFFERENT LANGUAGES
-    const sortedSkills = useMemo(
-        () => sortByLocalizedLabel(
-            Object.values(SKILLS),
-            t,
-        ),
-        [t],
-    );
+    const sortedSkills = useMemo(() => sortByLocalizedLabel(Object.values(SKILLS), t), [t]);
     const specialPoints = character.specialPoints;
     const skillPoints = character.skillPoints;
     const specialtyPoints = character.specialtyPoints;
 
-    const bonusSpecialtyPoints = specialtyPoints.bonus.reduce(
-        (acc, b) => {
-            acc += b.remaining
-            return acc;
-        }, 0)
-
+    const bonusSpecialtyPoints = specialtyPoints.bonus.reduce((acc, b) => {
+        acc += b.remaining;
+        return acc;
+    }, 0);
 
     let pointsClasses = 'row l-distributed';
-    pointsClasses +=
-        bonusSpecialtyPoints <= 0
-            ? ' l-lastSmall'
-            : '';
-
+    pointsClasses += bonusSpecialtyPoints <= 0 ? ' l-lastSmall' : '';
 
     return (
         <section className="tabContent">
@@ -76,25 +64,18 @@ function StatTab() {
                         <div style={{ display: 'flex', flexDirection: 'column' }}>
                             <span className="h4">
                                 {specialtyPoints.generic}
-                                {bonusSpecialtyPoints > 0
-                                    ? ` (${t('any')})`
-                                    : ''}
+                                {bonusSpecialtyPoints > 0 ? ` (${t('any')})` : ''}
                             </span>
-                            {specialtyPoints.bonus
-                                .map(b => {
-                                    if (b.remaining > 0) {
-                                        return (
-                                            <span key={b.skills.toString()} className="h5">
-                                                {b.remaining} (
-                                                {b.skills
-                                                    .map(s => t(s))
-                                                    .join(', ')}
-                                                )
-                                            </span>
-                                        );
-                                    }
-                                    return null;
-                                })}
+                            {specialtyPoints.bonus.map(b => {
+                                if (b.remaining > 0) {
+                                    return (
+                                        <span key={b.skills.toString()} className="h5">
+                                            {b.remaining} ({b.skills.map(s => t(s)).join(', ')})
+                                        </span>
+                                    );
+                                }
+                                return null;
+                            })}
                         </div>
                     </div>
                 </div>
@@ -102,11 +83,7 @@ function StatTab() {
 
             <div id="c-special">
                 {SPECIAL.map(specialName => (
-                    <StatGear
-                        key={specialName}
-                        statType={specialName}
-                        isEditing={isEditing}
-                    />
+                    <StatGear key={specialName} statType={specialName} isEditing={isEditing} />
                 ))}
             </div>
 
@@ -133,7 +110,9 @@ function StatTab() {
                 <div className="derived-stat">
                     <span>{t('melee-damage')}</span>
                     <span>
-                        {character.meleeDamage.toLocaleString(undefined, { signDisplay: 'exceptZero' })}
+                        {character.meleeDamage.toLocaleString(undefined, {
+                            signDisplay: 'exceptZero',
+                        })}
                     </span>
                 </div>
             </div>

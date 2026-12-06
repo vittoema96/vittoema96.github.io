@@ -432,8 +432,108 @@
     "it": "Eliminare {{quantity}}x {{itemName}}? Questa azione non può essere annullata."
   },
   "confirmGunFu": {
-    "en": "Use 1 AP and 1 ammo to activate Gun Fu?\n\nA second target at Close range will suffer the same damage.",
-    "it": "Usare 1 PA e 1 munizione per attivare Boom-Fu?\n\nUn secondo bersaglio a distanza ravvicinata subirà lo stesso danno."
+    "en": "Each extra target within Close range of the first one suffers the same damage, for 1 AP and 1 ammo.",
+    "it": "Ogni bersaglio extra a distanza ravvicinata dal primo subisce lo stesso danno, per 1 PA e 1 munizione."
+  },
+  "confirmSuppressor": {
+    "en": "The enemy is suppressed until the end of their next turn: their attacks deal {{cd}} CD less damage.",
+    "it": "Il nemico è soppresso fino alla fine del suo turno successivo: i suoi attacchi infliggono {{cd}} DC di danno in meno."
+  },
+  "confirmTenderizer": {
+    "en": "The enemy is vulnerable until the end of their next turn: every attack against them deals +{{cd}} CD.",
+    "it": "Il nemico è vulnerabile fino alla fine del suo turno successivo: ogni attacco contro di lui infligge +{{cd}} DC."
+  },
+  "confirmExplodingPalm": {
+    "en": "Each Effect rolled deals {{cd}} CD Physical damage to one enemy within Close range of the target, starting with those within its Reach.",
+    "it": "Ogni Effetto ottenuto infligge {{cd}} DC di danni Fisici a un nemico a distanza Ravvicinata dal bersaglio, partendo da quelli a sua portata."
+  },
+  "confirmArmsBreaking": {
+    "en": "A weapon the target is wielding breaks and cannot be used until repaired.",
+    "it": "Un'arma impugnata dal bersaglio si rompe e non può essere usata finché non viene riparata."
+  },
+  "confirmHackAndSlash": {
+    "en": "Each extra enemy within Reach also takes the attack's full damage. Each one costs AP equal to its Defense.",
+    "it": "Ogni nemico extra a portata subisce anch'esso tutti i danni dell'attacco. Ognuno costa PA pari alla sua Difesa."
+  },
+  "confirmQuickHands": {
+    "en": "The weapon's Fire Rate is doubled for this attack.",
+    "it": "La Cadenza di Fuoco dell'arma raddoppia per questo attacco."
+  },
+  "confirmDisarm": {
+    "en": "The opponent drops one weapon they are holding.",
+    "it": "L'avversario lascia cadere un'arma che impugna."
+  },
+  "extraTargets": {
+    "en": "Extra targets",
+    "it": "Bersagli extra"
+  },
+  "targetDefense": {
+    "en": "Target Defense",
+    "it": "Difesa bersaglio"
+  },
+  "freeRerolls": {
+    "en": "↻ Free re-rolls: {{count}}",
+    "it": "↻ Rilanci gratis: {{count}}"
+  },
+  "extraD20": {
+    "en": "Extra d20",
+    "it": "d20 extra"
+  },
+  "missFortuneLimb": {
+    "en": "A random limb of the enemy suffers a critical hit.",
+    "it": "Un arto casuale del nemico subisce un colpo critico."
+  },
+  "missFortuneWeapon": {
+    "en": "The enemy's weapon breaks and deals its damage to their arm.",
+    "it": "L'arma del nemico si rompe e infligge al suo braccio un danno pari al proprio valore di danno."
+  },
+  "missFortuneExplosive": {
+    "en": "An explosive the enemy carries explodes, dealing its damage to them.",
+    "it": "Un esplosivo portato dal nemico esplode, infliggendogli un danno pari al proprio valore di danno."
+  },
+  "missFortuneProne": {
+    "en": "The enemy is knocked prone.",
+    "it": "Il nemico viene atterrato."
+  },
+  "apSpendExtraZone": {
+    "en": "Move one additional zone with this Sprint.",
+    "it": "Ti muovi di una zona in più con questo Scatto."
+  },
+  "apSpendSquadManeuversHour": {
+    "en": "Keep the hurried pace for one more hour.",
+    "it": "Mantieni il passo spedito per un'altra ora."
+  },
+  "apSpendSquadManeuversAlly": {
+    "en": "With your extra Move minor action, bring an ally in the zone you reach to within your reach.",
+    "it": "Con la tua azione minore di Movimento aggiuntiva, porti a portata un alleato nella zona in cui arrivi."
+  },
+  "apSpendFieldSurgeon": {
+    "en": "Stimpak: heal {{hp}} more HP.\nRadAway: remove {{rads}} more Radiation damage.",
+    "it": "Stimpak: curi {{hp}} HP in più.\nRadAway: rimuovi {{rads}} danni da Radiazioni in più."
+  },
+  "apSpendQuackSurgeon": {
+    "en": "The patient heals {{hp}} more HP.",
+    "it": "Il paziente recupera {{hp}} HP in più."
+  },
+  "apSpendGreenThumb": {
+    "en": "You gather {{items}} items from the Foraging table.",
+    "it": "Raccogli {{items}} oggetti dalla tabella del Foraggiamento."
+  },
+  "apSpendLightStep": {
+    "en": "Ignore {{count}} complications on this Agility test.",
+    "it": "Ignori {{count}} complicazioni in questa prova di Agilità."
+  },
+  "apGainRetribution": {
+    "en": "Your DR stopped all the damage of an attack?\n\nRecover {{hp}} HP and add {{ap}} AP to the group pool.",
+    "it": "La tua RD ha bloccato tutti i danni di un attacco?\n\nRecuperi {{hp}} HP e aggiungi {{ap}} PA alla riserva del gruppo."
+  },
+  "apGainRareRetribution": {
+    "en": "An enemy missed you with a melee attack while you Defended?\n\nRecover {{hp}} HP and add {{ap}} AP to the group pool.",
+    "it": "Un nemico ti ha mancato con un attacco in mischia mentre usavi Difendere?\n\nRecuperi {{hp}} HP e aggiungi {{ap}} PA alla riserva del gruppo."
+  },
+  "apGainTakingOneForTheTeam": {
+    "en": "You took an ally's damage?\n\nAdd {{ap}} AP to the group pool.",
+    "it": "Hai subito i danni al posto di un alleato?\n\nAggiungi {{ap}} PA alla riserva del gruppo."
   },
   "confirmSlayer": {
     "en": "Spend 1 Luck point to activate Slayer?\n\nYou will immediately deal a critical hit and an injury at the hit location.",
@@ -1119,6 +1219,10 @@
     "en": "You don't have enough AMMO to do it!",
     "it": "Non hai abbastanza MUNIZIONI per farlo!"
   },
+  "notEnoughApAlert": {
+    "en": "The group pool doesn't have enough AP to do it!",
+    "it": "La riserva del gruppo non ha abbastanza PA per farlo!"
+  },
   "notEnoughCaps": {
     "en": "Not enough caps!",
     "it": "Tappi insufficienti!"
@@ -1751,10 +1855,6 @@
     "en": "Offline · last seen {{date}}",
     "it": "Offline · ultimo accesso {{date}}"
   },
-  "partyManualNotice": {
-    "en": "AP are managed manually: the app never adds or removes them on its own.",
-    "it": "I PA si gestiscono manualmente: l'app non li aggiunge né li rimuove da sola."
-  },
   "perkRequirement_notRobot": {
     "en": "Not a robot",
     "it": "Non robot"
@@ -1846,5 +1946,221 @@
   "partyTo": {
     "en": "To {{name}}",
     "it": "A {{name}}"
+  },
+  "craftItem": {
+    "en": "Craft Item",
+    "it": "Crea Oggetto"
+  },
+  "craft": {
+    "en": "Craft",
+    "it": "Crea"
+  },
+  "craftSucceeded": {
+    "en": "Succeeded",
+    "it": "Riuscita"
+  },
+  "craftFailed": {
+    "en": "Failed",
+    "it": "Fallita"
+  },
+  "craftingStation": {
+    "en": "Crafting station",
+    "it": "Banco di lavoro"
+  },
+  "stationChemistry": {
+    "en": "Chemistry Station",
+    "it": "Laboratorio Chimico"
+  },
+  "stationCooking": {
+    "en": "Cooking Station",
+    "it": "Cucina da Campo"
+  },
+  "stationWeapons": {
+    "en": "Weapons Workbench",
+    "it": "Banco da Lavoro per Armi"
+  },
+  "stationArmor": {
+    "en": "Armor Workbench",
+    "it": "Banco da Lavoro per Armature"
+  },
+  "stationRobot": {
+    "en": "Robot Workbench",
+    "it": "Banco da Lavoro per Robot"
+  },
+  "recipes": {
+    "en": "Recipes",
+    "it": "Ricette"
+  },
+  "recipeLocked": {
+    "en": "Recipe not known",
+    "it": "Ricetta non conosciuta"
+  },
+  "difficulty": {
+    "en": "Difficulty",
+    "it": "Difficoltà"
+  },
+  "difficultyShort": {
+    "en": "DIF {{value}}",
+    "it": "DIF {{value}}"
+  },
+  "rollTargetNumber": {
+    "en": "Target: {{value}}",
+    "it": "Bersaglio: {{value}}"
+  },
+  "rollCritical": {
+    "en": "Critical ≤ {{value}}",
+    "it": "Critico ≤ {{value}}"
+  },
+  "rollComplication": {
+    "en": "Complication ≥ {{value}}",
+    "it": "Complicazione ≥ {{value}}"
+  },
+  "rollSucceeded": {
+    "en": "Succeeded",
+    "it": "Riuscito"
+  },
+  "rollFailed": {
+    "en": "Failed",
+    "it": "Fallito"
+  },
+  "ammoShort": {
+    "en": "ammo",
+    "it": "mun."
+  },
+  "rollEffectArc": {
+    "en": "+{{n}} targets",
+    "it": "+{{n}} bersagli"
+  },
+  "rollEffectBreaking": {
+    "en": "−{{n}} cover/DR",
+    "it": "−{{n}} copertura/RD"
+  },
+  "rollEffectBurst": {
+    "en": "+{{n}} targets",
+    "it": "+{{n}} bersagli"
+  },
+  "rollEffectFreeze": {
+    "en": "{{n}} vs ½ END",
+    "it": "{{n}} vs ½ COS"
+  },
+  "rollEffectPersistent": {
+    "en": "{{n}} rounds",
+    "it": "{{n}} round"
+  },
+  "rollEffectPiercing": {
+    "en": "−{{value}} DR",
+    "it": "−{{value}} RD"
+  },
+  "rollEffectRadioactive": {
+    "en": "+{{n}} rads",
+    "it": "+{{n}} rad"
+  },
+  "rollEffectSpread": {
+    "en": "+{{n}} hits",
+    "it": "+{{n}} colpi"
+  },
+  "test": {
+    "en": "Test",
+    "it": "Prova"
+  },
+  "recipeRarity": {
+    "en": "Recipe",
+    "it": "Ricetta"
+  },
+  "recipeRarity_common": {
+    "en": "Common",
+    "it": "Comune"
+  },
+  "recipeRarity_uncommon": {
+    "en": "Uncommon",
+    "it": "Inusuale"
+  },
+  "recipeRarity_rare": {
+    "en": "Rare",
+    "it": "Rara"
+  },
+  "ingredients": {
+    "en": "Ingredients",
+    "it": "Ingredienti"
+  },
+  "recipeRareGm": {
+    "en": "Rare recipe: learned from someone or found written down, at the GM's discretion.",
+    "it": "Ricetta rara: si impara da qualcuno o trovandola scritta, a discrezione del GM."
+  },
+  "recipeNeedsPerks": {
+    "en": "You need the perks in red to know this recipe.",
+    "it": "Ti servono i talenti in rosso per conoscere questa ricetta."
+  },
+  "recipeMissingIngredients": {
+    "en": "You are missing the ingredients in red.",
+    "it": "Ti mancano gli ingredienti in rosso."
+  },
+  "recipeNoRollNeeded": {
+    "en": "Difficulty 0: you succeed without rolling.",
+    "it": "Difficoltà 0: riesci senza tirare."
+  },
+  "recipeRollThenReport": {
+    "en": "Roll the test, then tell whether it succeeded.",
+    "it": "Tira la prova, poi indica se è riuscita."
+  },
+  "recipeFailureLosesIngredients": {
+    "en": "On a failure the ingredients are used up.",
+    "it": "Se fallisce, gli ingredienti vanno persi."
+  },
+  "craftUnavailable": {
+    "en": "The ingredients are no longer available.",
+    "it": "Gli ingredienti non sono più disponibili."
+  },
+  "craftSucceededToast": {
+    "en": "Crafted: {{name}} ×{{quantity}}",
+    "it": "Creato: {{name}} ×{{quantity}}"
+  },
+  "craftFailedIngredientsLostToast": {
+    "en": "Crafting failed: the ingredients are used up.",
+    "it": "Creazione fallita: gli ingredienti sono andati persi."
+  },
+  "craftFailedIngredientsKeptToast": {
+    "en": "Crafting failed: you keep the materials.",
+    "it": "Creazione fallita: tieni i materiali."
+  },
+  "modRecipeItemFilter": {
+    "en": "Filter mods by item",
+    "it": "Filtra le mod per oggetto"
+  },
+  "modRecipeAllItems": {
+    "en": "All items",
+    "it": "Tutti gli oggetti"
+  },
+  "modRecipeOwnedItems": {
+    "en": "In your inventory",
+    "it": "Nel tuo inventario"
+  },
+  "modRecipeOtherItems": {
+    "en": "Other items",
+    "it": "Altri oggetti"
+  },
+  "searchRecipes": {
+    "en": "Search recipes",
+    "it": "Cerca ricette"
+  },
+  "noRecipes": {
+    "en": "No recipes match.",
+    "it": "Nessuna ricetta corrisponde."
+  },
+  "modRecipeSlot": {
+    "en": "Slot",
+    "it": "Slot"
+  },
+  "modRecipeUsedBy": {
+    "en": "Fits",
+    "it": "Compatibile con"
+  },
+  "modRecipeNotCraftable": {
+    "en": "Mods cannot be crafted in the app yet: after crafting one at the table, install it from Modify.",
+    "it": "Le mod non si possono ancora creare nell'app: dopo averla creata al tavolo, installala da Modifica."
+  },
+  "crafting": {
+    "en": "Crafting",
+    "it": "Creazione"
   }
 }

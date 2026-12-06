@@ -267,6 +267,14 @@
             "it": "Dopo aver effettuato un attacco in mischia con quest'arma, puoi spendere 1 PA per effettuare un'azione principale aggiuntiva e attaccare con quest'arma."
         }
     },
+    "qualitySpecialDisarm": {
+        "en": "Disarm",
+        "it": "Disarmare",
+        "_description": {
+            "en": "On a successful attack, you may spend 2 AP to disarm the opponent, knocking one held weapon away.",
+            "it": "Con un attacco riuscito, puoi spendere 2 PA per disarmare l'avversario, facendogli cadere un'arma impugnata."
+        }
+    },
     "qualitySpecialRiotGearHelmet": {
         "en": "Special",
         "it": "Speciale",

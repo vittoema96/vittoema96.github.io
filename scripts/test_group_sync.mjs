@@ -32,6 +32,7 @@ const member = (pa, extra = {}) => ({
     updatedAt: 1_000_000,
     left: false,
     ap: null,
+    apMaxBonus: 0,
     ...extra,
 });
 
@@ -154,7 +155,9 @@ test('shared values are validated, and older payloads without one are accepted',
     const parse = ap => sync.parseMemberPayload(JSON.stringify({ ...base, ap }));
     assert.equal(sync.parseMemberPayload(JSON.stringify({ ...base, ap: undefined })).ap, null);
     assert.deepEqual(parse({ value: 3, at: 10 }).ap, { value: 3, at: 10 });
-    assert.equal(parse({ value: 7, at: 10 }), null);
+    // Up to 6 + the largest Inspirational bonus
+    assert.deepEqual(parse({ value: 8, at: 10 }).ap, { value: 8, at: 10 });
+    assert.equal(parse({ value: 13, at: 10 }), null);
     assert.equal(parse({ value: 2.5, at: 10 }), null);
     assert.equal(parse({ value: 2, at: -1 }), null);
     assert.equal(parse('3'), null);
@@ -174,6 +177,32 @@ test('group values are clamped to 0..6', () => {
     assert.equal(sync.clampGroupAP(-3), 0);
     assert.equal(sync.clampGroupAP(4), 4);
     assert.equal(sync.clampGroupAP(9), 6);
+});
+
+test('Inspirational raises the group maximum for everyone, and older payloads count 0', () => {
+    const base = JSON.parse(sync.serializeMemberPayload(member(0)));
+    assert.equal(
+        sync.parseMemberPayload(JSON.stringify({ ...base, apMaxBonus: undefined })).apMaxBonus,
+        0,
+    );
+    assert.equal(sync.parseMemberPayload(JSON.stringify({ ...base, apMaxBonus: -1 })), null);
+    assert.equal(sync.parseMemberPayload(JSON.stringify({ ...base, apMaxBonus: 1.5 })), null);
+
+    const members = new Map([
+        ['ann', member(0, { apMaxBonus: 1 })],
+        ['bob', member(0, { apMaxBonus: 1, left: true })], // left: no longer counts
+        ['me', member(0, { apMaxBonus: 1 })], // own relay entry: the character's value wins
+    ]);
+    assert.equal(sync.groupMaxAP(members, 'me', 0), 7);
+    assert.equal(sync.groupMaxAP(members, 'me', 1), 8);
+    assert.equal(sync.groupMaxAP(new Map(), 'me', 0), 6);
+});
+
+test('the group value is cut to the current maximum', () => {
+    const members = new Map([['ann', member(0, { ap: { value: 8, at: 100 } })]]);
+    assert.equal(sync.groupAP(members, 'me', { myPA: 0, ap: null }, 8).value, 8);
+    assert.equal(sync.groupAP(members, 'me', { myPA: 0, ap: null }).value, 6);
+    assert.equal(sync.clampGroupAP(9, 8), 8);
 });
 
 test('a member is online only with a recent, non-left heartbeat', () => {
