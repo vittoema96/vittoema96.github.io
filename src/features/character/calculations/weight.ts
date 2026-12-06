@@ -3,6 +3,7 @@ import { isType } from '@/features/item/utils.ts';
 import { RawCharacter, Encumbrance } from '@/features/character/model/types.ts';
 import { traits as traitData } from '@/data';
 import type { Origin } from '@/features/character/origins/types';
+import { getEffectiveSpecial } from '@/features/character/implants.ts';
 
 import { PerkId } from '@/features/character/feats/perks.ts';
 import { TraitId } from '@/features/character/feats/traits.ts';
@@ -42,6 +43,8 @@ export function calculateMaxWeight(
     perks: PerkId[],
     traits: TraitId[],
 ) {
+    // SPECIAL with implants
+    const special = getEffectiveSpecial(raw.special, raw.implants);
     const weightPerks = origin.allowsPerkAndTraitWeightModifiers ? perks : [];
     const weightTraits = origin.allowsPerkAndTraitWeightModifiers ? traits : [];
     const fixedTraits = Object.values(traitData)
@@ -49,15 +52,9 @@ export function calculateMaxWeight(
         .map(trait => trait.ID);
     const overrideTraits = origin.allowsPerkAndTraitWeightModifiers ? traits : fixedTraits;
     const baseWeight =
-        getMaxWeightOverride(raw.special, weightPerks, overrideTraits, origin) ??
-        origin.getMaxWeightBase(raw.special.strength); // TODO raw.special? or character.special?
-    let maxWeight = applyMaxWeightModifiers(
-        baseWeight,
-        raw.special,
-        weightPerks,
-        weightTraits,
-        origin,
-    );
+        getMaxWeightOverride(special, weightPerks, overrideTraits, origin) ??
+        origin.getMaxWeightBase(special.strength);
+    let maxWeight = applyMaxWeightModifiers(baseWeight, special, weightPerks, weightTraits, origin);
 
     // Add carry weight bonuses from equipped items with mods
     raw.items.forEach(item => {
@@ -66,11 +63,11 @@ export function calculateMaxWeight(
                 item.id // TODO not the best way to handle this (too much hardcoding)
             ) {
                 case 'miscBackpackSmall':
-                    maxWeight += 2.5 * raw.special.strength;
-                    break; // TODO raw.special? or character.special?
+                    maxWeight += 2.5 * special.strength;
+                    break;
                 case 'miscBackpackLarge':
-                    maxWeight += 5 * raw.special.strength;
-                    break; // TODO raw.special? or character.special?
+                    maxWeight += 5 * special.strength;
+                    break;
                 default:
                     break;
             }

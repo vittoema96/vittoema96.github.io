@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
+import Button from '@/shared/ui/Button.tsx';
+import Stepper from '@/shared/ui/Stepper.tsx';
+import { usePopup } from '@/app/shell/PopupContext.tsx';
 import { D20Dice } from '@/app/dice/dice.tsx';
 import { ApCostRow, useGroupAp } from '@/app/party/groupAp.tsx';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
@@ -27,6 +30,7 @@ function FeatD20TablePopup({
 }: Readonly<FeatD20TablePopupProps & { onClose: () => void }>) {
     const { t } = useTranslation();
     const groupAp = useGroupAp();
+    const { showAlert } = usePopup();
     const { character, updateCharacter } = useCharacter();
     const [apDice, setApDice] = useState(0);
     const [rolls, setRolls] = useState<{ id: number; value: number }[]>([]);
@@ -38,7 +42,7 @@ function FeatD20TablePopup({
 
     const roll = () => {
         if (character.currentLuck < luckCost) {
-            alert(t('notEnoughLuckAlert'));
+            showAlert(t('notEnoughLuckAlert'));
             return;
         }
         updateCharacter(prev => ({
@@ -61,28 +65,23 @@ function FeatD20TablePopup({
             // Its own button: the popup stays open to show the results
             footerChildren={
                 !hasRolled && (
-                    <button className="confirmButton" onClick={roll}>
+                    <Button variant="primary" grow onClick={roll}>
                         {t('roll')}
-                    </button>
+                    </Button>
                 )
             }
             onClose={onClose}
         >
-            <hr />
             {!hasRolled && affordableApDice > 0 && (
                 <div className="row dice-popup__cost-row">
-                    <span>{t('extraD20')}:</span>
-                    <select
+                    <span>{t('extraD20')}</span>
+                    <Stepper
+                        label={t('extraD20')}
                         value={apDice}
-                        onChange={e => setApDice(parseInt(e.target.value))}
-                        className="dice-popup__select dice-popup__select--compact"
-                    >
-                        {Array.from({ length: affordableApDice + 1 }, (_, n) => (
-                            <option key={n} value={n}>
-                                {n}
-                            </option>
-                        ))}
-                    </select>
+                        min={0}
+                        max={affordableApDice}
+                        onChange={setApDice}
+                    />
                 </div>
             )}
             {hasRolled && (

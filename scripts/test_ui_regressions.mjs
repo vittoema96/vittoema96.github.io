@@ -180,14 +180,33 @@ function changeInput(input, value) {
 function gunFu() {
     return [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Gun Fu');
 }
-function burstSelect() {
-    return [...document.querySelectorAll('dialog:first-of-type select')]
-        .find(s => [...s.options].some(o => o.value === '1'));
+function burstStepper() {
+    return [...document.querySelectorAll('dialog:first-of-type .stepper')]
+        .find(s => s.getAttribute('aria-label') === i18next.t('ammo'));
 }
-async function finishClose(dialog, button = dialog.querySelector('button.closeButton')) {
+function burstValue() {
+    return Number(burstStepper()?.querySelector('.stepper__value')?.firstChild?.textContent);
+}
+async function setBurst(value) {
+    const stepper = burstStepper();
+    check(stepper, 'Missing burst stepper');
+    for (let guard = 0; guard < 10 && burstValue() !== value; guard++) {
+        const [decrement, increment] = stepper.querySelectorAll('button');
+        (burstValue() < value ? increment : decrement).click();
+        await pause();
+    }
+}
+async function finishClose(dialog, button = dialog.querySelector('button.btn--cancel')) {
     button.click();
     dialog.dispatchEvent(new Event('animationend', { bubbles: true }));
     await pause();
+}
+/** Counts the warning popups (showAlert) on screen and closes them. */
+async function takeAlerts() {
+    const warnings = [...document.querySelectorAll('dialog')].filter(d =>
+        d.querySelector('.popup__title')?.textContent === i18next.t('warning'));
+    for (const dialog of warnings) await finishClose(dialog);
+    return warnings.length + alerts.splice(0).length;
 }
 async function activateFeat(label) {
     const button = [...document.querySelectorAll('.perk-action-button')]
@@ -202,9 +221,9 @@ async function setupBurst(quantity = 2) {
         perks: ['perkGunFu'],
         items: [item('weaponAssaultRifle'), item('ammo556mm', { quantity })],
     }, 'd6', { usingItem: item('weaponAssaultRifle') });
-    document.querySelector('dialog:first-of-type button.confirmButton').click();
+    document.querySelector('dialog:first-of-type button.btn--primary').click();
     await pause();
-    await select(burstSelect(), '1');
+    await setBurst(1);
 }
 const cases = [
     async () => {
@@ -238,7 +257,7 @@ const cases = [
             items: [item(selected.id, { customName: 'Other mine', quantity: 2 }), selected],
         }, 'd6', { usingItem: selected });
         check(document.body.textContent.includes('1 / 1'), 'Ammo availability combined different configurations');
-        document.querySelector('dialog:first-of-type button.confirmButton').click();
+        document.querySelector('dialog:first-of-type button.btn--primary').click();
         await pause();
         check(!raw().items.some(i => i.customName === 'Selected mine'), 'Selected mine was not consumed');
         check(raw().items.find(i => i.customName === 'Other mine')?.quantity === 2, 'Another stack was consumed');
@@ -252,7 +271,7 @@ const cases = [
         await pause();
         check(raw().items.find(i => i.id === 'ammo556mm')?.quantity === 1, 'Disabled action spent ammo');
         const dialog = document.querySelector('dialog');
-        const close = dialog.querySelector('button.closeButton');
+        const close = dialog.querySelector('button.btn--cancel');
         close.click();
         close.click();
         dialog.dispatchEvent(new Event('animationend', { bubbles: true }));
@@ -264,12 +283,12 @@ const cases = [
         await setupBurst();
         context.updateCharacter(prev => ({ items: prev.items.filter(i => i.id !== 'ammo556mm') }));
         await pause();
-        check(burstSelect()?.value === '1', 'Unpaid burst was silently reset in the UI');
+        check(burstValue() === 1, 'Unpaid burst was silently reset in the UI');
         const dialog = document.querySelector('dialog');
         await finishClose(dialog);
         check(dialog.open && closed === 0, 'Failed payment hid or removed the dialog');
-        check(alerts.length === 1, 'Failed payment did not notify the user');
-        await select(burstSelect(), '0');
+        check((await takeAlerts()) === 1, 'Failed payment did not notify the user');
+        await setBurst(0);
         const cancel = new Event('cancel', { cancelable: true });
         dialog.dispatchEvent(cancel);
         check(cancel.defaultPrevented && dialog.open, 'Escape bypassed the close lifecycle');
@@ -287,15 +306,15 @@ const cases = [
         }));
         await pause();
         let confirm = document.querySelector('dialog:last-of-type');
-        await finishClose(confirm, confirm.querySelector('button.confirmButton'));
-        check(alerts.length === 1, 'Deferred confirmation did not recheck the reservation');
+        await finishClose(confirm, confirm.querySelector('button.btn--primary'));
+        check((await takeAlerts()) === 1, 'Deferred confirmation did not recheck the reservation');
         check(raw().items.find(i => i.id === 'ammo556mm')?.quantity === 1, 'Failed action consumed ammo');
-        await select(burstSelect(), '0');
+        await setBurst(0);
         check(!gunFu().disabled, 'Failed action consumed its usage');
         gunFu().click();
         await pause();
         confirm = document.querySelector('dialog:last-of-type');
-        await finishClose(confirm, confirm.querySelector('button.confirmButton'));
+        await finishClose(confirm, confirm.querySelector('button.btn--primary'));
         check(!raw().items.some(i => i.id === 'ammo556mm'), 'Confirmed action did not spend ammo');
         await finishClose(document.querySelector('dialog'));
         check(closed === 1, 'D6 did not close after a successful confirmation');
@@ -303,8 +322,8 @@ const cases = [
     async () => {
         await setupBurst();
         const dialog = document.querySelector('dialog');
-        dialog.querySelector('button.closeButton').click();
-        await select(burstSelect(), '0');
+        dialog.querySelector('button.btn--cancel').click();
+        await setBurst(0);
         dialog.dispatchEvent(new Event('animationend', { bubbles: true }));
         await pause();
         check(closed === 1, 'Updated close validation did not finish closing');
@@ -380,7 +399,7 @@ const cases = [
             [...s.options].some(o => o.value === 'modRobotMisterGutsyPlating'));
         await select(plating, 'modRobotMisterGutsyPlating');
         const dialog = document.querySelector('dialog');
-        dialog.querySelector('button.confirmButton').click();
+        dialog.querySelector('button.btn--primary').click();
         check(raw().items.some(i => i.id === 'robotPartThrusters'), 'Missing realistic robot thrusters fixture');
         context.updateCharacter(prev => ({
             items: [
@@ -426,7 +445,7 @@ const cases = [
         const body = context.character.items.find(i => i.id === 'robotPartBody');
         mount('apparel', { characterItem: body });
         await pause();
-        const equip = document.querySelector('.card-action-btn--primary');
+        const equip = document.querySelector('.item-card__action');
         check(equip?.disabled, 'Intrinsic body part can be manually unequipped');
         const before = JSON.stringify(raw().items);
         equip.click();
@@ -445,7 +464,7 @@ const cases = [
         }));
         await pause();
         const dialog = document.querySelector('dialog');
-        await finishClose(dialog, dialog.querySelector('button.confirmButton'));
+        await finishClose(dialog, dialog.querySelector('button.btn--primary'));
         let bodies = raw().items.filter(i => i.id === 'robotPartBody');
         check(bodies.length === 1 && bodies[0].quantity === 1,
             'Editing a module duplicated the body: ' + JSON.stringify(bodies));
@@ -484,9 +503,11 @@ const cases = [
         check(edit, 'Missing companion edit button');
         edit.click();
         await pause();
-        const gear = document.querySelector('#c-special .special');
-        gear.click();
-        gear.click();
+        document.querySelector('#c-special .special').click(); // selects BODY for the stepper bar
+        await pause();
+        const plus = document.querySelectorAll('.stat-edit-bar .stepper button')[1];
+        plus.click();
+        plus.click();
         await pause();
         check(raw().companions.dog.special.body === body + 2, 'Consecutive SPECIAL changes reused a rendered snapshot');
         check(raw().companions.dog.special.mind === 3, 'Companion edit lost the default MIND');
@@ -499,9 +520,9 @@ const cases = [
             origin: 'tribal', perks: [ids[0]], traits: ids.slice(1),
         }, 'feats');
         for (const id of ids) {
-            const name = [...document.querySelectorAll('.inventory-row__name span')]
+            const name = [...document.querySelectorAll('.trait-perk-item__name-label')]
                 .find(n => n.textContent.trim() === i18next.t(id));
-            check(name && name.style.textDecoration !== 'line-through', 'Manual feat is still marked unimplemented: ' + id);
+            check(name && !name.classList.contains('trait-perk-item__name-label--disabled'), 'Manual feat is still marked unimplemented: ' + id);
         }
         check(document.querySelectorAll('.perk-action-button').length === 3, 'Expected exactly the three owned manual actions');
         context.updateCharacter({ origin: 'survivor', special: { luck: 6 } });
@@ -510,7 +531,7 @@ const cases = [
         for (const view of ['perk-selection', 'trait-selection']) {
             await reset({ origin: 'tribal' }, view);
             for (const id of view === 'perk-selection' ? ids.slice(0, 1) : ids.slice(1)) {
-                const name = [...document.querySelectorAll('.trait-perk-popup__item-name')]
+                const name = [...document.querySelectorAll('.feat-picker__name')]
                     .find(n => n.textContent.trim() === i18next.t(id));
                 check(name && name.style.textDecoration !== 'line-through', 'Selector marks manual feat unimplemented: ' + id);
             }
@@ -525,7 +546,7 @@ const cases = [
         dialog = await activateFeat('traitMotherWasteland');
         context.updateCharacter({ currentLuck: 4 });
         await pause();
-        const confirm = dialog.querySelector('button.confirmButton');
+        const confirm = dialog.querySelector('button.btn--primary');
         confirm.click();
         confirm.click();
         context.updateCharacter({ currentLuck: 3, caps: 87 });
@@ -539,7 +560,7 @@ const cases = [
         await reset({ origin: 'tribal', traits: ['traitMotherWasteland'], currentLuck: 0 }, 'feats');
         const dialog = await activateFeat('traitMotherWasteland');
         check(dialog.textContent.includes(i18next.t('notEnoughLuckAlert')), 'Zero luck did not show the resource alert');
-        check(!dialog.querySelector('button.confirmButton') && raw().currentLuck === 0, 'Zero luck still opened a payable confirmation');
+        check(!dialog.querySelector('button.btn--primary') && raw().currentLuck === 0, 'Zero luck still opened a payable confirmation');
     },
     async () => {
         for (const random of [0.4, 0.6]) {
@@ -547,20 +568,20 @@ const cases = [
             Math.random = () => random;
             let dialog = await activateFeat('traitRiteOfPassage');
             check(dialog.querySelectorAll('.d6-dice').length === 1, 'Rite of Passage must roll exactly one combat die');
-            dialog.querySelector('button.confirmButton').click();
+            dialog.querySelector('button.btn--primary').click();
             await pause();
             check(dialog.querySelector('.d6-face-effect'), 'Expected a combat die effect');
             check(raw().currentLuck === 0, 'Luck was refunded before confirming the result');
             context.updateCharacter({ currentLuck: 5, special: { luck: 6 } });
             await pause();
-            await finishClose(dialog, dialog.querySelector('button.confirmButton'));
+            await finishClose(dialog, dialog.querySelector('button.btn--primary'));
             check(context.character.maxLuck === 6 && raw().currentLuck === 6, 'Refund did not use latest luck and maximum');
             dialog = await activateFeat('traitRiteOfPassage');
-            dialog.querySelector('button.confirmButton').click();
+            dialog.querySelector('button.btn--primary').click();
             await pause();
             context.updateCharacter({ special: { luck: 4 } });
             await pause();
-            await finishClose(dialog, dialog.querySelector('button.confirmButton'));
+            await finishClose(dialog, dialog.querySelector('button.btn--primary'));
             check(raw().currentLuck === 4, 'Rite of Passage exceeded the newly reduced maximum');
         }
     },
@@ -571,17 +592,17 @@ const cases = [
             await reset(fixture, 'feats');
             dialog = await activateFeat('traitRiteOfPassage');
             Math.random = () => random;
-            dialog.querySelector('button.confirmButton').click();
+            dialog.querySelector('button.btn--primary').click();
             await pause();
             check(!dialog.querySelector('.d6-face-effect'), 'Expected a non-effect combat die');
-            await finishClose(dialog, dialog.querySelector('button.confirmButton'));
+            await finishClose(dialog, dialog.querySelector('button.btn--primary'));
             check(raw().currentLuck === 2, 'A non-effect die refunded luck');
         }
         for (const rolled of [false, true]) {
             await reset(fixture, 'feats');
             dialog = await activateFeat('traitRiteOfPassage');
             if (rolled) {
-                dialog.querySelector('button.confirmButton').click();
+                dialog.querySelector('button.btn--primary').click();
                 await pause();
             }
             await finishClose(dialog);
@@ -598,14 +619,14 @@ const cases = [
         await finishClose(dialog);
         check(raw().currentLuck === 8, 'Cancelling the stranger roll spent luck');
         dialog = await activateFeat('summonStranger');
-        const roll = dialog.querySelector('button.confirmButton');
+        const roll = dialog.querySelector('button.btn--primary');
         roll.click();
         roll.click();
         await pause();
         check(raw().currentLuck === 7, 'Stranger first roll must cost exactly one luck');
         check([...dialog.querySelectorAll('.d20-dice')].every(d => d.textContent === '9'), 'Stranger did not roll all three dice');
         check(![...dialog.querySelectorAll('button')].some(b => b.textContent.trim() === i18next.t('roll')), 'Stranger allowed another skill roll');
-        dialog.querySelector('button.confirmButton').click();
+        dialog.querySelector('button.btn--primary').click();
         await pause();
         const damage = document.querySelector('dialog:last-of-type');
         check(damage !== dialog && damage.querySelector('.d6-dice'), 'Stranger did not continue to its damage popup');
@@ -621,7 +642,7 @@ const cases = [
         UISettingsManager.setDisplayEffect('off');
         await reset({ mapCodes: ['g00d', commonwealthMarkers[0].code] }, 'map-settings');
         const surface = () => document.querySelector('.map-surface');
-        document.querySelectorAll('.settings-subtabs .subTab-button')[1]?.click(); // System sub-tab holds the region selector
+        document.querySelectorAll('.sub-tabs .sub-tab')[1]?.click(); // System sub-tab holds the region selector
         await pause();
         const selector = document.querySelector('#region-select');
         check(surface().style.backgroundImage.includes('/img/png/map.png'),
@@ -701,7 +722,7 @@ const cases = [
         context.updateCharacter(prev => ({ mapCodes: [...prev.mapCodes, 'nv4c'] }));
         await pause();
         const dialog = document.querySelector('dialog');
-        await finishClose(dialog, dialog.querySelector('button.confirmButton'));
+        await finishClose(dialog, dialog.querySelector('button.btn--danger'));
         check(!raw().mapCodes.includes('g00d') &&
             raw().mapCodes.includes('pr1m') && raw().mapCodes.includes('nv4c'),
             'Deferred deletion overwrote intervening location changes');
@@ -807,8 +828,8 @@ const cases = [
             assertFits('Region changed from another window');
             const settings = doc.querySelector('nav .tab-button.mini');
             settings.click();
-            await waitFor(() => doc.querySelector('.settings-subtabs .subTab-button'), 'Settings tab did not open');
-            doc.querySelectorAll('.settings-subtabs .subTab-button')[1].click(); // System sub-tab holds the region selector
+            await waitFor(() => doc.querySelector('.sub-tabs .sub-tab'), 'Settings tab did not open');
+            doc.querySelectorAll('.sub-tabs .sub-tab')[1].click(); // System sub-tab holds the region selector
             await waitFor(() => doc.querySelector('#region-select'), 'Settings system sub-tab did not open');
             const panel = doc.querySelector('.l-desktop-right-panel main');
             check(!panel.classList.contains('map-panel') &&
@@ -826,7 +847,7 @@ const cases = [
                 for (const language of ['en', 'it']) {
                     // Crossing the layout breakpoint remounts the tab, which resets it to the Characters sub-tab.
                     if (!doc.querySelector('#language-select')) {
-                        doc.querySelectorAll('.settings-subtabs .subTab-button')[1]?.click();
+                        doc.querySelectorAll('.sub-tabs .sub-tab')[1]?.click();
                         await pause();
                     }
                     const languageSelect = doc.querySelector('#language-select');

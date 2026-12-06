@@ -1,4 +1,4 @@
-
+/* Damage resistance per body part (see DamageReductionDisplay.tsx) */
 .activeApparel {
     position: relative;
     width: 100%;
@@ -19,12 +19,12 @@
 .apparel-stat {
     position: absolute;
     width: 80px;
-    z-index: 1;
+    z-index: var(--z-raised);
 }
 .apparel-stat > div:first-child {
     background-color: var(--primary-color);
     color: var(--secondary-color);
-    font-size: 0.8rem;
+    font-size: var(--fs-s);
     padding: var(--space-xs);
 }
 .apparel-stat div {
@@ -71,4 +71,16 @@
 .activeApparel--mrhandy .apparel-stat.leftArm,
 .activeApparel--mrhandy .apparel-stat.rightArm {
     top: 10%; /* 8rem - 3rem */
+}
+
+.apparel-stat__cell {
+    flex: 1;
+    padding: var(--space-xs) var(--space-s) 0;
+    border: var(--border-primary-thin);
+}
+.apparel-stat__icon {
+    font-size: var(--fs-2xs);
+}
+.apparel-stat__value {
+    font-size: var(--fs-xs);
 }

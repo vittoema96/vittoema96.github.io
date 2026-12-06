@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import type { PerkId } from '@/features/character/feats/perks.ts';
 import { perkRank } from '@/features/character/feats/utils.ts';
+import './ModTooltipContent.css';
 
 interface ModTooltipProps {
     /** Mod locale ID (e.g. "modCompensator") */

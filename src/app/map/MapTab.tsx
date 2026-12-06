@@ -10,6 +10,7 @@ import { capitalWastelandMarkers } from '@/features/map/capitalWastelandMarkers.
 import MapMarkerItem, { MARKER_TEXT_THRESHOLD } from '@/app/map/MapMarkerItem.tsx';
 import type { MapRegion } from '@/services/UISettingsManager';
 import { useMapRegion } from '@/app/map/useMapRegion.ts';
+import Button from '@/shared/ui/Button.tsx';
 import './MapTab.css';
 
 const SHOW_ALL = true; // For debug only – works only when __APP_VERSION__ is not set (dev server)
@@ -45,11 +46,15 @@ function RegionMap({ region }: Readonly<{ region: MapRegion }>) {
 
     const handleLongPress = useCallback(
         (markerCode: string) => {
-            showConfirm(t('deleteMarker'), () => {
-                updateCharacter(prev => ({
-                    mapCodes: prev.mapCodes.filter(m => m !== markerCode),
-                }));
-            });
+            showConfirm(
+                t('deleteMarker'),
+                () => {
+                    updateCharacter(prev => ({
+                        mapCodes: prev.mapCodes.filter(m => m !== markerCode),
+                    }));
+                },
+                { danger: true },
+            );
         },
         [showConfirm, t, updateCharacter],
     );
@@ -196,7 +201,9 @@ function RegionMap({ region }: Readonly<{ region: MapRegion }>) {
                     value={code}
                     onChange={e => setCode(e.currentTarget.value.toLowerCase())}
                 />
-                <button type="submit">{t('unlock')}</button>
+                <Button type="submit" variant="primary">
+                    {t('unlock')}
+                </Button>
             </form>
         </section>
     );

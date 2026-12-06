@@ -1,6 +1,6 @@
 import { getModifiedItemData } from '@/features/character/calculations/equipment.ts';
-import { useState, useMemo, useEffect } from 'react'
-import { useTranslation } from 'react-i18next'
+import { useState, useMemo, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
 import InventoryRow from '@/app/inventory/InventoryRow.tsx';
 import ItemCard from '@/app/inventory/cards/ItemCard.tsx';
@@ -12,6 +12,9 @@ import { isType } from '@/features/item/utils.ts';
 import { allItems } from '@/data';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import { SoundManager } from '@/services/SoundManager.ts';
+import Button from '@/shared/ui/Button.tsx';
+import IconButton from '@/shared/ui/IconButton.tsx';
+import EmptyState from '@/shared/ui/EmptyState.tsx';
 
 type SortBy = 'name' | 'number' | 'rarity';
 
@@ -21,52 +24,49 @@ type SortBy = 'name' | 'number' | 'rarity';
  */
 function InventoryList({
     items = [],
-    typeFilter
+    typeFilter,
 }: Readonly<{
     items?: CharacterItem[];
     typeFilter: ItemType;
 }>) {
-    const { t } = useTranslation()
-    const { showAddItemPopup } = usePopup()
+    const { t } = useTranslation();
+    const { showAddItemPopup } = usePopup();
 
-    const [sortBy, setSortBy] = useState<SortBy>('name')
-    const [isAscendingDirection, setIsAscendingDirection] = useState(true)
+    const [sortBy, setSortBy] = useState<SortBy>('name');
+    const [isAscendingDirection, setIsAscendingDirection] = useState(true);
 
-    const [categoryFilter, setCategoryFilter] = useState<ItemCategory | undefined>(undefined)
-    const [showFilterDropdown, setShowFilterDropdown] = useState(false)
+    const [categoryFilter, setCategoryFilter] = useState<ItemCategory | undefined>(undefined);
+    const [showFilterDropdown, setShowFilterDropdown] = useState(false);
 
-    const [selectedItemId, setSelectedItemId] = useState<string | undefined>(undefined)
+    const [selectedItemId, setSelectedItemId] = useState<string | undefined>(undefined);
 
     useEffect(() => {
-        setCategoryFilter(undefined)
-        setShowFilterDropdown(false)
+        setCategoryFilter(undefined);
+        setShowFilterDropdown(false);
     }, [typeFilter]);
 
     useEffect(() => {
-        setShowFilterDropdown(false)
+        setShowFilterDropdown(false);
     }, [categoryFilter]);
 
-    const { character } = useCharacter()
+    const { character } = useCharacter();
 
     // Get subcategories based on main category (sorted alphabetically by translation)
     const getCategories = () => {
-        const categories = [...ITEM_TYPE_MAP[typeFilter]]
+        const categories = [...ITEM_TYPE_MAP[typeFilter]];
 
         // Add 'custom' category if there are custom items of this type
         // TODO we add custom like this? should we make it a valid category?
         if (typeFilter === 'other' && character.customItems && character.customItems.length > 0) {
-            const hasCustomItems = character.customItems.some(item => item.TYPE === typeFilter)
+            const hasCustomItems = character.customItems.some(item => item.TYPE === typeFilter);
             if (hasCustomItems && !categories.includes('custom')) {
-                categories.push('custom')
+                categories.push('custom');
             }
         }
 
         // Sort alphabetically by translated name
-        return sortByLocalizedLabel(
-            categories,
-            t,
-        )
-    }
+        return sortByLocalizedLabel(categories, t);
+    };
 
     // Filter and sort items
     const processedItems = useMemo(() => {
@@ -77,125 +77,127 @@ function InventoryList({
                 return false;
             }
             return !(categoryFilter && itemData.CATEGORY !== categoryFilter);
-        })
+        });
 
         // Apply sorting
         filtered.sort((a, b) => {
-            const aData = getModifiedItemData(a, character.perks) ?? allItems[a.id]
-            const bData = getModifiedItemData(b, character.perks) ?? allItems[b.id]
+            const aData = getModifiedItemData(a, character.perks) ?? allItems[a.id];
+            const bData = getModifiedItemData(b, character.perks) ?? allItems[b.id];
 
-            if (!aData || !bData) {return 0}
+            if (!aData || !bData) {
+                return 0;
+            }
 
-            let comparison
+            let comparison;
             // Show equipped first (always)
-            if(a.equipped !== b.equipped) {
+            if (a.equipped !== b.equipped) {
                 return a.equipped ? -1 : 1;
             }
 
             switch (sortBy) {
                 case 'name':
-                    comparison = getDisplayName(a, t).localeCompare(getDisplayName(b, t))
-                    break
+                    comparison = getDisplayName(a, t).localeCompare(getDisplayName(b, t));
+                    break;
                 case 'number':
-
                     // Weapons - sort by damage rating
-                    if (isType(aData, "weapon") && isType(bData, "weapon")) {
-                        const aDamage = aData.DAMAGE_RATING
-                        const bDamage = bData.DAMAGE_RATING
-                        comparison = bDamage - aDamage
-                    } else if (isType(aData, "apparel") && isType(bData, "apparel")) {
-                        const aPhysical = aData.PHYSICAL_RES
-                        const aEnergy = aData.ENERGY_RES
-                        const aRadiation = aData.RADIATION_RES
-                        const bPhysical = bData.PHYSICAL_RES
-                        const bEnergy = bData.ENERGY_RES
-                        const bRadiation = bData.RADIATION_RES
+                    if (isType(aData, 'weapon') && isType(bData, 'weapon')) {
+                        const aDamage = aData.DAMAGE_RATING;
+                        const bDamage = bData.DAMAGE_RATING;
+                        comparison = bDamage - aDamage;
+                    } else if (isType(aData, 'apparel') && isType(bData, 'apparel')) {
+                        const aPhysical = aData.PHYSICAL_RES;
+                        const aEnergy = aData.ENERGY_RES;
+                        const aRadiation = aData.RADIATION_RES;
+                        const bPhysical = bData.PHYSICAL_RES;
+                        const bEnergy = bData.ENERGY_RES;
+                        const bRadiation = bData.RADIATION_RES;
 
-                        const aMaxDR = Math.max(aPhysical, aEnergy, aRadiation)
-                        const bMaxDR = Math.max(bPhysical, bEnergy, bRadiation)
+                        const aMaxDR = Math.max(aPhysical, aEnergy, aRadiation);
+                        const bMaxDR = Math.max(bPhysical, bEnergy, bRadiation);
 
                         // First compare by max value
-                        comparison = bMaxDR - aMaxDR
+                        comparison = bMaxDR - aMaxDR;
 
                         // If max values are equal, compare by sum
                         if (comparison === 0) {
-                            const aSumDR = aPhysical + aEnergy + aRadiation
-                            const bSumDR = bPhysical + bEnergy + bRadiation
-                            comparison = bSumDR - aSumDR
+                            const aSumDR = aPhysical + aEnergy + aRadiation;
+                            const bSumDR = bPhysical + bEnergy + bRadiation;
+                            comparison = bSumDR - aSumDR;
                         }
                     }
                     // Aid - sort by HP restoration
-                    else if (isType(aData, "aid") && isType(bData, "aid")) {
-
-                        const aHP = {HP: 0, ...aData}.HP
-                        const bHP = {HP: 0, ...bData}.HP
-                        comparison = bHP - aHP
+                    else if (isType(aData, 'aid') && isType(bData, 'aid')) {
+                        const aHP = { HP: 0, ...aData }.HP;
+                        const bHP = { HP: 0, ...bData }.HP;
+                        comparison = bHP - aHP;
                     }
                     // Ammo or mixed types - sort by quantity
                     else {
-                        comparison = b.quantity - a.quantity
+                        comparison = b.quantity - a.quantity;
                     }
-                    break
+                    break;
                 case 'rarity':
-                    comparison = (Number(bData.RARITY) || 0) - (Number(aData.RARITY) || 0)
-                    break
+                    comparison = (Number(bData.RARITY) || 0) - (Number(aData.RARITY) || 0);
+                    break;
                 default:
-                    comparison = 0
+                    comparison = 0;
             }
-            if(comparison === 0){
-                comparison = t(aData.ID).localeCompare(t(bData.ID))
+            if (comparison === 0) {
+                comparison = t(aData.ID).localeCompare(t(bData.ID));
             }
 
             // Apply sort direction
-            return isAscendingDirection ? comparison : -comparison
-        })
+            return isAscendingDirection ? comparison : -comparison;
+        });
 
-        return filtered
-    }, [items, typeFilter, categoryFilter, sortBy, isAscendingDirection, character.perks, t])
+        return filtered;
+    }, [items, typeFilter, categoryFilter, sortBy, isAscendingDirection, character.perks, t]);
 
     const selectedItem = selectedItemId
         ? [...processedItems, ...character.customItems].find(item => item.uid === selectedItemId)
-        : undefined
+        : undefined;
 
     // Close filter dropdown when clicking outside
     useEffect(() => {
-        if (!showFilterDropdown) { return }
-
-        const handleClickOutside = (e: MouseEvent) => {
-            const target = e.target
-            if (target instanceof Element && !target.closest('.inventory-list__filter-wrapper')) {
-                setShowFilterDropdown(false)
-            }
+        if (!showFilterDropdown) {
+            return;
         }
 
-        document.addEventListener('click', handleClickOutside)
-        return () => document.removeEventListener('click', handleClickOutside)
-    }, [showFilterDropdown])
+        const handleClickOutside = (e: MouseEvent) => {
+            const target = e.target;
+            if (target instanceof Element && !target.closest('.inventory-list__filter-wrapper')) {
+                setShowFilterDropdown(false);
+            }
+        };
+
+        document.addEventListener('click', handleClickOutside);
+        return () => document.removeEventListener('click', handleClickOutside);
+    }, [showFilterDropdown]);
 
     const handleSortChange = (newSort: SortBy) => {
         // If clicking the same sort button, toggle direction
         if (sortBy === newSort) {
-            SoundManager.play(isAscendingDirection ? 'sortDown' : 'sortUp')
-            setIsAscendingDirection(!isAscendingDirection)
+            SoundManager.play(isAscendingDirection ? 'sortDown' : 'sortUp');
+            setIsAscendingDirection(!isAscendingDirection);
         } else {
             // New sort type, reset to ascending
-            SoundManager.play('sortUp')
-            setSortBy(newSort)
-            setIsAscendingDirection(true)
+            SoundManager.play('sortUp');
+            setSortBy(newSort);
+            setIsAscendingDirection(true);
         }
         // Clear selection when sorting
-        setSelectedItemId(undefined)
-    }
+        setSelectedItemId(undefined);
+    };
 
     const toggleSelectedItem = (uid: string | undefined) => {
-        const deselecting = selectedItemId === uid
-        SoundManager.play(deselecting ? 'itemDeselect' : 'itemSelect')
-        setSelectedItemId(deselecting ? undefined : uid)
-    }
+        const deselecting = selectedItemId === uid;
+        SoundManager.play(deselecting ? 'itemDeselect' : 'itemSelect');
+        setSelectedItemId(deselecting ? undefined : uid);
+    };
 
     const renderItems = (itemsList: CharacterItem[]) => {
         return itemsList.map(characterItem => {
-            const uniqueKey = characterItem.uid
+            const uniqueKey = characterItem.uid;
 
             return (
                 <InventoryRow
@@ -206,12 +208,16 @@ function InventoryList({
                 />
             );
         });
-    }
+    };
 
     // Render custom items (only for 'other' type)
     const renderCustomItems = () => {
-        if (typeFilter !== 'other') {return null;}
-        if (character.customItems.length === 0) {return null;}
+        if (typeFilter !== 'other') {
+            return null;
+        }
+        if (character.customItems.length === 0) {
+            return null;
+        }
 
         // Filter by type first (custom items should match the typeFilter)
         const typeFilteredItems = character.customItems.filter(item => item.TYPE === typeFilter);
@@ -221,7 +227,7 @@ function InventoryList({
             ? typeFilteredItems.filter(item => item.CATEGORY === categoryFilter)
             : typeFilteredItems;
 
-        return filteredCustomItems.map((customItem) => {
+        return filteredCustomItems.map(customItem => {
             const uniqueKey = customItem.uid;
 
             return (
@@ -233,51 +239,55 @@ function InventoryList({
                 />
             );
         });
-    }
+    };
 
     return (
         <div className="inventory-list">
             {/* Sort and Filter Controls */}
             <div className="inventory-list__controls row">
-                <button
-                    className={`inventory-list__sort-btn ${sortBy === 'name' ? 'active' : ''}`}
+                <Button
+                    grow
+                    active={sortBy === 'name'}
                     onClick={() => handleSortChange('name')}
                     title={t('sortByName')}
+                    aria-label={t('sortByName')}
                 >
                     <i
                         className={`fas fa-sort-alpha-${sortBy === 'name' && isAscendingDirection ? 'down' : 'up'}`}
                     ></i>
-                </button>
-                <button
-                    className={`inventory-list__sort-btn ${sortBy === 'number' ? 'active' : ''}`}
+                </Button>
+                <Button
+                    grow
+                    active={sortBy === 'number'}
                     onClick={() => handleSortChange('number')}
                     title={t('sortByNumber')}
+                    aria-label={t('sortByNumber')}
                 >
                     <i
                         className={`fas fa-sort-numeric-${sortBy === 'number' && isAscendingDirection ? 'down' : 'up'}`}
                     ></i>
-                </button>
-                <button
-                    className={`inventory-list__sort-btn ${sortBy === 'rarity' ? 'active' : ''}`}
+                </Button>
+                <Button
+                    grow
+                    active={sortBy === 'rarity'}
                     onClick={() => handleSortChange('rarity')}
                     title={t('sortByRarity')}
+                    aria-label={t('sortByRarity')}
                 >
                     <i className="fas fa-star"></i>
                     <i
-                        className={`fas fa-arrow-${sortBy === 'rarity' && isAscendingDirection ? 'down' : 'up'}`}
-                        style={{ fontSize: '0.7em', marginLeft: '2px' }}
+                        className={`inventory-list__sort-arrow fas fa-arrow-${sortBy === 'rarity' && isAscendingDirection ? 'down' : 'up'}`}
                     ></i>
-                </button>
+                </Button>
 
                 {/* Type Filter Button */}
                 <div className="inventory-list__filter-wrapper">
-                    <button
-                        className={`inventory-list__sort-btn ${categoryFilter ? 'active' : ''}`}
+                    <IconButton
+                        icon="fas fa-filter"
+                        label={t('filterByType')}
+                        active={!!categoryFilter}
                         onClick={() => setShowFilterDropdown(!showFilterDropdown)}
-                        title={t('filterByType')}
-                    >
-                        <i className="fas fa-filter"></i>
-                    </button>
+                    />
 
                     {/* Dropdown menu */}
                     {showFilterDropdown && (
@@ -301,22 +311,21 @@ function InventoryList({
                     )}
                 </div>
 
-                <button
-                    className="inventory-list__add-btn"
+                <IconButton
+                    variant="primary"
+                    icon="fas fa-plus"
+                    label={t('addItem')}
                     onClick={() => showAddItemPopup({ itemType: typeFilter })}
-                    title={t('addItem')}
-                >
-                    <i className="fas fa-plus"></i>
-                </button>
+                />
             </div>
 
             {/* Items List - flex:1 pushes the sticky selected panel to the bottom */}
-            <div className="stack" style={{ flex: 1 }}>
+            <div className="list inventory-list__items">
                 {processedItems.length === 0 &&
                 (typeFilter !== 'other' ||
                     !character.customItems ||
                     character.customItems.length === 0) ? (
-                    <div className="inventory-list__empty">{t('noItems')}</div>
+                    <EmptyState>{t('noItems')}</EmptyState>
                 ) : (
                     <>
                         {renderItems(processedItems)}
@@ -335,4 +344,4 @@ function InventoryList({
     );
 }
 
-export default InventoryList
+export default InventoryList;

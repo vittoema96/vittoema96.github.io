@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
+import ListRow from '@/shared/ui/ListRow.tsx';
+import SectionHeader from '@/shared/ui/SectionHeader.tsx';
+import { Field, FormGrid } from '@/shared/ui/Field.tsx';
+import PartyStatusDot from '@/app/party/PartyStatusDot.tsx';
 import type { GenericPopupProps } from '@/shared/ui/types.ts';
 import useInputNumberState from '@/shared/hooks/useInputNumberState.ts';
 import type { CharacterItem, CustomItem } from '@/features/character/model/types.ts';
@@ -55,69 +59,35 @@ function SendItemPopup({
             onClose={onClose}
             confirmDisabled={!recipient || !isQuantityValid}
         >
-            <hr />
-            <div className="row l-distributed">
-                <span>{getDisplayName(characterItem, t)}</span>
-                {maxQuantity > 1 && (
-                    <div className="row l-centered">
-                        <span className="h3">×</span>
+            <p className="no-margin">{getDisplayName(characterItem, t)}</p>
+            {maxQuantity > 1 && (
+                <FormGrid>
+                    <Field label={t('quantity')} htmlFor="send-quantity">
                         <input
+                            id="send-quantity"
                             type="number"
                             min="1"
                             max={maxQuantity}
                             value={quantity}
                             onChange={event => handleQuantityChange(event.target.value)}
-                            aria-label={t('quantity')}
-                            style={{ width: '5rem' }}
                         />
-                    </div>
-                )}
-            </div>
+                    </Field>
+                </FormGrid>
+            )}
 
-            <hr />
-
-            <span className="h5">{t('partySendTo')}</span>
-            <div className="stack" role="radiogroup" aria-label={t('partySendTo')}>
-                {recipients.map(member => {
-                    const selected = member.memberId === recipientId;
-                    return (
-                        <button
-                            key={member.memberId}
-                            type="button"
-                            role="radio"
-                            aria-checked={selected}
-                            className="row l-distributed u-padding-m u-rounded-s"
-                            onClick={() => setRecipientId(member.memberId)}
-                            style={{
-                                border: selected
-                                    ? 'var(--border-primary-thick)'
-                                    : 'var(--border-secondary-thin)',
-                                backgroundColor: selected
-                                    ? 'var(--secondary-color)'
-                                    : 'transparent',
-                            }}
-                        >
-                            <span
-                                className="h4"
-                                style={{ overflowWrap: 'anywhere', textAlign: 'start' }}
-                            >
-                                {member.name || t('partyUnnamed')}
-                            </span>
-                            <span className="h5 party-status">
-                                <span
-                                    className={
-                                        member.online
-                                            ? 'party-status__dot is-online'
-                                            : 'party-status__dot'
-                                    }
-                                >
-                                    {member.online ? '●' : '○'}
-                                </span>{' '}
-                                {t(member.online ? 'partyOnline' : 'partyOffline')}
-                            </span>
-                        </button>
-                    );
-                })}
+            <SectionHeader level="sub" title={t('partySendTo')} />
+            <div className="list" role="radiogroup" aria-label={t('partySendTo')}>
+                {recipients.map(member => (
+                    <ListRow
+                        key={member.memberId}
+                        selectRole="radio"
+                        selected={member.memberId === recipientId}
+                        onSelect={() => setRecipientId(member.memberId)}
+                        lead={<PartyStatusDot online={member.online} />}
+                        title={member.name || t('partyUnnamed')}
+                        subtitle={t(member.online ? 'partyOnline' : 'partyOffline')}
+                    />
+                ))}
             </div>
             {recipient && !recipient.online && (
                 <p className="party-hint">

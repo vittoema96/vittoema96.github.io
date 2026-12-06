@@ -2337,3 +2337,74 @@ test('Unlocked rare perks are saved, exported and loaded back', () => {
     const stored = schema.toStoredSave(save);
     assert.deepEqual(parse.loadSave(stored).unlockedRarePerks, ['perkWhatRads']);
 });
+
+test('Implants raise SPECIAL, HP, carry weight and DR, never the allocation points', () => {
+    const base = { origin: 'vaultDweller', perks: [], traits: [] };
+    const without = calculate(character(base));
+    const withImplants = calculate(
+        character({
+            ...base,
+            implants: ['implantStrength', 'implantLuck', 'implantSubDermalArmor'],
+        }),
+    );
+
+    assert.equal(withImplants.special.strength, without.special.strength + 1);
+    assert.equal(withImplants.special.luck, without.special.luck + 1);
+    assert.equal(withImplants.specialPoints, without.specialPoints);
+    assert.equal(withImplants.maxHp, without.maxHp + 1);
+    assert.ok(withImplants.maxWeight > without.maxWeight);
+    assert.equal(withImplants.locationsDR.torso.physical, without.locationsDR.torso.physical + 1);
+    assert.equal(withImplants.locationsDR.torso.energy, without.locationsDR.torso.energy + 1);
+    assert.equal(withImplants.locationsDR.torso.radiation, without.locationsDR.torso.radiation);
+});
+
+test('Implant limit uses allocated Endurance; the SPECIAL cap is 10 or the origin maximum', async () => {
+    const { getImplantBlock, getImplantDefinition } = await server.ssrLoadModule(
+        '/src/features/character/implants.ts',
+    );
+    const { getMaxSpecialValues } = await server.ssrLoadModule(
+        '/src/features/character/calculations/special.ts',
+    );
+    const view = extra =>
+        calculate(
+            character({
+                origin: 'vaultDweller',
+                perks: [],
+                traits: [],
+                special: {
+                    strength: 10,
+                    perception: 6,
+                    endurance: 6,
+                    charisma: 4,
+                    intelligence: 4,
+                    agility: 4,
+                    luck: 4,
+                },
+                ...extra,
+            }),
+        );
+    const block = (c, id) =>
+        getImplantBlock(
+            getImplantDefinition(id),
+            c,
+            getMaxSpecialValues(c.origin, c.perks, c.traits),
+        );
+
+    // END 6: two implants; the Endurance implant does not add a slot
+    const one = view({ implants: ['implantEndurance'] });
+    assert.equal(one.special.endurance, 7);
+    assert.equal(one.maxImplants, 2);
+    assert.equal(block(one, 'implantPerception'), null);
+    assert.equal(block(one, 'implantStrength'), 'specialCap');
+    assert.equal(block(one, 'implantEndurance'), 'installed');
+
+    const full = view({ implants: ['implantEndurance', 'implantPerception'] });
+    assert.equal(block(full, 'implantLuck'), 'noSlots');
+});
+
+test('Saved implants default to none and drop duplicates', () => {
+    assert.deepEqual(character().implants, []);
+    assert.deepEqual(character({ implants: ['implantLuck', 'implantLuck'] }).implants, [
+        'implantLuck',
+    ]);
+});

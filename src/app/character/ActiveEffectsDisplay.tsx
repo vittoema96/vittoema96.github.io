@@ -6,6 +6,7 @@ import { CharacterItem } from '@/features/character/model/types.ts';
 import { getModifiedItemData } from '@/features/character/calculations/equipment.ts';
 import { formatWeight } from '@/shared/utils/weight.ts';
 import { useWeightUnit } from '@/app/settings/useWeightUnit.ts';
+import './ActiveEffectsDisplay.css';
 
 const GLOBAL_EFFECTS = new Set([
     'effectShadowed',

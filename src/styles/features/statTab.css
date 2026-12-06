@@ -9,11 +9,13 @@
     flex-wrap: wrap;
 
     justify-content: space-around;
-    gap: 0.5rem;
+    gap: var(--space-m);
 }
 /************************
  *  SPECIFIC TO MOBILE  *
  ************************/
+/* Wide single-tab screens (tablets): SPECIAL on one row. From 900px (--bp-desktop) the split
+   layout's narrow stat panel wraps them again (.l-desktop-stat-panel below). */
 @media (min-width: 768px) {
     #c-special {
         flex-wrap: nowrap;
@@ -89,11 +91,16 @@
     right: -10px;
 }
 
+/* Edit mode: the gear the stepper bar changes (StatEditBar) */
+.special.is-selected::before {
+    background-color: var(--special-text-color);
+}
+
 .derived-stat {
     border: var(--border-primary-thick);
     display: flex;
     flex-direction: column;
-    border-radius: 5px;
+    border-radius: var(--radius-m);
     flex: 1;
     align-self: stretch;
     text-align: center;
@@ -105,7 +112,7 @@
     font-size: clamp(10px, 1.1rem, 18px);
 }
 .derived-stat > * {
-    padding: 0.5rem;
+    padding: var(--space-m);
     align-content: center;
 }
 .derived-stat > :first-child {
@@ -114,159 +121,10 @@
     border-bottom: var(--border-primary-thin);
 }
 
-/***************
- *  INV SCREEN *
- ***************/
-
-/* Equipped Apparel Display */
-.equipped-apparel {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.75rem 1rem;
-    margin: 0.75rem 0;
-    background: linear-gradient(135deg, color-mix(in srgb, black 40%, transparent) 0%, color-mix(in srgb, black 20%, transparent) 100%);
-    border-left: 3px solid var(--primary-color);
-    border-right: 1px solid var(--primary-color);
-    border-top: 1px solid var(--primary-color);
-    border-bottom: 1px solid var(--primary-color);
-    position: relative;
-    user-select: none;
-}
-
-/* Base style for section labels */
-.section-label::after {
-    position: absolute;
-    top: -0.6rem;
-    left: 1rem;
-    background-color: var(--button-background);
-    padding: 0 0.5rem;
-    color: var(--primary-color);
-    font-size: 0.7rem;
-    font-weight: bold;
-    letter-spacing: 0.15em;
-}
-
-.equipped-apparel::after {
-    content: '▸ EQUIPPED ARMOR';
-}
-
-.equipped-apparel h2 {
-    display: none;
-}
-
-.equipped-apparel__grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    font-size: 0.8rem;
-}
-
-.equipped-apparel__slot {
-    display: inline-flex;
-    align-items: flex-start;
-    gap: 0.4rem;
-    padding: 0.3rem 0.6rem;
-    background-color: color-mix(in srgb, black 30%, transparent);
-    border: 1px solid var(--primary-color);
-    border-radius: 2px;
-    transition: all 0.15s ease;
-    position: relative;
-    user-select: none;
-    cursor: default;
-    pointer-events: none;
-    max-width: 200px;
-}
-
-.equipped-apparel__slot:hover {
-    background-color: color-mix(in srgb, black 50%, transparent);
-    border-color: var(--secondary-color);
-}
-
-.equipped-apparel__slot:focus,
-.equipped-apparel__slot:active {
-    outline: none;
-    border: 1px solid var(--primary-color);
-}
-
-.equipped-apparel__slot-label {
-    font-weight: bold;
-    font-size: 0.7rem;
-    color: var(--primary-color);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    opacity: 0.8;
-    flex-shrink: 0;
-    max-width: 4rem;
-    line-height: 1.1;
-}
-
-.equipped-apparel__slot-label::after {
-    content: ':';
-    margin-left: 0.1rem;
-}
-
-.equipped-apparel__slot-items {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    font-size: 0.75rem;
-}
-
-.equipped-apparel__item {
-    color: var(--primary-color);
-    display: flex;
-    align-items: flex-start;
-    gap: 0.3rem;
-}
-
-.equipped-apparel__item::before {
-    content: '•';
-    color: var(--primary-color);
-    flex-shrink: 0;
-}
-
-.equipped-apparel__item:only-child::before {
-    content: '';
-}
-
-/* Equipped Armor Effects Display */
-.equipped-armor-effects {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 1rem;
-    margin: 0.75rem 0;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 12%, transparent) 0%, color-mix(in srgb, black 35%, transparent) 100%);
-    border: 1px solid color-mix(in srgb, var(--primary-color) 70%, transparent);
-    border-left: 4px solid var(--primary-color);
-    box-shadow: inset 0 0 1rem color-mix(in srgb, var(--primary-color) 8%, transparent);
-    position: relative;
-    user-select: none;
-}
-
-.equipped-armor-effects::after {
-    content: '▸ ACTIVE EFFECTS';
-}
-
-.equipped-armor-effects__list {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 0.8rem;
-}
-
-.equipped-armor-effects__list .tag {
-    border: 1px solid var(--primary-color);
-    border-radius: 999px;
-    box-shadow: 0 0 0.4rem color-mix(in srgb, var(--primary-color) 35%, transparent);
-    letter-spacing: 0.04em;
-    padding: 0.35rem 0.65rem;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.equipped-armor-effects__list .tag:hover {
-    box-shadow: 0 0 0.7rem color-mix(in srgb, var(--primary-color) 60%, transparent);
-    transform: translateY(-1px);
+/* Skills (StatTab and CompanionTab) */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--space-s);
+    width: 100%;
 }

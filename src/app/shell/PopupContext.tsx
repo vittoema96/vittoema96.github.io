@@ -33,7 +33,8 @@ interface ToastState extends ToastOptions {
 }
 
 // Utility to avoid writing Omit<T, 'onClose'> every time
-type OmitOnClose<T> = Omit<T, 'onClose'>;
+// Distributive, so union props (TradeItemPopupProps) keep their variants
+type OmitOnClose<T> = T extends unknown ? Omit<T, 'onClose'> : never;
 
 export interface PopupContextValue {
     open: <T extends object>(
@@ -49,7 +50,8 @@ export interface PopupContextValue {
      * another toast.
      */
     showToast: (content: React.ReactNode, variant?: ToastVariant, options?: ToastOptions) => void;
-    showConfirm: (content: string, onConfirm: () => void) => void;
+    /** danger: the confirm button looks destructive (deletes) */
+    showConfirm: (content: string, onConfirm: () => void, options?: { danger?: boolean }) => void;
     showChoice: <S extends string>(
         content: string,
         choices: S[],
@@ -154,11 +156,12 @@ export function PopupProvider({
     );
 
     const showConfirm: PopupContextValue['showConfirm'] = useCallback(
-        (content, onConfirm) =>
+        (content, onConfirm, options) =>
             open(AlertPopup, {
                 content,
                 showConfirm: true,
                 onConfirm,
+                danger: options?.danger ?? false,
             }),
         [open],
     );

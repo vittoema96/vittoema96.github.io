@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
+import Stepper from '@/shared/ui/Stepper.tsx';
 import { ApCostRow, useGroupAp } from '@/app/party/groupAp.tsx';
 import type { FeatRollAction } from '@/features/character/feats/types.ts';
 
@@ -20,7 +21,8 @@ export interface RollActionPopupProps {
 }
 
 /** Choices for a value the AP cost depends on (a target's Defense). */
-const AP_INPUT_VALUES = [1, 2, 3, 4, 5, 6];
+const AP_INPUT_MIN = 1;
+const AP_INPUT_MAX = 6;
 
 /**
  * Confirmation of a perk action in the damage popup: how many uses to spend, if the action allows
@@ -59,38 +61,29 @@ function RollActionPopup({
             confirmDisabled={!groupAp.canPay(ap)}
             onClose={onClose}
         >
-            <hr />
             <p className="text-pre-line">{content}</p>
             {usesLabel && maxUses > 1 && (
                 <div className="row dice-popup__cost-row">
-                    <span>{t(usesLabel)}:</span>
-                    <select
+                    <span>{t(usesLabel)}</span>
+                    <Stepper
+                        label={t(usesLabel)}
                         value={uses}
-                        onChange={e => setUses(parseInt(e.target.value))}
-                        className="dice-popup__select dice-popup__select--compact"
-                    >
-                        {Array.from({ length: maxUses }, (_, i) => (
-                            <option key={i + 1} value={i + 1}>
-                                {i + 1}
-                            </option>
-                        ))}
-                    </select>
+                        min={1}
+                        max={maxUses}
+                        onChange={setUses}
+                    />
                 </div>
             )}
             {apCostInput && (
                 <div className="row dice-popup__cost-row">
-                    <span>{t(apCostInput.label)}:</span>
-                    <select
+                    <span>{t(apCostInput.label)}</span>
+                    <Stepper
+                        label={t(apCostInput.label)}
                         value={inputValue}
-                        onChange={e => setInputValue(parseInt(e.target.value))}
-                        className="dice-popup__select dice-popup__select--compact"
-                    >
-                        {AP_INPUT_VALUES.map(value => (
-                            <option key={value} value={value}>
-                                {value}
-                            </option>
-                        ))}
-                    </select>
+                        min={AP_INPUT_MIN}
+                        max={AP_INPUT_MAX}
+                        onChange={setInputValue}
+                    />
                 </div>
             )}
             <div className="dice-popup__costs dice-popup__costs--close">

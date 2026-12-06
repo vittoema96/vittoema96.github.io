@@ -8,11 +8,13 @@
     margin: var(--space-m) 0;
 }
 /* Damage type and tags sit right under the weapon name */
-.dice-popup__subtitle {
-    margin-top: -0.5rem;
+/* No tags: the subtitle and its divider would only add a gap and a second line */
+.dice-popup__subtitle:empty,
+.dice-popup__subtitle:empty + hr {
+    display: none;
 }
 .dice-popup__divider {
-    margin: 0.25rem 0;
+    margin: var(--space-xs) 0;
 }
 /* .row (styles.css, loaded last) sets nowrap: the double class lets the tags wrap */
 .row.dice-popup__tags {
@@ -25,41 +27,30 @@
     margin-bottom: var(--space-xs);
 }
 .dice-popup__select {
-    padding: 0.125rem 0.25rem;
+    padding: 0.125rem var(--space-xs);
     background-color: var(--secondary-color);
     color: var(--primary-color);
     border: var(--border-primary-thin);
-    font-size: 0.85rem;
-    border-radius: 0.25rem;
+    font-size: var(--fs-s);
+    border-radius: var(--radius-s);
 }
 .dice-popup__select--fill {
     flex: 1;
     min-width: 80px;
 }
 .dice-popup__select--compact {
-    font-size: 0.85rem;
+    font-size: var(--fs-s);
 }
 .dice-popup__hit-location-value {
     flex: 1;
     text-align: center;
     font-weight: bold;
     min-width: 0;
-    font-size: 0.95rem;
+    font-size: var(--fs-m);
     word-break: break-word;
     overflow-wrap: break-word;
 }
-.dice-popup__reroll {
-    padding: 0.125rem 0.375rem;
-    background-color: var(--secondary-color);
-    color: var(--primary-color);
-    border: var(--border-primary-thin);
-    border-radius: 0.25rem;
-    cursor: pointer;
-    font-size: 0.9rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+
 .dice-popup__dice-section {
     margin-bottom: var(--space-xs);
 }
@@ -73,13 +64,13 @@
 .dice-popup__inline-row {
     justify-content: center;
     gap: var(--space-s);
-    font-size: 0.85rem;
+    font-size: var(--fs-s);
     margin-bottom: var(--space-xs);
 }
 .dice-popup__costs {
     display: grid;
     gap: var(--space-s);
-    font-size: 0.9rem;
+    font-size: var(--fs-s);
     margin-bottom: var(--space-xs);
 }
 .dice-popup__costs--close {
@@ -113,7 +104,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 1.5rem;
+    font-size: var(--fs-xl);
     aspect-ratio: 1 / 1;
 }
 .dice.active,
@@ -230,13 +221,13 @@
 }
 .d20-popup__die-label {
     min-height: 1.1rem;
-    font-size: 0.8rem;
+    font-size: var(--fs-s);
     line-height: 1.1rem;
 }
 /* Lightened so the dice colours stay readable as small text on the dark background */
 .d20-popup__critical,
 .d20-popup__complication {
-    font-size: 0.9rem;
+    font-size: var(--fs-s);
 }
 .d20-popup__critical {
     color: color-mix(in srgb, var(--success-color) 65%, white);
@@ -244,30 +235,20 @@
 .d20-popup__complication {
     color: color-mix(in srgb, var(--failure-color) 65%, white);
 }
-.d20-popup__stepper {
-    align-items: center;
-    gap: var(--space-s);
-}
-.d20-popup__stepper button {
-    min-width: 2rem;
-    padding: 0 var(--space-xs);
-}
-.d20-popup__stepper-value {
-    min-width: 1.5rem;
-    text-align: center;
-}
 
 /* Dice, option rows and costs sit as far apart as the dividers (popup gap + hr margin) */
+.d20-popup__dice-area {
+    margin-bottom: var(--space-s);
+}
 .d20-popup__dice {
     justify-content: center;
     flex-wrap: wrap;
-    margin-bottom: var(--space-s);
 }
+/* Same size and spacing as the die labels, mirrored above the dice */
 .d20-popup__free-rerolls {
     text-align: center;
-    font-size: 0.8rem;
-    margin-top: calc(-1 * var(--space-xs));
-    margin-bottom: var(--space-s);
+    font-size: var(--fs-s);
+    line-height: 1.1rem;
 }
 .d20-popup__costs {
     margin: var(--space-s) 0 0;
@@ -284,7 +265,7 @@
     position: absolute;
     top: -0.35rem;
     right: 0;
-    font-size: 0.8rem;
+    font-size: var(--fs-s);
     line-height: 1;
     pointer-events: none;
 }
@@ -299,7 +280,7 @@
 }
 .d6-popup__die-label {
     min-height: 1.1rem;
-    font-size: 0.8rem;
+    font-size: var(--fs-s);
     line-height: 1.1rem;
     white-space: nowrap;
 }
@@ -317,22 +298,35 @@
     align-items: center;
 }
 .d6-popup__result-label {
-    font-size: 0.85rem;
+    font-size: var(--fs-s);
 }
 .d6-popup__result-value {
     margin: 0;
 }
+/* Damage types beside the "Damage" label, smaller when there are two */
+.d6-popup__damage-types--many {
+    font-size: var(--fs-2xs);
+}
 .d6-popup__result-extra {
-    font-size: 0.8rem;
+    font-size: var(--fs-s);
 }
 .d6-popup__result-detail {
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
 }
 
-/* Rare long rolls (e.g. Fat Man: many dice and effects) scroll instead of leaving the screen */
-dialog.d6-popup[open] {
-    overflow-y: auto;
+/* Nd6 / Nd20 popup dice grid */
+.ndx-popup__dice {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 2.5rem);
+    gap: var(--space-l);
+    justify-content: center;
+    min-height: 2.5rem;
+    margin: var(--space-m) 0;
 }
-dialog.d6-popup[open] > * {
-    flex-shrink: 0;
+
+.meltdown-popup__dice {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-m);
 }

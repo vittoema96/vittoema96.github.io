@@ -14,6 +14,7 @@ import {
 } from '@/services/UISettingsManager.ts';
 import { SoundManager } from '@/services/SoundManager.ts';
 import { useSubTab } from '@/shared/hooks/useSubTab.ts';
+import SubTabs from '@/shared/ui/SubTabs.tsx';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { changeLanguage } from '@/locales/i18n.ts';
@@ -23,7 +24,10 @@ import PartyPanel from '@/app/party/PartyPanel.tsx';
 import { announceLeaveFromSlot } from '@/features/party/groupLeaves.ts';
 import { fromImportFile, toExportFile } from '@/features/character/save/characterFile.ts';
 import type { QuarantinedSave } from '@/features/character/save/slotRepository.ts';
-import './SettingsTab.css';
+import Button, { buttonClassName } from '@/shared/ui/Button.tsx';
+import IconButton from '@/shared/ui/IconButton.tsx';
+import ListRow from '@/shared/ui/ListRow.tsx';
+import { Field, FormGrid } from '@/shared/ui/Field.tsx';
 
 const useDisplayEffectsState = () => {
     const [displayEffects, setDisplayEffects] = useState<DisplayEffect>(() =>
@@ -103,13 +107,17 @@ function SettingsTab() {
         const slot = slots[slotIndex];
         const characterName = slot?.name || `Slot ${slotIndex + 1}`;
 
-        showConfirm(`${t('confirmDeleteCharacter')}\n${t('name')}: ${characterName}`, () => {
-            // A deleted character must not stay listed as a group member.
-            if (slot) {
-                void announceLeaveFromSlot(slot);
-            }
-            deleteSlot(slotIndex);
-        });
+        showConfirm(
+            `${t('confirmDeleteCharacter')}\n${t('name')}: ${characterName}`,
+            () => {
+                // A deleted character must not stay listed as a group member.
+                if (slot) {
+                    void announceLeaveFromSlot(slot);
+                }
+                deleteSlot(slotIndex);
+            },
+            { danger: true },
+        );
     };
 
     /** Export a character from a specific slot */
@@ -141,31 +149,31 @@ function SettingsTab() {
     };
 
     const handleDeleteQuarantined = (entry: QuarantinedSave) => {
-        showConfirm(t('confirmDeleteUnreadableSave'), () => removeQuarantined(entry.key));
+        showConfirm(t('confirmDeleteUnreadableSave'), () => removeQuarantined(entry.key), {
+            danger: true,
+        });
     };
 
     /** Fired when user clicks Reset Memory */
     const handleResetMemory = () => {
-        showConfirm(t('confirmDeleteCharacter'), () => {
-            resetAll();
-            // Reload page to re-initialize clean default application state
-            window.location.reload();
-        });
+        showConfirm(
+            t('confirmDeleteCharacter'),
+            () => {
+                resetAll();
+                // Reload page to re-initialize clean default application state
+                window.location.reload();
+            },
+            { danger: true },
+        );
     };
 
     return (
         <section className="tabContent">
-            <nav className="settings-subtabs">
-                {SUBTABS.map(subtab => (
-                    <button
-                        key={subtab}
-                        className={`subTab-button ${activeSubTab === subtab ? 'active' : ''}`}
-                        onClick={() => selectSubTab(subtab)}
-                    >
-                        {t(subtab).toUpperCase()}
-                    </button>
-                ))}
-            </nav>
+            <SubTabs
+                tabs={SUBTABS.map(id => ({ id, label: t(id) }))}
+                active={activeSubTab}
+                onSelect={selectSubTab}
+            />
 
             {activeSubTab === 'characters' && (
                 <>
@@ -186,113 +194,98 @@ function SettingsTab() {
                                         </span>
                                         <span className="h5">{entry.reason}</span>
                                     </div>
-                                    <button
+                                    <IconButton
+                                        icon="fas fa-download"
+                                        label={t('export')}
                                         onClick={() => handleExportQuarantined(entry)}
-                                        className="icon-m icon-button"
-                                        title={t('export')}
-                                    >
-                                        <i className="fas fa-download"></i>
-                                    </button>
-                                    <button
+                                    />
+                                    <IconButton
+                                        variant="danger"
+                                        icon="fas fa-trash"
+                                        label={t('delete')}
                                         onClick={() => handleDeleteQuarantined(entry)}
-                                        className="closeButton icon-m icon-button icon-button--close"
-                                        title={t('delete')}
-                                    >
-                                        <i className="fas fa-trash"></i>
-                                    </button>
+                                    />
                                 </div>
                             ))}
                         </fieldset>
                     )}
 
                     {/* Character Slots Management */}
-                    <div className="stack">
+                    <div className="list">
                         {slots.map((slot, index) => (
-                            <div
+                            <ListRow
                                 key={index}
-                                className="row u-padding-m u-rounded-s"
-                                style={{
-                                    border:
-                                        activeSlot === index
-                                            ? 'var(--border-primary-thick)'
-                                            : 'var(--border-secondary-thin)',
-                                    backgroundColor:
-                                        activeSlot === index
-                                            ? 'var(--secondary-color)'
-                                            : 'transparent',
-                                }}
-                            >
-                                {/* Radio button for active selection (always enabled) */}
-                                <input
-                                    type="radio"
-                                    name="activeCharacter"
-                                    checked={activeSlot === index}
-                                    onChange={() => setActiveSlot(index)}
-                                />
-
-                                <div
-                                    className="stack no-gap"
-                                    style={{ flex: 1, minWidth: '130px' }}
-                                >
-                                    <span className="h4">
-                                        {!slot
-                                            ? `--- ${t('emptySlot')} ---`
-                                            : (slot.name ?? 'Unnamed')}
-                                    </span>
-                                    {slot && (
-                                        <>
-                                            <span className="h5">
-                                                {slot.origin ? t(slot.origin) : ''}
-                                            </span>
-                                            <span className="h5">{`Lv. ${slot.level}`}</span>
-                                        </>
-                                    )}
-                                </div>
-
-                                {slot && (
+                                selected={activeSlot === index}
+                                selectRole="radio"
+                                onSelect={() => setActiveSlot(index)}
+                                lead={
+                                    <input
+                                        type="radio"
+                                        name="activeCharacter"
+                                        checked={activeSlot === index}
+                                        onChange={() => setActiveSlot(index)}
+                                        tabIndex={-1}
+                                        aria-hidden="true"
+                                    />
+                                }
+                                title={
+                                    !slot
+                                        ? `--- ${t('emptySlot')} ---`
+                                        : (slot.name ?? t('partyUnnamed'))
+                                }
+                                subtitle={
+                                    slot &&
+                                    [
+                                        slot.origin ? t(slot.origin) : '',
+                                        `${t('partyLevelShort')} ${slot.level}`,
+                                    ]
+                                        .filter(Boolean)
+                                        .join(' · ')
+                                }
+                                trailing={
                                     <>
-                                        {/* Export icon button */}
-                                        <button
-                                            onClick={() => handleExportSlot(index)}
-                                            className="icon-m icon-button"
-                                            title={t('export')}
+                                        {slot && (
+                                            <>
+                                                <IconButton
+                                                    icon="fas fa-download"
+                                                    label={t('export')}
+                                                    onClick={() => handleExportSlot(index)}
+                                                />
+                                                <IconButton
+                                                    variant="danger"
+                                                    icon="fas fa-trash"
+                                                    label={t('delete')}
+                                                    onClick={() => handleDeleteSlot(index)}
+                                                />
+                                            </>
+                                        )}
+                                        <label
+                                            htmlFor={`import-slot-${index}`}
+                                            className={buttonClassName({
+                                                square: true,
+                                                className: 'buttonlike',
+                                            })}
+                                            title={t('import')}
+                                            aria-label={t('import')}
                                         >
-                                            <i className="fas fa-download"></i>
-                                        </button>
-
-                                        {/* Delete icon button */}
-                                        <button
-                                            onClick={() => handleDeleteSlot(index)}
-                                            className="closeButton icon-m icon-button icon-button--close"
-                                            title={t('delete')}
-                                        >
-                                            <i className="fas fa-trash"></i>
-                                        </button>
+                                            <i className="fas fa-upload" aria-hidden="true"></i>
+                                        </label>
+                                        <input
+                                            id={`import-slot-${index}`}
+                                            type="file"
+                                            accept=".json,application/json"
+                                            className="hidden"
+                                            onChange={e => {
+                                                const file = e.target.files?.[0];
+                                                if (file) {
+                                                    handleImportToSlot(index, file);
+                                                }
+                                                e.target.value = '';
+                                            }}
+                                        />
                                     </>
-                                )}
-
-                                {/* Import icon button */}
-                                <label
-                                    htmlFor={`import-slot-${index}`}
-                                    className="icon-m icon-button icon-button--inline"
-                                    title={t('import')}
-                                >
-                                    <i className="fas fa-upload"></i>
-                                </label>
-                                <input
-                                    id={`import-slot-${index}`}
-                                    type="file"
-                                    accept=".json,application/json"
-                                    className="hidden"
-                                    onChange={e => {
-                                        const file = e.target.files?.[0];
-                                        if (file) {
-                                            handleImportToSlot(index, file);
-                                        }
-                                        e.target.value = '';
-                                    }}
-                                />
-                            </div>
+                                }
+                            />
                         ))}
                     </div>
                 </>
@@ -300,9 +293,8 @@ function SettingsTab() {
 
             {activeSubTab === 'system' && (
                 <>
-                    <div className="row settings-preferences">
-                        <div className="stack">
-                            <label htmlFor="language-select">{t('language')}:</label>
+                    <FormGrid columns={2}>
+                        <Field layout="stacked" label={t('language')} htmlFor="language-select">
                             <select
                                 id="language-select"
                                 value={currentLanguage}
@@ -318,9 +310,8 @@ function SettingsTab() {
                                     </option>
                                 ))}
                             </select>
-                        </div>
-                        <div className="stack">
-                            <label htmlFor="theme-select">{t('theme')}:</label>
+                        </Field>
+                        <Field layout="stacked" label={t('theme')} htmlFor="theme-select">
                             <select
                                 id="theme-select"
                                 value={currentTheme}
@@ -336,9 +327,8 @@ function SettingsTab() {
                                     </option>
                                 ))}
                             </select>
-                        </div>
-                        <div className="stack">
-                            <label htmlFor="region-select">{t('region')}:</label>
+                        </Field>
+                        <Field layout="stacked" label={t('region')} htmlFor="region-select">
                             <select
                                 id="region-select"
                                 value={currentRegion}
@@ -354,9 +344,12 @@ function SettingsTab() {
                                     </option>
                                 ))}
                             </select>
-                        </div>
-                        <div className="stack">
-                            <label htmlFor="weight-unit-select">{t('weightUnit')}:</label>
+                        </Field>
+                        <Field
+                            layout="stacked"
+                            label={t('weightUnit')}
+                            htmlFor="weight-unit-select"
+                        >
                             <select
                                 id="weight-unit-select"
                                 value={currentWeightUnit}
@@ -368,8 +361,8 @@ function SettingsTab() {
                                     </option>
                                 ))}
                             </select>
-                        </div>
-                    </div>
+                        </Field>
+                    </FormGrid>
 
                     <fieldset>
                         <legend>{t('crtDisplayEffects')}</legend>
@@ -415,7 +408,9 @@ function SettingsTab() {
                     <hr />
 
                     {/* Reset Memory */}
-                    <button onClick={handleResetMemory}>{t('resetMemory')}</button>
+                    <Button variant="danger" onClick={handleResetMemory}>
+                        {t('resetMemory')}
+                    </Button>
                 </>
             )}
 

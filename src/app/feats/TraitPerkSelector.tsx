@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-    PerkSelectionPopup,
-    TraitSelectionPopup,
-} from '@/app/feats/FeatSelectionPopup.tsx';
+import { PerkSelectionPopup, TraitSelectionPopup } from '@/app/feats/FeatSelectionPopup.tsx';
+import AddRowButton from '@/shared/ui/AddRowButton.tsx';
 
 interface TraitPerkSelectorProps {
     type: 'trait' | 'perk';
@@ -27,31 +25,14 @@ function TraitPerkSelector({ type, onSelect }: Readonly<TraitPerkSelectorProps>)
         setIsPopupOpen(false);
     };
 
-    const FeatSelectionPopup = type === 'perk' ? PerkSelectionPopup : TraitSelectionPopup
+    const FeatSelectionPopup = type === 'perk' ? PerkSelectionPopup : TraitSelectionPopup;
 
     return (
         <>
-            <button
+            <AddRowButton
+                label={type === 'trait' ? t('addTrait') : t('addPerk')}
                 onClick={handleButtonClick}
-                className="inventory-row"
-                style={{
-                    width: '100%',
-                    padding: '0.75rem',
-                    marginBottom: '0.5rem',
-                    textAlign: 'left',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.5rem',
-                    backgroundColor: 'var(--background-color)',
-                    border: 'var(--border-primary-thin)',
-                    borderStyle: 'dashed',
-                    opacity: 0.7,
-                }}
-            >
-                <i className="fas fa-plus" style={{ fontSize: '0.9rem' }}></i>
-                <span>{type === 'trait' ? t('addTrait') : t('addPerk')}</span>
-            </button>
+            />
 
             {isPopupOpen && (
                 <FeatSelectionPopup
@@ -65,4 +46,3 @@ function TraitPerkSelector({ type, onSelect }: Readonly<TraitPerkSelectorProps>)
 }
 
 export default TraitPerkSelector;
-

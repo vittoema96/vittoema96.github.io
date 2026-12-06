@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
 import { CharacterItem } from '@/features/character/model/types.ts';
 import { GenericPopupProps } from '@/shared/ui/types.ts';
+import Button from '@/shared/ui/Button.tsx';
+import { Field, FormGrid } from '@/shared/ui/Field.tsx';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
 import useInputNumberState from '@/shared/hooks/useInputNumberState.ts';
 import { ITEM_TYPE_MAP, ItemCategory, ItemType } from '@/features/item/types.ts';
@@ -14,12 +16,16 @@ import { useItemManagement } from '@/app/inventory/useItemManagement.ts';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import { useWeightUnit } from '@/app/settings/useWeightUnit.ts';
 import { parseDisplayedWeight } from '@/shared/utils/weight.ts';
+import { AddImplantContent } from '@/app/character/ImplantList.tsx';
 
 export interface AddItemPopupProps extends GenericPopupProps {
-    itemType: ItemType;
+    /** implant: the implants (STAT tab, edit mode), installed for free or bought */
+    itemType: ItemType | 'implant';
 }
 
 type RarityOperator = '=' | '>=' | '<=';
+/** How each operator is shown on its button */
+const RARITY_OPERATOR_SYMBOLS: Record<RarityOperator, string> = { '=': '=', '>=': '≥', '<=': '≤' };
 
 const BUY_MAX_QUANTITY = 999;
 
@@ -42,9 +48,9 @@ function AddItemPopup({ onClose, itemType }: Readonly<AddItemPopupProps>) {
     const footerChildren = (
         <>
             {!isCustomMode && (
-                <button
-                    type="button"
-                    className="confirmButton"
+                <Button
+                    variant="primary"
+                    grow
                     disabled={!onBuyCallback}
                     onClick={() => {
                         onClose();
@@ -52,24 +58,53 @@ function AddItemPopup({ onClose, itemType }: Readonly<AddItemPopupProps>) {
                     }}
                 >
                     {t('buy')}
-                </button>
+                </Button>
             )}
 
             {itemType === 'other' && (
-                <button
-                    type="button"
-                    className="closeButton"
-                    onClick={() => setIsCustomMode(!isCustomMode)}
-                >
+                <Button grow onClick={() => setIsCustomMode(!isCustomMode)}>
                     {t(isCustomMode ? 'backToList' : 'customItem')}
-                </button>
+                </Button>
             )}
         </>
     );
 
+    let content;
+    if (itemType === 'implant') {
+        content = (
+            <AddImplantContent
+                setIsFormValid={setIsFormValid}
+                setOnConfirmCallback={setOnConfirmCallback}
+                setOnBuyCallback={setOnBuyCallback}
+            />
+        );
+    } else if (isCustomMode) {
+        content = (
+            <AddCustomItemContent
+                itemType={itemType}
+                setIsFormValid={setIsFormValid}
+                setOnConfirmCallback={setOnConfirmCallback}
+            />
+        );
+    } else {
+        content = (
+            <AddItemFromListContent
+                itemType={itemType}
+                setIsFormValid={setIsFormValid}
+                setOnConfirmCallback={setOnConfirmCallback}
+                setOnBuyCallback={setOnBuyCallback}
+            />
+        );
+    }
+
+    let title = isCustomMode ? 'customItem' : 'chooseItem';
+    if (itemType === 'implant') {
+        title = 'chooseImplant';
+    }
+
     return (
         <BasePopup
-            title={isCustomMode ? 'customItem' : 'chooseItem'}
+            title={title}
             onConfirm={() => {
                 onConfirmCallback();
                 onClose();
@@ -77,23 +112,9 @@ function AddItemPopup({ onClose, itemType }: Readonly<AddItemPopupProps>) {
             onClose={onClose}
             confirmDisabled={!isFormValid}
             footerChildren={footerChildren}
+            size={itemType === 'implant' ? 'default' : 'wide'}
         >
-            <hr />
-
-            {isCustomMode ? (
-                <AddCustomItemContent
-                    itemType={itemType}
-                    setIsFormValid={setIsFormValid}
-                    setOnConfirmCallback={setOnConfirmCallback}
-                />
-            ) : (
-                <AddItemFromListContent
-                    itemType={itemType}
-                    setIsFormValid={setIsFormValid}
-                    setOnConfirmCallback={setOnConfirmCallback}
-                    setOnBuyCallback={setOnBuyCallback}
-                />
-            )}
+            {content}
         </BasePopup>
     );
 }
@@ -250,94 +271,81 @@ function AddItemFromListContent({
 
     return (
         <>
-            {/* Category Filter */}
-            <div className="row form-section">
-                <label className="form-label">{t('type')}:</label>
-                <select
-                    value={categoryFilter ?? 'all'}
-                    onChange={e => {
-                        const value = e.target.value;
-                        const filter = value === 'all' ? undefined : (value as ItemCategory);
-                        setCategoryFilter(filter);
-                    }}
-                    aria-label="Type filter"
-                    className="u-flex-grow"
-                >
-                    <option value={'all'}>{t('all')}</option>
-                    {getCategories()}
-                </select>
-            </div>
+            <FormGrid>
+                <Field label={t('type')} htmlFor="add-item-type">
+                    <select
+                        id="add-item-type"
+                        value={categoryFilter ?? 'all'}
+                        onChange={e => {
+                            const value = e.target.value;
+                            const filter = value === 'all' ? undefined : (value as ItemCategory);
+                            setCategoryFilter(filter);
+                        }}
+                    >
+                        <option value={'all'}>{t('all')}</option>
+                        {getCategories()}
+                    </select>
+                </Field>
 
-            {/* Rarity Filter */}
-            <div className="row form-section">
-                <label className="form-label">{t('rarity')}</label>
-                <button
-                    type="button"
-                    onClick={toggleRarityOperator}
-                    aria-label="Rarity comparison operator"
-                    className="form-control--compact"
-                >
-                    {rarityOperator}
-                </button>
-                <select
-                    value={rarityFilter ?? 'all'}
-                    onChange={e => {
-                        const value = e.target.value;
-                        const filter = value === 'all' ? undefined : Number.parseInt(value);
-                        setRarityFilter(filter);
-                    }}
-                    aria-label="Rarity filter"
-                    className="u-flex-grow"
-                >
-                    <option value={'all'}>{t('all')}</option>
-                    <option value={0}>{t('rarity0')}</option>
-                    <option value={1}>{t('rarity1')}</option>
-                    <option value={2}>{t('rarity2')}</option>
-                    <option value={3}>{t('rarity3')}</option>
-                    <option value={4}>{t('rarity4')}</option>
-                    <option value={5}>{t('rarity5')}</option>
-                    <option value={6}>{t('rarity6')}</option>
-                </select>
-            </div>
-
-            <div className="row">
-                <select
-                    onChange={e => {
-                        const item = availableItems.find(i => i.ID === e.target.value);
-                        setSelectedItem(item);
-                    }}
-                    aria-label="Object picker"
-                    className="u-flex-grow"
-                >
-                    {availableItems.map(item => {
-                        return (
-                            <option key={item.ID} value={item.ID}>
-                                {t(item.ID)}
+                <Field label={t('rarity')} htmlFor="add-item-rarity">
+                    <Button
+                        square
+                        onClick={toggleRarityOperator}
+                        aria-label={`${t('rarity')} ${RARITY_OPERATOR_SYMBOLS[rarityOperator]}`}
+                    >
+                        {RARITY_OPERATOR_SYMBOLS[rarityOperator]}
+                    </Button>
+                    <select
+                        id="add-item-rarity"
+                        value={rarityFilter ?? 'all'}
+                        onChange={e => {
+                            const value = e.target.value;
+                            const filter = value === 'all' ? undefined : Number.parseInt(value);
+                            setRarityFilter(filter);
+                        }}
+                    >
+                        <option value={'all'}>{t('all')}</option>
+                        {[0, 1, 2, 3, 4, 5, 6].map(rarity => (
+                            <option key={rarity} value={rarity}>
+                                {t(`rarity${rarity}`)}
                             </option>
-                        );
-                    })}
-                </select>
+                        ))}
+                    </select>
+                </Field>
 
-                <input
-                    type="number"
-                    min={1}
-                    value={quantity}
-                    onChange={e => {
-                        setQuantity(e.target.value);
-                    }}
-                    aria-label="Object quantity"
-                    className="form-control--quantity"
-                />
-            </div>
+                <Field label={t('item')} htmlFor="add-item-pick">
+                    <select
+                        id="add-item-pick"
+                        onChange={e => {
+                            const item = availableItems.find(i => i.ID === e.target.value);
+                            setSelectedItem(item);
+                        }}
+                    >
+                        {availableItems.map(item => {
+                            return (
+                                <option key={item.ID} value={item.ID}>
+                                    {t(item.ID)}
+                                </option>
+                            );
+                        })}
+                    </select>
+                </Field>
+
+                <Field label={t('quantity')} htmlFor="add-item-quantity">
+                    <input
+                        id="add-item-quantity"
+                        type="number"
+                        min={1}
+                        value={quantity}
+                        onChange={e => {
+                            setQuantity(e.target.value);
+                        }}
+                    />
+                </Field>
+            </FormGrid>
 
             {previewCharacterItem && (
-                <div className="preview-card__container">
-                    <ItemCard
-                        characterItem={previewCharacterItem}
-                        showActions={false}
-                        className="preview-card"
-                    />
-                </div>
+                <ItemCard characterItem={previewCharacterItem} showActions={false} />
             )}
         </>
     );
@@ -404,11 +412,34 @@ function AddCustomItemContent({
 
     return (
         <>
-            {/* Weight, Value, Rarity - Single Row */}
-            <div className="row form-controls-summary">
-                <div className="form-control-group">
-                    <i className="fas fa-weight-hanging" title={t('weight')}></i>
+            <FormGrid>
+                <Field label={t('name')} htmlFor="custom-item-name">
                     <input
+                        id="custom-item-name"
+                        type="text"
+                        value={customName}
+                        onChange={e => setCustomName(e.target.value)}
+                        maxLength={50}
+                    />
+                </Field>
+                <Field label={t('quantity')} htmlFor="custom-item-quantity">
+                    <input
+                        id="custom-item-quantity"
+                        type="number"
+                        min="1"
+                        step="1"
+                        value={customQuantity}
+                        onChange={e => setCustomQuantity(e.target.value)}
+                        onBlur={e => {
+                            if (Number.isNaN(Number.parseInt(e.target.value))) {
+                                setCustomQuantity(0);
+                            }
+                        }}
+                    />
+                </Field>
+                <Field label={`${t('weight')} (${weightUnit})`} htmlFor="custom-item-weight">
+                    <input
+                        id="custom-item-weight"
                         type="number"
                         min={0}
                         step={weightUnit === 'lb' ? 1 : 0.5}
@@ -425,12 +456,11 @@ function AddCustomItemContent({
                                 setCustomWeight('0');
                             }
                         }}
-                        className="form-control--compact"
                     />
-                </div>
-                <div className="form-control-group">
-                    <i className="fas fa-coins" title={t('value')}></i>
+                </Field>
+                <Field label={t('value')} htmlFor="custom-item-value">
                     <input
+                        id="custom-item-value"
                         type="number"
                         min={0}
                         step={1}
@@ -441,12 +471,11 @@ function AddCustomItemContent({
                                 setCustomValue(0);
                             }
                         }}
-                        className="form-control--compact"
                     />
-                </div>
-                <div className="form-control-group">
-                    <i className="fas fa-star" title={t('rarity')}></i>
+                </Field>
+                <Field label={t('rarity')} htmlFor="custom-item-rarity">
                     <input
+                        id="custom-item-rarity"
                         type="number"
                         min="0"
                         step="1"
@@ -458,49 +487,19 @@ function AddCustomItemContent({
                                 setCustomRarity(0);
                             }
                         }}
-                        className="form-control--compact"
                     />
-                </div>
-            </div>
-
-            {/* Name and Quantity - Single Row */}
-            <div className="row">
-                <input
-                    type="text"
-                    value={customName}
-                    onChange={e => setCustomName(e.target.value)}
-                    placeholder={t('name')}
-                    className="u-flex-grow"
-                    maxLength={50}
-                />
-                <div className="form-control-group">
-                    <span title={t('quantity')}>x</span>
-                    <input
-                        type="number"
-                        min="1"
-                        step="1"
-                        value={customQuantity}
-                        onChange={e => setCustomQuantity(e.target.value)}
-                        onBlur={e => {
-                            if (Number.isNaN(Number.parseInt(e.target.value))) {
-                                setCustomQuantity(0);
-                            }
-                        }}
-                        className="form-control--compact"
+                </Field>
+                <Field label={t('description')} htmlFor="custom-item-description" alignTop>
+                    <textarea
+                        id="custom-item-description"
+                        value={customDescription}
+                        onChange={e => setCustomDescription(e.target.value)}
+                        placeholder={t('descriptionOptional')}
+                        className="form-textarea"
+                        maxLength={500}
                     />
-                </div>
-            </div>
-            {/* Description */}
-            <div className="form-section form-section--description">
-                <label className="form-label form-label--block">{t('description')}:</label>
-                <textarea
-                    value={customDescription}
-                    onChange={e => setCustomDescription(e.target.value)}
-                    placeholder={t('descriptionOptional')}
-                    className="form-textarea"
-                    maxLength={500}
-                />
-            </div>
+                </Field>
+            </FormGrid>
         </>
     );
 }

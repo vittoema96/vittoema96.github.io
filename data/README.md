@@ -21,7 +21,7 @@ data/
 | `other/` | Ammo and misc items |
 | `recipes/` | Crafting recipes by station (`chemistry`, `cooking`): result, complexity, skill, perks, ingredients. IDs only, no JSON |
 | `item-features/` | Effects, qualities, legendary effects (shared by items) |
-| `character-features/` | Perks, traits, companion perks, and `partialFeats.json` (warnings for partly automated feats) |
+| `character-features/` | Perks, traits, companion perks, `partialFeats.json` (warnings for partly automated feats) and `implants.json` (implant names, house rule) |
 | `generic.json` | Shared UI labels, buttons and enum values |
 
 Two kinds of file, with separate jobs:
@@ -29,7 +29,7 @@ Two kinds of file, with separate jobs:
 - **`.csv`** holds **IDs and numbers only**: stats, weights, costs, requirements. Never put text in a CSV.
 - **`.json`** holds the **text**, with an English and an Italian value for every name and description. Its keys match the IDs in the CSV beside it.
 
-Some JSON files have no CSV (`generic.json`, `item-features/effects.json`, `item-features/qualities.json`, `character-features/partialFeats.json`). They only provide text.
+Some JSON files have no CSV (`generic.json`, `item-features/effects.json`, `item-features/qualities.json`, `character-features/partialFeats.json`, `character-features/implants.json`). They only provide text.
 
 Weights use the halved scale (the manual's 2 lb is 1 unit). Game values were imported from the rulebooks; official errata in `docs/errata-applied.md` override the printed values.
 

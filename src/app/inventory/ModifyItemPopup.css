@@ -1,0 +1,122 @@
+/* Modify item popup (see ModifyItemPopup.tsx) */
+/* Compact Stats Bar */
+.mod-stats-bar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    padding: var(--space-m);
+    background: var(--primary-color-faint);
+    border: 1px solid var(--primary-color-very-translucent);
+    border-radius: var(--radius-s);
+}
+
+.mod-stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: var(--space-s);
+}
+
+.mod-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    align-items: center;
+    text-align: center;
+}
+
+.mod-stat-label {
+    font-size: var(--fs-2xs);
+    opacity: var(--opacity-muted);
+    text-transform: uppercase;
+}
+
+.mod-stat-value {
+    font-size: var(--fs-s);
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-s);
+}
+
+.mod-stat-change {
+    font-size: var(--fs-xs);
+    color: var(--primary-color);
+    font-weight: normal;
+}
+
+/* Mod Slots Container */
+.mod-slots-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+}
+
+/* Two-column layout for many slots */
+.mod-slots-two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-m);
+    column-gap: var(--space-m);
+}
+
+/* Info Button */
+/* Cost badge container */
+.mod-slot-cost-area {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-shrink: 0;
+    height: 24px;
+}
+
+.mod-slot-cost-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    padding: var(--space-2xs) var(--space-s);
+    background: var(--primary-color-faint);
+    border: 1px solid var(--primary-color-very-translucent);
+    border-radius: var(--radius-s);
+    height: 20px;
+    white-space: nowrap;
+}
+
+.mod-cost-value {
+    font-size: var(--fs-xs);
+    font-weight: bold;
+    color: var(--primary-color);
+    min-width: 20px;
+    text-align: right;
+}
+
+.mod-slot-select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Total Cost Section */
+.mod-total-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-m);
+    background: var(--primary-color-faint);
+    border: 1px solid var(--primary-color-very-translucent);
+    border-radius: var(--radius-s);
+    font-size: var(--fs-m);
+    font-weight: bold;
+}
+
+.mod-total-label {
+    opacity: var(--opacity-soft);
+    font-size: var(--fs-s);
+}
+
+.mod-total-value {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+    color: var(--primary-color);
+}

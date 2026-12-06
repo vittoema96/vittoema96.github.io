@@ -14,5 +14,9 @@
   "traitNomadPartial": {
     "en": "Survival rerolls, ignoring the first complication on Survival tests, and the Barter and Speech changes in settlements are not applied: apply them yourself.",
     "it": "I rilanci di Sopravvivenza, l'ignorare la prima complicazione nelle prove di Sopravvivenza e le modifiche a Baratto e Parlare negli insediamenti non sono applicati: applicali tu."
+  },
+  "implantMonocyteBreederPartial": {
+    "en": "The HP are not recovered automatically: add them yourself once per scene.",
+    "it": "I PS non vengono recuperati in automatico: aggiungili tu una volta per scena."
   }
 }

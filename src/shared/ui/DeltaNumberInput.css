@@ -1,0 +1,11 @@
+.delta-input {
+    max-width: 3.5rem;
+    min-width: 2.5rem;
+    text-align: center;
+    font-size: var(--fs-m);
+    padding: var(--space-s);
+}
+.delta-input--compact {
+    max-width: 2.5rem;
+    min-width: 2rem;
+}

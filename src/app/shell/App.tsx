@@ -6,6 +6,7 @@ import DataTab from '@/app/feats/DataTab.tsx';
 import MapTab from '@/app/map/MapTab.tsx';
 import SettingsTab from '@/app/settings/SettingsTab.tsx';
 import TabButton, { TabType } from '@/app/shell/TabButton.tsx';
+import { type AllocationAlert, getStatAllocationAlert } from '@/app/character/allocationAlert.ts';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { FitText } from '@/shared/ui/FitText.tsx';
 import AppHeaderData from '@/app/shell/AppHeaderData.tsx';
@@ -49,6 +50,11 @@ function AppContent() {
     // Desktop: if the user had 'stat' selected, default to the first right-panel tab
     const desktopRightActiveTab: TabType = activeTab === 'stat' ? 'inv' : activeTab;
 
+    // Points to assign or overspent, shown as a dot on the tab button
+    const tabAlerts: Partial<Record<TabType, AllocationAlert>> = {
+        stat: getStatAllocationAlert(character),
+    };
+
     const ActiveTabComponent = TABS[activeTab];
     const DesktopRightComponent = TABS[desktopRightActiveTab];
 
@@ -85,6 +91,7 @@ function AppContent() {
                                     onClick={() => setActiveTab(tabType)}
                                     tabType={tabType}
                                     active={desktopRightActiveTab === tabType}
+                                    alert={tabAlerts[tabType]}
                                 />
                             ))}
                         </nav>
@@ -111,6 +118,7 @@ function AppContent() {
                         onClick={() => setActiveTab(tabType)}
                         tabType={tabType}
                         active={activeTab === tabType}
+                        alert={tabAlerts[tabType]}
                     />
                 ))}
             </nav>

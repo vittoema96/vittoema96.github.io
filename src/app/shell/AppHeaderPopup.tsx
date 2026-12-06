@@ -1,9 +1,12 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { useTranslation } from 'react-i18next';
 import { DEFAULT_EXCHANGE_RATES } from '@/features/character/model/types.ts';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
+import DeltaNumberInput, { resolveNumber } from '@/shared/ui/DeltaNumberInput.tsx';
+import SectionHeader from '@/shared/ui/SectionHeader.tsx';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
+import './AppHeaderPopup.css';
 
 type FormFields = {
     currentHp: string;
@@ -21,73 +24,6 @@ type FormFields = {
 
 const SIGNED_INT_REGEX = /^[+-]?\d+$/;
 const POSITIVE_RATE_REGEX = /^\d+(\.\d+)?$/;
-
-function resolveNumber(raw: string, baseVal: number, minVal = 0, maxVal = Infinity): number {
-    let value: number;
-    if (['', '+', '-', '.'].includes(raw)) {
-        value = baseVal;
-    } else if (/^\d/.test(raw)) {
-        value = Number(raw);
-    } else {
-        // Starts with '+' or '-' -> relative delta from baseVal
-        value = baseVal + Number(raw);
-    }
-    return Math.max(minVal, Math.min(value, maxVal));
-}
-
-interface DeltaInputProps {
-    value: string;
-    baseValue: number;
-    min?: number;
-    max?: number;
-    className?: string;
-    smaller?: boolean;
-    title?: string;
-    onChangeValue: (val: string) => void;
-}
-
-function DeltaNumberInput({
-    value,
-    baseValue,
-    min = 0,
-    max = Infinity,
-    className = 'header-info-popup__stat-input',
-    smaller = false,
-    title,
-    onChangeValue,
-}: Readonly<DeltaInputProps>) {
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const normalized = e.target.value.replace(/^ /, '+');
-        // Allow leading '+' or '-' followed by digits only
-        const filtered = normalized.replace(/(?!^[+-])\D/g, '');
-        onChangeValue(filtered);
-    };
-
-    const handleFocus = () => {
-        const resolved = resolveNumber(value, baseValue, min, max);
-        const delta = resolved - baseValue;
-        onChangeValue(delta !== 0 ? `${delta > 0 ? '+' : ''}${delta}` : `${baseValue}`);
-    };
-
-    const handleBlur = () => {
-        const resolved = resolveNumber(value, baseValue, min, max);
-        onChangeValue(`${resolved}`);
-    };
-
-    return (
-        <input
-            {...(smaller ? { style: { maxWidth: '2.5rem', minWidth: '2rem' } } : {})}
-            type="text"
-            inputMode="numeric"
-            className={className}
-            value={value}
-            title={title}
-            onChange={handleChange}
-            onFocus={handleFocus}
-            onBlur={handleBlur}
-        />
-    );
-}
 
 /**
  * StatAdjustmentPopup - Allows editing HP, Max HP Bonus, Rads, Luck, and currencies
@@ -177,7 +113,9 @@ function AppHeaderPopup({ onClose }: Readonly<{ onClose: () => void }>) {
     }, [resolvedValues]);
 
     const onConfirm = () => {
-        if (!isFormValid) { return; }
+        if (!isFormValid) {
+            return;
+        }
 
         const hpRemoved = character.currentHp - resolvedValues.hp;
 
@@ -251,15 +189,13 @@ function AppHeaderPopup({ onClose }: Readonly<{ onClose: () => void }>) {
 
     return (
         <BasePopup
-            title={t('edit')}
+            title="edit"
             onConfirm={onConfirm}
             onClose={onClose}
             confirmDisabled={!isFormValid}
         >
-            <hr />
-
             {/* HP, Max HP Bonus, Rads & Luck Section */}
-            <table>
+            <table className="header-info-popup__stats">
                 <tbody>
                     {/* HP Row */}
                     <tr>
@@ -275,7 +211,7 @@ function AppHeaderPopup({ onClose }: Readonly<{ onClose: () => void }>) {
                                 baseValue={character.currentHp}
                                 min={0}
                                 max={resolvedValues.maxHp}
-                                smaller={true}
+                                compact
                                 onChangeValue={setField('currentHp')}
                             />
                             <span className="header-info-popup__stat-max">
@@ -284,31 +220,30 @@ function AppHeaderPopup({ onClose }: Readonly<{ onClose: () => void }>) {
                         </td>
                         <td>
                             <i
-                                className="fas fa-heart-circle-plus header-info-popup__stat-input text-success"
+                                className="fas fa-heart-circle-plus header-info-popup__stat-icon"
                                 title={t('maxHpBonus')}
                             />
                             <DeltaNumberInput
-                                className="header-info-popup__stat-input border-success"
                                 value={form.maxHpBonus}
                                 baseValue={baseMaxHpBonus}
                                 min={minMaxHpBonus}
-                                smaller={true}
+                                compact
                                 title={t('maxHpBonus')}
                                 onChangeValue={setField('maxHpBonus')}
                             />
                         </td>
                         <td>
                             <i
-                                className="fas fa-radiation header-info-popup__stat-input text-warning"
+                                className="fas fa-radiation text-warning header-info-popup__stat-icon"
                                 title={t('radiation')}
                             />
                             <DeltaNumberInput
-                                className="header-info-popup__stat-input border-warning"
+                                className="border-warning"
                                 value={form.rads}
                                 baseValue={character.rads}
                                 min={0}
                                 max={Math.max(0, character.maxHp + resolvedValues.maxHpBonus - 1)}
-                                smaller={true}
+                                compact
                                 title={t('radiation')}
                                 onChangeValue={setField('rads')}
                             />
@@ -329,7 +264,7 @@ function AppHeaderPopup({ onClose }: Readonly<{ onClose: () => void }>) {
                                 baseValue={character.currentLuck}
                                 min={0}
                                 max={character.maxLuck}
-                                smaller={true}
+                                compact
                                 onChangeValue={setField('currentLuck')}
                             />
                             <span className="header-info-popup__stat-max">
@@ -344,7 +279,7 @@ function AppHeaderPopup({ onClose }: Readonly<{ onClose: () => void }>) {
 
             {/* Currency Section */}
             <section>
-                <span>{t('currency')}</span>
+                <SectionHeader level="sub" title={t('currency')} />
 
                 <table className="header-info-popup__currency-table">
                     <thead>
@@ -385,10 +320,6 @@ function AppHeaderPopup({ onClose }: Readonly<{ onClose: () => void }>) {
                                                     inputMode="decimal"
                                                     className="header-info-popup__rate-input"
                                                     value={form[currency.rateField]}
-                                                    style={{
-                                                        fontSize: '0.75rem',
-                                                        width: '2rem',
-                                                    }}
                                                     onChange={e =>
                                                         handleRateChange(
                                                             currency.rateField,

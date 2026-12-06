@@ -1,4 +1,7 @@
 import { useTranslation } from 'react-i18next';
+import SectionHeader from '@/shared/ui/SectionHeader.tsx';
+import IconButton from '@/shared/ui/IconButton.tsx';
+import ListRow from '@/shared/ui/ListRow.tsx';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { useMemo, useState } from 'react';
 import TraitPerkItem from '@/app/feats/TraitPerkItem.tsx';
@@ -24,6 +27,21 @@ function TraitList() {
                 .map(trait => trait.ID),
         [character.origin.id],
     );
+
+    // Fixed traits named "Group: Part" (IDs trait<Group>_<part>) are listed under their group
+    const fixedGroups = useMemo(() => {
+        const groups: { key: string | undefined; ids: TraitId[] }[] = [];
+        for (const traitId of fixedTraits) {
+            const key = traitId.includes('_') ? traitId.split('_')[0] : undefined;
+            const group = key ? groups.find(g => g.key === key) : undefined;
+            if (group) {
+                group.ids.push(traitId);
+            } else {
+                groups.push({ key, ids: [traitId] });
+            }
+        }
+        return groups;
+    }, [fixedTraits]);
 
     // Selectable traits (fixed ones are not stored in the slots), with how many times each is taken
     const selectableRanks = useMemo(() => {
@@ -65,32 +83,42 @@ function TraitList() {
     };
 
     return (
-        <div className="u-mt-xl">
-            <div className="row" style={{ alignItems: 'center', justifyContent: 'space-between' }}>
-                <label className="u-mb-l u-block" style={{ fontSize: '2rem' }}>
-                    {t('traits')}
-                </label>
-                {/* Opens the list of traits available now, without selecting anything */}
-                <button
-                    style={{ flexShrink: 0 }}
-                    onClick={() => setIsBrowsing(true)}
-                    title={t('traits')}
-                >
-                    <i className="fas fa-list fa-lg" />
-                </button>
-            </div>
-
-            <div className="stack no-gap">
-                {/* Fixed Traits - displayed first */}
-                {fixedTraits.map(traitId => (
-                    <TraitPerkItem
-                        key={traitId}
-                        id={traitId}
-                        isFixed={true}
-                        isImplemented={hasTraitImplementation(traitId)}
-                        actionButton={getActionButton(traitId)}
+        <div>
+            <SectionHeader
+                title={t('traits')}
+                actions={
+                    // Opens the list available now, without selecting anything
+                    <IconButton
+                        icon="fas fa-list"
+                        label={t('traits')}
+                        onClick={() => setIsBrowsing(true)}
                     />
-                ))}
+                }
+            />
+
+            <div className="list">
+                {/* Fixed Traits - displayed first; the parts of an origin trait under one heading */}
+                {fixedGroups.map(group => {
+                    const renderTrait = (traitId: TraitId, label?: string) => (
+                        <TraitPerkItem
+                            key={traitId}
+                            id={traitId}
+                            label={label}
+                            isFixed={true}
+                            isImplemented={hasTraitImplementation(traitId)}
+                            actionButton={getActionButton(traitId)}
+                        />
+                    );
+                    if (!group.key || group.ids.length === 1) {
+                        return renderTrait(group.ids[0]!);
+                    }
+                    return (
+                        <div key={group.key} className="trait-group">
+                            <ListRow className="trait-group__header" title={t(group.key)} />
+                            {group.ids.map(traitId => renderTrait(traitId, partName(t(traitId))))}
+                        </div>
+                    );
+                })}
 
                 {/* Selectable Traits */}
                 {selectableRanks.map(([traitId, rank]) => (
@@ -123,3 +151,8 @@ function TraitList() {
 }
 
 export default TraitList;
+
+/** "Robot Mister Handy: Mobilità" → "Mobilità" (the text after the last ": ") */
+function partName(fullName: string): string {
+    return fullName.split(': ').at(-1) ?? fullName;
+}

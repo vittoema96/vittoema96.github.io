@@ -4,6 +4,7 @@ import { canTransferItem } from '@/features/character/save/inventoryOps.ts';
 import { useParty } from '@/app/party/PartyProvider.tsx';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
 import SendItemPopup from '@/app/party/SendItemPopup.tsx';
+import IconButton from '@/shared/ui/IconButton.tsx';
 
 /**
  * Button of an inventory row's long-press overlay that opens the send popup. Renders nothing
@@ -22,18 +23,15 @@ function SendItemButton({
         return null;
     }
     return (
-        <button
-            className="send-button"
+        <IconButton
+            icon="fas fa-paper-plane"
+            label={t('partySend')}
             onClick={e => {
                 e.stopPropagation();
                 onOpen();
                 open(SendItemPopup, { characterItem, recipients, onSend: party.sendItem });
             }}
-            title={t('partySend')}
-            aria-label={t('partySend')}
-        >
-            <i className="fas fa-paper-plane"></i>
-        </button>
+        />
     );
 }
 

@@ -1,0 +1,153 @@
+/* List row (see ListRow.tsx): every list in the app uses this anatomy. */
+.list-row {
+    position: relative;
+    border-bottom: var(--border-primary-thin);
+    background-color: var(--secondary-color-translucent);
+    transition: background-color 0.2s ease;
+    text-align: start;
+}
+@media (hover: hover) {
+    .list-row.is-clickable:hover {
+        background-color: var(--button-background);
+    }
+}
+.list-row.is-selected,
+.list-row.is-selected:hover {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    text-shadow: none;
+}
+/* Selection fills the row, not its buttons: they keep their own look */
+.list-row.is-selected .list-row__trailing {
+    color: var(--primary-color);
+    text-shadow: var(--app-text-shadow);
+}
+.list-row.is-selected .list-row__lead .themed-svg {
+    background-color: var(--secondary-color);
+}
+.list-row.is-selected .list-row__lead input[type='radio'] {
+    border-color: var(--secondary-color);
+    background-color: var(--secondary-color);
+    box-shadow: inset 0 0 0 2px var(--primary-color);
+}
+.list-row.is-disabled {
+    opacity: var(--opacity-disabled);
+}
+
+.list-row__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    padding-right: var(--space-m);
+}
+.list-row__main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-l);
+    padding: var(--space-l);
+    user-select: none;
+}
+.list-row.is-clickable .list-row__main {
+    cursor: pointer;
+}
+.list-row__lead {
+    flex: 0 0 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    place-items: center;
+}
+.list-row__lead > * {
+    max-width: 100%;
+    max-height: 100%;
+}
+.list-row__text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+.list-row__title {
+    font-size: var(--fs-m);
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+.list-row__subtitle {
+    font-size: var(--fs-xs);
+    opacity: var(--opacity-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.list-row__badges {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+.list-row__trailing {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+}
+.list-row__content {
+    padding: 0 var(--space-l) var(--space-l);
+}
+/* Children that render nothing (a collapsed row) leave no bottom padding */
+.list-row__content:empty {
+    display: none;
+}
+
+/* Shared badge look (quantity, rank, cost) */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2xs);
+    font-size: var(--fs-s);
+    font-weight: bold;
+    padding: var(--space-xs) var(--space-m);
+    border: var(--border-primary-thin);
+    border-radius: var(--radius-s);
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    white-space: nowrap;
+}
+
+/* Status dot (party members) */
+.status-dot {
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    border: var(--border-primary-thin);
+}
+.status-dot.is-online {
+    background-color: var(--primary-color);
+    box-shadow: 0 0 6px var(--animation-glow-color);
+}
+.list-row.is-selected .status-dot {
+    border-color: var(--secondary-color);
+}
+.list-row.is-selected .status-dot.is-online {
+    background-color: var(--secondary-color);
+}
+
+/* List container */
+.list {
+    display: flex;
+    flex-direction: column;
+    border-top: var(--border-primary-thin);
+}
+
+/* Empty list line */
+.empty-state {
+    margin: var(--space-l) 0;
+    font-size: var(--fs-s);
+    font-style: italic;
+    text-align: center;
+    opacity: var(--opacity-muted);
+}

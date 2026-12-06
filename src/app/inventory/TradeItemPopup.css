@@ -1,0 +1,9 @@
+/* Trade popup total: amount and caps icon on one line */
+.trade-popup__total {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-s);
+}
+.trade-popup__total .themed-svg {
+    display: inline-block;
+}

@@ -1,0 +1,7 @@
+/* Background editor popup: a tall textarea that fills most of the screen */
+.data-tab__background-editor {
+    width: 100%;
+    height: 60svh;
+    resize: none;
+    font-size: var(--fs-m);
+}

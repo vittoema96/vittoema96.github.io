@@ -12,6 +12,7 @@ import { ITEM_CATEGORIES, ITEM_TYPES } from '@/features/item/types.ts';
 import { SPECIAL, SpecialType } from '@/features/character/model/special.ts';
 import { COMPANION_SKILLS, CompanionSkillType } from '@/features/character/model/companion.ts';
 import { SKILLS, SkillType } from '@/features/character/model/skills.ts';
+import { IMPLANT_IDS } from '@/features/character/model/implants.ts';
 import { traits, perks } from '@/data';
 import { COMPANION_SPECIAL, CompanionSpecialType } from '@/features/character/model/companion.ts';
 import { CompanionData } from '@/features/character/model/companion.ts';
@@ -151,6 +152,10 @@ export const RawCharacterSchema = z.object({
     traits: z.array(z.enum(Object.values(traits).map(t => t.ID))).default([]),
     perks: z.array(z.enum(Object.values(perks).map(p => p.ID))).default([]),
     unlockedRarePerks: z.array(z.enum(Object.values(perks).map(p => p.ID))).default([]),
+    implants: z
+        .array(z.enum(IMPLANT_IDS))
+        .default([])
+        .transform(ids => [...new Set(ids)]),
 
     // TODO: enforce non-negative resource values after the legacy migration window.
     currentHp: z.number().optional(),

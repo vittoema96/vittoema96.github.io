@@ -1,4 +1,5 @@
 import BasePopup from '@/shared/ui/BasePopup.tsx';
+import Button from '@/shared/ui/Button.tsx';
 import { useTranslation } from 'react-i18next';
 
 interface ChoicePopupProps<T> {
@@ -20,20 +21,20 @@ function ChoicePopup<T extends string>({
         <BasePopup
             title={'choose'}
             footerChildren={confirm.map(label => (
-                <button
+                <Button
                     key={label}
-                    className="confirmButton"
+                    variant="primary"
+                    grow
                     onClick={() => {
                         onConfirm(label);
                         onClose();
                     }}
                 >
                     {t(String(label))}
-                </button>
+                </Button>
             ))}
             onClose={onClose}
         >
-            <hr />
             <p className="text-pre-line">{content}</p>
         </BasePopup>
     );

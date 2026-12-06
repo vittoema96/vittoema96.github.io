@@ -1,0 +1,5 @@
+.implant-homebrew {
+    font-size: var(--fs-xs);
+    font-style: italic;
+    opacity: var(--opacity-muted);
+}

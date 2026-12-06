@@ -8,6 +8,9 @@ import {
 } from '@/features/character/calculations/equipment.ts';
 import { FitText } from '@/shared/ui/FitText.tsx';
 import Tag from '@/shared/ui/Tag.tsx';
+import Button from '@/shared/ui/Button.tsx';
+import IconButton from '@/shared/ui/IconButton.tsx';
+import CloseButton from '@/shared/ui/CloseButton.tsx';
 import { formatWeight } from '@/shared/utils/weight.ts';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
@@ -177,8 +180,9 @@ function ItemCard({ characterItem, showActions = true, className = '' }: Readonl
                     {hasActions && (
                         <div className="card-content__buttons">
                             {primaryAction && (
-                                <button
-                                    className={`card-action-btn card-action-btn--primary card-action-btn--large ${primaryAction.checked ? '' : 'disabled'}`}
+                                <Button
+                                    variant={primaryAction.checked ? 'primary' : 'secondary'}
+                                    className="item-card__action"
                                     onClick={primaryAction.onClick}
                                     disabled={primaryAction.disabled}
                                     title={primaryAction.icon}
@@ -187,28 +191,28 @@ function ItemCard({ characterItem, showActions = true, className = '' }: Readonl
                                         className="themed-svg"
                                         data-icon={primaryAction.icon}
                                     ></div>
-                                </button>
+                                </Button>
                             )}
                             <div className="card-content__buttons-row">
                                 {hasInfo && (
-                                    <button
-                                        className="card-action-btn card-action-btn--info card-action-btn--small"
+                                    <IconButton
+                                        size="s"
+                                        grow
+                                        icon="fas fa-info-circle"
+                                        label={t('showDescription')}
                                         onClick={toggleDescription}
-                                        title={t('showDescription')}
-                                    >
-                                        <i className="fas fa-info-circle"></i>
-                                    </button>
+                                    />
                                 )}
                                 {modifyItem && (
-                                    <button
-                                        className="card-action-btn card-action-btn--modify card-action-btn--small"
+                                    <IconButton
+                                        size="s"
+                                        grow
+                                        icon="fas fa-wrench"
+                                        label={t('modify')}
                                         onClick={() =>
                                             showModifyItemPopup({ characterItem: modifyItem })
                                         }
-                                        title={t('modify')}
-                                    >
-                                        <i className="fas fa-wrench"></i>
-                                    </button>
+                                    />
                                 )}
                             </div>
                         </div>
@@ -240,13 +244,10 @@ function ItemCard({ characterItem, showActions = true, className = '' }: Readonl
                         className="card-description-overlay__content"
                         onClick={e => e.stopPropagation()}
                     >
-                        <button
+                        <CloseButton
                             className="card-description-overlay__close"
                             onClick={toggleDescription}
-                            title={t('close')}
-                        >
-                            <i className="fas fa-times"></i>
-                        </button>
+                        />
                         <div className="card-description-overlay__text">
                             <p>{view.description}</p>
                         </div>

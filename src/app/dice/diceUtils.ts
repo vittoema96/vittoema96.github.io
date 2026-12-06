@@ -19,7 +19,7 @@ export const rollD20 = (): number => {
 /**
  * Creature type for hit location mapping
  */
-export type CreatureType = 'humanoid' | 'mrHandy';
+export type CreatureType = 'humanoid' | 'mrHandy' | 'securitron';
 
 /**
  * Get hit location from a d20 roll based on creature type
@@ -51,6 +51,14 @@ export const getHitLocationFromRoll = (roll: number, creatureType: CreatureType)
         if (roll <= 14) { return 'robotPartArm2'; }
         if (roll <= 17) { return 'robotPartArm3'; }
         return 'robotPartThrusters';
+    }
+    if (creatureType === 'securitron') {
+        // Securitron table (Settlers DLC): no legs, a single wheel
+        if (roll <= 2) { return 'head'; }
+        if (roll <= 11) { return 'torso'; }
+        if (roll <= 14) { return 'leftArm'; }
+        if (roll <= 17) { return 'rightArm'; }
+        return 'robotPartWheel';
     }
 
     return 'torso'; // Fallback

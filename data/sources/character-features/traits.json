@@ -846,5 +846,61 @@
       "en": "Whenever you would roll a CD to determine if a random encounter would be generated, roll 2 CD extra.",
       "it": "Ogni volta che dovresti tirare DC per determinare se si genera un incontro casuale, tira 2 DC aggiuntivi."
     }
+  },
+  "traitDesignedForTheFrontline": {
+    "en": "Designed for the Frontline",
+    "it": "Progettato per il Fronte"
+  },
+  "traitTheChainThatBinds": {
+    "en": "The Chain That Binds",
+    "it": "La Catena Che Unisce"
+  },
+  "traitForcedEvolution": {
+    "en": "Forced Evolution",
+    "it": "Evoluzione Forzata"
+  },
+  "traitStealthBoyAddict": {
+    "en": "Stealth Boy Addict",
+    "it": "Dipendente dagli Stealth Boy"
+  },
+  "traitNecroticPostHuman": {
+    "en": "Necrotic Post-Human",
+    "it": "Post-Umano Necrotico"
+  },
+  "traitRobobrainRobot": {
+    "en": "Robot: Robobrain",
+    "it": "Robot: Robobrain"
+  },
+  "traitMarkISecuritron": {
+    "en": "Mark I Securitron",
+    "it": "Securitron Mark I"
+  },
+  "traitProtectOrDestroy": {
+    "en": "Protect or Destroy",
+    "it": "Proteggere o Distruggere"
+  },
+  "traitMisterHandyRobot": {
+    "en": "Robot: Mr Handy",
+    "it": "Robot: Mr Handy"
+  },
+  "traitVaultKid": {
+    "en": "Vault Kid",
+    "it": "Figlio del Vault"
+  },
+  "traitHiddenHunted": {
+    "en": "Hidden & Hunted",
+    "it": "Nascosto e Braccato"
+  },
+  "traitTryingToMakeADifference": {
+    "en": "Trying to Make a Difference",
+    "it": "Cercare di Fare la Differenza"
+  },
+  "traitWindingWayOfTheGreatSnake": {
+    "en": "The Winding Way of the Great Snake",
+    "it": "Il Sentiero Tortuoso del Grande Serpente"
+  },
+  "traitMoreThanHuman": {
+    "en": "More Than Human",
+    "it": "Più che Umano"
   }
 }

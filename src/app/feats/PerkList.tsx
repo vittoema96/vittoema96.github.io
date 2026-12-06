@@ -1,4 +1,6 @@
 import { useTranslation } from 'react-i18next';
+import SectionHeader from '@/shared/ui/SectionHeader.tsx';
+import IconButton from '@/shared/ui/IconButton.tsx';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { useMemo, useState } from 'react';
 import TraitPerkItem from '@/app/feats/TraitPerkItem.tsx';
@@ -53,22 +55,20 @@ function PerkList() {
     const [isBrowsing, setIsBrowsing] = useState(false);
 
     return (
-        <div className="u-mt-xl">
-            <div className="row" style={{ alignItems: 'center', justifyContent: 'space-between' }}>
-                <label className="u-mb-l u-block" style={{ fontSize: '2rem' }}>
-                    {t('perks')}
-                </label>
-                {/* Opens the list of perks available now, without selecting anything */}
-                <button
-                    style={{ flexShrink: 0 }}
-                    onClick={() => setIsBrowsing(true)}
-                    title={t('perks')}
-                >
-                    <i className="fas fa-list fa-lg" />
-                </button>
-            </div>
+        <div>
+            <SectionHeader
+                title={t('perks')}
+                actions={
+                    // Opens the list available now, without selecting anything
+                    <IconButton
+                        icon="fas fa-list"
+                        label={t('perks')}
+                        onClick={() => setIsBrowsing(true)}
+                    />
+                }
+            />
 
-            <div className="stack no-gap">
+            <div className="list">
                 {perkRanks.map(([perkId, rank]) => (
                     <TraitPerkItem
                         key={perkId}

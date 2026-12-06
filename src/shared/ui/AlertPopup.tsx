@@ -5,6 +5,7 @@ interface AlertPopupProps {
     content: string;
     onConfirm: () => void;
     showConfirm: boolean;
+    danger?: boolean;
 }
 
 function AlertPopup({
@@ -12,14 +13,16 @@ function AlertPopup({
     content,
     onConfirm,
     showConfirm = false,
+    danger = false,
 }: Readonly<AlertPopupProps>) {
     return (
         <BasePopup
             title={showConfirm ? 'confirm' : 'warning'}
             onConfirm={showConfirm ? onConfirm : undefined}
+            confirmVariant={danger ? 'danger' : 'primary'}
+            confirmLabel={danger ? 'delete' : 'confirm'}
             onClose={onClose}
         >
-            <hr />
             <p className="text-pre-line">{content}</p>
         </BasePopup>
     );

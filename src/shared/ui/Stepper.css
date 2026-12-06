@@ -1,0 +1,22 @@
+.stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-s);
+}
+.stepper__value {
+    min-width: 2.5em;
+    text-align: center;
+    font-size: var(--fs-m);
+    white-space: nowrap;
+}
+.stepper__suffix {
+    font-size: var(--fs-xs);
+    color: var(--primary-color-translucent);
+}
+.stepper--large .stepper__value {
+    font-size: var(--fs-2xl);
+    line-height: 1;
+}
+.stepper--large .stepper__suffix {
+    font-size: var(--fs-m);
+}

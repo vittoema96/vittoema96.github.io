@@ -1,0 +1,16 @@
+.add-row-button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+    width: 100%;
+    margin-top: var(--space-m);
+    padding: var(--space-l);
+    text-align: start;
+    background-color: var(--secondary-color);
+    border: var(--border-primary-thin);
+    border-style: dashed;
+    opacity: var(--opacity-muted);
+}
+.add-row-button:hover {
+    opacity: 1;
+}

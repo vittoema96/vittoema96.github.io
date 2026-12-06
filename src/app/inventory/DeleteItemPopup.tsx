@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Field, FormGrid } from '@/shared/ui/Field.tsx';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
 import { CharacterItem, CustomItem } from '@/features/character/model/types.ts';
 import { GenericPopupProps } from '@/shared/ui/types.ts';
@@ -47,25 +48,25 @@ function DeleteItemPopup({ onClose, characterItem }: Readonly<DeleteItemPopupPro
         <BasePopup
             title="delete"
             onConfirm={handleConfirm}
+            confirmLabel="delete"
+            confirmVariant="danger"
             onClose={onClose}
             confirmDisabled={!isQuantityValid}
         >
-            <hr />
             <p>{t('confirmDeleteItem', { quantity, itemName })}</p>
-            <div className="row l-distributed">
-                <label htmlFor="delete-quantity">{t('quantity')}</label>
-                <input
-                    id="delete-quantity"
-                    type="number"
-                    min="1"
-                    max={characterItem.quantity}
-                    value={quantity}
-                    onChange={event => handleQuantityChange(event.target.value)}
-                    aria-invalid={hasInvalidQuantity}
-                    aria-label={t('quantity')}
-                    style={{ width: '5rem' }}
-                />
-            </div>
+            <FormGrid>
+                <Field label={t('quantity')} htmlFor="delete-quantity">
+                    <input
+                        id="delete-quantity"
+                        type="number"
+                        min="1"
+                        max={characterItem.quantity}
+                        value={quantity}
+                        onChange={event => handleQuantityChange(event.target.value)}
+                        aria-invalid={hasInvalidQuantity}
+                    />
+                </Field>
+            </FormGrid>
         </BasePopup>
     );
 }

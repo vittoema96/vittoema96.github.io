@@ -4,10 +4,12 @@ import { SpecialMap } from '@/features/character/model/special.ts';
 import { PerkId } from '@/features/character/feats/perks.ts';
 import { TraitId } from '@/features/character/feats/traits.ts';
 import { getMaxHpBonus } from '@/features/character/feats/rules';
+import { getEffectiveSpecial } from '@/features/character/implants.ts';
 import type { Origin } from '@/features/character/origins/types.ts';
 import type { FeatSelection } from '../feats/types.ts';
 
-type HpFields = Pick<RawCharacter, 'special' | 'level' | 'maxHpBonus' | 'rads' | 'currentHp'>;
+type HpFields = Pick<RawCharacter, 'special' | 'level' | 'maxHpBonus' | 'rads' | 'currentHp'> &
+    Partial<Pick<RawCharacter, 'implants'>>;
 
 /**
  * Every HP value of a character, from the one formula shared by the display and the HP policy:
@@ -19,7 +21,7 @@ type HpFields = Pick<RawCharacter, 'special' | 'level' | 'maxHpBonus' | 'rads' |
  */
 export function getHpModel(save: HpFields, selection: FeatSelection) {
     const baseMaxHp = calculateMaxHp(
-        save.special,
+        getEffectiveSpecial(save.special, save.implants),
         save.level,
         selection.perks,
         selection.traits,

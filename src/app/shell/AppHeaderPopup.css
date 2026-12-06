@@ -1,0 +1,89 @@
+/* HP, rads, luck and currency editor (see AppHeaderPopup.tsx) */
+/* Stats table for HP/Rads/Luck: columns sized by content, so "17 / 17" never wraps at 360px */
+.header-info-popup__stats {
+    table-layout: auto;
+}
+.header-info-popup__stats th,
+.header-info-popup__stats td {
+    white-space: nowrap;
+    padding: 0 var(--space-2xs);
+}
+.header-info-popup__stats th .row {
+    gap: var(--space-xs);
+}
+.header-info-popup__stat-icon {
+    margin-right: var(--space-s);
+}
+
+/* Currency Table */
+
+.header-info-popup__currency-table th {
+    font-weight: bold;
+    font-size: var(--fs-xs);
+    color: var(--primary-color-translucent);
+    border-bottom: 1px solid var(--primary-color-very-translucent);
+}
+
+/* Column widths */
+.header-info-popup__currency-table th:nth-child(1),
+.header-info-popup__currency-table td:nth-child(1) {
+    width: 45%;
+    text-align: left;
+}
+
+.header-info-popup__currency-table th:nth-child(2),
+.header-info-popup__currency-table td:nth-child(2) {
+    width: 30%;
+}
+
+.header-info-popup__currency-table th:nth-child(3),
+.header-info-popup__currency-table td:nth-child(3) {
+    width: 25%;
+}
+
+.header-info-popup__currency-label {
+    font-size: var(--fs-xs);
+    text-align: center;
+    width: 100%;
+}
+
+.header-info-popup__rate-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2xs);
+}
+
+/* 16px like every text input (smaller would make iOS zoom on focus): wide enough for "10,5" */
+.header-info-popup__rate-input {
+    width: 3rem;
+    text-align: center;
+    padding: var(--space-xs);
+}
+
+.header-info-popup__rate-fixed {
+    font-size: var(--fs-xs);
+    text-wrap: nowrap;
+    color: var(--primary-color-translucent);
+}
+
+/* Total Row */
+.header-info-popup__total {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-m);
+    padding: var(--space-m);
+    background-color: var(--primary-color-very-translucent);
+    border-radius: var(--radius-s);
+    margin-top: var(--space-xs);
+}
+
+.header-info-popup__total-label {
+    font-size: var(--fs-s);
+}
+
+.header-info-popup__total-value {
+    font-weight: bold;
+    font-size: var(--fs-m);
+}

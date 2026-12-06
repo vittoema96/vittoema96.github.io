@@ -1,8 +1,13 @@
-import { useState, useMemo, useCallback } from 'react';
-import ReactDOM from 'react-dom';
+import React, { useState, useMemo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import './FeatSelectionPopup.css';
+import './TraitPerkItem.css';
+import BasePopup from '@/shared/ui/BasePopup.tsx';
+import Button from '@/shared/ui/Button.tsx';
+import IconButton from '@/shared/ui/IconButton.tsx';
+import ListRow from '@/shared/ui/ListRow.tsx';
+import EmptyState from '@/shared/ui/EmptyState.tsx';
 import { SPECIAL, SpecialType } from '@/features/character/model/special.ts';
 import { perks, traits } from '@/data';
 import {
@@ -55,7 +60,7 @@ function RequirementBadges({ reqs }: Readonly<{ reqs: Requirements }>) {
         ];
 
     return (
-        <div className="trait-perk-popup__item-reqs">
+        <span className="feat-picker__reqs">
             {badges.map(({ key, label }) => {
                 const value = reqs[key];
                 if (!value) {
@@ -73,7 +78,61 @@ function RequirementBadges({ reqs }: Readonly<{ reqs: Requirements }>) {
                     {t(`perkRequirement_${flag}`)}
                 </span>
             ))}
-        </div>
+        </span>
+    );
+}
+
+/** One perk or trait in a picker: name, requirements and lock, then art and description. */
+function FeatPickerItem({
+    id,
+    implemented,
+    description,
+    locked = false,
+    badges,
+    onSelect,
+}: Readonly<{
+    id: string;
+    implemented: boolean;
+    description: string;
+    locked?: boolean;
+    badges?: React.ReactNode;
+    onSelect: (() => void) | undefined;
+}>) {
+    const { t } = useTranslation();
+    const partial = implemented && t(id + 'Partial') !== id + 'Partial';
+    const nameClass = [
+        'feat-picker__name',
+        !implemented && 'trait-perk-item__name-label--disabled',
+        partial && 'trait-perk-item__name-label--partial',
+    ]
+        .filter(Boolean)
+        .join(' ');
+
+    return (
+        <ListRow
+            className={locked ? 'feat-picker__item is-locked' : 'feat-picker__item'}
+            onSelect={onSelect}
+            title={<span className={nameClass}>{t(id)}</span>}
+            badges={
+                (badges || locked) && (
+                    <>
+                        {badges}
+                        {locked && <i className="fas fa-lock" aria-hidden="true" />}
+                    </>
+                )
+            }
+        >
+            <div className="feat-picker__description">
+                <PerkArt id={id} size="small" />
+                {description}
+                {!implemented && (
+                    <div className="trait-perk-item__disclaimer">
+                        {t('unimplementedDisclaimer')}
+                    </div>
+                )}
+                {partial && <div className="trait-perk-item__disclaimer">{t(id + 'Partial')}</div>}
+            </div>
+        </ListRow>
     );
 }
 
@@ -234,165 +293,64 @@ export function PerkSelectionPopup({
         });
     }, [character, getRequirements, meetsRequirements, prev, showUnavailable, sortMode, t]);
 
-    const popupContent = (
-        <div className="trait-perk-popup-backdrop">
-            <div className="trait-perk-popup" onClick={e => e.stopPropagation()}>
-                {/* Header */}
-                <div className="trait-perk-popup__header">
-                    <h3 className="trait-perk-popup__title">{t('selectPerk')}</h3>
-                    <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                        <button
-                            className={`trait-perk-popup__toggle ${showUnavailable ? 'active' : ''}`}
-                            onClick={() => setShowUnavailable(!showUnavailable)}
-                            title={t('showUnavailable')}
+    const sortButtons: { mode: Exclude<SortMode, 'none'>; label: string; title: string }[] = [
+        { mode: 'level', label: t('partyLevelShort'), title: t('sortByLevel') },
+        // The S.P.E.C.I.A.L. letters stay as the acronym in every language
+        ...SPECIAL.map((key, index) => ({ mode: key, label: 'SPECIAL'[index]!, title: t(key) })),
+        { mode: 'total', label: 'Σ', title: t('sortByTotal') },
+    ];
+
+    return (
+        <BasePopup title="selectPerk" size="wide" onClose={onClose}>
+            <div className="feat-picker__tools">
+                <div className="feat-picker__sort">
+                    {sortButtons.map(({ mode, label, title }) => (
+                        <Button
+                            key={mode}
+                            size="s"
+                            active={sortMode === mode}
+                            onClick={() => toggleSortMode(mode)}
+                            title={title}
+                            aria-pressed={sortMode === mode}
                         >
-                            <i className={`fas fa-eye${showUnavailable ? '' : '-slash'}`}></i>
-                        </button>
-                        <button
-                            className="trait-perk-popup__close"
-                            onClick={onClose}
-                            aria-label={t('close')}
-                        >
-                            <i className="fas fa-times"></i>
-                        </button>
-                    </div>
+                            {label}
+                        </Button>
+                    ))}
                 </div>
-
-                {/* Sort buttons and toggle (only for perks) */}
-                <div className="trait-perk-popup__sort">
-                    <button
-                        className={sortMode === 'level' ? 'active' : ''}
-                        onClick={() => toggleSortMode('level')}
-                        title={t('sortByLevel')}
-                    >
-                        LVL
-                    </button>
-                    <button
-                        className={sortMode === 'strength' ? 'active' : ''}
-                        onClick={() => toggleSortMode('strength')}
-                        title={t('special.strength')}
-                    >
-                        S
-                    </button>
-                    <button
-                        className={sortMode === 'perception' ? 'active' : ''}
-                        onClick={() =>
-                            toggleSortMode('perception')
-                        }
-                        title={t('special.perception')}
-                    >
-                        P
-                    </button>
-                    <button
-                        className={sortMode === 'endurance' ? 'active' : ''}
-                        onClick={() => toggleSortMode('endurance')}
-                        title={t('special.endurance')}
-                    >
-                        E
-                    </button>
-                    <button
-                        className={sortMode === 'charisma' ? 'active' : ''}
-                        onClick={() => toggleSortMode('charisma')}
-                        title={t('special.charisma')}
-                    >
-                        C
-                    </button>
-                    <button
-                        className={sortMode === 'intelligence' ? 'active' : ''}
-                        onClick={() =>
-                            toggleSortMode('intelligence')
-                        }
-                        title={t('special.intelligence')}
-                    >
-                        I
-                    </button>
-                    <button
-                        className={sortMode === 'agility' ? 'active' : ''}
-                        onClick={() => toggleSortMode('agility')}
-                        title={t('special.agility')}
-                    >
-                        A
-                    </button>
-                    <button
-                        className={sortMode === 'luck' ? 'active' : ''}
-                        onClick={() => toggleSortMode('luck')}
-                        title={t('special.luck')}
-                    >
-                        L
-                    </button>
-                    <button
-                        className={sortMode === 'total' ? 'active' : ''}
-                        onClick={() => toggleSortMode('total')}
-                        title={t('sortByTotal')}
-                    >
-                        Σ
-                    </button>
-                </div>
-
-                {/* Scrollable List */}
-                <div className="trait-perk-popup__list">
-                    {ids.length === 0 ? (
-                        <div className="trait-perk-popup__empty">{t('noPerksAvailable')}</div>
-                    ) : (
-                        ids.map(id => {
-                            const canSelect = meetsRequirements(id);
-
-                            return (
-                                <div
-                                    key={id}
-                                    className={`trait-perk-popup__item ${!canSelect ? 'disabled' : ''}`}
-                                    onClick={() => canSelect && handleSelect(id)}
-                                    style={{ cursor: canSelect ? 'pointer' : 'not-allowed' }}
-                                >
-                                    {/* Top row: Name and requirements */}
-                                    <div className="trait-perk-popup__item-header">
-                                        <div className="trait-perk-popup__item-title-row">
-                                            {/* Name */}
-                                            <span
-                                                className={`trait-perk-popup__item-name${hasPerkImplementation(id) ? '' : ' trait-perk-item__name-label--disabled'}${hasPerkImplementation(id) && t(id + 'Partial') !== id + 'Partial' ? ' trait-perk-item__name-label--partial' : ''}`}
-                                            >
-                                                {t(id)}
-                                            </span>
-
-                                            {/* Lock icon for unavailable perks */}
-                                            {!canSelect && (
-                                                <span className="trait-perk-popup__item-lock">
-                                                    <i className="fas fa-lock"></i>
-                                                </span>
-                                            )}
-                                        </div>
-
-                                        {/* Requirements - on same line as name */}
-                                        <RequirementBadges reqs={getRequirements(id)} />
-                                    </div>
-
-                                    {/* Description preview */}
-                                    <div className="trait-perk-popup__item-description">
-                                        <PerkArt id={id} size="small" />
-                                        {t(id + 'Description')}
-                                        {!hasPerkImplementation(id) && (
-                                            <div className="trait-perk-item__disclaimer">
-                                                {t('unimplementedDisclaimer')}
-                                            </div>
-                                        )}
-                                        {hasPerkImplementation(id) &&
-                                            t(id + 'Partial') !== id + 'Partial' && (
-                                                <div className="trait-perk-item__disclaimer">
-                                                    {t(id + 'Partial')}
-                                                </div>
-                                            )}
-                                    </div>
-                                </div>
-                            );
-                        })
-                    )}
-                </div>
+                <IconButton
+                    size="s"
+                    active={showUnavailable}
+                    icon={`fas fa-eye${showUnavailable ? '' : '-slash'}`}
+                    label={t('showUnavailable')}
+                    aria-pressed={showUnavailable}
+                    onClick={() => setShowUnavailable(!showUnavailable)}
+                />
             </div>
-        </div>
-    );
 
-    // Render in a portal to avoid hooks issues when conditionally rendered
-    return ReactDOM.createPortal(popupContent, document.body);
+            <div className="list">
+                {ids.length === 0 ? (
+                    <EmptyState>{t('noPerksAvailable')}</EmptyState>
+                ) : (
+                    ids.map(id => {
+                        const canSelect = meetsRequirements(id);
+                        return (
+                            <FeatPickerItem
+                                key={id}
+                                id={id}
+                                implemented={hasPerkImplementation(id)}
+                                description={t(id + 'Description')}
+                                locked={!canSelect}
+                                badges={<RequirementBadges reqs={getRequirements(id)} />}
+                                onSelect={
+                                    onSelect && canSelect ? () => handleSelect(id) : undefined
+                                }
+                            />
+                        );
+                    })
+                )}
+            </div>
+        </BasePopup>
+    );
 }
 
 /**
@@ -435,77 +393,27 @@ export function TraitSelectionPopup({
         return sortByLocalizedLabel(ids, t);
     }, [character, prev, t]);
 
-    const popupContent = (
-        <div className="trait-perk-popup-backdrop">
-            <div className="trait-perk-popup" onClick={e => e.stopPropagation()}>
-                {/* Header */}
-                <div className="trait-perk-popup__header">
-                    <h3 className="trait-perk-popup__title">{t('selectTrait')}</h3>
-                    <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                        <button
-                            className="trait-perk-popup__close"
-                            onClick={onClose}
-                            aria-label={t('close')}
-                        >
-                            <i className="fas fa-times"></i>
-                        </button>
-                    </div>
-                </div>
-
-                {/* Scrollable List */}
-                <div className="trait-perk-popup__list">
-                    {ids.length === 0 ? (
-                        <div className="trait-perk-popup__empty">{t('noTraitsAvailable')}</div>
-                    ) : (
-                        ids.map(id => {
-                            return (
-                                <div
-                                    key={id}
-                                    className={`trait-perk-popup__item`}
-                                    onClick={() => handleSelect(id)}
-                                    style={{ cursor: 'pointer' }}
-                                >
-                                    {/* Top row: Name and requirements */}
-                                    <div className="trait-perk-popup__item-header">
-                                        <div className="trait-perk-popup__item-title-row">
-                                            {/* Name */}
-                                            <span
-                                                className={`trait-perk-popup__item-name${hasTraitImplementation(id) ? '' : ' trait-perk-item__name-label--disabled'}${hasTraitImplementation(id) && t(id + 'Partial') !== id + 'Partial' ? ' trait-perk-item__name-label--partial' : ''}`}
-                                            >
-                                                {t(id)}
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    {/* Description preview */}
-                                    <div className="trait-perk-popup__item-description">
-                                        <PerkArt id={id} size="small" />
-                                        {
-                                            t(id + 'Description') !== id + 'Description'
-                                                ? t(id + 'Description')
-                                                : t(id + 'Benefit') // TODO might want to add penalty too
-                                        }
-                                        {!hasTraitImplementation(id) && (
-                                            <div className="trait-perk-item__disclaimer">
-                                                {t('unimplementedDisclaimer')}
-                                            </div>
-                                        )}
-                                        {hasTraitImplementation(id) &&
-                                            t(id + 'Partial') !== id + 'Partial' && (
-                                                <div className="trait-perk-item__disclaimer">
-                                                    {t(id + 'Partial')}
-                                                </div>
-                                            )}
-                                    </div>
-                                </div>
-                            );
-                        })
-                    )}
-                </div>
+    return (
+        <BasePopup title="selectTrait" size="wide" onClose={onClose}>
+            <div className="list">
+                {ids.length === 0 ? (
+                    <EmptyState>{t('noTraitsAvailable')}</EmptyState>
+                ) : (
+                    ids.map(id => (
+                        <FeatPickerItem
+                            key={id}
+                            id={id}
+                            implemented={hasTraitImplementation(id)}
+                            description={
+                                t(id + 'Description') !== id + 'Description'
+                                    ? t(id + 'Description')
+                                    : t(id + 'Benefit') // TODO might want to add penalty too
+                            }
+                            onSelect={onSelect ? () => handleSelect(id) : undefined}
+                        />
+                    ))
+                )}
             </div>
-        </div>
+        </BasePopup>
     );
-
-    // Render in a portal to avoid hooks issues when conditionally rendered
-    return ReactDOM.createPortal(popupContent, document.body);
 }

@@ -6,12 +6,12 @@
     color: var(--primary-color);
     border: var(--border-primary-thin);
     padding: var(--space-l);
-    border-radius: var(--space-xs);
-    z-index: 10000; /* Higher than the scanlines */
+    border-radius: var(--radius-s);
+    z-index: var(--z-tooltip); /* Higher than the scanlines */
 
     /* Sizing and appearance */
     max-width: 250px;
-    font-size: 0.9rem;
+    font-size: var(--fs-s);
     line-height: 1.4;
     text-align: center;
 

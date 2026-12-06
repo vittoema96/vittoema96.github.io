@@ -1,0 +1,29 @@
+/* Mod tooltip (see ModTooltipContent.tsx) */
+.mod-tooltip {
+    gap: var(--space-xs);
+    min-width: 10rem;
+}
+.mod-tooltip__name {
+    font-size: var(--fs-s);
+    border-bottom: var(--border-primary-thin);
+    padding-bottom: var(--space-xs);
+}
+.mod-tooltip__effects {
+    margin: var(--space-xs) 0;
+    padding-left: var(--space-l);
+    font-size: var(--fs-s);
+}
+.mod-tooltip__requirements {
+    gap: var(--space-xs);
+    font-size: var(--fs-xs);
+    border-top: var(--border-primary-thin);
+    padding-top: var(--space-xs);
+    opacity: var(--opacity-soft);
+}
+.mod-tooltip__requirement {
+    gap: var(--space-s);
+}
+.mod-tooltip__perks {
+    gap: var(--space-s);
+    flex-wrap: wrap;
+}

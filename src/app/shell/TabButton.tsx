@@ -1,19 +1,20 @@
-
 import { SoundManager } from '@/services/SoundManager.ts';
 
 // TODO this should be calculated dynamically
-export type TabType = "companion" | "stat" | "inv" | "data" | "map" | "settings"
+export type TabType = 'companion' | 'stat' | 'inv' | 'data' | 'map' | 'settings';
 
 interface TabButtonProps {
     tabType: TabType;
     active: boolean;
     onClick: () => void;
+    /** Dot on the button: points to assign (warning) or overspent (failure) */
+    alert?: 'warning' | 'failure' | undefined;
 }
 
 /**
  * Reusable tab button component
  */
-function TabButton({ tabType, active, onClick }: Readonly<TabButtonProps>) {
+function TabButton({ tabType, active, onClick, alert }: Readonly<TabButtonProps>) {
     const isSettings = tabType === 'settings';
     const isCompanion = tabType === 'companion';
     const isMiniTab = isSettings || isCompanion;
@@ -31,9 +32,9 @@ function TabButton({ tabType, active, onClick }: Readonly<TabButtonProps>) {
             {isSettings && <i className="fas fa-gear" />}
             {isCompanion && <i className="fas fa-user" />}
             {!isMiniTab && tabType.toUpperCase()}
+            {alert && <span className={`tab-button__alert tab-button__alert--${alert}`} />}
         </button>
     );
 }
 
-export default TabButton
-
+export default TabButton;

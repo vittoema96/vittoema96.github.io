@@ -58,10 +58,7 @@ function WeaponContent({ stats }: Readonly<{ stats: WeaponStats }>) {
                             </div>
                         )}
                         <div
-                            className="card-stat-compact__value"
-                            style={{
-                                color: hasAmmo ? 'var(--primary-color)' : 'var(--failure-color)',
-                            }}
+                            className={`card-stat-compact__value${hasAmmo ? '' : ' text-failure'}`}
                         >
                             {itemData.AMMO_TYPE === 'na' ? '-' : ammoCount}
                             {itemData.AMMO_TYPE !== 'na' && ammoPerShot > 1 && (

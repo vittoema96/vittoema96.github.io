@@ -1,6 +1,8 @@
 import { getModifiedItemData } from '@/features/character/calculations/equipment.ts';
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from 'react-i18next';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
+import Button from '@/shared/ui/Button.tsx';
+import { Field, FormGrid } from '@/shared/ui/Field.tsx';
 import { CharacterItem, CustomItem } from '@/features/character/model/types.ts';
 import useInputNumberState from '@/shared/hooks/useInputNumberState.ts';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
@@ -10,130 +12,160 @@ import { ChangeEventHandler, useMemo, useState } from 'react';
 
 import { allItems } from '@/data';
 import { useItemManagement } from '@/app/inventory/useItemManagement.ts';
-import { getTradeTotal } from '@/features/character/save/currency.ts';
+import { getCurrencyUpdate, getTradeTotal } from '@/features/character/save/currency.ts';
+import { getImplantDefinition } from '@/features/character/implants.ts';
+import type { ImplantId } from '@/features/character/model/implants.ts';
+import './TradeItemPopup.css';
 
 type TradeMode = 'sell' | 'buy';
 
-export interface TradeItemPopupProps {
+export type TradeItemPopupProps = {
     onClose: () => void;
-    characterItem: CharacterItem | CustomItem;
     tradeMode?: TradeMode;
     initialQuantity?: number;
     maxQuantity?: number;
-}
+} & (
+    | { characterItem: CharacterItem | CustomItem; implant?: undefined }
+    /** Buying an implant: one, at its list price */
+    | { implant: ImplantId; characterItem?: undefined }
+);
 
 function TradeItemPopup({
     onClose,
     characterItem,
+    implant,
     tradeMode = 'sell',
     initialQuantity,
     maxQuantity,
-} : Readonly<TradeItemPopupProps>) {
-    const { t } = useTranslation()
-    const { showAlert } = usePopup()
-    const { character } = useCharacter()
-    const { addItem, removeItem } = useItemManagement()
-    const isBuying = tradeMode === 'buy'
+}: Readonly<TradeItemPopupProps>) {
+    const { t } = useTranslation();
+    const { showAlert } = usePopup();
+    const { character, updateCharacter } = useCharacter();
+    const { addItem, removeItem } = useItemManagement();
+    const isBuying = implant !== undefined || tradeMode === 'buy';
 
-    let itemData
-    if("id" in characterItem) {
-        itemData = getModifiedItemData(characterItem, character.perks) ?? allItems[characterItem.id]!
+    let itemData: { ID?: string | undefined; COST: number | string };
+    if (implant) {
+        itemData = { ID: implant, COST: getImplantDefinition(implant).cost };
+    } else if ('id' in characterItem) {
+        itemData =
+            getModifiedItemData(characterItem, character.perks) ?? allItems[characterItem.id]!;
     } else {
-        itemData = characterItem
+        itemData = characterItem;
     }
 
-    const maxTradeQuantity = isBuying ? (maxQuantity ?? 999) : characterItem.quantity
-    const startingQuantity = isBuying ? (initialQuantity ?? 1) : characterItem.quantity
+    const ownedQuantity = characterItem?.quantity ?? 1;
+    const maxTradeQuantity = implant ? 1 : isBuying ? (maxQuantity ?? 999) : ownedQuantity;
+    const startingQuantity = implant ? 1 : isBuying ? (initialQuantity ?? 1) : ownedQuantity;
 
-    const [quantity, setQuantity] = useInputNumberState(startingQuantity)
-    const [rate, setRate] = useState(1)
-    const basePrice = useMemo(() => Number(itemData.COST) || 0, [itemData.COST])
+    const [quantity, setQuantity] = useInputNumberState(startingQuantity);
+    const [rate, setRate] = useState(1);
+    const basePrice = useMemo(() => Number(itemData.COST) || 0, [itemData.COST]);
     // Unit price shown in the input, to the cent. The total uses the rate on the whole stack.
-    const [price, setPrice] = useState<number | ''>(basePrice)
+    const [price, setPrice] = useState<number | ''>(basePrice);
     // An item with no list price has no rate: the typed unit price is used as is.
     const getTotal = (count: number, unitPrice: number) =>
-        basePrice > 0 ? getTradeTotal(count, basePrice, rate) : getTradeTotal(count, unitPrice, 1)
+        basePrice > 0 ? getTradeTotal(count, basePrice, rate) : getTradeTotal(count, unitPrice, 1);
 
     const handleConfirm = () => {
         if (quantity && price !== '') {
-            const total = getTotal(quantity, price)
+            const total = getTotal(quantity, price);
 
             if (isBuying) {
-                if (!('id' in characterItem)) {
-                    return
-                }
-
                 if (character.caps < total) {
-                    showAlert(t('notEnoughCaps'))
-                    return
+                    showAlert(t('notEnoughCaps'));
+                    return;
                 }
 
-                addItem({
-                    id: characterItem.id,
-                    quantity,
-                    equipped: false,
-                    mods: [],
-                }, { caps: total})
-                showAlert(t('boughtForCaps', { caps: total }))
-                return
+                if (implant) {
+                    updateCharacter(prev =>
+                        prev.implants.includes(implant)
+                            ? {}
+                            : {
+                                  ...getCurrencyUpdate(prev, { caps: total }, -1),
+                                  implants: [...prev.implants, implant],
+                              },
+                    );
+                    showAlert(t('boughtForCaps', { caps: total }));
+                    return;
+                }
+
+                if (!characterItem || !('id' in characterItem)) {
+                    return;
+                }
+
+                addItem(
+                    {
+                        id: characterItem.id,
+                        quantity,
+                        equipped: false,
+                        mods: [],
+                    },
+                    { caps: total },
+                );
+                showAlert(t('boughtForCaps', { caps: total }));
+                return;
             }
 
+            if (!characterItem) {
+                return;
+            }
             showAlert(
                 removeItem(characterItem, quantity, { caps: total })
                     ? t('soldForCaps', { caps: total })
                     : t('itemNoLongerAvailable'),
-            )
+            );
         }
-    }
+    };
 
     const handleAdjust = (delta: number) => {
-        const currentPct = Math.round(rate * 100)
-        let newPct = currentPct + (delta * 100)
-        if (newPct < 0) { newPct = 0 }
-        const newRate = newPct / 100
-
-        setRate(newRate)
-        setPrice(Math.round(basePrice * newRate * 100) / 100)
-    }
-
-    const handleQuantityChange: ChangeEventHandler<HTMLInputElement> = (e) => {
-        const value = e.target.value
-
-        // Allow empty string
-        const val = Number.parseInt(value)
-        if (Number.isNaN(val)) { setQuantity('') }
-        else if (val >= 1 && val <= maxTradeQuantity) { setQuantity(val) }
-    }
-
-    const handlePriceChange: ChangeEventHandler<HTMLInputElement> = (e) => {
-        const value = e.target.value
-
-        // Allow empty string
-        const val = Number.parseFloat(value)
-        if (Number.isNaN(val) || value === '') {
-            setPrice('')
-            setRate(0)
+        const currentPct = Math.round(rate * 100);
+        let newPct = currentPct + delta * 100;
+        if (newPct < 0) {
+            newPct = 0;
         }
-        else if (val >= 0) {
-            setPrice(val)
+        const newRate = newPct / 100;
+
+        setRate(newRate);
+        setPrice(Math.round(basePrice * newRate * 100) / 100);
+    };
+
+    const handleQuantityChange: ChangeEventHandler<HTMLInputElement> = e => {
+        const value = e.target.value;
+
+        // Allow empty string
+        const val = Number.parseInt(value);
+        if (Number.isNaN(val)) {
+            setQuantity('');
+        } else if (val >= 1 && val <= maxTradeQuantity) {
+            setQuantity(val);
+        }
+    };
+
+    const handlePriceChange: ChangeEventHandler<HTMLInputElement> = e => {
+        const value = e.target.value;
+
+        // Allow empty string
+        const val = Number.parseFloat(value);
+        if (Number.isNaN(val) || value === '') {
+            setPrice('');
+            setRate(0);
+        } else if (val >= 0) {
+            setPrice(val);
             if (basePrice > 0) {
-                setRate(val / basePrice)
+                setRate(val / basePrice);
             }
         }
-    }
+    };
 
     // Check if inputs are valid
-    const isQuantityValid = (
-        quantity !== ''
-        && quantity >= 1
-        && quantity <= maxTradeQuantity
-    )
-    const isPriceValid = price !== '' && price >= 0
-    const total = isQuantityValid && isPriceValid ? getTotal(quantity, price) : 0
-    const canAfford = !isBuying || character.caps >= total
-    const isFormValid = isQuantityValid && isPriceValid && canAfford
+    const isQuantityValid = quantity !== '' && quantity >= 1 && quantity <= maxTradeQuantity;
+    const isPriceValid = price !== '' && price >= 0;
+    const total = isQuantityValid && isPriceValid ? getTotal(quantity, price) : 0;
+    const canAfford = !isBuying || character.caps >= total;
+    const isFormValid = isQuantityValid && isPriceValid && canAfford;
 
-    const side = {side: undefined, ...characterItem}.side
+    const side = characterItem && 'side' in characterItem ? characterItem.side : undefined;
 
     return (
         <BasePopup
@@ -143,91 +175,60 @@ function TradeItemPopup({
             onClose={onClose}
             confirmDisabled={!isFormValid}
         >
-            {/* buying / selling */}
-            <span className="h5">{t(isBuying ? 'buying' : 'selling')}</span>
+            <p className="no-margin">
+                {t(itemData.ID ?? '', { variation: t(side!) })}
+                <br />
+                <span className="h5">{t(isBuying ? 'buying' : 'selling')}</span>
+            </p>
 
-            <hr />
-
-            {/* Item name × quantity */}
-            <div className="row l-distributed">
-                <span>{t(itemData.ID ?? '', {variation: t(side!)})}</span>
-                <div className="row l-centered">
-                    <span className="h3">×</span>
-                    <input
-                        type="number"
-                        min="1"
-                        max={maxTradeQuantity}
-                        value={quantity}
-                        onChange={handleQuantityChange}
-                        placeholder="1"
-                        aria-label="Trade quantity"
-                        style={{ width: '5rem' }}
-                    />
-                </div>
-            </div>
-
-            <hr />
-
-            {/* Price label */}
-
-            {/* Price controls + barter skill on same row */}
-            <div className="row l-distributed l-space-between">
-                <span>{t('price')}:</span>
-
-                <div className={"row"}>
-                    <button type="button" onClick={() => handleAdjust(-0.1)} style={{ padding: 'var(--space-s)' }}>
-                        -10%
-                    </button>
-
-                    <div className="stack l-centered no-gap">
+            <FormGrid>
+                {/* An implant is bought one at a time */}
+                {!implant && (
+                    <Field label={t('quantity')} htmlFor="trade-quantity">
                         <input
+                            id="trade-quantity"
                             type="number"
-                            min="0"
-                            step="0.01"
-                            value={price}
-                            onChange={handlePriceChange}
-                            placeholder="0"
-                            aria-label="Trade price"
-                            style={{
-                                width: '4.5rem',
-                                borderBottomLeftRadius: 0,
-                                borderBottomRightRadius: 0,
-                            }}
+                            min="1"
+                            max={maxTradeQuantity}
+                            value={quantity}
+                            onChange={handleQuantityChange}
+                            placeholder="1"
                         />
-                        <span className="h5" style={{
-                            border: 'var(--border-primary-thin)',
-                            borderRadius: '5px',
-                            borderTop: 0,
-                            borderTopLeftRadius: 0,
-                            borderTopRightRadius: 0,
-                        }}>
-                            {Math.round(rate * 100)}%
-                        </span>
-                    </div>
-
-                    <button type="button" onClick={() => handleAdjust(0.1)} style={{ padding: 'var(--space-s)' }}>
+                    </Field>
+                )}
+                <Field label={`${t('price')} (${Math.round(rate * 100)}%)`} htmlFor="trade-price">
+                    <Button size="s" onClick={() => handleAdjust(-0.1)}>
+                        -10%
+                    </Button>
+                    <input
+                        id="trade-price"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value={price}
+                        onChange={handlePriceChange}
+                        placeholder="0"
+                    />
+                    <Button size="s" onClick={() => handleAdjust(0.1)}>
                         +10%
-                    </button>
-                </div>
-
-            </div>
+                    </Button>
+                </Field>
+            </FormGrid>
 
             <Skill skillId="barter" isEditing={false} />
 
             <hr />
 
-            {/* Total */}
-            <div className="row l-distributed">
-                <span className="h2">{t('total')}:</span>
-                <div className="row l-centered">
-                    <span className="h2" style={{ color: canAfford ? 'var(--primary-color)' : 'var(--failure-color)' }}>
-                        {isBuying ? '-' : '+'}{total}
-                    </span>
-                    <div className="themed-svg" data-icon="caps" style={{ width: '1.5rem', height: '1.5rem' }} />
-                </div>
+            <div className="row l-spaceBetween">
+                <span className="h2">{t('total')}</span>
+                <span className={`h2 trade-popup__total${canAfford ? '' : ' text-failure'}`}>
+                    {isBuying ? '-' : '+'}
+                    {total}
+                    <span className="themed-svg icon-m" data-icon="caps" />
+                </span>
             </div>
         </BasePopup>
-    )
+    );
 }
 
-export default TradeItemPopup
+export default TradeItemPopup;

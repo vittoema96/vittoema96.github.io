@@ -7,6 +7,7 @@ import type {
     Side,
 } from '@/features/item/types.ts';
 import type { SpecialMap } from '@/features/character/model/special.ts';
+import type { ImplantId } from '@/features/character/model/implants.ts';
 import type { SkillType } from '@/features/character/model/skills.ts';
 import type { PerkId } from '@/features/character/feats/perks.ts';
 import type { TraitId } from '@/features/character/feats/traits.ts';
@@ -104,6 +105,8 @@ export interface RawCharacter {
     perks: PerkId[];
     /** Rare perks unlocked by reading a rare book: they can be taken, not owned yet. */
     unlockedRarePerks: PerkId[];
+    /** Installed implants (house rule), one of each */
+    implants: ImplantId[];
 
     currentLuck?: number | undefined;
     currentHp?: number | undefined;
@@ -136,6 +139,8 @@ export interface Character
 
     skillPoints: number;
     specialPoints: number;
+    /** How many implants the character can have (allocated Endurance - 4) */
+    maxImplants: number;
     specialtyPoints: { generic: number; bonus: { remaining: number; skills: SkillType[] }[] };
 
     /** Max HP before the manual bonus and rads. */

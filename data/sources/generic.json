@@ -639,10 +639,6 @@
     "en": "Dice to roll",
     "it": "Dadi da lanciare"
   },
-  "dismiss": {
-    "en": "Dismiss",
-    "it": "Chiudi"
-  },
   "dog": {
     "en": "Dog",
     "it": "Cane"
@@ -1471,6 +1467,10 @@
     "en": "Arm 3",
     "it": "Braccio 3"
   },
+  "robotPartWheel": {
+    "en": "Wheel",
+    "it": "Ruota"
+  },
   "roll": {
     "en": "Roll",
     "it": "Lancia"
@@ -1582,6 +1582,10 @@
   "special": {
     "en": "S.P.E.C.I.A.L.",
     "it": "S.P.E.C.I.A.L."
+  },
+  "specialty": {
+    "en": "Specialty",
+    "it": "Specialità"
   },
   "speech": {
     "en": "Speech",
@@ -2162,5 +2166,57 @@
   "crafting": {
     "en": "Crafting",
     "it": "Creazione"
+  },
+  "item": {
+    "en": "Item",
+    "it": "Oggetto"
+  },
+  "value": {
+    "en": "Value",
+    "it": "Valore"
+  },
+  "background": {
+    "en": "Background",
+    "it": "Background"
+  },
+  "implants": {
+    "en": "Implants",
+    "it": "Impianti"
+  },
+  "addImplant": {
+    "en": "Add implant",
+    "it": "Aggiungi impianto"
+  },
+  "homebrew": {
+    "en": "Homebrew",
+    "it": "Homebrew"
+  },
+  "implantBlock_installed": {
+    "en": "Already installed",
+    "it": "Già installato"
+  },
+  "implantBlock_noSlots": {
+    "en": "Implant limit reached (Endurance - 4)",
+    "it": "Limite di impianti raggiunto (Costituzione - 4)"
+  },
+  "implantBlock_specialCap": {
+    "en": "It would raise the S.P.E.C.I.A.L. above 10 or its maximum",
+    "it": "Porterebbe lo S.P.E.C.I.A.L. oltre 10 o oltre il suo massimo"
+  },
+  "unassignedPoints": {
+    "en": "Points to assign",
+    "it": "Punti da assegnare"
+  },
+  "overspentPoints": {
+    "en": "More points used than available",
+    "it": "Usati più punti di quelli disponibili"
+  },
+  "implant": {
+    "en": "Implant",
+    "it": "Impianto"
+  },
+  "chooseImplant": {
+    "en": "Choose implant",
+    "it": "Scegli impianto"
   }
 }

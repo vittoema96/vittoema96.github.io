@@ -36,7 +36,6 @@ function FeatApPopup({
             confirmDisabled={!groupAp.canPay(option.ap)}
             onClose={onClose}
         >
-            <hr />
             <p className="text-pre-line">{t(option.text, option.values ?? {})}</p>
             {options.length > 1 && (
                 <div className="row dice-popup__cost-row">

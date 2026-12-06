@@ -1,0 +1,77 @@
+/* Popup frame (see BasePopup.tsx). Every popup is a BasePopup. */
+dialog {
+    color: var(--primary-color);
+    background-color: var(--secondary-color);
+    border: var(--border-primary-thin);
+    /* min-width would beat max-width: one width that never exceeds the screen */
+    width: min(92vw, var(--popup-width));
+    max-width: none;
+    max-height: calc(
+        100svh - 2rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)
+    );
+    padding: var(--space-l);
+    gap: var(--space-m);
+    flex-direction: column;
+    text-align: center;
+}
+dialog.popup--wide {
+    width: min(92vw, var(--popup-width-wide));
+}
+dialog[open] {
+    /* tooltips are portalled into the dialog and must reach past its border;
+       the body scrolls instead (see .popup__body) */
+    overflow: visible;
+    display: flex;
+    animation: crt-turn-on 0.7s forwards;
+    pointer-events: auto;
+}
+.dialog-closing {
+    animation: crt-turn-off 0.3s forwards !important;
+}
+dialog::backdrop {
+    background-color: var(--shadow-color);
+    backdrop-filter: blur(3px);
+}
+dialog > hr {
+    margin: 0;
+    flex-shrink: 0;
+}
+dialog > footer {
+    flex-shrink: 0;
+}
+
+.popup__header {
+    display: grid;
+    /* the empty first column mirrors the close button so the title stays centered */
+    grid-template-columns: var(--control-size) minmax(0, 1fr) var(--control-size);
+    align-items: center;
+    gap: var(--space-s);
+    flex-shrink: 0;
+}
+.popup__title {
+    grid-column: 2;
+    margin: 0;
+    font-size: var(--fs-2xl);
+    line-height: 1.1;
+    text-align: center;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+.popup__close {
+    grid-column: 3;
+}
+
+/* The body scrolls when the popup is taller than the screen; header and footer stay */
+.popup__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    min-height: 0;
+    overflow-y: auto;
+    /* room for focus outlines and glow, which overflow would clip */
+    padding: var(--space-xs);
+    margin: calc(-1 * var(--space-xs));
+}
+.popup__body > * {
+    flex-shrink: 0;
+}

@@ -1,38 +1,27 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next'
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import TraitList from '@/app/feats/TraitList.tsx';
 import PerkList from '@/app/feats/PerkList.tsx';
 import useInputNumberState from '@/shared/hooks/useInputNumberState.ts';
 import { originDefinitions } from '@/features/character/origins/registry';
 import type { OriginId } from '@/features/character/origins/types';
-import DialogPortal from '@/shared/ui/DialogPortal.tsx';
-import { useDialog } from '@/shared/hooks/useDialog.ts';
+import BasePopup from '@/shared/ui/BasePopup.tsx';
+import { Field, FormGrid } from '@/shared/ui/Field.tsx';
 import { useSubTab } from '@/shared/hooks/useSubTab.ts';
+import SubTabs from '@/shared/ui/SubTabs.tsx';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import ActionsList from '@/app/feats/ActionsList.tsx';
-
-
+import './DataTab.css';
 
 export default function DataTab() {
     const { t } = useTranslation();
     const { character, updateCharacter } = useCharacter();
     const [activeSubTab, selectSubTab] = useSubTab<'character' | 'actions'>('character');
-    const [ levelInput, setLevelInput ] = useInputNumberState(character.level);
+    const [levelInput, setLevelInput] = useInputNumberState(character.level);
 
-    const [ background, setBackground ] = useState(character.background ?? '');
-    const [ isBackgroundOpen, setIsBackgroundOpen ] = useState(false);
-
-    const backgroundDialogRef = useRef<HTMLDialogElement>(null);
-    const { closeWithAnimation } = useDialog(backgroundDialogRef, () => setIsBackgroundOpen(false));
-    // Meltdown functions
-    useEffect(() => {
-        if (isBackgroundOpen && backgroundDialogRef.current) {
-            backgroundDialogRef.current.showModal();
-        } else if (!isBackgroundOpen && backgroundDialogRef.current) {
-            backgroundDialogRef.current.close();
-        }
-    }, [isBackgroundOpen]);
+    const [background, setBackground] = useState(character.background ?? '');
+    const [isBackgroundOpen, setIsBackgroundOpen] = useState(false);
 
     const handleLevelChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value;
@@ -63,147 +52,104 @@ export default function DataTab() {
 
     return (
         <section className="tabContent">
-            <nav aria-label={t('dataSections')}>
-                <button
-                    className={`subTab-button ${activeSubTab === 'character' ? 'active' : ''}`}
-                    onClick={() => selectSubTab('character')}
-                >
-                    {t('characterData').toUpperCase()}
-                </button>
-                <button
-                    className={`subTab-button ${activeSubTab === 'actions' ? 'active' : ''}`}
-                    onClick={() => selectSubTab('actions')}
-                >
-                    {t('actions').toUpperCase()}
-                </button>
-            </nav>
+            <SubTabs
+                ariaLabel={t('dataSections')}
+                tabs={[
+                    { id: 'character', label: t('characterData') },
+                    { id: 'actions', label: t('actions') },
+                ]}
+                active={activeSubTab}
+                onSelect={selectSubTab}
+            />
 
             {activeSubTab === 'actions' ? (
                 <ActionsList />
             ) : (
                 <>
-            {/* Character Name */}
-            <div className="row l-distributed l-firstSmall">
-                <label className="h2" htmlFor="pg_name">
-                    {t('name')}:
-                </label>
-                <input
-                    id="pg_name"
-                    type="text"
-                    placeholder={t('namePlaceholder')}
-                    value={character.name || ''}
-                    onChange={e => updateCharacter({ name: e.target.value })}
-                />
-            </div>
+                    <FormGrid>
+                        <Field label={t('name')} htmlFor="pg_name">
+                            <input
+                                id="pg_name"
+                                type="text"
+                                placeholder={t('namePlaceholder')}
+                                value={character.name || ''}
+                                onChange={e => updateCharacter({ name: e.target.value })}
+                            />
+                        </Field>
 
-            {/* Character Level */}
-            <div className="row l-distributed l-firstSmall">
-                <label className="h4" htmlFor="level">
-                    {t('level')}:
-                </label>
-                <input
-                    id="level"
-                    type="number"
-                    min="1"
-                    step="1"
-                    value={levelInput}
-                    onChange={handleLevelChange}
-                    onBlur={handleLevelBlur}
-                />
-            </div>
+                        <Field label={t('level')} htmlFor="level">
+                            <input
+                                id="level"
+                                type="number"
+                                min="1"
+                                step="1"
+                                value={levelInput}
+                                onChange={handleLevelChange}
+                                onBlur={handleLevelBlur}
+                            />
+                        </Field>
 
-            {/* Character Origin */}
-            <div className="row l-distributed l-firstSmall">
-                <label className="h4" htmlFor="origin">
-                    {t('origin')}:
-                </label>
-                <select
-                    id="origin"
-                    value={character.origin.id || ''}
-                    onChange={e =>
-                        updateCharacter({
-                            origin: (e.target.value || undefined) as OriginId,
-                        })
-                    }
-                >
-                    <option value="" disabled>
-                        -
-                    </option>
-                    {sortByLocalizedLabel(
-                        originDefinitions.filter(origin => origin.id),
-                        t,
-                        origin => origin.id!,
-                    ).map(
-                        origin =>
-                            origin.id && (
-                                <option key={origin.id} value={origin.id}>
-                                    {t(origin.id)}
-                                </option>
-                            ),
-                    )}
-                </select>
-            </div>
-
-            {/* Character Background */}
-            <div className="row l-distributed l-firstSmall">
-                <label className="h4" htmlFor="character-background">
-                    Background:
-                </label>
-                <textarea
-                    id="character-background"
-                    rows={7}
-                    placeholder={t('backgroundPlaceholder')}
-                    value={character.background || ''}
-                    onClick={handleOpenBackground}
-                    onChange={e => updateCharacter({ background: e.target.value })}
-                />
-            </div>
-
-            { isBackgroundOpen && (
-                <DialogPortal>
-                    <dialog
-                        ref={backgroundDialogRef}
-                        style={{
-                            height: '85%',
-                            width: '95%',
-                        }}
-                    >
-                        <textarea
-                            id="character-background"
-                            style={{ flex: 1, fontSize: "1rem" }}
-                            placeholder={t('backgroundPlaceholder')}
-                            value={background || ''}
-                            onFocus={() => setIsBackgroundOpen(true)}
-                            onClick={() => setIsBackgroundOpen(true)}
-                            onChange={e => setBackground(e.target.value)}
-                        />
-                        <footer>
-                            <button
-                                    className="confirmButton"
-                                    onClick={() =>
-                                        closeWithAnimation(
-                                            () => updateCharacter({ background }),
-                                            'confirm',
-                                        )
-                                    }
-                                    disabled={ (character.background || '') === (background || '')}
-                                >
-                                {t("save")}
-                            </button>
-                            <button
-                                className="closeButton"
-                                onClick={() => closeWithAnimation()}
+                        <Field label={t('origin')} htmlFor="origin">
+                            <select
+                                id="origin"
+                                value={character.origin.id || ''}
+                                onChange={e =>
+                                    updateCharacter({
+                                        origin: (e.target.value || undefined) as OriginId,
+                                    })
+                                }
                             >
-                                {t('close')}
-                            </button>
-                        </footer>
-                    </dialog>
-                </DialogPortal>
-            )}
+                                <option value="" disabled>
+                                    -
+                                </option>
+                                {sortByLocalizedLabel(
+                                    originDefinitions.filter(origin => origin.id),
+                                    t,
+                                    origin => origin.id!,
+                                ).map(
+                                    origin =>
+                                        origin.id && (
+                                            <option key={origin.id} value={origin.id}>
+                                                {t(origin.id)}
+                                            </option>
+                                        ),
+                                )}
+                            </select>
+                        </Field>
 
-            <TraitList />
-            <br />
-            <PerkList />
+                        <Field label={t('background')} htmlFor="character-background" alignTop>
+                            <textarea
+                                id="character-background"
+                                rows={7}
+                                placeholder={t('backgroundPlaceholder')}
+                                value={character.background || ''}
+                                onClick={handleOpenBackground}
+                                onChange={e => updateCharacter({ background: e.target.value })}
+                            />
+                        </Field>
+                    </FormGrid>
+
+                    {isBackgroundOpen && (
+                        <BasePopup
+                            title="background"
+                            size="wide"
+                            confirmLabel="save"
+                            confirmDisabled={(character.background || '') === (background || '')}
+                            onConfirm={() => updateCharacter({ background })}
+                            onClose={() => setIsBackgroundOpen(false)}
+                        >
+                            <textarea
+                                className="data-tab__background-editor"
+                                aria-label={t('background')}
+                                placeholder={t('backgroundPlaceholder')}
+                                value={background || ''}
+                                onChange={e => setBackground(e.target.value)}
+                            />
+                        </BasePopup>
+                    )}
+
+                    <TraitList />
+                    <PerkList />
                 </>
             )}
         </section>

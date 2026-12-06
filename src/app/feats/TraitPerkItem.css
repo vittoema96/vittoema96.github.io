@@ -1,0 +1,92 @@
+/* Perk and trait rows (TraitPerkItem, on ListRow) and the pickers' shared bits */
+.trait-perk-item__name-label {
+    font-weight: bold;
+}
+/* Not implemented: error color */
+.trait-perk-item__name-label--disabled {
+    color: var(--failure-color);
+}
+/* Partly implemented: warning color */
+.trait-perk-item__name-label--partial {
+    color: var(--warning-color);
+}
+/* Expand chevron, in the trailing slot after the action button */
+.trait-perk-item__chevron {
+    cursor: pointer;
+    padding: var(--space-s);
+}
+/* Rank of perks taken more than once: plain text right after the name */
+.trait-perk-item__rank {
+    margin-left: var(--space-m);
+    font-size: var(--fs-s);
+    font-weight: bold;
+}
+.list-row.is-selected .trait-perk-item__name-label {
+    color: inherit;
+}
+
+/* Perk artwork (PerkArt): floated in the description, text wraps around it */
+.trait-perk-item__description {
+    /* Contain the floated artwork, so the box is never shorter than the image */
+    display: flow-root;
+    padding-top: var(--space-m);
+    border-top: var(--border-primary-thin);
+    font-size: var(--fs-s);
+    line-height: 1.5;
+}
+.trait-perk-item__description p {
+    margin: 0;
+}
+.perk-art {
+    float: right;
+    width: 7rem;
+    height: 7rem;
+    margin: 0 0 var(--space-m) var(--space-m);
+}
+.perk-art--small {
+    width: 4.5rem;
+    height: 4.5rem;
+}
+.trait-perk-item__benefit {
+    margin-bottom: var(--space-m);
+}
+.trait-perk-item__benefit-label {
+    color: var(--success-color);
+}
+.trait-perk-item__penalty-label {
+    color: var(--failure-color);
+}
+
+/* Long press: one line per copy of a perk or trait taken more than once */
+.trait-perk-item__instances {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    padding-top: var(--space-s);
+    border-top: var(--border-primary-thin);
+}
+.trait-perk-item__instance {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+}
+
+/* Warning at the bottom of perks and traits that are not automated.
+   clear: both keeps the line below the floated perk artwork. */
+.trait-perk-item__disclaimer {
+    clear: both;
+    color: var(--warning-color);
+    font-size: var(--fs-s);
+    padding: var(--space-s) 0 0;
+    margin-top: var(--space-s);
+    border-top: var(--border-primary-thin);
+}
+
+/* Origin trait group (TraitList): a plain heading row, its parts indented below */
+.trait-group__header .list-row__main {
+    padding-block: var(--space-m);
+}
+.trait-group .trait-perk-item .list-row__main {
+    padding-left: var(--space-2xl);
+}

@@ -4,15 +4,8 @@ import { SkillType } from '@/features/character/model/skills.ts';
 import { calculateSkills, calculateSkillPoints } from '@/features/character/calculations/skills.ts';
 import { TraitId, calculateTraits } from '@/features/character/feats/traits.ts';
 import { PerkId, calculatePerks } from '@/features/character/feats/perks.ts';
-import {
-    calculateSpecialties,
-    calculateSpecialtyPoints,
-} from './specialties.ts';
-import {
-    calculateCurrentWeight,
-    calculateEncumbrance,
-    calculateMaxWeight,
-} from './weight.ts';
+import { calculateSpecialties, calculateSpecialtyPoints } from './specialties.ts';
+import { calculateCurrentWeight, calculateEncumbrance, calculateMaxWeight } from './weight.ts';
 import { calculateDamageResistances } from './damageResistance.ts';
 import { getHpModel } from './hp.ts';
 import { calculateMaxLuck } from './luck.ts';
@@ -20,6 +13,7 @@ import { calculateMeleeDamage } from './meleeDamage.ts';
 import { getAvailableCompanions, getPoisonResistance } from '@/features/character/feats/rules';
 import { createDefaultCompanion } from '@/features/character/companions.ts';
 import { calculateSpecialPoints } from '@/features/character/calculations/special.ts';
+import { getEffectiveSpecial, getMaxImplants } from '@/features/character/implants.ts';
 import { getInventory } from '@/features/character/calculations/inventory.ts';
 
 export function calculateCharacter(raw: RawCharacter): Character {
@@ -33,7 +27,8 @@ export function calculateCharacter(raw: RawCharacter): Character {
 
     const specialties: SkillType[] = calculateSpecialties(raw, origin, traits);
 
-    const special = raw.special;
+    // SPECIAL with implants; the allocation points count the saved (allocated) values
+    const special = getEffectiveSpecial(raw.special, raw.implants);
     const skills = calculateSkills(raw, specialties, origin, perks, traits);
     const skillPoints = calculateSkillPoints(
         special,
@@ -44,7 +39,7 @@ export function calculateCharacter(raw: RawCharacter): Character {
         traits,
         origin,
     );
-    const specialPoints = calculateSpecialPoints(special, origin, perks, traits);
+    const specialPoints = calculateSpecialPoints(raw.special, origin, perks, traits);
     const specialtyPoints = calculateSpecialtyPoints(specialties, origin, perks, traits);
 
     const maxHpBonus = raw.maxHpBonus ?? 0;
@@ -91,6 +86,7 @@ export function calculateCharacter(raw: RawCharacter): Character {
         perks,
         traits,
         encumbrance !== null,
+        raw.implants,
     );
 
     return {
@@ -111,6 +107,8 @@ export function calculateCharacter(raw: RawCharacter): Character {
         traits,
         perks,
         unlockedRarePerks: raw.unlockedRarePerks,
+        implants: raw.implants,
+        maxImplants: getMaxImplants(raw.special.endurance),
         mapCodes: raw.mapCodes,
         companion,
         companions,

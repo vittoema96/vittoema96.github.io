@@ -6,6 +6,7 @@ import type { Origin } from '@/features/character/origins/types.ts';
 import { getOriginById } from '@/features/character/origins/registry.ts';
 import { getFixedTraits } from '@/features/character/feats/traits.ts';
 import { getActiveFeats } from '@/features/character/feats/registry.ts';
+import { getEffectiveSpecial } from '@/features/character/implants.ts';
 
 type PerkRequirementKey = SpecialType | 'level';
 
@@ -115,12 +116,12 @@ function filterPerks(
 
 export function calculatePerks(
     raw: Pick<RawCharacter, 'perks' | 'level' | 'special' | 'origin'> &
-        Partial<Pick<RawCharacter, 'unlockedRarePerks'>>,
+        Partial<Pick<RawCharacter, 'unlockedRarePerks' | 'implants'>>,
 ) {
     return filterPerks(
         raw.perks,
         raw.level,
-        raw.special,
+        getEffectiveSpecial(raw.special, raw.implants),
         getOriginById(raw.origin),
         raw.unlockedRarePerks ?? [],
     );

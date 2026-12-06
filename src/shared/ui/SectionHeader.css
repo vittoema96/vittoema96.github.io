@@ -1,0 +1,32 @@
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    width: 100%;
+}
+.section-header--section {
+    margin: var(--space-2xl) 0 var(--space-m);
+}
+.section-header--sub {
+    margin: var(--space-m) 0 var(--space-xs);
+}
+.section-header__title {
+    margin: 0;
+    font-weight: bold;
+    line-height: 1.1;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+.section-header--section .section-header__title {
+    font-size: var(--fs-2xl);
+}
+.section-header--sub .section-header__title {
+    font-size: var(--fs-l);
+}
+.section-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    flex-shrink: 0;
+}

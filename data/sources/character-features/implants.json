@@ -1,0 +1,74 @@
+{
+  "implantStrength": {
+    "en": "Hypertrophy Accelerator · STR",
+    "it": "Acceleratore di ipertrofia · FOR",
+    "_description": {
+      "en": "+1 Strength.",
+      "it": "+1 Forza."
+    }
+  },
+  "implantPerception": {
+    "en": "Optics Enhancer · PER",
+    "it": "Potenziatore ottico · PER",
+    "_description": {
+      "en": "+1 Perception.",
+      "it": "+1 Percezione."
+    }
+  },
+  "implantEndurance": {
+    "en": "Nociception Regulator · END",
+    "it": "Regolatore della nocicezione · COS",
+    "_description": {
+      "en": "+1 Endurance. It does not raise the implant limit.",
+      "it": "+1 Costituzione. Non aumenta il limite di impianti."
+    }
+  },
+  "implantCharisma": {
+    "en": "Empathy Synthesizer · CHA",
+    "it": "Sintetizzatore di empatia · CAR",
+    "_description": {
+      "en": "+1 Charisma.",
+      "it": "+1 Carisma."
+    }
+  },
+  "implantIntelligence": {
+    "en": "Logic Co-Processor · INT",
+    "it": "Coprocessore logico · INT",
+    "_description": {
+      "en": "+1 Intelligence.",
+      "it": "+1 Intelligenza."
+    }
+  },
+  "implantAgility": {
+    "en": "Reflex Booster · AGI",
+    "it": "Potenziatore di riflessi · AGI",
+    "_description": {
+      "en": "+1 Agility.",
+      "it": "+1 Agilità."
+    }
+  },
+  "implantLuck": {
+    "en": "Probability Calculator · LCK",
+    "it": "Calcolatore di probabilità · FRT",
+    "_description": {
+      "en": "+1 Luck.",
+      "it": "+1 Fortuna."
+    }
+  },
+  "implantSubDermalArmor": {
+    "en": "NEMEAN Sub-Dermal Armor",
+    "it": "Armatura sottocutanea NEMEAN",
+    "_description": {
+      "en": "+1 physical and energy damage resistance on every location.",
+      "it": "+1 resistenza ai danni fisici ed energetici su ogni locazione."
+    }
+  },
+  "implantMonocyteBreeder": {
+    "en": "PHOENIX Monocyte Breeder",
+    "it": "Generatore di monociti PHOENIX",
+    "_description": {
+      "en": "You recover 1 HP per scene.",
+      "it": "Recuperi 1 PS per scena."
+    }
+  }
+}

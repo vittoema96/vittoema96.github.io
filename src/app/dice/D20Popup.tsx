@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { BodyPart } from '@/features/item/types.ts';
 import { Character, CharacterItem } from '@/features/character/model/types.ts';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
+import Button from '@/shared/ui/Button.tsx';
+import Stepper from '@/shared/ui/Stepper.tsx';
 import { RollerType, usePopup } from '@/app/shell/PopupContext.tsx';
 import useDice from '@/app/dice/useDice.ts';
 import { D20Dice } from '@/app/dice/dice.tsx';
@@ -94,7 +96,7 @@ function D20Popup({
     onClose,
 }: Readonly<D20PopupProps>) {
     const { t } = useTranslation();
-    const { showD6Popup } = usePopup();
+    const { showD6Popup, showAlert } = usePopup();
     const { character, updateCharacter } = useCharacter();
     const groupAp = useGroupAp();
 
@@ -399,11 +401,11 @@ function D20Popup({
         }
         const activeDiceCount = diceActive.filter(Boolean).length;
         if (activeDiceCount === 0) {
-            alert(t('selectDiceAlert'));
+            showAlert(t('selectDiceAlert'));
             return;
         }
         if (currentLuck < luckCost) {
-            alert(t('notEnoughLuckAlert'));
+            showAlert(t('notEnoughLuckAlert'));
             return;
         }
 
@@ -464,8 +466,9 @@ function D20Popup({
                 <>
                     {/* Reroll button  */}
                     {(!roller || !hasRolled) && (
-                        <button
-                            className="confirmButton"
+                        <Button
+                            variant="primary"
+                            grow
                             onClick={handleRoll}
                             disabled={
                                 hasRolled &&
@@ -473,13 +476,14 @@ function D20Popup({
                             }
                         >
                             {t(hasRolled ? 'reroll' : 'roll')}
-                        </button>
+                        </Button>
                     )}
 
                     {/* Damage button */}
                     {itemData && (!roller || hasRolled) && (
-                        <button
-                            className="confirmButton"
+                        <Button
+                            variant="primary"
+                            grow
                             onClick={() => {
                                 if (!usingItem) {
                                     return;
@@ -503,7 +507,7 @@ function D20Popup({
                             disabled={!hasRolled}
                         >
                             {t('damage')}
-                        </button>
+                        </Button>
                     )}
                 </>
             }
@@ -569,62 +573,51 @@ function D20Popup({
 
             <hr />
 
-            <div className="row d20-popup__dice">
-                {diceValues.map((value, index) =>
-                    // Dice not bought are hidden once the roll is made
-                    hasRolled && value === '?' ? null : (
-                        <div key={index} className="d20-popup__die">
-                            <D20Dice
-                                value={value}
-                                displayValue={!hasRolled && !diceActive[index] ? '+' : undefined}
-                                minComplication={complicationValue}
-                                maxCritical={criticalValue}
-                                isActive={diceActive[index]!}
-                                isRerolled={diceRerolled[index]!}
-                                onClick={() => handleDiceClick(index)}
-                                biggerDie={isMysteriousStranger || isCompanion || index < 2}
-                            />
-                            <span className="d20-popup__die-label">{getDiceLabel(index)}</span>
-                        </div>
-                    ),
+            {/* Free rerolls sit above the dice as close as the labels below them */}
+            <div className="d20-popup__dice-area">
+                {freeRerollsLeft > 0 && (
+                    <div
+                        className="d20-popup__free-rerolls"
+                        title={freeRerollSources.map(source => t(source.id)).join(', ')}
+                    >
+                        {t('freeRerolls', { count: freeRerollsLeft })}
+                    </div>
                 )}
-            </div>
-            {freeRerollsLeft > 0 && (
-                <div
-                    className="d20-popup__free-rerolls"
-                    title={freeRerollSources.map(source => t(source.id)).join(', ')}
-                >
-                    {t('freeRerolls', { count: freeRerollsLeft })}
+                <div className="row d20-popup__dice">
+                    {diceValues.map((value, index) =>
+                        // Dice not bought are hidden once the roll is made
+                        hasRolled && value === '?' ? null : (
+                            <div key={index} className="d20-popup__die">
+                                <D20Dice
+                                    value={value}
+                                    displayValue={
+                                        !hasRolled && !diceActive[index] ? '+' : undefined
+                                    }
+                                    minComplication={complicationValue}
+                                    maxCritical={criticalValue}
+                                    isActive={diceActive[index]!}
+                                    isRerolled={diceRerolled[index]!}
+                                    onClick={() => handleDiceClick(index)}
+                                    biggerDie={isMysteriousStranger || isCompanion || index < 2}
+                                />
+                                <span className="d20-popup__die-label">{getDiceLabel(index)}</span>
+                            </div>
+                        ),
+                    )}
                 </div>
-            )}
+            </div>
 
             <div className="row l-distributed l-lastSmall">
                 <span>{t('difficulty')}</span>
-                <div className="row d20-popup__stepper">
-                    <button
-                        type="button"
-                        onClick={() =>
-                            setDifficulty(prev => (prev === null || prev === 0 ? null : prev - 1))
-                        }
-                        disabled={difficulty === null}
-                        aria-label={`-1 ${t('difficulty')}`}
-                    >
-                        −
-                    </button>
-                    <span className="d20-popup__stepper-value">{difficulty ?? '–'}</span>
-                    <button
-                        type="button"
-                        onClick={() =>
-                            setDifficulty(prev =>
-                                prev === null ? 0 : Math.min(MAX_DIFFICULTY, prev + 1),
-                            )
-                        }
-                        disabled={difficulty === MAX_DIFFICULTY}
-                        aria-label={`+1 ${t('difficulty')}`}
-                    >
-                        +
-                    </button>
-                </div>
+                {/* -1 stands for "no difficulty set", shown as a dash */}
+                <Stepper
+                    label={t('difficulty')}
+                    value={difficulty ?? -1}
+                    min={-1}
+                    max={MAX_DIFFICULTY}
+                    display={difficulty ?? '–'}
+                    onChange={next => setDifficulty(next < 0 ? null : next)}
+                />
             </div>
 
             {!isMysteriousStranger &&

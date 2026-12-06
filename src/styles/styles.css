@@ -24,32 +24,13 @@
 .no-gap {
     gap: 0;
 }
-
 /* Shared component patterns */
-.u-flex-column {
-    display: flex;
-    flex-direction: column;
-}
 .inline-control {
     display: flex;
     align-items: center;
     gap: var(--space-xs);
 }
-.icon-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    border: var(--border-primary-thin);
-    border-radius: 4px;
-    background-color: var(--button-background);
-}
-.icon-button--inline {
-    display: inline-flex;
-}
-.icon-button--close {
-    flex: 0;
-}
+
 .u-flex-grow {
     flex: 1;
     min-width: 0;
@@ -57,9 +38,7 @@
 .u-flex-shrink-0 {
     flex-shrink: 0;
 }
-.u-flex-0 {
-    flex: 0;
-}
+
 .u-height-full {
     height: 100%;
 }
@@ -75,9 +54,7 @@
 .u-gap-s {
     gap: var(--space-s);
 }
-.u-text-center {
-    text-align: center;
-}
+
 .u-text-start {
     text-align: start;
 }
@@ -88,13 +65,13 @@
     color: var(--failure-color);
 }
 .u-font-s {
-    font-size: 0.9rem;
+    font-size: var(--fs-s);
 }
 .u-font-xs {
-    font-size: 0.8rem;
+    font-size: var(--fs-s);
 }
 .u-opacity-80 {
-    opacity: 0.8;
+    opacity: var(--opacity-soft);
 }
 .u-bg-secondary {
     background-color: var(--secondary-color);
@@ -111,101 +88,38 @@
 .u-width-auto {
     width: auto;
 }
-.u-block {
-    display: block;
-}
-.u-mt-xl {
-    margin-top: var(--space-xl);
-}
-.u-mt-s {
-    margin-top: var(--space-s);
-}
+
 .u-mb-xs {
     margin-bottom: var(--space-xs);
 }
 .u-mb-s {
     margin-bottom: var(--space-s);
 }
-.u-mb-xl {
-    margin-bottom: var(--space-xl);
-}
-.u-mb-l {
-    margin-bottom: var(--space-l);
-}
+
 .u-mr-m {
     margin-right: var(--space-m);
 }
 .u-padding-s {
     padding: var(--space-s);
 }
-.u-padding-m {
-    padding: var(--space-m);
-}
+
 .u-padding-x-s {
     padding-right: var(--space-s);
     padding-left: var(--space-s);
 }
-.u-rounded-s {
-    border-radius: 4px;
-}
+
 .description-box {
     padding: var(--space-s);
     background-color: var(--button-background);
     border: var(--border-primary-thin);
-    border-radius: 3px;
-    font-size: 0.8rem;
+    border-radius: var(--radius-s);
+    font-size: var(--fs-s);
     line-height: 1.4;
 }
 .no-margin {
     margin: 0;
 }
 
-.form-section {
-    margin-bottom: var(--space-xl);
-}
-.form-label {
-    margin-right: var(--space-m);
-}
-.form-control-group {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-}
-.form-control--compact {
-    width: 2.5rem;
-    font-size: 0.8rem;
-}
-.form-control--quantity {
-    width: 5rem;
-}
-.form-controls-summary {
-    justify-content: center;
-}
-.form-section--description {
-    margin-bottom: 1rem;
-}
-.form-label--block {
-    display: block;
-    margin-bottom: var(--space-xs);
-}
-/* In a popup the preview shrinks to the space left, so a long description scrolls
-   inside the card instead of pushing the footer buttons off screen. */
-.preview-card__container {
-    margin-top: 0.75rem;
-    margin-bottom: var(--space-s);
-    display: flex;
-    flex-direction: column;
-    min-height: 8rem;
-}
-.preview-card {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-}
-.preview-card .card-content {
-    min-height: 0;
-    overflow-y: auto;
-}
 .form-textarea {
     width: 100%;
     min-height: 4rem;
@@ -219,7 +133,7 @@
     justify-content: center;
     align-items: center;
     min-height: 100dvh;
-    padding: 2rem;
+    padding: var(--space-3xl);
     background-color: var(--primary-color, #111);
     color: var(--secondary-color, #00ff66);
     font-family: monospace;
@@ -228,62 +142,62 @@
 }
 .error-screen__title {
     color: var(--failure-color, #ff3333);
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-xl);
 }
 .error-screen__message {
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--space-2xl);
     max-width: 600px;
     line-height: 1.5;
 }
 .error-screen__restart {
-    padding: 0.75rem 1.5rem;
+    padding: var(--space-l) var(--space-2xl);
     background-color: var(--secondary-color, #00ff66);
     color: var(--primary-color, #111);
     border: none;
-    border-radius: 4px;
+    border-radius: var(--radius-s);
     cursor: pointer;
     font-family: inherit;
-    font-size: 1rem;
+    font-size: var(--fs-m);
     font-weight: bold;
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-3xl);
 }
 .error-screen__details {
     width: 100%;
     max-width: 800px;
     text-align: left;
     background-color: rgba(255, 0, 0, 0.08);
-    padding: 1rem;
-    border-radius: 4px;
+    padding: var(--space-xl);
+    border-radius: var(--radius-s);
     border: 1px solid var(--failure-color, #ff3333);
     box-sizing: border-box;
 }
 .error-screen__summary {
     cursor: pointer;
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-xl);
     font-weight: bold;
 }
 .error-screen__issues {
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-xl);
 }
 .error-screen__failure {
     color: var(--failure-color, #ff3333);
 }
 .error-screen__code {
-    font-size: 0.8rem;
+    font-size: var(--fs-s);
     background-color: rgba(0, 0, 0, 0.5);
-    padding: 0.5rem;
-    border-radius: 4px;
+    padding: var(--space-m);
+    border-radius: var(--radius-s);
     white-space: pre-wrap;
-    margin-top: 0.5rem;
+    margin-top: var(--space-m);
 }
 .error-screen__stack {
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
     overflow: auto;
     white-space: pre-wrap;
     word-break: break-word;
     max-width: 100%;
     max-height: 300px;
-    margin: 0.5rem 0 0;
+    margin: var(--space-m) 0 0;
 }
 
 .l-spaceEvenly {
@@ -306,12 +220,6 @@
 /* Can be used either alone or in conjunction with l-distributed */
 .l-lastSmall > :not(:last-child) {
     flex: 2;
-}
-.l-firstSmall > :not(:first-child) {
-    flex: 2;
-}
-.bottomBorder {
-    border-bottom: var(--border-primary-thick);
 }
 
 .icon-s {
@@ -356,7 +264,7 @@
     position: fixed;
     inset: 0;
     background: var(--secondary-color);
-    z-index: 9998; /* One below body::before */
+    z-index: var(--z-loader); /* One below body::before */
     align-items: center;
     justify-content: center;
     transition: opacity 0.75s ease-out;
@@ -366,6 +274,13 @@
         var(--turn-on-delay) + var(--turn-on-duration) + 4 * var(--typewrite-duration)
     );
     font-size: clamp(8px, 1.8vmin, 14px);
+}
+#loader .boot-version {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    padding: var(--space-m);
+    font-size: var(--fs-2xs);
 }
 #loader pre {
     font-family: 'Fira Code', monospace; /* To make loader render properly on (my) Android */
@@ -377,7 +292,7 @@
     opacity: 0;
     display: block;
     overflow: hidden;
-    margin: 1rem;
+    margin: var(--space-xl);
 }
 /* PIP-BOY 3000 text */
 #loader .turn-on-animation {
@@ -385,7 +300,7 @@
     animation: crt-turn-on var(--turn-on-duration) forwards;
     animation-delay: var(--turn-on-delay);
     align-self: center;
-    margin: 2rem 0;
+    margin: var(--space-3xl) 0;
 }
 /* Code entries */
 #loader .boot-text {
@@ -570,7 +485,7 @@ body::before {
     position: fixed; /* Use fixed to cover the viewport */
     inset: 0; /* same as top/left/etc: 0; */
 
-    z-index: 9999; /* It's the topmost element */
+    z-index: var(--z-crt); /* It's the topmost element */
     pointer-events: none; /* Allows clicks to go through to elements underneath */
     animation: flicker 0.15s infinite; /* Makes the scan lines flicker */
 
@@ -599,33 +514,38 @@ body[data-crt='off']::before {
 
 .skill {
     padding: var(--space-m) var(--space-m) var(--space-s);
-    border-radius: 5px;
+    border-radius: var(--radius-m);
 }
-/* Modify Button in Card Controls */
-.card-controls .modify-button {
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 0.85rem;
-    min-width: 70px;
-    max-width: 80px;
-    text-align: center;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+/* Edit mode: the skill the stepper bar changes (StatEditBar) */
+.skill.is-selected {
+    background-color: var(--button-background);
+    box-shadow: inset 0 0 0 2px var(--special-text-color);
 }
-
-/* Icon-only description button */
-.description-toggle-button--icon {
-    width: auto;
-    min-width: 40px;
-    max-width: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.skill__name {
+    flex: 1 1 70%;
+    gap: var(--space-2xs);
+    min-width: 0;
 }
-
-.description-toggle-button--icon i {
-    font-size: 1rem;
+.skill__special {
+    font-size: var(--fs-2xs);
+}
+.skill__value {
+    flex: 0 0 auto;
+    font-size: var(--fs-m);
+}
+.skill__value--editing {
+    font-size: var(--fs-2xs);
+}
+.skill .skill__specialty {
+    flex: 0 0 1.5rem;
+    background-color: var(--secondary-color);
+}
+.skill .skill__specialty:checked {
+    background-color: var(--primary-color);
+}
+/* Outside edit mode a click on the mark opens the roll like the rest of the row */
+.skill .skill__specialty:disabled {
+    pointer-events: none;
 }
 
 /******************************
@@ -670,6 +590,15 @@ body[data-crt='off']::before {
     padding: 0 var(--space-s);
     text-align: center;
 }
+.app-header-data {
+    cursor: pointer;
+}
+.app-header-data__row {
+    padding-right: var(--space-m);
+}
+.app-header-data__row--border {
+    border-bottom: var(--border-primary-thick);
+}
 .app-header + hr {
     margin-top: 0;
 }
@@ -700,10 +629,10 @@ body[data-crt='off']::before {
     cursor: pointer;
 }
 .app-header__label {
-    font-size: 0.7rem;
+    font-size: var(--fs-xs);
     letter-spacing: 0.1em;
 }
 .app-header__value {
-    font-size: 1.3rem;
+    font-size: var(--fs-l);
     line-height: 1;
 }

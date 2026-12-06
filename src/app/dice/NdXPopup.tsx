@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GenericPopupProps } from '@/shared/ui/types.ts';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
+import Button from '@/shared/ui/Button.tsx';
+import { Field, FormGrid } from '@/shared/ui/Field.tsx';
 import useInputNumberState from '@/shared/hooks/useInputNumberState.ts';
 import { DiceProps } from '@/app/dice/dice.tsx';
 import { SoundManager } from '@/services/SoundManager.ts';
@@ -63,64 +65,43 @@ function NdXPopup({
             onConfirm={hasRolled ? handleConfirm : undefined}
             footerChildren={
                 !hasRolled && (
-                    <button className="confirmButton" onClick={handleRoll}>
+                    <Button variant="primary" grow onClick={handleRoll}>
                         {t('roll')}
-                    </button>
+                    </Button>
                 )
             }
             onClose={onClose}
         >
-            <div className="stack no-gap" style={{ width: '100%' }}>
-                {description && (
-                    <>
-                        <hr />
-                        <p className="dice-description">{description}</p>
-                    </>
-                )}
+            {description && <p className="dice-description">{description}</p>}
 
-                {diceCount === undefined && (
-                    <>
-                        <hr />
-                        <div className={'row l-distributed l-lastSmall'}>
-                            <p>{t('diceToRoll')}:</p>
-                            <input
-                                type={'number'}
-                                min={1}
-                                max={54} // on small devices it's the max with no overflow
-                                defaultValue={diceNumber}
-                                disabled={hasRolled}
-                                onChange={e => setDiceNumber(e.target.value)}
-                            />
-                        </div>
-                    </>
-                )}
-
-                <hr />
-
-                {/* Dice display */}
-                <div
-                    style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, 2.5rem)',
-                        gap: '0.7rem',
-                        justifyContent: 'center',
-                        minHeight: '2.5rem',
-                        margin: '0.5rem 0',
-                    }}
-                >
-                    {Array.from({ length: Number(diceNumber) }, (_, i) => (
-                        <DiceClass
-                            value={diceValues[i] ?? '?'}
-                            key={i}
-                            isActive={false}
-                            isRerolled={true}
+            {diceCount === undefined && (
+                <FormGrid>
+                    <Field label={t('diceToRoll')} htmlFor="ndx-dice-count">
+                        <input
+                            id="ndx-dice-count"
+                            type="number"
+                            min={1}
+                            max={54} // on small devices it's the max with no overflow
+                            defaultValue={diceNumber}
+                            disabled={hasRolled}
+                            onChange={e => setDiceNumber(e.target.value)}
                         />
-                    ))}
-                </div>
+                    </Field>
+                </FormGrid>
+            )}
 
-                {/* Results display */}
-                {renderSection?.(diceValues, hasRolled)}
+            <div className="ndx-popup__dice">
+                {Array.from({ length: Number(diceNumber) }, (_, i) => (
+                    <DiceClass
+                        value={diceValues[i] ?? '?'}
+                        key={i}
+                        isActive={false}
+                        isRerolled={true}
+                    />
+                ))}
             </div>
+
+            {renderSection?.(diceValues, hasRolled)}
         </BasePopup>
     );
 }

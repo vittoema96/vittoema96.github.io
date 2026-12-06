@@ -1,89 +1,37 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
-import {
-    getMaxSpecialValues,
-    getMinSpecialValue,
-} from '@/features/character/calculations/special.ts';
-import { isCharacterSpecial, SpecialType } from '@/features/character/model/special.ts';
+import { SpecialType } from '@/features/character/model/special.ts';
 import { CompanionSpecialType } from '@/features/character/model/companion.ts';
-import { COMPANION_TYPES } from '@/features/character/companions.ts';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
-import { updateCompanion } from '@/features/character/save/companion.ts';
+import { useSpecialEdit } from '@/app/character/useStatEdit.ts';
 
 interface StatGearProps {
     statType: CompanionSpecialType | SpecialType;
     isEditing?: boolean;
+    /** Edit mode: this gear is the one the stepper bar changes */
+    selected?: boolean;
+    /** Edit mode: tapping the gear selects it for the stepper bar */
+    onSelect?: (() => void) | undefined;
     children?: React.ReactNode;
 }
 
 /**
- * Reusable gear display component for Body/Mind stats
- * Works exactly like SpecialGear but for companion stats
+ * One SPECIAL (or companion BODY/MIND) gear. In edit mode it shows value/max and a tap selects
+ * it; the value is changed by the stepper bar (StatEditBar).
  */
-function StatGear({ statType, isEditing = false, children }: Readonly<StatGearProps>) {
+function StatGear({
+    statType,
+    isEditing = false,
+    selected = false,
+    onSelect,
+    children,
+}: Readonly<StatGearProps>) {
     const { t } = useTranslation();
     const { showConfirm } = usePopup();
-
-    const { character, updateCharacter, replenishLuck } = useCharacter();
-    const companion = character.companion!;
-
-    let value;
-    let maxValue;
-    let minValue;
-    if (isCharacterSpecial(statType)) {
-        value = character.special[statType];
-        const maxSpecialValues = getMaxSpecialValues(
-            character.origin,
-            character.perks,
-            character.traits,
-        );
-        maxValue = maxSpecialValues[statType];
-        minValue = getMinSpecialValue(
-            character.origin,
-            statType,
-            character.perks,
-            character.traits,
-        );
-    } else {
-        value = companion.special[statType];
-        maxValue = 10;
-        minValue = COMPANION_TYPES[companion.type].special[statType];
-    }
-
-    // Handle stat changes (click to increment in edit mode)
-    const handleClick = () => {
-        if (!isEditing) {
-            return;
-        }
-
-        const current = value;
-        const next = current < maxValue ? current + 1 : minValue; // Cycle back to base if at max
-
-        if (isCharacterSpecial(statType)) {
-            updateCharacter({
-                special: {
-                    [statType]: next,
-                },
-                currentLuck:
-                    statType === 'luck'
-                        ? Math.min(character.currentLuck, next)
-                        : character.currentLuck,
-            });
-        } else {
-            updateCharacter(
-                updateCompanion(companion.type, current => ({
-                    special: {
-                        ...current.special,
-                        [statType]:
-                            current.special[statType] < maxValue
-                                ? current.special[statType] + 1
-                                : minValue,
-                    },
-                })),
-            );
-        }
-    };
+    const { character, replenishLuck } = useCharacter();
+    // Implant bonus: value and maxValue include it, the saved (allocated) value does not
+    const { value, allocated, implantBonus, maxValue } = useSpecialEdit(statType);
 
     // Handle current luck replenish
     const handleLuckReplenish = () => {
@@ -103,11 +51,17 @@ function StatGear({ statType, isEditing = false, children }: Readonly<StatGearPr
 
     let valueText = `${value}`;
     if (isEditing) {
-        valueText += `/${maxValue}`;
+        valueText =
+            implantBonus > 0 ? `${allocated}+${implantBonus}/${maxValue}` : `${value}/${maxValue}`;
     }
 
     return (
-        <div onClick={() => handleClick()} className="special" style={style}>
+        <div
+            onClick={isEditing ? onSelect : undefined}
+            className={`special${isEditing && selected ? ' is-selected' : ''}`}
+            style={style}
+            aria-pressed={isEditing ? selected : undefined}
+        >
             <span className="special__name">{t(statType)}</span>
             <span style={{ fontSize: '24cqw' }}>{valueText}</span>
             {statType === 'luck' && (

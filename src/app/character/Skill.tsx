@@ -1,102 +1,69 @@
 import { useTranslation } from 'react-i18next';
-import React from 'react';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { FitText } from '@/shared/ui/FitText.tsx';
 import { getSpecialFromSkill, SkillType } from '@/features/character/model/skills.ts';
-import { getSkillMaxModifier, getSkillMaxValue } from '@/features/character/feats/rules';
+import { useSkillEdit } from '@/app/character/useStatEdit.ts';
 
 interface SkillProps {
     skillId: SkillType;
     isEditing: boolean;
+    /** Edit mode: this skill is the one the stepper bar changes */
+    selected?: boolean;
+    /** Edit mode: tapping the skill selects it for the stepper bar */
+    onSelect?: (() => void) | undefined;
 }
 
-function Skill({ skillId, isEditing }: Readonly<SkillProps>) {
+function Skill({ skillId, isEditing, selected = false, onSelect }: Readonly<SkillProps>) {
     const { t } = useTranslation();
     const { showD20Popup } = usePopup();
-    const { character, updateCharacter } = useCharacter();
+    const { character } = useCharacter();
 
     // Derived values - recalculated when character changes
     const specialName = getSpecialFromSkill(skillId);
-    const hasSpecialty = character.specialties.includes(skillId);
-    const specialtyBonus = hasSpecialty ? 2 : 0;
-    const skillMax =
-        getSkillMaxValue(character.perks, character.traits, character.origin) +
-        getSkillMaxModifier(
-            skillId,
-            hasSpecialty,
-            character.perks,
-            character.traits,
-            character.origin,
-        );
-    const skill = character.skills[skillId];
+    const { base, specialtyBonus, skillMax, hasSpecialty, toggleSpecialty } = useSkillEdit(skillId);
 
-    // Handle skill changes
+    // Out of edit mode a tap rolls; in edit mode it selects the skill for the stepper bar
     const onSkillClick = () => {
         if (!isEditing) {
             showD20Popup({ skillId: skillId });
             return;
         }
-
-        const next = skill < skillMax ? skill - specialtyBonus + 1 : 0; // Cycle back to 0 if at max
-
-        updateCharacter({
-            skills: {
-                [skillId]: next,
-            },
-        });
+        onSelect?.();
     };
 
     // Handle specialty checkbox changes
-    const onSpecialtyChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const checked = e.target.checked;
+    // In edit mode the cell's mark toggles the specialty too (same as the stepper bar)
+    const onSpecialtyChange = () => {
         if (!isEditing) {
             showD20Popup({ skillId: skillId });
             return;
         }
-
-        const currentSpecialties = character.specialties || [];
-        const newSpecialties = checked
-            ? [...currentSpecialties, skillId]
-            : currentSpecialties.filter(s => s !== skillId);
-
-        updateCharacter({ specialties: newSpecialties });
+        toggleSpecialty();
     };
     let valueText;
     if (isEditing) {
-        let baseValue = `${character.skills[skillId] - specialtyBonus}`;
-        if (specialtyBonus) {
-            baseValue += `+${specialtyBonus}`;
-        }
-        valueText = baseValue + `/${skillMax}`;
+        valueText = `${base}${specialtyBonus ? `+${specialtyBonus}` : ''}/${skillMax}`;
     } else {
         valueText = character.skills[skillId];
     }
 
     return (
-        <button className="row skill" onClick={onSkillClick}>
-            <div
-                className="stack"
-                style={{
-                    flex: '1 1 70%', // grow, shrink, basis
-                    gap: '2px',
-                    minWidth: 0,
-                }}
-            >
+        <button
+            className={`row skill${isEditing && selected ? ' is-selected' : ''}`}
+            onClick={onSkillClick}
+            aria-pressed={isEditing ? selected : undefined}
+        >
+            <div className="stack skill__name">
                 <FitText minSize={1} maxSize={15} wrap={isEditing}>
                     {t(skillId)}
                 </FitText>
-                <span style={{ fontSize: 'var(--space-m)' }}>
+                <span className="skill__special">
                     <i>[{t(specialName)}]</i>
                 </span>
             </div>
 
-            <span
-                style={{
-                    fontSize: isEditing ? '0.7rem' : '1rem',
-                    flex: '0 0 auto',
-                }}
-            >
+            <span className={`skill__value${isEditing ? ' skill__value--editing' : ''}`}>
                 {valueText}
             </span>
             <input
@@ -105,15 +72,8 @@ function Skill({ skillId, isEditing }: Readonly<SkillProps>) {
                 checked={hasSpecialty}
                 onClick={e => e.stopPropagation()}
                 onChange={onSpecialtyChange}
-                className="themed-svg"
+                className="themed-svg skill__specialty"
                 data-icon="vaultboy"
-                style={{
-                    pointerEvents: isEditing ? 'auto' : 'none',
-                    backgroundColor: hasSpecialty
-                        ? 'var(--primary-color)'
-                        : 'var(--secondary-color)',
-                    flex: '0 0 1.5rem',
-                }}
             />
         </button>
     );

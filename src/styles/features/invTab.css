@@ -16,38 +16,15 @@
     position: sticky;
     top: calc(-1 * var(--space-xl));
     padding: var(--space-m) 0;
-    z-index: 100;
+    z-index: var(--z-sticky-top);
 }
 
-.inventory-list__sort-btn {
-    flex: 1;
-    transition: all 0.2s ease;
+.inventory-list__controls .btn {
+    height: var(--control-size); /* sort buttons as tall as the square ones */
 }
-
-.inventory-list__sort-btn:hover {
-    background-color: var(--primary-color);
-    color: var(--secondary-color);
-}
-
-.inventory-list__sort-btn.active {
-    background-color: var(--primary-color);
-    color: var(--secondary-color);
-}
-
-.inventory-list__add-btn {
-    background-color: var(--primary-color);
-    border: var(--border-primary-thin);
-    color: var(--secondary-color);
-    transition: all 0.2s ease;
-}
-
-.inventory-list__add-btn:hover {
-    background-color: var(--button-background);
-    color: var(--primary-color);
-}
-
-.inventory-list__add-btn i {
-    font-size: 0.9rem;
+.inventory-list__sort-arrow {
+    font-size: 0.7em;
+    margin-left: var(--space-2xs);
 }
 
 /* Type Filter Dropdown */
@@ -59,12 +36,12 @@
     position: absolute;
     top: 100%;
     right: 0;
-    margin-top: 0.25rem;
+    margin-top: var(--space-xs);
     background-color: var(--secondary-color);
     border: var(--border-primary-thin);
-    border-radius: 3px;
+    border-radius: var(--radius-s);
     box-shadow: 5px 5px 10px var(--shadow-color);
-    z-index: 1001;
+    z-index: calc(var(--z-popup) + 1);
     min-width: 200px;
     max-height: 300px;
     overflow-y: auto;
@@ -79,15 +56,15 @@
     text-align: left;
     cursor: pointer;
     font-family: inherit;
-    font-size: 0.85rem;
+    font-size: var(--fs-s);
 }
 .card-stat-compact__meta {
     font-size: 0.65em;
-    opacity: 0.8;
+    opacity: var(--opacity-soft);
 }
 .card-stat-compact__secondary {
     font-size: 0.7em;
-    opacity: 0.7;
+    opacity: var(--opacity-muted);
     transition: background-color 0.2s ease;
 }
 
@@ -101,152 +78,24 @@
     font-weight: bold;
 }
 
-.inventory-list__empty {
-    padding: 2rem;
-    text-align: center;
-    color: var(--primary-color);
-    opacity: 0.6;
-    font-style: italic;
+/* Inventory rows (ListRow, see InventoryRow.tsx) */
+.inventory-list__items {
+    flex: 1; /* pushes the sticky selected panel to the bottom */
+    border-top: none; /* the sticky controls already draw it */
 }
-
-/* Inventory Row */
-.inventory-row {
-    position: relative;
-    border-bottom: var(--border-primary-thin);
-    background-color: var(--secondary-color-translucent);
-    transition: background-color 0.2s ease;
-}
-
-.inventory-row:hover {
-    background-color: var(--button-background);
-}
-
-.inventory-row.selected {
-    background-color: var(--primary-color);
-}
-
-.inventory-row.selected .inventory-row__name,
-.inventory-row.selected .inventory-row__subinfo,
-.inventory-row.selected .inventory-row__quantity,
-.inventory-row.selected .inventory-row__expand {
-    color: var(--secondary-color);
-}
-
-.inventory-row.selected .inventory-row__icon {
-    background-color: var(--secondary-color);
-}
-
-.inventory-row.selected .inventory-row__quantity {
-    background-color: var(--secondary-color);
-    color: var(--primary-color);
-}
-
-/* Row Header (Compact View) */
-.inventory-row__header {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem;
-    cursor: pointer;
-    user-select: none;
-}
-
 .inventory-row__icon {
     width: 2.5rem;
     height: 2.5rem;
-    flex-shrink: 0;
 }
-
-.inventory-row__info {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-}
-
-.inventory-row__name {
-    font-weight: bold;
-    font-size: 0.95rem;
-    color: var(--primary-color);
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 0.5rem;
-    min-width: 0;
-}
-
 .inventory-row__name-input {
-    flex: 1;
-    padding: 0.25rem 0.5rem;
-    font-size: 0.9rem;
-    font-weight: bold;
-    border: 2px solid var(--primary-color);
-    border-radius: 4px;
-    background: var(--secondary-color);
-    color: var(--primary-color);
-    min-width: 0;
     width: 100%;
-}
-
-.inventory-row__name-input:focus {
-    outline: none;
-    border-color: var(--accent-color);
-}
-
-.inventory-row__badges {
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-}
-
-.inventory-row__subinfo {
-    font-size: 0.75rem;
-    color: var(--primary-color);
-    opacity: 0.7;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.inventory-row__quantity {
-    font-size: 0.9rem;
-    color: var(--primary-color);
+    font-size: var(--fs-s);
     font-weight: bold;
-    padding: 0.25rem 0.5rem;
-    background-color: var(--secondary-color);
-    border: var(--border-primary-thin);
-    border-radius: 3px;
-    flex-shrink: 0;
 }
-
-/* Badges */
-.inventory-row__badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.65rem;
-    padding: 0.15rem 0.4rem;
-    border-radius: 3px;
-    font-weight: bold;
-    text-transform: uppercase;
-}
-
-.inventory-row__badge .themed-svg {
+.inventory-row__equipped .themed-svg {
     width: 0.9rem;
     height: 0.9rem;
     padding: 0;
-}
-
-.badge-success {
-    background-color: transparent;
-    color: var(--primary-color);
-    padding: 0.1rem 0.25rem;
-}
-
-.inventory-row.selected .badge-success .themed-svg {
-    background-color: var(--secondary-color);
 }
 
 /* Selected Item Display Area */
@@ -267,7 +116,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 1000;
+    z-index: var(--z-popup);
     box-shadow: 0 -3px 10px color-mix(in srgb, black 30%, transparent);
 }
 
@@ -280,43 +129,17 @@
 }
 
 .inventory-list__selected .card-header--compact {
-    padding: 0.3rem 0.4rem;
+    padding: var(--space-s) var(--space-m);
 }
 
 .inventory-list__selected .card-content--compact {
-    padding: 0 0.4rem;
+    padding: 0 var(--space-m);
 }
 
 /* A long description scrolls inside the selected card instead of covering the list */
 .inventory-list__selected .card-description-overlay__text,
 .inventory-list__selected .item-card__text {
     max-height: 35svh;
-}
-
-/* Shared subtab buttons used by Inventory and Data tabs */
-.subTab-button {
-    /* Override button behaviour */
-    color: var(--primary-color-very-translucent);
-    background-color: transparent;
-    border: none;
-    border-radius: 0;
-    font-size: 0.7rem;
-    padding: 0.25rem 0;
-
-    font-weight: normal;
-    box-sizing: border-box;
-}
-.subTab-button.active + .subTab-button,
-.subTab-button:has(+ .subTab-button.active) {
-    color: var(--primary-color-translucent);
-    font-size: 0.8rem;
-}
-.subTab-button.active {
-    font-size: 1rem;
-    font-weight: bolder;
-    color: var(--primary-color);
-    border-top: var(--border-primary-thick);
-    border-bottom: var(--border-primary-thick);
 }
 
 /**********************
@@ -337,7 +160,7 @@
 }
 
 .card-header {
-    padding: 10px;
+    padding: var(--space-l);
     align-items: start;
     background-color: var(--primary-color);
     color: var(--secondary-color);
@@ -346,24 +169,24 @@
 
 /* Compact Header - Single Line */
 .card-header--compact {
-    padding: 0.3rem 0.4rem;
+    padding: var(--space-s) var(--space-m);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--space-m);
 }
 
 .card-header__title {
     display: flex;
     align-items: center;
-    gap: 0.3rem;
+    gap: var(--space-s);
     flex: 1;
     min-width: 0;
 }
 
 .card-header__stats {
     display: flex;
-    gap: 0.4rem;
+    gap: var(--space-m);
     flex-shrink: 0;
 }
 
@@ -371,240 +194,59 @@
 .card-content__buttons {
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
+    gap: var(--space-s);
     justify-content: center;
     align-items: stretch;
 }
 
 .card-content__buttons-row {
     display: flex;
-    gap: 0.3rem;
+    gap: var(--space-s);
 }
 
-.card-action-btn {
-    background: none;
-    border: 1px solid var(--primary-color);
-    color: var(--primary-color);
-    cursor: pointer;
-    padding: 0.4rem;
-    border-radius: 3px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
-    flex: 1;
-}
-
-.card-action-btn i {
-    font-size: 0.9rem;
-}
-
-.card-action-btn .themed-svg {
-    width: 1.2rem;
-    height: 1.2rem;
-}
-
-.card-action-btn--primary {
-    background-color: var(--primary-color);
-    color: var(--secondary-color);
-}
-
-.card-action-btn--primary .themed-svg {
-    background-color: var(--secondary-color);
-}
-
-.card-action-btn--primary.disabled {
-    background-color: var(--secondary-color);
-    color: var(--primary-color);
-}
-
-.card-action-btn--primary.disabled .themed-svg {
-    background-color: var(--primary-color);
-}
-
-.card-action-btn--large {
+/* Primary card action (equip, attack, read): a square that fills the column width */
+.item-card__action {
+    width: 100%;
     min-height: 3.2rem;
     aspect-ratio: 1 / 1;
+    padding: var(--space-m);
 }
-
-.card-action-btn--large i {
-    font-size: 1.5rem;
-}
-
-.card-action-btn--large .themed-svg {
+.item-card__action .themed-svg {
     width: 1.8rem;
     height: 1.8rem;
 }
-
-.card-action-btn--small {
-    min-height: 1.5rem;
-    padding: 0.3rem;
+.item-card__action.btn--primary .themed-svg {
+    background-color: var(--secondary-color);
 }
-
-.card-action-btn--small i {
-    font-size: 0.75rem;
+.card-content__buttons-row .btn--square {
+    width: auto;
 }
 
 .card-stat-icon {
     display: flex;
     align-items: center;
-    gap: 0.2rem;
-    font-size: 0.75rem;
+    gap: var(--space-xs);
+    font-size: var(--fs-xs);
 }
 
 .card-stat-icon i {
-    font-size: 0.75rem;
-    opacity: 0.8;
+    font-size: var(--fs-xs);
+    opacity: var(--opacity-soft);
 }
 
 .card-quantity {
-    font-size: 0.75rem;
-    opacity: 0.9;
-}
-
-.card__header-stats {
-    display: flex;
-    flex-direction: column;
-    font-size: 0.6rem;
+    font-size: var(--fs-xs);
+    opacity: var(--opacity-soft);
 }
 
 .card-content--compact {
-    padding: 0 0.4rem;
+    padding: 0 var(--space-m);
 }
 
-.trait-perk-item {
-    margin-bottom: var(--space-m);
-}
-.trait-perk-item__clickable {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: var(--space-m);
-    min-width: 0;
-    cursor: pointer;
-}
-.trait-perk-item__clickable--actions {
-    cursor: default;
-}
-.trait-perk-item__info {
-    flex: 1;
-    min-width: 0;
-}
-.trait-perk-item__name {
-    display: flex;
-    align-items: center;
-    gap: var(--space-m);
-}
-
-/* Perk artwork (PerkArt): floated in the description, text wraps around it */
-.trait-perk-item__description {
-    /* Contain the floated artwork, so the box is never shorter than the image */
-    display: flow-root;
-}
-.perk-art {
-    float: right;
-    width: 7rem;
-    height: 7rem;
-    margin: 0 0 var(--space-m) var(--space-m);
-}
-.perk-art--small {
-    width: 4.5rem;
-    height: 4.5rem;
-}
-.trait-perk-item__name-label {
-    font-weight: bold;
-}
-/* Not implemented: error color */
-.trait-perk-item__name-label--disabled {
-    color: var(--failure-color);
-}
-/* Partly implemented: warning color */
-.trait-perk-item__name-label--partial {
-    color: var(--warning-color);
-}
-.trait-perk-item__expand {
-    margin-left: var(--space-xs);
-    flex-shrink: 0;
-}
-.trait-perk-item__actions {
-    display: flex;
-    gap: var(--space-s);
-    align-items: center;
-    flex-shrink: 0;
-}
-.trait-perk-item__button {
-    padding: 0;
-    border-radius: 3px;
-    cursor: pointer;
-    font-size: 0.85rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    flex-shrink: 0;
-    background: transparent;
-    border: var(--border-primary-thin);
-}
-.perk-action-button {
-    background-color: var(--primary-color);
-    border: none;
-    font-size: 0.9rem;
-    color: var(--secondary-color);
-}
-.trait-perk-item__button--delete {
-    color: var(--failure-color);
-}
-.trait-perk-item__button--change {
-    color: var(--primary-color);
-}
-.trait-perk-item__description {
-    padding: var(--space-l);
-    border-top: var(--border-primary-thin);
-    font-size: 0.85rem;
-    line-height: 1.5;
-    position: relative;
-}
-.trait-perk-item__description p {
-    margin: 0;
-}
-.trait-perk-item__benefit {
-    margin-bottom: var(--space-m);
-}
-.trait-perk-item__benefit-label {
-    color: var(--success-color);
-}
-.trait-perk-item__penalty-label {
-    color: var(--failure-color);
-}
-
-.card-controls {
-    margin: 5px;
-    justify-content: space-around;
-    align-items: center;
-    display: flex;
-}
-
-.card-controls--compact {
-    margin: 0;
-    padding: 0.3rem 0.4rem;
-    gap: 0.4rem;
-}
-
-.modify-button--compact,
-.description-toggle-button--compact {
-    padding: 0.3rem 0.5rem;
-    font-size: 0.85rem;
-    min-width: auto;
-}
-.description-toggle-button {
-    padding: 0.5rem;
-    flex: auto;
-}
 .description {
-    padding: 10px;
+    padding: var(--space-l);
     text-align: justify;
-    font-size: 0.8rem;
+    font-size: var(--fs-s);
     line-height: 1.5;
 }
 /*** Card Overlay ***/
@@ -618,18 +260,18 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 10;
-    gap: 1rem;
+    z-index: var(--z-sticky);
+    gap: var(--space-xl);
 }
 .card-overlay button {
-    padding: 0.75rem 1rem;
-    font-size: 1.5rem;
+    padding: var(--space-l) var(--space-xl);
+    font-size: var(--fs-xl);
     display: flex;
     justify-content: center;
     align-items: center;
     min-width: 60px;
     min-height: 60px;
-    border-radius: 5px;
+    border-radius: var(--radius-m);
     border: var(--border-primary-thin);
 }
 .card-overlay button img {
@@ -648,8 +290,8 @@
     backdrop-filter: blur(2px);
     display: flex;
     flex-direction: column;
-    z-index: 15;
-    padding: 1rem;
+    z-index: calc(var(--z-sticky) + 5);
+    padding: var(--space-xl);
     overflow-y: auto;
 }
 
@@ -657,36 +299,23 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--space-xl);
     height: 100%;
 }
 
+/* Top right corner, over the text, which leaves room for it */
 .card-description-overlay__close {
-    /* Top right corner, over the text, which leaves room for it */
     position: absolute;
     top: 0;
     right: 0;
-    background: none;
-    border: none;
-    color: var(--primary-color);
-    font-size: 1.2rem;
-    cursor: pointer;
-    padding: 0.25rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.card-description-overlay__close:hover {
-    color: var(--failure-color);
 }
 
 .card-description-overlay__text {
     flex: 1;
-    padding-right: 1.75rem;
+    padding-right: var(--control-size);
     overflow-y: auto;
     color: var(--primary-color);
-    font-size: 0.85rem;
+    font-size: var(--fs-s);
     line-height: 1.6;
 }
 
@@ -699,10 +328,10 @@
 .item-card__main {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.5rem;
+    gap: var(--space-m);
     align-items: center;
     /* Space above and below even when the buttons are the tallest column */
-    padding: 0.3rem 0;
+    padding: var(--space-s) 0;
 }
 .item-card__main--actions {
     grid-template-columns: minmax(0, 1fr) 3.5rem;
@@ -714,10 +343,10 @@
 
 /* Text-only body (ammo, misc, magazines, rare books, custom items) */
 .item-card__text {
-    padding: 1rem 0.6rem;
+    padding: var(--space-xl) var(--space-m);
     overflow-y: auto;
     color: var(--primary-color);
-    font-size: 0.85rem;
+    font-size: var(--fs-s);
     line-height: 1.6;
 }
 .item-card__text p {
@@ -725,21 +354,8 @@
     white-space: pre-wrap;
 }
 .item-card__text p + p {
-    margin-top: 0.75rem;
+    margin-top: var(--space-l);
 }
-
-.delete-button {
-    background-color: var(--failure-color);
-}
-
-.rename-button {
-    background-color: var(--primary-color);
-    color: var(--secondary-color);
-}
-
-/* Buttons moved to src/styles/app.components.css */
-
-/* Dice styles moved to src/styles/app.components.css */
 
 /*** Custom templates - common ***/
 .stats {
@@ -753,11 +369,11 @@
 .card-stat div {
     text-align: center;
     border: 1px solid var(--primary-color);
-    padding: 5px 4px;
+    padding: var(--space-s) var(--space-xs);
     /* Grows past the minimum for long labels (Radioactive) instead of overflowing */
     min-width: 60px;
     white-space: nowrap;
-    font-size: 0.6rem;
+    font-size: var(--fs-2xs);
     font-weight: bold;
 }
 .card-stat div:first-child {
@@ -770,21 +386,21 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--space-m);
 }
 
 /* 3-Column Layout for Weapons (the card adds the buttons column) */
 .card-weapon-stats--3col {
     display: grid;
     grid-template-columns: auto auto auto;
-    gap: 0.5rem;
+    gap: var(--space-m);
     align-items: center;
 }
 
 .card-weapon-stats__column {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: var(--space-xs);
     align-items: stretch;
 }
 
@@ -792,16 +408,16 @@
     display: grid;
     grid-template-columns: 1.1rem 1fr;
     align-items: center;
-    gap: 0.4rem;
-    font-size: 0.8rem;
+    gap: var(--space-m);
+    font-size: var(--fs-s);
 }
 
 .card-stat-compact i {
-    font-size: 1rem;
+    font-size: var(--fs-m);
     width: 1.1rem;
     text-align: left;
     color: var(--primary-color);
-    opacity: 0.9;
+    opacity: var(--opacity-soft);
 }
 
 .card-stat-compact__iconify {
@@ -810,7 +426,7 @@
     display: inline-block;
     text-align: left;
     color: var(--primary-color);
-    opacity: 0.9;
+    opacity: var(--opacity-soft);
     flex-shrink: 0;
     vertical-align: -0.125em;
     filter: drop-shadow(0 0 5px var(--animation-glow-color))
@@ -840,7 +456,7 @@
 }
 
 .card-stat-compact__icon-group .fa-plus {
-    font-size: 0.6rem;
+    font-size: var(--fs-2xs);
     margin-left: -0.15rem;
 }
 
@@ -851,54 +467,54 @@
 .card-stat-compact__values {
     display: flex;
     flex-direction: column;
-    gap: 0.1rem;
-    font-size: 0.75rem;
+    gap: var(--space-2xs);
+    font-size: var(--fs-xs);
     align-items: center;
 }
 
 .card-stat-compact__values div {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: var(--space-xs);
 }
 
 .card-stat-compact__values i {
-    font-size: 0.7rem;
+    font-size: var(--fs-xs);
 }
 
 .card-weapon-image--compact {
     width: 5rem;
     height: 5rem;
     flex-shrink: 0;
-    opacity: 0.9;
+    opacity: var(--opacity-soft);
 }
 
 .card-apparel-image--compact {
     width: 5rem;
     height: 5rem;
     flex-shrink: 0;
-    opacity: 0.9;
+    opacity: var(--opacity-soft);
 }
 
 /* Compact Apparel Stats */
 .card-apparel-stats {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: var(--space-m);
 }
 
 /* 3-Column Layout for Apparel (the card adds the buttons column) */
 .card-apparel-stats--3col {
     display: grid;
     grid-template-columns: auto auto auto;
-    gap: 0.5rem;
+    gap: var(--space-m);
     align-items: center;
 }
 
 .card-apparel-stats__column {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: var(--space-xs);
     align-items: stretch;
 }
 
@@ -906,12 +522,12 @@
     display: grid;
     grid-template-columns: 1.1rem 1fr;
     align-items: center;
-    gap: 0.4rem;
-    font-size: 0.75rem;
+    gap: var(--space-m);
+    font-size: var(--fs-xs);
 }
 
 .card-apparel-stats__locations i {
-    font-size: 1rem;
+    font-size: var(--fs-m);
     width: 1.1rem;
     text-align: left;
     color: var(--primary-color);
@@ -920,49 +536,19 @@
 .card-apparel-stats__locations-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem;
+    gap: var(--space-s);
     text-align: center;
 }
 
 .card-apparel-stats__locations-list span {
-    font-size: 0.75rem;
-    padding: 0.15rem 0.35rem;
+    font-size: var(--fs-xs);
+    padding: var(--space-2xs) var(--space-s);
     background-color: var(--button-background);
-    border-radius: 2px;
+    border-radius: var(--radius-s);
 }
 
-.card-weapon-image {
-    margin: 10px;
-    align-self: stretch;
-    flex-grow: 1;
-}
 .card-aid-image {
     min-width: 2.5rem;
     min-height: 2.5rem;
-    margin: 5px;
-}
-
-/* Long press dropdown: one line per copy of a perk or trait taken more than once */
-.trait-perk-item__instances {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-s);
-    padding: var(--space-s) var(--space-m);
-    border-top: var(--border-primary-thin);
-}
-.trait-perk-item__instance {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-m);
-}
-
-/* Warning shown at the bottom of perks and traits that are not automated.
-   clear: both keeps the line below the floated perk artwork. */
-.trait-perk-item__disclaimer {
-    clear: both;
-    color: var(--warning-color);
-    font-size: 0.85rem;
-    padding: var(--space-s) var(--space-m);
-    border-top: var(--border-primary-thin);
+    margin: var(--space-s);
 }

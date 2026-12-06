@@ -3,8 +3,12 @@ import type { FallbackProps } from 'react-error-boundary';
 /**
  * Fallback UI shown by ErrorBoundary when an unhandled error is caught.
  * Used as `fallbackRender` prop of <ErrorBoundary> from react-error-boundary.
+ *
+ * Restart reloads the page instead of calling resetErrorBoundary: the crash may come from
+ * in-memory store state (module-level Zustand store), which a boundary reset would re-render
+ * unchanged, so the same error came straight back. A reload re-creates the store from storage.
  */
-export function ErrorFallback({ error, resetErrorBoundary }: Readonly<FallbackProps>) {
+export function ErrorFallback({ error }: Readonly<FallbackProps>) {
     const errorMessage = error instanceof Error ? error.message : String(error);
     const errorStack = error instanceof Error ? error.stack : undefined;
 
@@ -24,7 +28,7 @@ export function ErrorFallback({ error, resetErrorBoundary }: Readonly<FallbackPr
             </p>
 
             <button
-                onClick={resetErrorBoundary}
+                onClick={() => window.location.reload()}
                 className="error-screen__restart"
             >
                 🔄 Restart Pip-Boy

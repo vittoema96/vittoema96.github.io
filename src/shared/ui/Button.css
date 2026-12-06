@@ -1,0 +1,52 @@
+/* Buttons: one component, five variants (see Button.tsx). Base look comes from base.css. */
+.btn {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+}
+.btn--primary,
+.btn--secondary.active {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    text-shadow: none;
+}
+.btn--cancel {
+    background-color: var(--cancel-btn-background);
+    color: var(--primary-color);
+}
+.btn--danger {
+    background-color: color-mix(in srgb, var(--delete-button-color) 25%, var(--secondary-color));
+    border-color: var(--delete-button-color);
+    color: var(--delete-button-color);
+    text-shadow: none;
+}
+.btn--ghost {
+    background: none;
+    border-color: transparent;
+}
+.btn--ghost.active {
+    border-color: var(--primary-color);
+}
+.btn--s {
+    padding: var(--space-xs) var(--space-s);
+    font-size: var(--fs-xs);
+}
+.btn--square {
+    flex: 0 0 auto;
+    width: var(--control-size);
+    height: var(--control-size);
+    padding: 0;
+}
+.btn--square.btn--s {
+    width: calc(var(--control-size) * 0.8);
+    height: calc(var(--control-size) * 0.8);
+}
+.btn--square img {
+    width: 60%;
+    height: 60%;
+}
+.btn--grow {
+    flex: 1 1 auto;
+}

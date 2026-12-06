@@ -1,0 +1,38 @@
+/* Edit-mode stepper (see StatEditBar.tsx): pinned to the bottom of the scrolling tab */
+.stat-edit-bar {
+    position: sticky;
+    /* sticky stops at the scroller's padding: reach past it so nothing shows below */
+    bottom: calc(-1 * var(--space-xl));
+    z-index: var(--z-sticky-top);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    /* full width, and over the tab's bottom padding (the bar is the tab's last element) */
+    margin: 0 calc(-1 * var(--space-xl)) calc(-1 * var(--space-xl));
+    padding: var(--space-m) var(--space-xl);
+    background-color: var(--secondary-color);
+    border-top: var(--border-primary-thick);
+}
+.stat-edit-bar__label {
+    flex: 1;
+    min-width: 0;
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+/* Specialty on/off (skills only): the square stays, the vault boy lights up when on
+   (like the mark in the skill cells) */
+.stat-edit-bar__specialty .themed-svg {
+    width: 60%;
+    height: 60%;
+    background-color: var(--primary-color-half);
+}
+.stat-edit-bar__specialty.is-on .themed-svg {
+    background-color: var(--primary-color);
+}
+/* Room for the widest value ("10+2 / 10"), so the buttons never move when "+2" appears */
+.stat-edit-bar .stepper__value {
+    min-width: 5.5em;
+}

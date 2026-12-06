@@ -1,0 +1,25 @@
+/* Sub-tab strip used by INV, DATA and Settings */
+.sub-tab {
+    /* Override button behaviour */
+    color: var(--primary-color-very-translucent);
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    font-size: var(--fs-xs);
+    padding: var(--space-xs) 0;
+
+    font-weight: normal;
+    box-sizing: border-box;
+}
+.sub-tab.active + .sub-tab,
+.sub-tab:has(+ .sub-tab.active) {
+    color: var(--primary-color-translucent);
+    font-size: var(--fs-s);
+}
+.sub-tab.active {
+    font-size: var(--fs-m);
+    font-weight: bolder;
+    color: var(--primary-color);
+    border-top: var(--border-primary-thick);
+    border-bottom: var(--border-primary-thick);
+}

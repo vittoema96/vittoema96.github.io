@@ -8,6 +8,8 @@ import { getLocationDRBonus, hasRadiationImmunity } from '@/features/character/f
 import { PerkId } from '@/features/character/feats/perks.ts';
 import { SpecialMap } from '@/features/character/model/special.ts';
 import { TraitId } from '@/features/character/feats/traits.ts';
+import type { ImplantId } from '@/features/character/model/implants.ts';
+import { getImplantDamageResistance } from '@/features/character/implants.ts';
 
 export function calculateDamageResistances(
     special: SpecialMap,
@@ -16,6 +18,7 @@ export function calculateDamageResistances(
     perks: PerkId[],
     traits: TraitId[],
     isEncumbered = false,
+    implants: readonly ImplantId[] = [],
 ) {
     // Init bodyParts with values = 0
     const locationsDR = Object.fromEntries(
@@ -65,9 +68,10 @@ export function calculateDamageResistances(
     });
 
     const drBonus = getLocationDRBonus(special, items, perks, traits, origin, { isEncumbered });
+    const implantDR = getImplantDamageResistance(implants);
     Object.values(locationsDR).forEach(dr => {
-        dr.physical += drBonus.physical;
-        dr.energy += drBonus.energy;
+        dr.physical += drBonus.physical + implantDR;
+        dr.energy += drBonus.energy + implantDR;
         dr.radiation += drBonus.radiation;
     });
 

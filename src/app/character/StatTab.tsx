@@ -9,10 +9,28 @@ import { SPECIAL } from '@/features/character/model/special.ts';
 import { SKILLS } from '@/features/character/model/skills.ts';
 import StatGear from '@/app/character/StatGear.tsx';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
+import Button from '@/shared/ui/Button.tsx';
+import IconButton from '@/shared/ui/IconButton.tsx';
+import SectionHeader from '@/shared/ui/SectionHeader.tsx';
+import { getStatAllocationAlert } from '@/app/character/allocationAlert.ts';
+import ImplantList from '@/app/character/ImplantList.tsx';
+import StatEditBar from '@/app/character/StatEditBar.tsx';
+import { StatSelection } from '@/app/character/useStatEdit.ts';
 
 function StatTab() {
     const { t } = useTranslation();
     const [isEditing, setIsEditing] = useState(false);
+    // Edit mode: the SPECIAL or skill the stepper bar changes
+    const [selection, setSelection] = useState<StatSelection>(null);
+    const toggleEditing = () => {
+        setIsEditing(!isEditing);
+        setSelection(null);
+    };
+    const isSelected = (kind: 'special' | 'skill', id: string) =>
+        selection?.kind === kind && selection.id === id;
+    // Tapping the selected stat again deselects it
+    const select = (next: NonNullable<StatSelection>) =>
+        setSelection(prev => (prev?.kind === next.kind && prev.id === next.id ? null : next));
     const { character } = useCharacter();
     const { showNd6Popup, showNd20Popup } = usePopup();
 
@@ -21,14 +39,22 @@ function StatTab() {
     const specialPoints = character.specialPoints;
     const skillPoints = character.skillPoints;
     const specialtyPoints = character.specialtyPoints;
+    const allocationAlert = getStatAllocationAlert(character);
 
     const bonusSpecialtyPoints = specialtyPoints.bonus.reduce((acc, b) => {
         acc += b.remaining;
         return acc;
     }, 0);
 
-    let pointsClasses = 'row l-distributed';
-    pointsClasses += bonusSpecialtyPoints <= 0 ? ' l-lastSmall' : '';
+    const pointsClass = (points: number) =>
+        [
+            'row l-distributed',
+            bonusSpecialtyPoints <= 0 && 'l-lastSmall',
+            points < 0 && 'text-failure',
+            points > 0 && 'text-warning',
+        ]
+            .filter(Boolean)
+            .join(' ');
 
     return (
         <section className="tabContent">
@@ -36,32 +62,17 @@ function StatTab() {
 
             {isEditing && (
                 <div className="inventory-list__controls stack">
-                    <div
-                        style={specialPoints < 0 ? { color: 'var(--failure-color)' } : {}}
-                        className={pointsClasses}
-                    >
+                    <div className={pointsClass(specialPoints)}>
                         <span className="h4">{t('availableSpecial')}</span>
                         <span className="h4">{specialPoints}</span>
                     </div>
-                    <div
-                        style={skillPoints < 0 ? { color: 'var(--failure-color)' } : {}}
-                        className={pointsClasses}
-                    >
+                    <div className={pointsClass(skillPoints)}>
                         <span className="h4">{t('availableSkillPoints')}</span>
                         <span className="h4">{skillPoints}</span>
                     </div>
-                    <div
-                        style={
-                            specialtyPoints.generic < 0
-                                ? {
-                                      color: 'var(--failure-color)',
-                                  }
-                                : {}
-                        }
-                        className={pointsClasses}
-                    >
+                    <div className={pointsClass(specialtyPoints.generic)}>
                         <span className="h4">{t('availableSpecialtyPoints')}</span>
-                        <div style={{ display: 'flex', flexDirection: 'column' }}>
+                        <div className="stack no-gap">
                             <span className="h4">
                                 {specialtyPoints.generic}
                                 {bonusSpecialtyPoints > 0 ? ` (${t('any')})` : ''}
@@ -83,7 +94,13 @@ function StatTab() {
 
             <div id="c-special">
                 {SPECIAL.map(specialName => (
-                    <StatGear key={specialName} statType={specialName} isEditing={isEditing} />
+                    <StatGear
+                        key={specialName}
+                        statType={specialName}
+                        isEditing={isEditing}
+                        selected={isSelected('special', specialName)}
+                        onSelect={() => select({ kind: 'special', id: specialName })}
+                    />
                 ))}
             </div>
 
@@ -130,49 +147,56 @@ function StatTab() {
             {/* Skills Section */}
             {/* TODO: Could sort skills in different ways other than alphabetically */}
             <div>
-                <div className={'row l-lastSmall l-spaceBetween'}>
-                    <div
-                        style={{
-                            fontSize: '2rem',
-                            marginTop: '2rem',
-                        }}
-                        className="form-label"
-                    >
-                        {t('skills')}
-                    </div>
-                    <div className={'row'} style={{ width: 'auto' }}>
-                        <button
-                            style={{ flexShrink: 0 }}
-                            onClick={() => showNd6Popup({ title: 'Nd6' })}
-                        >
-                            <i className={'fas fa-dice-d6 fa-xl'} />
-                        </button>
-                        <button
-                            style={{ flexShrink: 0 }}
-                            onClick={() => showNd20Popup({ title: 'Nd20' })}
-                        >
-                            <i className={'fas fa-dice-d20 fa-xl'} />
-                        </button>
-                    </div>
-                </div>
-                <section
-                    style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))',
-                        gap: 'var(--space-s)',
-                        width: '100%',
-                    }}
-                >
+                <SectionHeader
+                    title={t('skills')}
+                    actions={
+                        <>
+                            <IconButton
+                                icon="fas fa-dice-d6 fa-lg"
+                                label="Nd6"
+                                onClick={() => showNd6Popup({ title: 'Nd6' })}
+                            />
+                            <IconButton
+                                icon="fas fa-dice-d20 fa-lg"
+                                label="Nd20"
+                                onClick={() => showNd20Popup({ title: 'Nd20' })}
+                            />
+                        </>
+                    }
+                />
+                <section className="skills-grid">
                     {sortedSkills.map(skillId => {
-                        return <Skill key={skillId} skillId={skillId} isEditing={isEditing} />;
+                        return (
+                            <Skill
+                                key={skillId}
+                                skillId={skillId}
+                                isEditing={isEditing}
+                                selected={isSelected('skill', skillId)}
+                                onSelect={() => select({ kind: 'skill', id: skillId })}
+                            />
+                        );
                     })}
                 </section>
             </div>
 
+            {/* Implants: only while editing */}
+            {isEditing && <ImplantList />}
+
             {/* Edit Stats Button */}
-            <button className="button" onClick={() => setIsEditing(!isEditing)}>
+            <Button active={isEditing} onClick={toggleEditing}>
+                {!isEditing && allocationAlert && (
+                    <i
+                        className={`fas fa-triangle-exclamation text-${allocationAlert}`}
+                        title={t(
+                            allocationAlert === 'failure' ? 'overspentPoints' : 'unassignedPoints',
+                        )}
+                    />
+                )}{' '}
                 {isEditing ? t('stopEditing') : t('editStats')}
-            </button>
+            </Button>
+
+            {/* Last, so it pins over the tab's bottom edge */}
+            {isEditing && <StatEditBar selection={selection} />}
         </section>
     );
 }

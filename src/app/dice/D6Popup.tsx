@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { useTranslation } from 'react-i18next';
 import { CreatureType, getHitLocationFromRoll, rollD20 } from '@/app/dice/diceUtils.ts';
@@ -7,10 +7,12 @@ import { GenericPopupProps } from '@/shared/ui/types.ts';
 import Tag from '@/shared/ui/Tag.tsx';
 import { RollerType, usePopup } from '@/app/shell/PopupContext.tsx';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
-import DialogPortal from '@/shared/ui/DialogPortal.tsx';
-import PopupHeader from '@/shared/ui/PopupHeader.tsx';
+import Button from '@/shared/ui/Button.tsx';
+import IconButton from '@/shared/ui/IconButton.tsx';
+import Stepper from '@/shared/ui/Stepper.tsx';
+import MeltdownPopup from '@/app/dice/MeltdownPopup.tsx';
 import useDice from '@/app/dice/useDice.ts';
-import { D6Dice, getFaceClass } from '@/app/dice/dice.tsx';
+import { D6Dice } from '@/app/dice/dice.tsx';
 
 import { isCloseCombat } from '@/features/item/utils.ts';
 import { useWeaponStats } from '@/app/dice/useWeaponStats.ts';
@@ -61,9 +63,8 @@ function D6Popup({
     hitTorso = false,
 }: Readonly<D6PopupProps>) {
     const { t } = useTranslation();
-    const dialogRef = useRef<HTMLDialogElement>(null);
     const { character, updateCharacter } = useCharacter();
-    const { open } = usePopup();
+    const { open, showAlert } = usePopup();
     const groupAp = useGroupAp();
 
     // Get weapon data with mods applied
@@ -206,29 +207,9 @@ function D6Popup({
     // States relative to PERKS
     const [burstEffectsUsed, setBurstEffectsUsed] = useState(0); // Number of burst effects activated
 
-    const [meltdownDiceValues, setMeltdownDiceValues] = useState<number[]>([]); // Meltdown dice results
-
-    // Meltdown functions
-    const getMeltdownDiceCount = () => {
-        return Math.floor(diceCount / 2);
-    };
-    const rollMeltdownDice = () => {
-        const diceCount = getMeltdownDiceCount();
-        const rolls = Array.from({ length: diceCount }, () => Math.floor(Math.random() * 6) + 1);
-        setMeltdownDiceValues(rolls);
-        // Rolling the explosion uses Meltdown for this weapon, even if the result is not confirmed
-        setActionUsages(prev => ({ ...prev, perkMeltdown: 1 }));
-    };
-    const getMeltdownEffectCount = () => {
-        return meltdownDiceValues.filter(roll => roll === 3 || roll === 4).length;
-    };
-    const closeMeltdownPopup = () => {
-        setActiveModalId(null);
-        setMeltdownDiceValues([]);
-    };
-    const confirmMeltdown = () => {
-        closeMeltdownPopup();
-    };
+    // Meltdown: half the damage dice, rolled in their own popup
+    const getMeltdownDiceCount = () => Math.floor(diceCount / 2);
+    const closeMeltdownPopup = () => setActiveModalId(null);
 
     // Count functions
     const getActiveDiceCount = () => diceActive.filter(Boolean).length;
@@ -319,7 +300,7 @@ function D6Popup({
 
             if (extraHitsType === 'ammo' && isActivating && ammoId) {
                 if (ammoCount < ammoCost + ammoStep) {
-                    alert(t('notEnoughAmmoAlert'));
+                    showAlert(t('notEnoughAmmoAlert'));
                     return;
                 }
             }
@@ -329,7 +310,7 @@ function D6Popup({
                 isActivating &&
                 !groupAp.canPay(getActiveExtraDiceCount() + 1)
             ) {
-                alert(t('notEnoughApAlert'));
+                showAlert(t('notEnoughApAlert'));
                 return;
             }
 
@@ -364,11 +345,11 @@ function D6Popup({
         updateCharacter(prev => {
             const current = calculateCharacter(prev);
             if (current.currentLuck < luck) {
-                alert(t('notEnoughLuckAlert'));
+                showAlert(t('notEnoughLuckAlert'));
                 return {};
             }
             if (!roller && getWeaponAmmoCount(itemData, current, usingItem) < ammo + reservedAmmo) {
-                alert(t('notEnoughAmmoAlert'));
+                showAlert(t('notEnoughAmmoAlert'));
                 return {};
             }
             spent = true;
@@ -384,7 +365,7 @@ function D6Popup({
     // Handle roll/reroll
     const handleRoll = () => {
         if (getActiveCount() === 0) {
-            alert(t('selectDiceAlert'));
+            showAlert(t('selectDiceAlert'));
             return;
         }
 
@@ -400,7 +381,7 @@ function D6Popup({
         if (!hasRolled && !roller && extraHitsType === 'ap') {
             const apCost = getActiveExtraDiceCount();
             if (!groupAp.canPay(apCost)) {
-                alert(t('notEnoughApAlert'));
+                showAlert(t('notEnoughApAlert'));
                 return;
             }
             setApSpent(apCost);
@@ -454,14 +435,6 @@ function D6Popup({
     };
 
     const [activeModalId, setActiveModalId] = useState<string | null>(null);
-
-    useEffect(() => {
-        if (activeModalId && dialogRef.current) {
-            dialogRef.current.showModal();
-        } else if (!activeModalId && dialogRef.current) {
-            dialogRef.current.close();
-        }
-    }, [activeModalId]);
 
     // 2. Action execution handler
     const handleActionClick = (action: FeatRollAction) => {
@@ -559,7 +532,6 @@ function D6Popup({
     return (
         <>
             <BasePopup
-                className="d6-popup"
                 title={itemData.ID}
                 onClose={onClose}
                 beforeClose={payBurstAmmo}
@@ -567,8 +539,9 @@ function D6Popup({
                     <>
                         {(!hasRolled ||
                             !(diceRerolled.every(Boolean) && extraDiceRerolled.every(Boolean))) && (
-                            <button
-                                className="confirmButton"
+                            <Button
+                                variant="primary"
+                                grow
                                 onClick={handleRoll}
                                 disabled={
                                     !isCloseCombat(itemData.CATEGORY) &&
@@ -576,7 +549,7 @@ function D6Popup({
                                 }
                             >
                                 {hasRolled ? t('reroll') : t('roll')}
-                            </button>
+                            </Button>
                         )}
 
                         {rollActions.map(action => {
@@ -597,27 +570,23 @@ function D6Popup({
                             const rankSuffix = maxUses > 1 ? ` (${usedCount}/${maxUses})` : '';
 
                             return (
-                                <button
+                                <Button
                                     key={action.id}
-                                    className="confirmButton"
+                                    variant="primary"
+                                    grow
                                     onClick={() => handleActionClick(action)}
                                     disabled={isDisabled}
                                     title={t(`${action.id}Description`)}
                                 >
                                     {t(action.id)}
                                     {rankSuffix}
-                                </button>
+                                </Button>
                             );
                         })}
                     </>
                 }
             >
                 <div className="stack no-gap dice-popup__subtitle">
-                    {/* Damage Type */}
-                    <div className="h4">
-                        {t('damage')}: {itemData.DAMAGE_TYPES.map(dt => t(dt)).join(', ')}
-                    </div>
-
                     {/* Effects and Qualities Tags */}
                     {(weaponEffects.length > 0 ||
                         itemData.QUALITIES.length > 0 ||
@@ -703,26 +672,25 @@ function D6Popup({
                         onChange={e => setTargetCreatureType(e.target.value as CreatureType)}
                         className="dice-popup__select dice-popup__select--fill"
                     >
-                        {sortByLocalizedLabel(['humanoid', 'mrHandy'] as const, t).map(
-                            creatureType => (
-                                <option key={creatureType} value={creatureType}>
-                                    {t(creatureType)}
-                                </option>
-                            ),
-                        )}
+                        {sortByLocalizedLabel(
+                            ['humanoid', 'mrHandy', 'securitron'] as const,
+                            t,
+                        ).map(creatureType => (
+                            <option key={creatureType} value={creatureType}>
+                                {t(creatureType)}
+                            </option>
+                        ))}
                     </select>
                     <span className="dice-popup__hit-location-value">{t(hitLocation)}</span>
                     {canRerollHitLocation && (
-                        <button
+                        <IconButton
+                            icon="fas fa-dice"
+                            label={t('rerollHitLocation')}
                             onClick={() => {
                                 SoundManager.playDiceRoll(1);
                                 setHitLocationRoll(rollD20());
                             }}
-                            className="dice-popup__reroll"
-                            title={t('rerollHitLocation')}
-                        >
-                            <i className="fas fa-dice"></i>
-                        </button>
+                        />
                     )}
                 </div>
 
@@ -807,7 +775,14 @@ function D6Popup({
                 {/* Result: damage and effects side by side, each with its details */}
                 <div className="d6-popup__result">
                     <div className="d6-popup__result-column">
-                        <span className="d6-popup__result-label">{t('damage')}</span>
+                        <span className="d6-popup__result-label">
+                            {t('damage')}{' '}
+                            <i
+                                className={`d6-popup__damage-types${itemData.DAMAGE_TYPES.length > 1 ? ' d6-popup__damage-types--many' : ''}`}
+                            >
+                                {itemData.DAMAGE_TYPES.map(dt => t(dt)).join(' / ')}
+                            </i>
+                        </span>
                         <span className="h2 d6-popup__result-value">
                             {getTotalDamage()}
                             {radiationDetail && (
@@ -852,44 +827,17 @@ function D6Popup({
                                                 </span>
                                             ) : hasBurst ? (
                                                 <>
-                                                    <select
+                                                    <Stepper
+                                                        label={t('ammo')}
                                                         value={burstEffectsUsed}
-                                                        onChange={e =>
-                                                            setBurstEffectsUsed(
-                                                                parseInt(e.target.value),
-                                                            )
-                                                        }
-                                                        className="dice-popup__select dice-popup__select--compact"
-                                                    >
-                                                        {Array.from(
-                                                            {
-                                                                length:
-                                                                    Math.max(
-                                                                        burstEffectsUsed,
-                                                                        Math.min(
-                                                                            getEffectCount(),
-                                                                            ammoCount,
-                                                                        ),
-                                                                    ) + 1,
-                                                            },
-                                                            (_, i) => (
-                                                                <option
-                                                                    key={i}
-                                                                    value={i}
-                                                                    disabled={
-                                                                        i >
-                                                                        Math.min(
-                                                                            getEffectCount(),
-                                                                            ammoCount,
-                                                                        )
-                                                                    }
-                                                                >
-                                                                    {i}
-                                                                </option>
-                                                            ),
+                                                        min={0}
+                                                        max={Math.max(
+                                                            burstEffectsUsed,
+                                                            Math.min(getEffectCount(), ammoCount),
                                                         )}
-                                                    </select>
-                                                    <span>/ {ammoCount}</span>
+                                                        suffix={`/ ${ammoCount}`}
+                                                        onChange={setBurstEffectsUsed}
+                                                    />
                                                 </>
                                             ) : (
                                                 <span>0 / {ammoCount}</span>
@@ -917,73 +865,14 @@ function D6Popup({
                 )}
             </BasePopup>
 
-            {/* Meltdown Popup - inline dialog for rolling explosion dice */}
-            {/* TODO standardize modal actions like Meltdown (include definition in perk*.ts file) */}
-            <DialogPortal>
-                <dialog
-                    ref={dialogRef}
-                    style={{
-                        padding: '1rem',
-                        borderRadius: '8px',
-                        minWidth: '300px',
-                        maxWidth: '500px',
-                    }}
-                >
-                    <PopupHeader title={t('meltdownTitle')} onClose={closeMeltdownPopup} />
-                    <hr />
-
-                    <div style={{ padding: '1rem 0' }}>
-                        <p style={{ marginBottom: '1rem', textAlign: 'center' }}>
-                            {t('meltdownRollDice', { diceCount: getMeltdownDiceCount() })}
-                        </p>
-
-                        <div
-                            style={{
-                                display: 'flex',
-                                gap: '0.5rem',
-                                justifyContent: 'center',
-                                marginBottom: '1rem',
-                                flexWrap: 'wrap',
-                            }}
-                        >
-                            {Array.from({ length: getMeltdownDiceCount() }, (_, index) => {
-                                const roll = meltdownDiceValues[index];
-                                const diceClass = roll ? getFaceClass(roll) : null;
-
-                                return (
-                                    <div key={index} className={`d6-dice dice ${diceClass || ''}`}>
-                                        {diceClass ? '' : '?'}
-                                    </div>
-                                );
-                            })}
-                        </div>
-
-                        {meltdownDiceValues.length > 0 && (
-                            <p style={{ textAlign: 'center', fontWeight: 'bold' }}>
-                                {t('meltdownResult', {
-                                    effectCount: getMeltdownEffectCount(),
-                                    totalDamage: getMeltdownEffectCount(),
-                                })}
-                            </p>
-                        )}
-                    </div>
-
-                    <hr />
-                    <footer style={{ padding: 0, marginTop: '0.25rem', gap: '0.5rem' }}>
-                        <button
-                            className="confirmButton"
-                            onClick={
-                                meltdownDiceValues.length === 0 ? rollMeltdownDice : confirmMeltdown
-                            }
-                        >
-                            {meltdownDiceValues.length === 0 ? t('roll') : t('confirm')}
-                        </button>
-                        <button className="closeButton" onClick={closeMeltdownPopup}>
-                            {t('close')}
-                        </button>
-                    </footer>
-                </dialog>
-            </DialogPortal>
+            {activeModalId === 'meltdown' && (
+                <MeltdownPopup
+                    diceCount={getMeltdownDiceCount()}
+                    // Rolling the explosion uses Meltdown for this weapon, even if not confirmed
+                    onRoll={() => setActionUsages(prev => ({ ...prev, perkMeltdown: 1 }))}
+                    onClose={closeMeltdownPopup}
+                />
+            )}
         </>
     );
 }

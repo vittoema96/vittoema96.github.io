@@ -14,8 +14,7 @@ function AppHeaderData() {
     const hasRads = character.rads > 0;
     return (
         <>
-            <div onClick={() => setIsPopupOpen(true)}
-                 style={{ cursor: 'pointer' }}>
+            <div className="app-header-data" onClick={() => setIsPopupOpen(true)}>
                 <HeaderInfoRow
                     icon="hp"
                     value={character.currentHp}
@@ -23,10 +22,7 @@ function AppHeaderData() {
                     valueTotDanger={hasRads}
                     useBorder
                 />
-                <HeaderInfoRow
-                    icon="caps"
-                    value={character.caps}
-                    useBorder />
+                <HeaderInfoRow icon="caps" value={character.caps} useBorder />
                 <HeaderInfoRow
                     icon="weight"
                     value={formatWeight(character.currentWeight, weightUnit)}
@@ -57,19 +53,14 @@ function HeaderInfoRow({
 }>) {
     return (
         <div
-            style={{
-                borderBottom: useBorder ? "var(--border-primary-thick)" : 0,
-                paddingRight: "var(--space-m)"
-            }}
-            className={"row"}
+            className={`row app-header-data__row${useBorder ? ' app-header-data__row--border' : ''}`}
         >
-            <div
-                className="themed-svg icon-s"
-                data-icon={icon}
-            ></div>
-            <div style={{ flex: 1 }}>
+            <div className="themed-svg icon-s" data-icon={icon}></div>
+            <div className="u-flex-grow">
                 <span className={valueDanger ? 'text-warning' : ''}>{value}</span>
-                {valueTot && <span className={valueTotDanger ? 'text-warning' : ''}> / {valueTot}</span>}
+                {valueTot && (
+                    <span className={valueTotDanger ? 'text-warning' : ''}> / {valueTot}</span>
+                )}
             </div>
         </div>
     );

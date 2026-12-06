@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { DamageType, GenericBodyPart } from '@/features/item/types.ts';
+import './DamageReductionDisplay.css';
 
 /**
  * Component to display damage reduction stats by body part
@@ -88,20 +89,12 @@ const DREntry = ({
     };
 
     return (
-        <div
-            className="stack no-gap l-centered"
-            style={{
-                padding: 'var(--space-xs) var(--space-s) 0 var(--space-s)',
-                border: 'var(--border-primary-thin)',
-                flex: 1,
-            }}
-        >
+        <div className="stack no-gap l-centered apparel-stat__cell">
             <i
-                className={`fas ${getIcon(damageType)}`}
+                className={`fas ${getIcon(damageType)} apparel-stat__icon`}
                 title={t(damageType)}
-                style={{ fontSize: '0.6rem' }}
             ></i>
-            <span style={{ fontSize: '0.7rem' }}>
+            <span className="apparel-stat__value">
                 {(() => {
                     const val = damageReduction[locationKey][damageType];
                     return val === Infinity ? (

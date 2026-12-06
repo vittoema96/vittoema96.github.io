@@ -1,0 +1,46 @@
+/* Equipped Armor Effects Display */
+.equipped-armor-effects {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    padding: var(--space-xl);
+    margin: var(--space-l) 0;
+    background: linear-gradient(
+        135deg,
+        var(--primary-color-faint) 0%,
+        color-mix(in srgb, black 35%, transparent) 100%
+    );
+    border: 1px solid var(--primary-color-translucent);
+    border-left: 4px solid var(--primary-color);
+    box-shadow: inset 0 0 1rem var(--primary-color-faint);
+    position: relative;
+    user-select: none;
+}
+
+.equipped-armor-effects::after {
+    content: '▸ ACTIVE EFFECTS';
+}
+
+.equipped-armor-effects__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-m);
+    font-size: var(--fs-s);
+}
+
+.equipped-armor-effects__list .tag {
+    border: 1px solid var(--primary-color);
+    border-radius: var(--radius-pill);
+    box-shadow: 0 0 0.4rem var(--primary-color-half);
+    letter-spacing: 0.04em;
+    padding: var(--space-s) 0.65rem;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.equipped-armor-effects__list .tag:hover {
+    box-shadow: 0 0 0.7rem var(--primary-color-translucent);
+    transform: translateY(-1px);
+}
