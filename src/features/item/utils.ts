@@ -47,6 +47,16 @@ export function isCloseCombat(category: ItemCategory | undefined) {
     return ['meleeWeapons', 'unarmed'].includes(category);
 }
 
+/**
+ * The data of a stack: its own definition for a custom weapon, apparel or aid, otherwise the
+ * database entry of its ID. Use this instead of reading allItems by ID, so custom items work.
+ */
+export function getItemDefinition(
+    item: Pick<CharacterItem, 'id' | 'definition'>,
+): Item | undefined {
+    return item.definition ?? allItems[item.id];
+}
+
 export function isUnacquirable(target: string | Pick<BaseItem, 'ID' | 'TAGS'>): boolean {
     const item = typeof target === 'string' ? allItems[target] : target;
     return item?.TAGS?.includes('unacquirable') ?? false;
@@ -64,6 +74,8 @@ export function getUniqueKey(item: CharacterItem | CustomItem) {
         RARITY: undefined,
         CATEGORY: undefined,
         TYPE: undefined,
+        description: undefined,
+        definition: undefined,
         ...item,
     };
     return [
@@ -77,6 +89,8 @@ export function getUniqueKey(item: CharacterItem | CustomItem) {
         itemData.RARITY,
         itemData.CATEGORY,
         itemData.TYPE,
+        itemData.description,
+        itemData.definition ? JSON.stringify(itemData.definition) : undefined,
         itemData.grantedBy,
     ]
         .filter(v => v !== undefined)

@@ -8,8 +8,7 @@ import { CharacterItem } from '@/features/character/model/types.ts';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { ITEM_TYPE_MAP, ItemCategory, ItemType } from '@/features/item/types.ts';
 import { getDisplayName } from '@/features/item/display.ts';
-import { isType } from '@/features/item/utils.ts';
-import { allItems } from '@/data';
+import { isType, getItemDefinition } from '@/features/item/utils.ts';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import { SoundManager } from '@/services/SoundManager.ts';
 import Button from '@/shared/ui/Button.tsx';
@@ -72,7 +71,7 @@ function InventoryList({
     const processedItems = useMemo(() => {
         // Apply type filter
         const filtered = items.filter(item => {
-            const itemData = allItems[item.id];
+            const itemData = getItemDefinition(item);
             if (!itemData || !isType(itemData, typeFilter)) {
                 return false;
             }
@@ -81,8 +80,8 @@ function InventoryList({
 
         // Apply sorting
         filtered.sort((a, b) => {
-            const aData = getModifiedItemData(a, character.perks) ?? allItems[a.id];
-            const bData = getModifiedItemData(b, character.perks) ?? allItems[b.id];
+            const aData = getModifiedItemData(a, character.perks) ?? getItemDefinition(a);
+            const bData = getModifiedItemData(b, character.perks) ?? getItemDefinition(b);
 
             if (!aData || !bData) {
                 return 0;

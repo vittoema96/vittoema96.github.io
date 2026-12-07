@@ -227,6 +227,22 @@
     "en": "Apparel",
     "it": "Abbigl."
   },
+  "apparelLayer": {
+    "en": "Layer",
+    "it": "Strato"
+  },
+  "apparelLayer_both": {
+    "en": "Both",
+    "it": "Entrambi"
+  },
+  "apparelLayer_over": {
+    "en": "Over",
+    "it": "Sopra"
+  },
+  "apparelLayer_under": {
+    "en": "Under",
+    "it": "Sotto"
+  },
   "applied": {
     "en": "Applied",
     "it": "Applicata"
@@ -1255,6 +1271,10 @@
     "en": "Other",
     "it": "Altro"
   },
+  "backpack": {
+    "en": "Backpack",
+    "it": "Zaino"
+  },
   "outfit": {
     "en": "Outfit",
     "it": "Completi"
@@ -1430,6 +1450,10 @@
   "rerollHitLocation": {
     "en": "Reroll Hit Location",
     "it": "Ritira Punto d'Impatto"
+  },
+  "reportBug": {
+    "en": "Report a bug",
+    "it": "Segnala un bug"
   },
   "resetMemory": {
     "en": "RESET MEMORY",
@@ -2218,5 +2242,49 @@
   "chooseImplant": {
     "en": "Choose implant",
     "it": "Scegli impianto"
+  },
+  "copyFrom": {
+    "en": "Copy from",
+    "it": "Copia da"
+  },
+  "damageTypes": {
+    "en": "Damage Types",
+    "it": "Tipi di Danno"
+  },
+  "qualities": {
+    "en": "Qualities",
+    "it": "Qualità"
+  },
+  "effects": {
+    "en": "Effects",
+    "it": "Effetti"
+  },
+  "locations": {
+    "en": "Locations",
+    "it": "Parti del Corpo"
+  },
+  "addictive": {
+    "en": "Addictive",
+    "it": "Dipendenza"
+  },
+  "radioactive": {
+    "en": "Radioactive",
+    "it": "Radioattivo"
+  },
+  "aidDuration": {
+    "en": "Duration",
+    "it": "Durata"
+  },
+  "effectSpecialMaxWeightTag": {
+    "en": "Carry +{{weight}}",
+    "it": "Carico +{{weight}}"
+  },
+  "effectSpecialMaxWeightFormula": {
+    "en": "Max carry weight +STR × {{perStrength}}\nWith STR {{strength}}: +{{weight}}",
+    "it": "Peso trasportabile massimo +FOR × {{perStrength}}\nCon FOR {{strength}}: +{{weight}}"
+  },
+  "customDefinitionHint": {
+    "en": "Stats are yours: they are not checked against the rulebook.",
+    "it": "Le statistiche le imposti tu: non vengono verificate con il manuale."
   }
 }

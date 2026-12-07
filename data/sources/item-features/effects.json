@@ -163,6 +163,14 @@
             "it": "Ritira un d20 per scena in una prova di abilità basata sull'attributo S.P.E.C.I.A.L. indicato."
         }
     },
+    "effectSpecialMaxWeight": {
+        "en": "Carry Weight",
+        "it": "Peso Trasportabile",
+        "_description": {
+            "en": "Increases maximum carry weight by the wearer's STR multiplied by the value in the item's effect text.",
+            "it": "Aumenta il peso massimo trasportabile di FOR moltiplicata per il valore indicato nell'effetto dell'oggetto."
+        }
+    },
     "effectUnderarmorReroll": {
         "en": "STR/PER Reroll (1/scene)",
         "it": "Rilancio FOR/PER (1/scena)",

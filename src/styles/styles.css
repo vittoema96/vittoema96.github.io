@@ -478,7 +478,22 @@
  ***************/
 
 /* Themes moved to src/styles/themes.css */
-/* Applies the scan lines on top of the whole body */
+/* Scan line pattern, shared by the body overlay and every <dialog>.
+   Dialogs live in the browser's top layer, so the body overlay can never paint over them:
+   each one gets its own copy (see dialog::after and dialog::backdrop below). */
+body {
+    --crt-lines:
+        linear-gradient(rgba(18, 16, 16, 0) 50%, color-mix(in srgb, black 25%, transparent) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    --crt-lines-size: 100% 3px, 4px 100%;
+}
+body[data-crt='noFlicker'] {
+    --crt-lines:
+        linear-gradient(rgba(18, 16, 16, 0) 50%, color-mix(in srgb, black 5%, transparent) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+}
+
+/* Applies the scan lines on top of the whole page, toasts and tooltips included */
 body::before {
     content: ' ';
     display: block; /* Necessary to make the ::before exist and behave like a block */
@@ -489,26 +504,53 @@ body::before {
     pointer-events: none; /* Allows clicks to go through to elements underneath */
     animation: flicker 0.15s infinite; /* Makes the scan lines flicker */
 
-    /* Actual scan line effect */
-    background:
-        linear-gradient(rgba(18, 16, 16, 0) 50%, color-mix(in srgb, black 25%, transparent) 50%),
-        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-    background-size:
-        100% 3px,
-        4px 100%;
+    background-image: var(--crt-lines);
+    background-size: var(--crt-lines-size);
 }
 
 body[data-crt='noFlicker']::before {
     animation: none;
-    background:
-        linear-gradient(rgba(18, 16, 16, 0) 50%, color-mix(in srgb, black 5%, transparent) 50%),
-        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-    background-size:
-        100% 3px,
-        4px 100%;
 }
 
 body[data-crt='off']::before {
+    display: none;
+}
+
+/* Dialogs: scan lines over their content (tooltips are portalled inside them) */
+dialog[open]::after {
+    content: ' ';
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-crt);
+    pointer-events: none;
+    animation: flicker 0.15s infinite;
+    background-image: var(--crt-lines);
+    background-size: var(--crt-lines-size);
+}
+
+/* Dialogs: static scan lines on the backdrop. No animation here: animating a backdrop
+   animates its whole opacity, which makes the background pulse. */
+dialog::backdrop {
+    background-color: var(--shadow-color);
+    background-image: var(--crt-lines);
+    background-size: var(--crt-lines-size);
+}
+
+body[data-crt='noFlicker'] dialog[open]::after {
+    animation: none;
+}
+
+body[data-crt='off'] dialog[open]::after {
+    display: none;
+}
+
+body[data-crt='off'] dialog::backdrop {
+    background-image: none;
+}
+
+/* While a dialog is open, the dialog carries the scan lines and flicker itself.
+   The page overlay is hidden so the flicker is not stacked behind the dialog. */
+body:has(dialog[open])::before {
     display: none;
 }
 

@@ -7,8 +7,7 @@ import ListRow from '@/shared/ui/ListRow.tsx';
 import IconButton from '@/shared/ui/IconButton.tsx';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { getDisplayName } from '@/features/item/display.ts';
-import { isCloseCombat, isType, isUnacquirable } from '@/features/item/utils.ts';
-import { allItems } from '@/data';
+import { isCloseCombat, isType, isUnacquirable, getItemDefinition } from '@/features/item/utils.ts';
 import { getDamageRatingBonus } from '@/features/character/feats/rules';
 import { useItemManagement } from '@/app/inventory/useItemManagement.ts';
 import { ITEM_ICON_URLS } from '@/app/inventory/itemIconData.ts';
@@ -42,7 +41,8 @@ function InventoryRow({
     let itemData;
     if ('id' in characterItem) {
         itemData =
-            getModifiedItemData(characterItem, character.perks) ?? allItems[characterItem.id]!;
+            getModifiedItemData(characterItem, character.perks) ??
+            getItemDefinition(characterItem)!;
     } else {
         itemData = characterItem;
     }

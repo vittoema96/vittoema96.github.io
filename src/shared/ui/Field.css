@@ -12,6 +12,10 @@
 .field--inline {
     display: contents;
 }
+/* Spans every column of a FormGrid (stacked fields, e.g. a name above two columns) */
+.field--full {
+    grid-column: 1 / -1;
+}
 .field--stacked {
     display: flex;
     flex-direction: column;

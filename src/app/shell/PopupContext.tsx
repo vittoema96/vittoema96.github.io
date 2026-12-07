@@ -5,7 +5,11 @@ import D20Popup, { D20PopupProps } from '@/app/dice/D20Popup.tsx';
 import D6Popup, { D6PopupProps } from '@/app/dice/D6Popup.tsx';
 import Nd6Popup, { Nd6PopupProps } from '@/app/dice/Nd6Popup.tsx';
 import Nd20Popup, { Nd20PopupProps } from '@/app/dice/Nd20Popup.tsx';
-import AddItemPopup, { AddItemPopupProps } from '@/app/inventory/AddItemPopup.tsx';
+import AddItemPopup, {
+    AddItemPopupProps,
+    EditCustomItemPopup,
+    EditCustomItemPopupProps,
+} from '@/app/inventory/AddItemPopup.tsx';
 import TradeItemPopup, { TradeItemPopupProps } from '@/app/inventory/TradeItemPopup.tsx';
 import ModifyItemPopup, { ModifyItemPopupProps } from '@/app/inventory/ModifyItemPopup.tsx';
 import DeleteItemPopup, { DeleteItemPopupProps } from '@/app/inventory/DeleteItemPopup.tsx';
@@ -65,6 +69,7 @@ export interface PopupContextValue {
     showTradeItemPopup: (props: OmitOnClose<TradeItemPopupProps>) => void;
     showModifyItemPopup: (props: OmitOnClose<ModifyItemPopupProps>) => void;
     showDeleteItemPopup: (props: OmitOnClose<DeleteItemPopupProps>) => void;
+    showCustomItemPopup: (props: OmitOnClose<EditCustomItemPopupProps>) => void;
 }
 
 const PopupContext = createContext<PopupContextValue | undefined>(undefined);
@@ -216,6 +221,11 @@ export function PopupProvider({
         [open],
     );
 
+    const showCustomItemPopup: PopupContextValue['showCustomItemPopup'] = useCallback(
+        props => open(EditCustomItemPopup, props),
+        [open],
+    );
+
     const contextValue = useMemo(
         () => ({
             open,
@@ -232,6 +242,7 @@ export function PopupProvider({
             showTradeItemPopup,
             showModifyItemPopup,
             showDeleteItemPopup,
+            showCustomItemPopup,
         }),
         [
             open,
@@ -248,6 +259,7 @@ export function PopupProvider({
             showTradeItemPopup,
             showModifyItemPopup,
             showDeleteItemPopup,
+            showCustomItemPopup,
         ],
     );
 

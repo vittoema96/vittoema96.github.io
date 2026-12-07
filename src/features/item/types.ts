@@ -23,6 +23,7 @@ export const APPAREL_CATEGORIES = [
     'clothing',
     'headgear',
     'outfit',
+    'backpack', // no body location: worn alongside any other apparel
     'armor',
     'raiderArmor',
     'leatherArmor',
@@ -73,6 +74,10 @@ export const MOD_CATEGORIES = [
 // types
 export type WeaponCategory = (typeof WEAPON_CATEGORIES)[number];
 export type ApparelCategory = (typeof APPAREL_CATEGORIES)[number];
+
+/** Where a piece of apparel is worn: under or over the other pieces, or both (takes every layer). */
+export const APPAREL_LAYERS = ['under', 'over', 'both'] as const;
+export type ApparelLayer = (typeof APPAREL_LAYERS)[number];
 export type AidCategory = (typeof AID_CATEGORIES)[number];
 export type AmmoCategory = (typeof AMMO_CATEGORIES)[number];
 export type OtherCategory = (typeof OTHER_CATEGORIES)[number];
@@ -109,6 +114,7 @@ export const ITEM_TYPE_MAP: Record<ItemType, readonly ItemCategory[]> = {
 const _BODY_PARTS = ['head', 'leftArm', 'rightArm', 'torso', 'leftLeg', 'rightLeg'] as const;
 export type BodyPart = (typeof _BODY_PARTS)[number];
 export const BODY_PARTS: Set<BodyPart> = new Set(_BODY_PARTS);
+export const BODY_PART_LIST: readonly BodyPart[] = _BODY_PARTS;
 
 const _MR_HANDY_PARTS = [
     'robotPartOptics',
@@ -183,6 +189,15 @@ export interface AmmoItem extends BaseItem {
 }
 
 export type Item = WeaponItem | ApparelItem | AidItem | AmmoItem | ModItem | BaseItem;
+
+/**
+ * Id of a stack whose data is its own `definition` (a custom weapon, apparel or aid), not a
+ * database entry. It never matches an entry of the database.
+ */
+export const CUSTOM_DEFINITION_ID = 'customDefinition';
+
+/** Item data a custom weapon, apparel or aid carries on its stack (see CUSTOM_DEFINITION_ID). */
+export type ItemDefinition = WeaponItem | ApparelItem | AidItem;
 // Mod slots for weapon/armor modifications
 export const MOD_SLOTS = Object.freeze({
     BARREL: 'barrel' as ModSlot,

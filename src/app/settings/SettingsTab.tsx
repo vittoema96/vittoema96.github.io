@@ -42,6 +42,9 @@ const useDisplayEffectsState = () => {
 };
 
 const SUBTABS = ['characters', 'system', 'party'] as const;
+
+/** Opens a new GitHub issue. No character data is sent: the link carries no parameters. */
+const BUG_REPORT_URL = 'https://github.com/vittoema96/vittoema96.github.io/issues/new';
 type SettingsSubTab = (typeof SUBTABS)[number];
 
 function SettingsTab() {
@@ -406,6 +409,16 @@ function SettingsTab() {
                     </fieldset>
 
                     <hr />
+
+                    {/* Bug report: opens a new GitHub issue in another tab */}
+                    <a
+                        className={`${buttonClassName({ variant: 'secondary' })} buttonlike`}
+                        href={BUG_REPORT_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        {t('reportBug')}
+                    </a>
 
                     {/* Reset Memory */}
                     <Button variant="danger" onClick={handleResetMemory}>

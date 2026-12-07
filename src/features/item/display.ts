@@ -115,6 +115,10 @@ export function getCanonicalDisplayName(item: CharacterItem | CustomItem, t: TFu
     if (!('id' in item) || !item.id) {
         return t('customItem');
     }
+    // A custom weapon, apparel or aid has no stock name: its name is the custom name
+    if (item.definition) {
+        return item.customName ?? t('customItem');
+    }
 
     const filledItem = {
         side: undefined,

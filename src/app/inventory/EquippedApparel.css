@@ -1,20 +1,16 @@
-/* Equipped Apparel Display */
+/* Equipped apparel: one compact row per piece */
 .equipped-apparel {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-m);
-    padding: var(--space-l) var(--space-xl);
-    margin: var(--space-l) 0;
-    background: linear-gradient(
-        135deg,
-        color-mix(in srgb, black 40%, transparent) 0%,
-        color-mix(in srgb, black 20%, transparent) 100%
-    );
-    border-left: 3px solid var(--primary-color);
-    border-right: 1px solid var(--primary-color);
-    border-top: 1px solid var(--primary-color);
-    border-bottom: 1px solid var(--primary-color);
     position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    column-gap: var(--space-xl);
+    margin: var(--space-l) 0;
+    padding: var(--space-l) var(--space-xl) var(--space-m);
+    list-style: none;
+    border: 1px solid var(--primary-color-translucent);
+    border-left: 3px solid var(--primary-color);
+    background: color-mix(in srgb, black 25%, transparent);
+    font-size: var(--fs-xs);
     user-select: none;
 }
 
@@ -22,81 +18,28 @@
     content: '▸ EQUIPPED ARMOR';
 }
 
-.equipped-apparel h2 {
-    display: none;
-}
-
-.equipped-apparel__grid {
+.equipped-apparel__row {
     display: flex;
-    flex-wrap: wrap;
+    align-items: baseline;
     gap: var(--space-m);
-    font-size: var(--fs-s);
+    min-width: 0;
+    padding: var(--space-2xs) 0;
+    border-bottom: 1px dashed var(--primary-color-faint);
 }
 
-.equipped-apparel__slot {
-    display: inline-flex;
-    align-items: flex-start;
-    gap: var(--space-m);
-    padding: var(--space-s) var(--space-m);
-    background-color: color-mix(in srgb, black 30%, transparent);
-    border: 1px solid var(--primary-color);
-    border-radius: var(--radius-s);
-    transition: all 0.15s ease;
-    position: relative;
-    user-select: none;
-    cursor: default;
-    pointer-events: none;
-    max-width: 200px;
-}
-
-.equipped-apparel__slot:hover {
-    background-color: color-mix(in srgb, black 50%, transparent);
-    border-color: var(--secondary-color);
-}
-
-.equipped-apparel__slot:focus,
-.equipped-apparel__slot:active {
-    outline: none;
-    border: 1px solid var(--primary-color);
-}
-
-.equipped-apparel__slot-label {
-    font-weight: bold;
-    font-size: var(--fs-xs);
+.equipped-apparel__name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     color: var(--primary-color);
+}
+
+.equipped-apparel__locations {
+    flex-shrink: 0;
+    color: var(--primary-color);
+    opacity: var(--opacity-soft);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    opacity: var(--opacity-soft);
-    flex-shrink: 0;
-    max-width: 4rem;
-    line-height: 1.1;
-}
-
-.equipped-apparel__slot-label::after {
-    content: ':';
-    margin-left: var(--space-2xs);
-}
-
-.equipped-apparel__slot-items {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2xs);
-    font-size: var(--fs-xs);
-}
-
-.equipped-apparel__item {
-    color: var(--primary-color);
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-s);
-}
-
-.equipped-apparel__item::before {
-    content: '•';
-    color: var(--primary-color);
-    flex-shrink: 0;
-}
-
-.equipped-apparel__item:only-child::before {
-    content: '';
 }

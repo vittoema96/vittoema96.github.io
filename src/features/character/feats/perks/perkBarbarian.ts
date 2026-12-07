@@ -1,6 +1,5 @@
 import type { PerkImplementation } from '@/features/character/feats/types.ts';
-import { allItems } from '@/data';
-import { isType } from '@/features/item/utils.ts';
+import { isType, getItemDefinition } from '@/features/item/utils.ts';
 
 const perkBarbarian: PerkImplementation = {
     id: 'perkBarbarian',
@@ -9,7 +8,7 @@ const perkBarbarian: PerkImplementation = {
             if (!item.equipped) {
                 return false;
             }
-            const data = allItems[item.id];
+            const data = getItemDefinition(item);
             return isType(data, 'apparel') && data.CATEGORY === 'powerArmor'; // TODO fix it when powerArmor is implemented
         });
         let bonus = 0;

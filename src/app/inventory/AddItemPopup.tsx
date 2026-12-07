@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
-import { CharacterItem } from '@/features/character/model/types.ts';
+import { CharacterItem, CustomItem } from '@/features/character/model/types.ts';
 import { GenericPopupProps } from '@/shared/ui/types.ts';
 import Button from '@/shared/ui/Button.tsx';
 import { Field, FormGrid } from '@/shared/ui/Field.tsx';
@@ -15,8 +15,13 @@ import { isType, isUnacquirable } from '@/features/item/utils.ts';
 import { useItemManagement } from '@/app/inventory/useItemManagement.ts';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import { useWeightUnit } from '@/app/settings/useWeightUnit.ts';
-import { parseDisplayedWeight } from '@/shared/utils/weight.ts';
+import { convertWeight, parseDisplayedWeight } from '@/shared/utils/weight.ts';
 import { AddImplantContent } from '@/app/character/ImplantList.tsx';
+import AddCustomDefinitionContent, {
+    CUSTOM_DEFINITION_TYPES,
+    CustomDefinitionType,
+} from '@/app/inventory/AddCustomDefinitionContent.tsx';
+import RarityOptions from '@/app/inventory/RarityOptions.tsx';
 
 export interface AddItemPopupProps extends GenericPopupProps {
     /** implant: the implants (STAT tab, edit mode), installed for free or bought */
@@ -29,6 +34,10 @@ const RARITY_OPERATOR_SYMBOLS: Record<RarityOperator, string> = { '=': '=', '>='
 
 const BUY_MAX_QUANTITY = 999;
 
+function isCustomDefinitionType(type: ItemType | 'implant'): type is CustomDefinitionType {
+    return (CUSTOM_DEFINITION_TYPES as readonly string[]).includes(type);
+}
+
 function AddItemPopup({ onClose, itemType }: Readonly<AddItemPopupProps>) {
     const { t } = useTranslation();
 
@@ -38,6 +47,8 @@ function AddItemPopup({ onClose, itemType }: Readonly<AddItemPopupProps>) {
 
     // Custom item mode
     const [isCustomMode, setIsCustomMode] = useState(false);
+    // Other items are created as misc custom items; weapons, apparel and aid with their own stats
+    const canCreateCustom = itemType === 'other' || isCustomDefinitionType(itemType);
 
     useEffect(() => {
         if (isCustomMode) {
@@ -61,7 +72,7 @@ function AddItemPopup({ onClose, itemType }: Readonly<AddItemPopupProps>) {
                 </Button>
             )}
 
-            {itemType === 'other' && (
+            {canCreateCustom && (
                 <Button grow onClick={() => setIsCustomMode(!isCustomMode)}>
                     {t(isCustomMode ? 'backToList' : 'customItem')}
                 </Button>
@@ -76,6 +87,14 @@ function AddItemPopup({ onClose, itemType }: Readonly<AddItemPopupProps>) {
                 setIsFormValid={setIsFormValid}
                 setOnConfirmCallback={setOnConfirmCallback}
                 setOnBuyCallback={setOnBuyCallback}
+            />
+        );
+    } else if (isCustomMode && isCustomDefinitionType(itemType)) {
+        content = (
+            <AddCustomDefinitionContent
+                itemType={itemType}
+                setIsFormValid={setIsFormValid}
+                setOnConfirmCallback={setOnConfirmCallback}
             />
         );
     } else if (isCustomMode) {
@@ -305,17 +324,14 @@ function AddItemFromListContent({
                         }}
                     >
                         <option value={'all'}>{t('all')}</option>
-                        {[0, 1, 2, 3, 4, 5, 6].map(rarity => (
-                            <option key={rarity} value={rarity}>
-                                {t(`rarity${rarity}`)}
-                            </option>
-                        ))}
+                        <RarityOptions />
                     </select>
                 </Field>
 
                 <Field label={t('item')} htmlFor="add-item-pick">
                     <select
                         id="add-item-pick"
+                        value={selectedItem?.ID ?? ''}
                         onChange={e => {
                             const item = availableItems.find(i => i.ID === e.target.value);
                             setSelectedItem(item);
@@ -353,32 +369,37 @@ function AddItemFromListContent({
 
 function AddCustomItemContent({
     itemType,
+    existing,
     setIsFormValid,
     setOnConfirmCallback,
 }: Readonly<{
     itemType: ItemType;
+    /** The custom item being edited; without it the form creates a new one */
+    existing?: CustomItem | undefined;
     setIsFormValid: (valid: boolean) => void;
     setOnConfirmCallback: (callback: () => void) => void;
 }>) {
     const { t } = useTranslation();
-    const { addItem } = useItemManagement();
+    const { addItem, editCustomItem } = useItemManagement();
     const weightUnit = useWeightUnit();
 
     // Custom item mode
-    const [customName, setCustomName] = useState('');
-    const [customQuantity, setCustomQuantity] = useInputNumberState(1);
-    const [customWeight, setCustomWeight] = useState('0');
-    const [customValue, setCustomValue] = useInputNumberState(0);
-    const [customRarity, setCustomRarity] = useInputNumberState(0);
-    const [customDescription, setCustomDescription] = useState('');
+    const [customName, setCustomName] = useState(existing?.customName ?? '');
+    const [customQuantity, setCustomQuantity] = useInputNumberState(existing?.quantity ?? 1);
+    const [customWeight, setCustomWeight] = useState(
+        existing ? `${Number(convertWeight(existing.WEIGHT, weightUnit).toFixed(1))}` : '0',
+    );
+    const [customValue, setCustomValue] = useInputNumberState(existing?.COST ?? 0);
+    const [customRarity, setCustomRarity] = useInputNumberState(existing?.RARITY ?? 0);
+    const [customDescription, setCustomDescription] = useState(existing?.description ?? '');
 
     useEffect(() => {
         setIsFormValid(customName.trim().length > 0);
     }, [customName, setIsFormValid]);
 
     const handleConfirm = useCallback(() => {
-        // Create custom item (separate from database items)
-        addItem({
+        // Custom items are kept apart from database items
+        const item: Omit<CustomItem, 'uid'> = {
             customName: customName.trim(),
             quantity: Math.max(1, customQuantity || 1),
 
@@ -387,14 +408,21 @@ function AddCustomItemContent({
                 0,
                 parseDisplayedWeight(Number.parseFloat(customWeight) || 0, weightUnit),
             ),
-            RARITY: Math.max(0, customRarity || 0),
+            RARITY: Math.min(6, Math.max(0, customRarity || 0)),
             TYPE: itemType,
             CATEGORY: 'custom',
 
             description: customDescription.trim() || undefined,
-        });
+        };
+        if (existing) {
+            editCustomItem(existing, item);
+        } else {
+            addItem(item);
+        }
     }, [
         addItem,
+        editCustomItem,
+        existing,
         customDescription,
         customName,
         customQuantity,
@@ -412,8 +440,8 @@ function AddCustomItemContent({
 
     return (
         <>
-            <FormGrid>
-                <Field label={t('name')} htmlFor="custom-item-name">
+            <FormGrid columns={2}>
+                <Field label={t('name')} htmlFor="custom-item-name" layout="stacked" fullWidth>
                     <input
                         id="custom-item-name"
                         type="text"
@@ -422,7 +450,7 @@ function AddCustomItemContent({
                         maxLength={50}
                     />
                 </Field>
-                <Field label={t('quantity')} htmlFor="custom-item-quantity">
+                <Field label={t('quantity')} htmlFor="custom-item-quantity" layout="stacked">
                     <input
                         id="custom-item-quantity"
                         type="number"
@@ -437,7 +465,11 @@ function AddCustomItemContent({
                         }}
                     />
                 </Field>
-                <Field label={`${t('weight')} (${weightUnit})`} htmlFor="custom-item-weight">
+                <Field
+                    label={`${t('weight')} (${weightUnit})`}
+                    htmlFor="custom-item-weight"
+                    layout="stacked"
+                >
                     <input
                         id="custom-item-weight"
                         type="number"
@@ -458,7 +490,7 @@ function AddCustomItemContent({
                         }}
                     />
                 </Field>
-                <Field label={t('value')} htmlFor="custom-item-value">
+                <Field label={t('value')} htmlFor="custom-item-value" layout="stacked">
                     <input
                         id="custom-item-value"
                         type="number"
@@ -473,23 +505,21 @@ function AddCustomItemContent({
                         }}
                     />
                 </Field>
-                <Field label={t('rarity')} htmlFor="custom-item-rarity">
-                    <input
+                <Field label={t('rarity')} htmlFor="custom-item-rarity" layout="stacked">
+                    <select
                         id="custom-item-rarity"
-                        type="number"
-                        min="0"
-                        step="1"
-                        max="6"
                         value={customRarity}
                         onChange={e => setCustomRarity(e.target.value)}
-                        onBlur={e => {
-                            if (Number.isNaN(Number.parseInt(e.target.value))) {
-                                setCustomRarity(0);
-                            }
-                        }}
-                    />
+                    >
+                        <RarityOptions />
+                    </select>
                 </Field>
-                <Field label={t('description')} htmlFor="custom-item-description" alignTop>
+                <Field
+                    label={t('description')}
+                    htmlFor="custom-item-description"
+                    layout="stacked"
+                    fullWidth
+                >
                     <textarea
                         id="custom-item-description"
                         value={customDescription}
@@ -501,5 +531,55 @@ function AddCustomItemContent({
                 </Field>
             </FormGrid>
         </>
+    );
+}
+
+export interface EditCustomItemPopupProps extends GenericPopupProps {
+    /** A custom item, or a custom weapon, apparel or aid */
+    characterItem: CharacterItem | CustomItem;
+}
+
+/** Edits a custom item, or a custom weapon, apparel or aid, with the form that creates it. */
+export function EditCustomItemPopup({
+    onClose,
+    characterItem,
+}: Readonly<EditCustomItemPopupProps>) {
+    const [isFormValid, setIsFormValid] = useState(false);
+    const [onConfirmCallback, setOnConfirmCallback] = useState<() => void>(() => {});
+
+    let content = null;
+    if (!('id' in characterItem)) {
+        content = (
+            <AddCustomItemContent
+                itemType={characterItem.TYPE}
+                existing={characterItem}
+                setIsFormValid={setIsFormValid}
+                setOnConfirmCallback={setOnConfirmCallback}
+            />
+        );
+    } else if (characterItem.definition && isCustomDefinitionType(characterItem.definition.TYPE)) {
+        content = (
+            <AddCustomDefinitionContent
+                itemType={characterItem.definition.TYPE}
+                existing={characterItem}
+                setIsFormValid={setIsFormValid}
+                setOnConfirmCallback={setOnConfirmCallback}
+            />
+        );
+    }
+
+    return (
+        <BasePopup
+            title="modify"
+            onConfirm={() => {
+                onConfirmCallback();
+                onClose();
+            }}
+            onClose={onClose}
+            confirmDisabled={!isFormValid}
+            size="wide"
+        >
+            {content}
+        </BasePopup>
     );
 }

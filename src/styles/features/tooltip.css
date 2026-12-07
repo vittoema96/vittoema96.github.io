@@ -7,7 +7,7 @@
     border: var(--border-primary-thin);
     padding: var(--space-l);
     border-radius: var(--radius-s);
-    z-index: var(--z-tooltip); /* Higher than the scanlines */
+    z-index: var(--z-tooltip); /* Under the scanlines (--z-crt) */
 
     /* Sizing and appearance */
     max-width: 250px;

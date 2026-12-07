@@ -4,7 +4,7 @@ import type { CharacterItem } from '@/features/character/model/types.ts';
 import type { Range, WeaponItem } from '@/features/item/schemas/weapon.schemas.ts';
 import type { ApparelItem } from '@/features/item/schemas/apparel.schemas.ts';
 import { allItems, legendaryEffects } from '@/data';
-import { isType } from '@/features/item/utils.ts';
+import { isType, getItemDefinition } from '@/features/item/utils.ts';
 
 /** Item effects: how mods, legendary effects and feats change an item's stats. */
 
@@ -143,6 +143,7 @@ const APPAREL_STAT_OPERATIONS = new Set([
     'explosiveResAdd',
     'fallDamageResAdd',
     'carryWeightAdd',
+    'carryWeightStrengthAdd',
     'unarmedDamageAdd',
 ]);
 
@@ -178,6 +179,12 @@ function applyApparelEffect(modifiedData: ApparelItem, effectType: string, value
         case 'carryWeightAdd':
             modifiedData.CARRY_WEIGHT_BONUS = addValues(
                 modifiedData.CARRY_WEIGHT_BONUS ?? 0,
+                value,
+            );
+            break;
+        case 'carryWeightStrengthAdd':
+            modifiedData.CARRY_WEIGHT_STRENGTH_BONUS = addValues(
+                modifiedData.CARRY_WEIGHT_STRENGTH_BONUS ?? 0,
                 value,
             );
             break;
@@ -318,7 +325,7 @@ export function getModdedItemData(
     if (!characterItem) {
         return null;
     }
-    const itemData = allItems[characterItem.id];
+    const itemData = getItemDefinition(characterItem);
     if (!isType(itemData, 'weapon') && !isType(itemData, 'apparel')) {
         return null;
     }

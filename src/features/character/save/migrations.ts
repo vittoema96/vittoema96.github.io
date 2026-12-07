@@ -560,12 +560,78 @@ function migrateToVersion3(save: RawObject): RawObject {
     };
 }
 
+/**
+ * 2026-12-07 (version 4): backpacks moved from Other to Apparel, so they can be worn. Their IDs
+ * follow the apparel prefix. Backpacks could only be carried before, so the character's largest
+ * one is put on: it keeps the carry weight it gave.
+ */
+export const ITEM_RENAMES_V4: Readonly<Record<string, string>> = {
+    miscBackpackLarge: 'apparelBackpackLarge',
+    miscBackpackSmall: 'apparelBackpackSmall',
+};
+
+function renameBackpackV4(item: unknown): unknown {
+    if (!isObject(item) || typeof item['id'] !== 'string') {
+        return item;
+    }
+    const renamed = ITEM_RENAMES_V4[item['id']];
+    return renamed === undefined ? item : { ...item, id: renamed };
+}
+
+/**
+ * Puts on one backpack of the character: the largest one, since only one can be worn. A stack
+ * is split, so the rest of it stays in the bag, as equipping does in the game.
+ */
+function equipLargestBackpackV4(items: unknown[]): unknown[] {
+    const index = ['apparelBackpackLarge', 'apparelBackpackSmall']
+        .map(id => items.findIndex(item => isObject(item) && item['id'] === id))
+        .find(found => found !== -1);
+    if (index === undefined) {
+        return items;
+    }
+    const backpack = items[index] as RawObject;
+    const quantity = typeof backpack['quantity'] === 'number' ? backpack['quantity'] : 1;
+    const worn =
+        quantity > 1
+            ? [
+                  { ...backpack, quantity: quantity - 1 },
+                  { ...backpack, quantity: 1, equipped: true },
+              ]
+            : [{ ...backpack, equipped: true }];
+    return items.flatMap((item, i) => (i === index ? worn : [item]));
+}
+
+/** Step to version 4: backpacks are apparel now; the character wears its largest one. */
+function migrateToVersion4(save: RawObject): RawObject {
+    const companions = save['companions'];
+    const items = save['items'];
+    return {
+        ...save,
+        ...(Array.isArray(items)
+            ? { items: equipLargestBackpackV4(items.map(renameBackpackV4)) }
+            : {}),
+        ...(isObject(companions)
+            ? {
+                  companions: Object.fromEntries(
+                      Object.entries(companions).map(([id, data]) => [
+                          id,
+                          isObject(data) && Array.isArray(data['items'])
+                              ? { ...data, items: data['items'].map(renameBackpackV4) }
+                              : data,
+                      ]),
+                  ),
+              }
+            : {}),
+    };
+}
+
 type MigrationStep = { to: number; migrate: (save: RawObject) => RawObject };
 
 /** Ordered steps; each `to` is one above the previous one. */
 const MIGRATION_STEPS: readonly MigrationStep[] = [
     { to: 2, migrate: migrateToVersion2 },
     { to: 3, migrate: migrateToVersion3 },
+    { to: 4, migrate: migrateToVersion4 },
 ];
 
 /** Version of a raw save: missing, invalid or the retired 0/1 marker all mean "pre-version" (0). */

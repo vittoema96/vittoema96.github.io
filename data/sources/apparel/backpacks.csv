@@ -1,0 +1,3 @@
+ID,TYPE,CATEGORY,PHYSICAL_RES,ENERGY_RES,RADIATION_RES,LOCATIONS_COVERED,WEIGHT,COST,RARITY,AVAILABLE_MODS,EFFECTS,SOURCE
+apparelBackpackLarge,apparel,backpack,0,0,0,[],0,60,2,[],"[""carryWeightStrengthAdd:5"", ""effectSpecialMaxWeight""]",Corebook
+apparelBackpackSmall,apparel,backpack,0,0,0,[],0,30,1,[],"[""carryWeightStrengthAdd:2.5"", ""effectSpecialMaxWeight""]",Corebook

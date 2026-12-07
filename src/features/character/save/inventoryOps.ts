@@ -9,10 +9,10 @@
  * unmerged: normalize() merges them when the update is applied.
  */
 import type { CharacterItem, CustomItem, RawCharacter } from '@/features/character/model/types.ts';
-import type { Side } from '@/features/item/types.ts';
+import type { ItemDefinition, Side } from '@/features/item/types.ts';
 import type { PerkId } from '@/features/character/feats/perks.ts';
 import { allItems, mod } from '@/data';
-import { isType, isUnacquirable } from '@/features/item/utils.ts';
+import { isType, isUnacquirable, getItemDefinition } from '@/features/item/utils.ts';
 import { hasApparelConflict } from '@/features/item/apparel.ts';
 import { getFeatSelection } from '@/features/character/feats/featSelection.ts';
 import { canEquipApparel } from '@/features/character/calculations/equipment.ts';
@@ -66,7 +66,12 @@ export function canTransferItem(item: CharacterItem | CustomItem): boolean {
     if (!('id' in item)) {
         return true;
     }
-    return !item.grantedBy && allItems[item.id] !== undefined && !isUnacquirable(item.id);
+    return (
+        !item.grantedBy &&
+        !item.definition &&
+        allItems[item.id] !== undefined &&
+        !isUnacquirable(item.id)
+    );
 }
 
 /**
@@ -151,6 +156,48 @@ export function readRareBook(
     };
 }
 
+/**
+ * What a custom stack can become: the content of a custom item, or the name, quantity and
+ * definition of a custom weapon, apparel or aid (its equip state and side are kept).
+ */
+export type CustomStackEdit =
+    | Omit<CustomItem, 'uid'>
+    | { customName: string; quantity: number; definition: ItemDefinition };
+
+/**
+ * Replaces the content of the custom stack `uid`. The edited stack takes a new uid and merges
+ * into an identical stack when there is one. Returns null, changing nothing, when `uid` is not a
+ * custom stack (a database item, or a stack that no longer exists).
+ */
+export function editCustomStack(
+    save: RawCharacter,
+    uid: string,
+    edit: CustomStackEdit,
+): Pick<RawCharacter, 'items' | 'customItems'> | null {
+    const stack = save.items.find(item => item.uid === uid && item.definition);
+    if (stack && 'definition' in edit) {
+        const { customName, quantity, definition } = edit;
+        return {
+            items: applyAddItem(
+                save.items.filter(item => item.uid !== uid),
+                { ...withoutUid(stack), customName, quantity, definition, uid: newItemUid() },
+            ),
+            customItems: save.customItems,
+        };
+    }
+    const custom = save.customItems.find(item => item.uid === uid);
+    if (custom && !('definition' in edit)) {
+        return {
+            items: save.items,
+            customItems: applyAddItem(
+                save.customItems.filter(item => item.uid !== uid),
+                { ...edit, uid: newItemUid() },
+            ),
+        };
+    }
+    return null;
+}
+
 /** Sets the custom name of the whole stack; an empty name clears it (custom items keep theirs). */
 export function renameItem(
     save: RawCharacter,
@@ -191,7 +238,7 @@ export function equipItem(
         !target ||
         target.equipped ||
         isIntrinsicRobotPart(target, save) ||
-        !canEquipApparel(allItems[target.id], selection)
+        !canEquipApparel(getItemDefinition(target), selection)
     ) {
         return { items: save.items };
     }
@@ -308,7 +355,7 @@ function splitOff(
 }
 
 function isIntrinsicRobotPart(item: CharacterItem, save: RawCharacter) {
-    const data = allItems[item.id];
+    const data = getItemDefinition(item);
     return (
         isType(data, 'apparel') &&
         data.CATEGORY === 'robotPart' &&

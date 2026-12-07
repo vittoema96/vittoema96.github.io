@@ -623,12 +623,24 @@ Special thanks to [crindor7](https://github.com/crindor7) for providing the Comm
 | **Boot Screen** | **Stats - SPECIAL** | **Stats - Skills** |
 | :---: | :---: | :---: |
 | ![Boot Screen](./public/docs/boot_screen.png) | ![Stats Tab](./public/docs/stat_tab.jpg) | ![Stats Tab 2](./public/docs/stat_tab2.jpg) |
-| **INV - Weapons** | **INV - Apparel** | **Data - Character** |
-| ![Inventory Tab - Weapons](./public/docs/inv_tab_weapons.jpg) | ![Inventory Tab - Apparel](./public/docs/inv_tab_apparel.jpg) | ![Data Tab](./public/docs/data_tab.jpg) |
-| **Data - Perks** | **Map Tab** | **Settings** |
-| ![Data Tab 2](./public/docs/data_tab2.jpg) | ![Map Tab](./public/docs/map_tab.jpg) | ![Settings Tab](./public/docs/settings_tab.jpg) |
-| **New Vegas Theme** | **Old World Blues Theme** | |
-| ![New Vegas Theme](./public/docs/new_vegas_theme.jpg) | ![Old World Blues Theme](./public/docs/old_world_blues_theme.jpg) | |
+| **INV - Weapons** | **INV - Apparel** | **Attack Roll (d20)** |
+| ![Inventory Tab - Weapons](./public/docs/inv_tab_weapons.jpg) | ![Inventory Tab - Apparel](./public/docs/inv_tab_apparel.jpg) | ![Attack roll popup](./public/docs/d20_attack.jpg) |
+| **Damage Roll (d6)** | **Sell Item** | **Header Popup** |
+| ![Damage roll popup](./public/docs/d6_damage.jpg) | ![Selling an item](./public/docs/trade_item.jpg) | ![Header popup](./public/docs/header_popup.jpg) |
+| **Data - Character** | **Data - Perks** | **Map Tab** |
+| ![Data Tab](./public/docs/data_tab.jpg) | ![Data Tab 2](./public/docs/data_tab2.jpg) | ![Map Tab](./public/docs/map_tab.jpg) |
+| **Settings** | | |
+| ![Settings Tab](./public/docs/settings_tab.jpg) | | |
+
+| **Fallout 3** | **New Vegas** | **Old World Blues** |
+| :---: | :---: | :---: |
+| ![Fallout 3 Theme](./public/docs/fallout3_theme.jpg) | ![New Vegas Theme](./public/docs/new_vegas_theme.jpg) | ![Old World Blues Theme](./public/docs/old_world_blues_theme.jpg) |
+| **Dead Money** | **The Institute** | **The Kings** |
+| ![Dead Money Theme](./public/docs/dead_money_theme.jpg) | ![The Institute Theme](./public/docs/the_institute_theme.jpg) | ![The Kings Theme](./public/docs/the_kings_theme.jpg) |
+
+| **Desktop Layout** |
+| :---: |
+| ![Desktop Layout](./public/docs/desktop_mode.jpg) |
 
 ---
 

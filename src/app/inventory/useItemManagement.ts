@@ -63,9 +63,22 @@ export const useItemManagement = () => {
         [updateCharacter],
     );
 
+    /** Replaces the content of a custom item or a custom weapon, apparel or aid. */
+    const editCustomItem = useCallback(
+        (item: CharacterItem | CustomItem, edit: inventoryOps.CustomStackEdit) => {
+            const { uid } = item;
+            if (!uid) {
+                return;
+            }
+            updateCharacter(prev => inventoryOps.editCustomStack(prev, uid, edit) ?? {});
+        },
+        [updateCharacter],
+    );
+
     return {
         addItem,
         removeItem,
         updateItemCustomName,
+        editCustomItem,
     };
 };

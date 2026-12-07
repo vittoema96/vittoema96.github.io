@@ -2,8 +2,7 @@ import type { CharacterItem, RawCharacter } from '@/features/character/model/typ
 import { getFeatSelection } from '@/features/character/feats/featSelection.ts';
 import { assignUids, withoutUid } from '@/features/character/save/itemUid.ts';
 import { applyHpPolicy } from '@/features/character/calculations/hp.ts';
-import { allItems } from '@/data';
-import { isType } from '@/features/item/utils.ts';
+import { isType, getItemDefinition } from '@/features/item/utils.ts';
 import { getGrantedItems } from '@/features/character/feats/rules.ts';
 import type { FeatSelection } from '@/features/character/feats/types.ts';
 import { canEquipApparel } from '@/features/character/calculations/equipment.ts';
@@ -91,7 +90,7 @@ export function reconcileItems(items: CharacterItem[], selection: FeatSelection)
     const { origin } = selection;
     const intrinsicPartIds = new Set<string>(origin?.isRobot ? origin.bodyParts : []);
     const result = items.map(item => {
-        const data = allItems[item.id];
+        const data = getItemDefinition(item);
         if (isType(data, 'apparel') && data.CATEGORY === 'robotPart') {
             return intrinsicPartIds.has(item.id) && !item.equipped
                 ? { ...item, equipped: true }

@@ -1,85 +1,82 @@
 import { useTranslation } from 'react-i18next';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
-import { CharacterItem } from '@/features/character/model/types.ts';
 import { GenericBodyPart } from '@/features/item/types.ts';
 import { mapItemLocations } from '@/features/item/apparel.ts';
-
-import { ApparelItem } from '@/features/item/schemas/apparel.schemas.ts';
-import { allItems } from '@/data';
-
-import { isType } from '@/features/item/utils.ts';
+import { getDisplayName } from '@/features/item/display.ts';
+import { isType, getItemDefinition } from '@/features/item/utils.ts';
 import './EquippedApparel.css';
 
+type LocationLabel = GenericBodyPart | 'arms' | 'legs';
+
+const PAIRS = [
+    ['leftArm', 'rightArm', 'arms'],
+    ['leftLeg', 'rightLeg', 'legs'],
+] as const;
+
+/** Covered parts in body order, with a left/right pair shown as one label. */
+function getLocationLabels(covered: GenericBodyPart[]): LocationLabel[] {
+    const labels: LocationLabel[] = [];
+    covered.forEach(part => {
+        const pair = PAIRS.find(([left, right]) => part === left || part === right);
+        if (!pair) {
+            labels.push(part);
+        } else if (covered.includes(pair[0]) && covered.includes(pair[1])) {
+            if (!labels.includes(pair[2])) {
+                labels.push(pair[2]);
+            }
+        } else {
+            labels.push(part);
+        }
+    });
+    return labels;
+}
+
 /**
- * Component to display equipped apparel items
- * Shows which items are currently equipped on each body part
+ * Compact list of the equipped apparel: one row per piece, with the body parts it covers.
  */
 function EquippedApparel() {
     const { t } = useTranslation();
     const { character } = useCharacter();
-    const equippedItems = character.items.filter(item => item.equipped);
+    const bodyParts = Array.from(character.origin.bodyParts);
 
-    // Group equipped items by body part
-    const itemsByBodyPart: Partial<
-        Record<GenericBodyPart, { item: CharacterItem; itemData: ApparelItem }[]>
-    > = {};
-    character.origin.bodyParts.forEach(part => {
-        itemsByBodyPart[part] = [];
-    });
-
-    equippedItems.forEach(item => {
-        const itemData = allItems[item.id];
-        if (!isType(itemData, 'apparel')) {
-            return;
+    const rows = character.items.flatMap(item => {
+        const itemData = getItemDefinition(item);
+        if (!item.equipped || !isType(itemData, 'apparel')) {
+            return [];
         }
-
         const locations = mapItemLocations(itemData.LOCATIONS_COVERED, item.side);
-
-        // Add item to each location it covers
-        locations.forEach(loc => {
-            if (itemsByBodyPart[loc]) {
-                itemsByBodyPart[loc].push({ item, itemData });
-            }
-        });
+        const covered = bodyParts.filter(part => locations.includes(part));
+        if (!covered.length) {
+            return [];
+        }
+        return [
+            {
+                key: item.uid ?? `${item.id}_${item.side}`,
+                // The side is in the location label, so the name leaves it out
+                name: getDisplayName({ ...item, side: undefined }, t),
+                order: bodyParts.indexOf(covered[0]!),
+                labels: getLocationLabels(covered),
+            },
+        ];
     });
 
-    // Only show if there are equipped items
-    const hasEquippedItems = Object.values(itemsByBodyPart).some(items => items.length > 0);
-
-    if (!hasEquippedItems) {
+    if (!rows.length) {
         return null;
     }
 
-    return (
-        <div className="equipped-apparel section-label">
-            <div className="equipped-apparel__grid">
-                {Array.from(character.origin.bodyParts, bodyPart => {
-                    const items = itemsByBodyPart[bodyPart];
-                    if (!items?.length) {
-                        return null;
-                    }
+    rows.sort((a, b) => a.order - b.order);
 
-                    return (
-                        <div key={bodyPart} className="equipped-apparel__slot">
-                            <span className="equipped-apparel__slot-label">{t(bodyPart)}</span>
-                            <div className="equipped-apparel__slot-items">
-                                {items.map(({ item, itemData }) => {
-                                    return (
-                                        // TODO key should be thought about more
-                                        <div
-                                            key={`${itemData.ID}_${item.side}`}
-                                            className="equipped-apparel__item"
-                                        >
-                                            {t(itemData.ID, { variation: t(item.side!) })}
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                    );
-                })}
-            </div>
-        </div>
+    return (
+        <ul className="equipped-apparel section-label">
+            {rows.map(row => (
+                <li key={row.key} className="equipped-apparel__row">
+                    <span className="equipped-apparel__name">{row.name}</span>
+                    <span className="equipped-apparel__locations">
+                        {row.labels.map(label => t(label)).join(' · ')}
+                    </span>
+                </li>
+            ))}
+        </ul>
     );
 }
 

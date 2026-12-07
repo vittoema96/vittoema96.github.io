@@ -1,5 +1,5 @@
 import { getModifiedItemData } from '@/features/character/calculations/equipment.ts';
-import { isType } from '@/features/item/utils.ts';
+import { isType, getItemDefinition } from '@/features/item/utils.ts';
 import { RawCharacter, Encumbrance } from '@/features/character/model/types.ts';
 import { traits as traitData } from '@/data';
 import type { Origin } from '@/features/character/origins/types';
@@ -59,23 +59,12 @@ export function calculateMaxWeight(
     // Add carry weight bonuses from equipped items with mods
     raw.items.forEach(item => {
         if (!item.equipped) {
-            switch (
-                item.id // TODO not the best way to handle this (too much hardcoding)
-            ) {
-                case 'miscBackpackSmall':
-                    maxWeight += 2.5 * special.strength;
-                    break;
-                case 'miscBackpackLarge':
-                    maxWeight += 5 * special.strength;
-                    break;
-                default:
-                    break;
-            }
             return;
         }
         const itemData = getModifiedItemData(item, perks);
         if (isType(itemData, 'apparel')) {
             maxWeight += itemData.CARRY_WEIGHT_BONUS ?? 0;
+            maxWeight += (itemData.CARRY_WEIGHT_STRENGTH_BONUS ?? 0) * special.strength;
         }
     });
     return maxWeight;
@@ -91,7 +80,8 @@ export function calculateCurrentWeight(
     const weightTraits = origin.allowsPerkAndTraitWeightModifiers ? traits : [];
     let total = 0;
     total += raw.items.reduce((total, item) => {
-        const itemData = getModifiedItemData(item, perks);
+        // Aid, ammo and other items have no modded data: they weigh what their definition says
+        const itemData = getModifiedItemData(item, perks) ?? getItemDefinition(item);
         const weight = Number(itemData?.WEIGHT) || 0;
         const multiplier = itemData
             ? getItemWeightMultiplier(itemData, weightPerks, weightTraits, origin)

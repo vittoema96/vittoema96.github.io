@@ -9,8 +9,8 @@ import { getModifiedItemData } from '@/features/character/calculations/equipment
 import { getRareBookPerk } from '@/features/character/save/inventoryOps.ts';
 import { getCanonicalDisplayName } from '@/features/item/display.ts';
 import { isApparelStatOperation } from '@/features/item/effects.ts';
-import { isType } from '@/features/item/utils.ts';
-import { allItems, weapon } from '@/data';
+import { isType, getItemDefinition } from '@/features/item/utils.ts';
+import { weapon } from '@/data';
 import { getWeaponStats, WeaponStats } from '@/app/dice/useWeaponStats.ts';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 
@@ -19,6 +19,8 @@ export interface ItemTag {
     key: string;
     text: string;
     tooltipId: string;
+    /** Tooltip already resolved (with this item's values); without it the tooltip is t(tooltipId) */
+    tooltipText?: string;
     isEmpty?: boolean;
     color?: string;
 }
@@ -71,6 +73,25 @@ function effectTag(effect: string, t: TFunction): ItemTag {
         key: effect,
         text: option ? `${t(effectType)} ${option}` : t(effectType),
         tooltipId: `${effectType}Description`,
+    };
+}
+
+/**
+ * The carry weight a backpack adds for this character: the value in the tag, the formula and
+ * the wearer's STR in the tooltip. Weights are `[[wt:N]]` tokens, shown in the chosen unit.
+ */
+function carryWeightTag(data: ApparelItem, strength: number, t: TFunction): ItemTag {
+    const perStrength = data.CARRY_WEIGHT_STRENGTH_BONUS ?? 0;
+    const weight = `[[wt:${perStrength * strength}]]`;
+    return {
+        key: 'effectSpecialMaxWeight',
+        text: t('effectSpecialMaxWeightTag', { weight }),
+        tooltipId: 'effectSpecialMaxWeightDescription',
+        tooltipText: t('effectSpecialMaxWeightFormula', {
+            perStrength: `[[wt:${perStrength}]]`,
+            strength,
+            weight,
+        }),
     };
 }
 
@@ -146,7 +167,8 @@ export function buildItemView(
     const item = characterItem;
     const stats = getWeaponStats(character, item);
     // Weapons take their data from the stats, so header and body read the same values
-    const data = stats?.itemData ?? getModifiedItemData(item, character.perks) ?? allItems[item.id];
+    const data =
+        stats?.itemData ?? getModifiedItemData(item, character.perks) ?? getItemDefinition(item);
     if (!data) {
         return null;
     }
@@ -168,7 +190,8 @@ export function buildItemView(
             item,
             data: stats.itemData,
             stats,
-            isModdable: true,
+            // Custom weapons have no database mod slots
+            isModdable: !item.definition,
             tags: [
                 ...stats.itemData.EFFECTS.map(effect => effectTag(effect, t)),
                 ...stats.itemData.QUALITIES.map(quality => qualityTag(quality, t)),
@@ -187,10 +210,12 @@ export function buildItemView(
             kind: 'apparel',
             item,
             data,
-            isModdable: true,
+            isModdable: !item.definition,
             // Stat operations are already folded into the numbers and explained in the description.
             tags: data.EFFECTS.filter(effect => !isApparelStatOperation(effect)).map(effect =>
-                effectTag(effect, t),
+                effect === 'effectSpecialMaxWeight'
+                    ? carryWeightTag(data, character.special.strength, t)
+                    : effectTag(effect, t),
             ),
         };
     }

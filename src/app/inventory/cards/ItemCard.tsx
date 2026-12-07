@@ -127,7 +127,7 @@ interface ItemCardProps {
  */
 function ItemCard({ characterItem, showActions = true, className = '' }: Readonly<ItemCardProps>) {
     const { t } = useTranslation();
-    const { showModifyItemPopup } = usePopup();
+    const { showModifyItemPopup, showCustomItemPopup } = usePopup();
     const weightUnit = useWeightUnit();
     const [showDescription, setShowDescription] = useState(false);
 
@@ -141,7 +141,11 @@ function ItemCard({ characterItem, showActions = true, className = '' }: Readonl
     // Text-only bodies already show the description
     const hasInfo = view.kind !== 'other' && view.kind !== 'custom';
     const modifyItem = view.isModdable && view.kind !== 'custom' ? view.item : undefined;
-    const hasActions = showActions && (primaryAction || hasInfo || modifyItem);
+    // Custom items and custom weapons, apparel and aid are edited in place
+    const editCustom =
+        showActions &&
+        (view.kind === 'custom' || ('definition' in characterItem && !!characterItem.definition));
+    const hasActions = showActions && (primaryAction || hasInfo || modifyItem || editCustom);
     const toggleDescription = () => setShowDescription(shown => !shown);
 
     return (
@@ -214,6 +218,15 @@ function ItemCard({ characterItem, showActions = true, className = '' }: Readonl
                                         }
                                     />
                                 )}
+                                {editCustom && (
+                                    <IconButton
+                                        size="s"
+                                        grow
+                                        icon="fas fa-pen"
+                                        label={t('modify')}
+                                        onClick={() => showCustomItemPopup({ characterItem })}
+                                    />
+                                )}
                             </div>
                         </div>
                     )}
@@ -227,6 +240,7 @@ function ItemCard({ characterItem, showActions = true, className = '' }: Readonl
                                 <Tag
                                     key={tag.key}
                                     tooltipId={tag.tooltipId}
+                                    {...(tag.tooltipText ? { tooltipText: tag.tooltipText } : {})}
                                     {...(tag.isEmpty ? { isEmpty: true } : {})}
                                     {...(tag.color ? { color: tag.color } : {})}
                                 >

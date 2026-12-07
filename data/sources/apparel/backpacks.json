@@ -1,0 +1,26 @@
+{
+  "apparelBackpackLarge": {
+    "en": "Backpack, Large",
+    "it": "Zaino Grande",
+    "_description": {
+      "en": "Available in multiple sizes, backpacks are invaluable items for carrying more gear. A proper backpack allows for easier and more efficient transport of items.",
+      "it": "Disponibili in più taglie, gli zaini sono oggetti di inestimabile valore per portarsi appresso più cose. Un vero e proprio zaino permette di farlo più facilmente e in maniera più efficiente, a meno che non si abbia un bramino da soma o qualcos’altro che porti i propri carichi."
+    },
+    "_effect": {
+      "en": "The wearer increases maximum carry weight by STR x [[wt:5]]",
+      "it": "Chi lo indossa aumenta il massimo peso Trasportabile di FOR x [[wt:5]]"
+    }
+  },
+  "apparelBackpackSmall": {
+    "en": "Backpack, Small",
+    "it": "Zaino Piccolo",
+    "_description": {
+      "en": "Available in multiple sizes, backpacks are invaluable items for carrying more gear. A proper backpack allows for easier and more efficient transport of items.",
+      "it": "Disponibili in più taglie, gli zaini sono oggetti di inestimabile valore per portarsi appresso più cose. Un vero e proprio zaino permette di farlo più facilmente e in maniera più efficiente, a meno che non si abbia un bramino da soma o qualcos’altro che porti i propri carichi."
+    },
+    "_effect": {
+      "en": "The wearer increases maximum carry weight by STR x [[wt:2.5]]",
+      "it": "Chi lo indossa aumenta il massimo peso Trasportabile di FOR x [[wt:2.5]]"
+    }
+  }
+}

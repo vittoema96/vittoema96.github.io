@@ -12,6 +12,7 @@
   ],
   "apparel": [
     "apparel/armor.csv",
+    "apparel/backpacks.csv",
     "apparel/clothing.csv",
     "apparel/robotParts.csv"
   ],

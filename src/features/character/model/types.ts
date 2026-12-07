@@ -3,6 +3,7 @@ import type {
     DamageType,
     GenericBodyPart,
     ItemCategory,
+    ItemDefinition,
     ItemType,
     Side,
 } from '@/features/item/types.ts';
@@ -44,6 +45,11 @@ export interface CharacterItem {
     mods: string[];
     customName?: string | undefined;
     grantedBy?: string | undefined;
+    /**
+     * Data of a custom weapon, apparel or aid, which has no database entry (`id` is
+     * CUSTOM_DEFINITION_ID). Saved with the stack; read through getItemDefinition.
+     */
+    definition?: ItemDefinition | undefined;
 }
 
 /**

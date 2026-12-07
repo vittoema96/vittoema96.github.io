@@ -49,10 +49,10 @@
     --z-sticky: 10;
     --z-sticky-top: 100;
     --z-popup: 1000;
-    --z-toast: 9999; /* same level as the CRT overlay, after it in the DOM */
+    --z-toast: 9999;
     --z-loader: 9998;
-    --z-crt: 9999;
     --z-tooltip: 10000;
+    --z-crt: 10001; /* above toasts and tooltips, so the scan lines cover them too */
 
     /* Controls */
     --control-size: 2.25rem; /* square icon buttons and stepper buttons */

@@ -18,6 +18,7 @@ import { COMPANION_SPECIAL, CompanionSpecialType } from '@/features/character/mo
 import { CompanionData } from '@/features/character/model/companion.ts';
 import type { RawCharacter } from '@/features/character/model/types.ts';
 import { withoutUid } from '@/features/character/save/itemUid.ts';
+import { ItemDefinitionSchema } from '@/features/item/schemas/definition.schemas.ts';
 
 /** Strips the session-only item uids. Use it for everything written to storage or files. */
 export function toStoredSave(save: RawCharacter): RawCharacter {
@@ -35,7 +36,7 @@ export function toStoredSave(save: RawCharacter): RawCharacter {
  * retired `saveVersion: 0 | 1` marker of 2026-10-15, are "pre-version" saves.
  * 3 (2026-12-04): item and mod IDs renamed to match their English names.
  */
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 
 // Fills all missing special with value 4. Validates 4 <= SPECIAL <= 12
 const SpecialMapSchema = z.object(
@@ -72,6 +73,7 @@ export const CharacterItemSchema = z.object({
     mods: z.array(z.string()).default([]),
     side: z.enum([LEFT, RIGHT]).optional(),
     grantedBy: z.string().optional(),
+    definition: ItemDefinitionSchema.optional(),
 });
 
 export const CustomItemSchema = z.object({

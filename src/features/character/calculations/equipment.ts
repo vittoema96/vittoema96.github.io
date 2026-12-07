@@ -66,6 +66,13 @@ export function canEquipApparel(
         return selection.origin?.isRobot === true;
     }
 
+    // A backpack is a utility item, not armor (Corebook p.183): the super mutant "armor made to
+    // fit" limits leave it alone. Robots have no rule for it, and Mr Handy cannot wear gear built
+    // for humans (p.148), so robots cannot wear one.
+    if (itemData.CATEGORY === 'backpack') {
+        return selection.origin?.isRobot !== true;
+    }
+
     const allowedCategories = getAllowedApparelCategories(
         selection.perks,
         selection.traits,

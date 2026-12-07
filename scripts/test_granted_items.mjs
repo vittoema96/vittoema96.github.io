@@ -1757,7 +1757,7 @@ test('Version 2 saves get the item and mod IDs renamed in version 3', () => {
         },
     };
     const migrated = migrations.runMigrations(structuredClone(v2));
-    assert.equal(migrated.saveVersion, 3);
+    assert.equal(migrated.saveVersion, schema.SAVE_VERSION);
     assert.deepEqual(
         migrated.items.map(i => [i.id, i.mods ?? []]),
         [
@@ -1775,6 +1775,57 @@ test('Version 2 saves get the item and mod IDs renamed in version 3', () => {
     }
     for (const id of Object.values(migrations.MOD_RENAMES_V3)) {
         assert.ok(data.mod[id], id);
+    }
+});
+
+test('Version 3 saves move backpacks to apparel and put the character backpacks on', () => {
+    const v3 = {
+        ...character({ origin: 'survivor' }),
+        saveVersion: 3,
+        items: [
+            item('miscBackpackLarge'),
+            item('miscBackpackSmall', { quantity: 2 }),
+            item('miscFlare'),
+        ],
+        companions: {
+            dog: {
+                type: 'dog',
+                special: { body: 5, mind: 1 },
+                skills: { melee: 2, guns: 0, other: 1 },
+                currentHp: 5,
+                items: [item('miscBackpackSmall')],
+            },
+        },
+    };
+    const migrated = migrations.runMigrations(structuredClone(v3));
+    assert.equal(migrated.saveVersion, schema.SAVE_VERSION);
+    assert.deepEqual(
+        migrated.items.map(i => [i.id, !!i.equipped]),
+        [
+            ['apparelBackpackLarge', true],
+            ['apparelBackpackSmall', false],
+            ['miscFlare', false],
+        ],
+    );
+    assert.equal(migrated.items[1].quantity, 2);
+    // Without a large one, one small backpack of a stack is worn and the rest stays carried.
+    const smallOnly = migrations.runMigrations({
+        ...structuredClone(v3),
+        items: [item('miscBackpackSmall', { quantity: 2 })],
+    });
+    assert.deepEqual(
+        smallOnly.items.map(i => [i.id, i.quantity, !!i.equipped]),
+        [
+            ['apparelBackpackSmall', 1, false],
+            ['apparelBackpackSmall', 1, true],
+        ],
+    );
+    assert.deepEqual(
+        migrated.companions.dog.items.map(i => [i.id, !!i.equipped]),
+        [['apparelBackpackSmall', false]],
+    );
+    for (const id of Object.values(migrations.ITEM_RENAMES_V4)) {
+        assert.ok(data.apparel[id], id);
     }
 });
 
@@ -2236,6 +2287,66 @@ test('Import refuses files that contain no character', () => {
     assert.throws(() => characterFile.fromImportFile('[]'), /does not contain a character/);
     assert.throws(() => characterFile.fromImportFile('{}'), /does not contain a character/);
     assert.equal(characterFile.fromImportFile('{"name":"Minimal"}').name, 'Minimal');
+});
+
+test('Only one backpack is worn: equipping another one takes the first off', () => {
+    const save = parse.loadSave(
+        character({
+            origin: 'survivor',
+            items: [item('apparelBackpackLarge'), item('apparelBackpackSmall')],
+        }),
+    );
+    const large = save.items.find(i => i.id === 'apparelBackpackLarge');
+    const small = save.items.find(i => i.id === 'apparelBackpackSmall');
+    const worn = update.applyUpdate(save, ops.equipItem(save, large.uid));
+    const swapped = update.applyUpdate(worn, ops.equipItem(worn, small.uid));
+    assert.deepEqual(
+        swapped.items.filter(i => i.equipped).map(i => i.id),
+        ['apparelBackpackSmall'],
+    );
+});
+
+test('A worn backpack adds STR times its value to max weight and is not armor for Ironclad', async () => {
+    const raw = (equipped, extra = []) =>
+        character({
+            origin: 'survivor',
+            perks: ['perkIronclad'],
+            items: [item('apparelBackpackLarge', { equipped }), ...extra],
+        });
+    const strength = calculate(raw(false)).special.strength;
+    assert.equal(calculate(raw(true)).maxWeight - calculate(raw(false)).maxWeight, 5 * strength);
+    const { default: ironclad } = await server.ssrLoadModule(
+        '/src/features/character/feats/perks/perkIronclad.ts',
+    );
+    const bonus = r => ironclad.getLocationDRBonus(r.special, r.items, r.perks);
+    assert.deepEqual(bonus(raw(true)), {});
+    assert.deepEqual(bonus(raw(true, [item('armorCasualClothing', { equipped: true })])), {
+        physical: 1,
+        energy: 1,
+    });
+});
+
+test('Super mutants and nightkin can wear a backpack, robots cannot', () => {
+    const worn = origin =>
+        reconcile(
+            character({ origin, items: [item('apparelBackpackSmall', { equipped: true })] }),
+        ).items.find(i => i.id === 'apparelBackpackSmall').equipped;
+    assert.equal(worn('superMutant'), true);
+    assert.equal(worn('nightkin'), true);
+    assert.equal(worn('mrHandy'), false);
+    assert.equal(worn('survivor'), true);
+});
+
+test('Aid and other items count toward carried weight, junk halved by Pack Rat', () => {
+    const [aidId] = Object.entries(data.aid).find(([, d]) => d.WEIGHT > 0);
+    const [junkId] = Object.entries(data.other).find(([, d]) => d.CATEGORY === 'junk' && d.WEIGHT > 0);
+    const items = [item(aidId, { quantity: 2 }), item(junkId, { quantity: 4 })];
+    const expected = data.aid[aidId].WEIGHT * 2 + data.other[junkId].WEIGHT * 4;
+    assert.equal(calculate(character({ origin: 'survivor', items })).currentWeight, expected);
+    assert.equal(
+        calculate(character({ origin: 'survivor', perks: ['perkPackRat'], items })).currentWeight,
+        expected - (data.other[junkId].WEIGHT * 4) / 2,
+    );
 });
 
 test('Equip then unequip gives the stack back its uid, and reconcile results are merged at once', () => {

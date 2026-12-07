@@ -10,12 +10,12 @@ import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import Skill from '@/app/character/Skill.tsx';
 import { ChangeEventHandler, useMemo, useState } from 'react';
 
-import { allItems } from '@/data';
 import { useItemManagement } from '@/app/inventory/useItemManagement.ts';
 import { getCurrencyUpdate, getTradeTotal } from '@/features/character/save/currency.ts';
 import { getImplantDefinition } from '@/features/character/implants.ts';
 import type { ImplantId } from '@/features/character/model/implants.ts';
 import './TradeItemPopup.css';
+import { getItemDefinition } from '@/features/item/utils.ts';
 
 type TradeMode = 'sell' | 'buy';
 
@@ -49,7 +49,8 @@ function TradeItemPopup({
         itemData = { ID: implant, COST: getImplantDefinition(implant).cost };
     } else if ('id' in characterItem) {
         itemData =
-            getModifiedItemData(characterItem, character.perks) ?? allItems[characterItem.id]!;
+            getModifiedItemData(characterItem, character.perks) ??
+            getItemDefinition(characterItem)!;
     } else {
         itemData = characterItem;
     }
@@ -176,7 +177,9 @@ function TradeItemPopup({
             confirmDisabled={!isFormValid}
         >
             <p className="no-margin">
-                {t(itemData.ID ?? '', { variation: t(side!) })}
+                {characterItem && 'id' in characterItem && characterItem.definition
+                    ? characterItem.customName
+                    : t(itemData.ID ?? '', { variation: t(side!) })}
                 <br />
                 <span className="h5">{t(isBuying ? 'buying' : 'selling')}</span>
             </p>

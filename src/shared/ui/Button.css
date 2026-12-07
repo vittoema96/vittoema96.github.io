@@ -6,6 +6,12 @@
     justify-content: center;
     gap: var(--space-xs);
 }
+/* Links styled as buttons (e.g. external links): drop the anchor's underline and link color */
+a.btn {
+    text-decoration: none;
+    color: inherit;
+    box-sizing: border-box;
+}
 .btn--primary,
 .btn--secondary.active {
     background-color: var(--primary-color);

@@ -1,4 +1,4 @@
-import { APPAREL_CATEGORIES, ApparelCategory } from '@/features/item/types.ts';
+import { APPAREL_CATEGORIES, ApparelCategory, ApparelLayer } from '@/features/item/types.ts';
 import { GenericBodyPart } from '@/features/item/types.ts';
 import { BaseItem } from '@/features/item/types.ts';
 import { z } from 'zod';
@@ -12,10 +12,14 @@ export interface ApparelItem extends BaseItem {
     ENERGY_RES: number;
     RADIATION_RES: number;
     LOCATIONS_COVERED: (GenericBodyPart | 'arm' | 'arms' | 'leg' | 'legs')[]; // JSON array
+    /** Layer chosen for a custom piece; database items take the layer of their category. */
+    LAYER?: ApparelLayer | undefined;
 
     EFFECTS: string[];
     AVAILABLE_MODS: string[]; // JSON array
     CARRY_WEIGHT_BONUS?: number | undefined;
+    /** Added to max carry weight as this value times the wearer's STR. */
+    CARRY_WEIGHT_STRENGTH_BONUS?: number | undefined;
 }
 
 export const ApparelSchema: z.ZodType<ApparelItem> = BaseItemSchema.extend({
@@ -40,4 +44,5 @@ export const ApparelSchema: z.ZodType<ApparelItem> = BaseItemSchema.extend({
     //QUALITIES: z.array(z.string()).default([]),
     AVAILABLE_MODS: z.array(z.string()).default([]),
     CARRY_WEIGHT_BONUS: z.number().default(0),
+    CARRY_WEIGHT_STRENGTH_BONUS: z.number().default(0),
 });
