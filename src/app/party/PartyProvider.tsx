@@ -14,6 +14,8 @@ import { dequeueLeave, flushPendingLeaves } from '@/features/party/groupLeaves.t
 import { useGroup, type GroupSyncStatus, type RosterMember } from '@/app/party/useGroup.ts';
 import { getGroupApMaxBonus } from '@/features/character/feats/rules.ts';
 import { useItemTransfers, type SendItem } from '@/app/party/useItemTransfers.ts';
+import { sendSheet, useSheetPublisher } from '@/app/party/useSheetPublisher.ts';
+import { useSaveStore } from '@/app/character/useSaveStore.ts';
 
 type PartyContextValue = {
     code: string | null;
@@ -64,6 +66,18 @@ export function PartyProvider({ children }: Readonly<{ children: ReactNode }>) {
     });
     const { adjust: adjustGroup, leave: leaveGroup } = group;
     const { sendItem } = useItemTransfers(code, self.memberId, self.name);
+    useSheetPublisher(code, rawCharacter.memberId, rawCharacter);
+
+    // Characters of this device in a group but not active (several players on one device, or a
+    // character switched before its sheet went out) publish their sheet once when the app opens.
+    useEffect(() => {
+        const { slots, activeSlot } = useSaveStore.getState();
+        slots.forEach((slot, index) => {
+            if (index !== activeSlot && slot?.partyCode && slot.memberId) {
+                void sendSheet({ code: slot.partyCode, memberId: slot.memberId, save: slot });
+            }
+        });
+    }, []);
 
     // Retry leaves that could not be sent earlier, when the app starts and comes back online.
     useEffect(() => {

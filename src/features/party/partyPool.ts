@@ -16,6 +16,11 @@ export const MAX_PARTY_AP_BONUS = 6;
 export const MAX_PLAYER_NAME_LENGTH = 64;
 export const MAX_PLAYER_LEVEL = 99;
 export const MAX_ORIGIN_LENGTH = 40;
+/**
+ * Origin the Overseer publishes in its member entry. Players show it in the roster, but it is not
+ * a character: it receives no items and shares no sheet.
+ */
+export const OVERSEER_ORIGIN = 'overseer';
 
 // Codes are 12 characters from a 31-symbol alphabet (~59 bits), grouped as xxxx-xxxx-xxxx.
 // Random codes this long make accidental collisions between parties practically impossible.

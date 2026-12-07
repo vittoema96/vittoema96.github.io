@@ -23,7 +23,7 @@ function MapTab() {
 function RegionMap({ region }: Readonly<{ region: MapRegion }>) {
     const { t } = useTranslation();
     const { mapRef } = usePanzoom();
-    const { character, updateCharacter } = useCharacter();
+    const { character, updateCharacter, readOnly } = useCharacter();
     const regionMarkers =
         region === 'mojave'
             ? mojaveMarkers
@@ -189,22 +189,24 @@ function RegionMap({ region }: Readonly<{ region: MapRegion }>) {
                     ))}
                 </div>
             </div>
-            <form className="map-unlock-form" onSubmit={handleUnlockLocation}>
-                <input
-                    type="text"
-                    aria-label={t('mapLocationCode')}
-                    autoComplete="off"
-                    autoCapitalize="none"
-                    spellCheck={false}
-                    maxLength={4}
-                    placeholder="○○○○"
-                    value={code}
-                    onChange={e => setCode(e.currentTarget.value.toLowerCase())}
-                />
-                <Button type="submit" variant="primary">
-                    {t('unlock')}
-                </Button>
-            </form>
+            {!readOnly && (
+                <form className="map-unlock-form" onSubmit={handleUnlockLocation}>
+                    <input
+                        type="text"
+                        aria-label={t('mapLocationCode')}
+                        autoComplete="off"
+                        autoCapitalize="none"
+                        spellCheck={false}
+                        maxLength={4}
+                        placeholder="○○○○"
+                        value={code}
+                        onChange={e => setCode(e.currentTarget.value.toLowerCase())}
+                    />
+                    <Button type="submit" variant="primary">
+                        {t('unlock')}
+                    </Button>
+                </form>
+            )}
         </section>
     );
 }

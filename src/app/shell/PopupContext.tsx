@@ -94,13 +94,32 @@ export function PopupOutlet() {
 }
 
 /**
+ * Popups that change the character (confirms, choices, dice, item editing): never opened in a
+ * read-only view.
+ */
+const EDITING_POPUPS = new Set<React.ComponentType<any>>([
+    ChoicePopup,
+    D20Popup,
+    D6Popup,
+    Nd20Popup,
+    Nd6Popup,
+    AddItemPopup,
+    EditCustomItemPopup,
+    TradeItemPopup,
+    ModifyItemPopup,
+    DeleteItemPopup,
+]);
+
+/**
  * Opens popups and toasts. They render right after `children`, unless `withOutlet` is set:
- * then they render where a `PopupOutlet` is placed inside `children`.
+ * then they render where a `PopupOutlet` is placed inside `children`. With `readOnly` (the
+ * Overseer's view of a player's sheet) popups that would change something are not opened.
  */
 export function PopupProvider({
     children,
     withOutlet = false,
-}: Readonly<React.PropsWithChildren<{ withOutlet?: boolean }>>) {
+    readOnly = false,
+}: Readonly<React.PropsWithChildren<{ withOutlet?: boolean; readOnly?: boolean }>>) {
     const [stack, setStack] = useState<ActivePopup[]>([]);
     const [toastState, setToastState] = useState<ToastState | null>(null);
     const toastRef = useRef<ToastState | null>(null);
@@ -143,10 +162,19 @@ export function PopupProvider({
         });
     }, []);
 
-    const open: PopupContextValue['open'] = useCallback((Component, props) => {
-        const id = crypto.randomUUID();
-        setStack(prev => [...prev, { id, Component, props }]);
-    }, []);
+    const open: PopupContextValue['open'] = useCallback(
+        (Component, props) => {
+            const isConfirm =
+                (Component as React.ComponentType<any>) === AlertPopup &&
+                (props as { showConfirm?: boolean }).showConfirm;
+            if (readOnly && (isConfirm || EDITING_POPUPS.has(Component))) {
+                return;
+            }
+            const id = crypto.randomUUID();
+            setStack(prev => [...prev, { id, Component, props }]);
+        },
+        [readOnly],
+    );
 
     // --- Specific implementations of 'open'
 

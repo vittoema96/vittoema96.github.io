@@ -1,46 +1,46 @@
-import { useState, useCallback } from 'react'
+import { useState, useCallback } from 'react';
 import { useLongPress } from '@/shared/hooks/useLongPress.ts';
 import { CharacterItem, CustomItem } from '@/features/character/model/types.ts';
 import { useInventoryActions } from '@/app/inventory/useInventoryActions.ts';
 
 export const useOverlay = (
     characterItem: CharacterItem | CustomItem,
-    canSell=false,
-    canDelete=false,
+    canSell = false,
+    canDelete = false,
 ) => {
-    const [showOverlay, setShowOverlay] = useState(false)
+    const [showOverlay, setShowOverlay] = useState(false);
 
-    const { sellItem, deleteItem } = useInventoryActions()
+    const { sellItem, deleteItem } = useInventoryActions();
 
     const handleShowOverlay = useCallback(() => {
-        setShowOverlay(true)
-    }, [])
+        setShowOverlay(true);
+    }, []);
 
     const handleHideOverlay = useCallback(() => {
-        setShowOverlay(false)
-    }, [])
+        setShowOverlay(false);
+    }, []);
 
     const handleSell = useCallback(() => {
         if (canSell) {
-            sellItem(characterItem)
+            sellItem(characterItem);
         }
-        setShowOverlay(false)
-    }, [canSell, characterItem, sellItem])
+        setShowOverlay(false);
+    }, [canSell, characterItem, sellItem]);
 
     const handleDelete = useCallback(() => {
         if (canDelete) {
-            deleteItem(characterItem)
+            deleteItem(characterItem);
         }
-        setShowOverlay(false)
-    }, [canDelete, characterItem, deleteItem])
+        setShowOverlay(false);
+    }, [canDelete, characterItem, deleteItem]);
 
-    const longPressHandlers = useLongPress(handleShowOverlay)
+    const longPressHandlers = useLongPress(handleShowOverlay);
 
     return {
         showOverlay,
         handleHideOverlay,
         handleSell,
         handleDelete,
-        longPressHandlers
-    }
-}
+        longPressHandlers,
+    };
+};

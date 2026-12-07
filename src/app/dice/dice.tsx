@@ -1,5 +1,3 @@
-
-
 export interface DiceProps {
     value: number | '?';
     isActive: boolean;
@@ -16,12 +14,14 @@ export function BaseDice({
     isRerolled,
     extraStyle,
     onClick,
-}: Readonly<DiceProps & {
-    displayValue?: string;
-    baseClass: string;
-    getClassFromValue: (index: number | '?') => string;
-    extraStyle?: Record<string, any> | undefined;
-}>) {
+}: Readonly<
+    DiceProps & {
+        displayValue?: string;
+        baseClass: string;
+        getClassFromValue: (index: number | '?') => string;
+        extraStyle?: Record<string, any> | undefined;
+    }
+>) {
     return (
         <button
             className={`${baseClass} dice ${getClassFromValue(value)} ${isActive ? 'active' : ''} ${isRerolled ? 'rerolled' : ''}`}
@@ -38,17 +38,19 @@ export function D20Dice({
     displayValue,
     isActive,
     isRerolled,
-    minComplication=20,
-    maxCritical=1,
-    biggerDie=true,
+    minComplication = 20,
+    maxCritical = 1,
+    biggerDie = true,
     onClick,
-}: Readonly<DiceProps & {
-    /** Shown in place of the value, e.g. '+' on a die that can be bought. */
-    displayValue?: string | undefined;
-    minComplication?: number;
-    maxCritical?: number;
-    biggerDie?: boolean;
-}>) {
+}: Readonly<
+    DiceProps & {
+        /** Shown in place of the value, e.g. '+' on a die that can be bought. */
+        displayValue?: string | undefined;
+        minComplication?: number;
+        maxCritical?: number;
+        biggerDie?: boolean;
+    }
+>) {
     const getDiceClass = (val: number | '?') => {
         if (val === '?') {
             return '';
@@ -75,9 +77,6 @@ export function D20Dice({
     );
 }
 
-
-
-
 export const getFaceClass = (value: number | '?') => {
     switch (value) {
         case 1:
@@ -100,10 +99,12 @@ export function D6Dice({
     isActive,
     isRerolled,
     onClick,
-}: Readonly<DiceProps & {
-    /** Shown in place of the face, e.g. '+' on a die that can be bought. */
-    displayValue?: string | undefined;
-}>) {
+}: Readonly<
+    DiceProps & {
+        /** Shown in place of the face, e.g. '+' on a die that can be bought. */
+        displayValue?: string | undefined;
+    }
+>) {
     return (
         <BaseDice
             value={value}

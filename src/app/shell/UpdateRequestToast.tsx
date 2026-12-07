@@ -1,5 +1,5 @@
-import { useRegisterSW } from 'virtual:pwa-register/react'
-import { useTranslation } from 'react-i18next'
+import { useRegisterSW } from 'virtual:pwa-register/react';
+import { useTranslation } from 'react-i18next';
 import Toast from '@/shared/ui/Toast.tsx';
 
 /**
@@ -8,10 +8,10 @@ import Toast from '@/shared/ui/Toast.tsx';
  *
  * To preview the banner locally, set DEBUG_SHOW = true below.
  */
-const DEBUG_SHOW = false // Set to true to force-show the banner during development
+const DEBUG_SHOW = false; // Set to true to force-show the banner during development
 
 export default function UpdateRequestToast() {
-    const { t } = useTranslation()
+    const { t } = useTranslation();
 
     const {
         needRefresh: [needRefresh, setNeedRefresh],
@@ -20,15 +20,22 @@ export default function UpdateRequestToast() {
         onRegisteredSW(_swUrl: string, registration: ServiceWorkerRegistration | undefined) {
             // Check for updates every 60 minutes
             if (registration) {
-                setInterval(() => { registration.update() }, 60 * 60 * 1000)
+                setInterval(
+                    () => {
+                        registration.update();
+                    },
+                    60 * 60 * 1000,
+                );
             }
         },
         onRegisterError(error: Error) {
-            console.error('SW registration error:', error)
+            console.error('SW registration error:', error);
         },
-    })
+    });
 
-    if (!needRefresh && !DEBUG_SHOW) {return null}
+    if (!needRefresh && !DEBUG_SHOW) {
+        return null;
+    }
 
     return (
         <Toast
@@ -37,5 +44,5 @@ export default function UpdateRequestToast() {
             action={{ label: t('updateNow'), onClick: () => updateServiceWorker(true) }}
             onDismiss={() => setNeedRefresh(false)}
         />
-    )
+    );
 }

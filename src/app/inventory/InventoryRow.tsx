@@ -37,7 +37,7 @@ function InventoryRow({
     const [isEditingName, setIsEditingName] = useState(false);
     const [editedName, setEditedName] = useState(characterItem.customName ?? '');
     const { updateItemCustomName } = useItemManagement();
-    const { character } = useCharacter();
+    const { character, readOnly } = useCharacter();
     let itemData;
     if ('id' in characterItem) {
         itemData =
@@ -200,7 +200,8 @@ function InventoryRow({
                 </>
             }
             overlay={
-                canSellDelete && (
+                canSellDelete &&
+                !readOnly && (
                     <div
                         className={`card-overlay ${showOverlay ? '' : 'hidden'}`}
                         onClick={handleHideOverlay}

@@ -17,6 +17,7 @@ import {
     transferDTag,
     type ItemTransferPayload,
 } from '@/features/party/itemTransfer.ts';
+import { SHEET_TAG, sheetDTag, sheetMemberId } from '@/features/party/sheetSnapshot.ts';
 
 const READ_TIMEOUT_MS = 4000;
 const WRITE_TIMEOUT_MS = 5000;
@@ -189,5 +190,62 @@ export function subscribeTransfers(
             }
         },
     });
+    return () => closer.close();
+}
+
+/**
+ * Writes this member's sheet snapshot (replaces the previous one). Resolves to the number of
+ * relays that accepted it.
+ */
+export async function publishSheet(
+    secret: Uint8Array,
+    memberId: string,
+    content: string,
+): Promise<number> {
+    lastCreatedAt = nextCreatedAt(lastCreatedAt);
+    const event = finalizeEvent(
+        {
+            kind: GROUP_EVENT_KIND,
+            created_at: lastCreatedAt,
+            tags: [
+                ['d', sheetDTag(memberId)],
+                ['t', SHEET_TAG],
+            ],
+            content,
+        },
+        secret,
+    );
+    const results = await Promise.allSettled(
+        getPool().publish(GROUP_RELAYS, event, { maxWait: WRITE_TIMEOUT_MS }),
+    );
+    return results.filter(result => result.status === 'fulfilled').length;
+}
+
+/** A sheet event as read from the relays: still encrypted, with its relay time (seconds). */
+export type SheetEvent = { memberId: string; content: string; createdAt: number };
+
+/**
+ * Calls `onSheet` for every member's sheet the relays send: first the stored ones, then new ones.
+ * Events are not decrypted here; the caller keeps the newest per member.
+ */
+export function subscribeSheets(
+    secret: Uint8Array,
+    onSheet: (sheet: SheetEvent) => void,
+): () => void {
+    const closer = getPool().subscribeMany(
+        GROUP_RELAYS,
+        { kinds: [GROUP_EVENT_KIND], authors: [getPublicKey(secret)], '#t': [SHEET_TAG] },
+        {
+            onevent(event) {
+                if (!verifyEvent(event)) {
+                    return;
+                }
+                const memberId = sheetMemberId(event.tags.find(tag => tag[0] === 'd')?.[1]);
+                if (memberId) {
+                    onSheet({ memberId, content: event.content, createdAt: event.created_at });
+                }
+            },
+        },
+    );
     return () => closer.close();
 }

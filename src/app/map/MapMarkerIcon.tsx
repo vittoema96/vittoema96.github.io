@@ -25,10 +25,15 @@ function MapMarkerIcon({ category, iconKey, size }: MapMarkerIconProps) {
 
     return (
         <span className="map-marker__icon-shell" style={{ width: size, height: size }}>
-            <Icon icon={icon} className="map-marker__icon" width={size} height={size} aria-hidden="true" />
+            <Icon
+                icon={icon}
+                className="map-marker__icon"
+                width={size}
+                height={size}
+                aria-hidden="true"
+            />
         </span>
     );
 }
 
 export default MapMarkerIcon;
-

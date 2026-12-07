@@ -132,7 +132,10 @@ function ItemCard({ characterItem, showActions = true, className = '' }: Readonl
     const [showDescription, setShowDescription] = useState(false);
 
     const view = useItemView(characterItem);
+    // The Overseer's view of a sheet: only the description, no use, equip or edit
+    const { readOnly } = useCharacter();
     const primaryAction = usePrimaryAction(view);
+    const canAct = showActions && !readOnly;
 
     if (!view) {
         return null;
@@ -140,12 +143,13 @@ function ItemCard({ characterItem, showActions = true, className = '' }: Readonl
 
     // Text-only bodies already show the description
     const hasInfo = view.kind !== 'other' && view.kind !== 'custom';
-    const modifyItem = view.isModdable && view.kind !== 'custom' ? view.item : undefined;
+    const modifyItem = canAct && view.isModdable && view.kind !== 'custom' ? view.item : undefined;
     // Custom items and custom weapons, apparel and aid are edited in place
     const editCustom =
-        showActions &&
+        canAct &&
         (view.kind === 'custom' || ('definition' in characterItem && !!characterItem.definition));
-    const hasActions = showActions && (primaryAction || hasInfo || modifyItem || editCustom);
+    const shownAction = canAct ? primaryAction : undefined;
+    const hasActions = showActions && (shownAction || hasInfo || modifyItem || editCustom);
     const toggleDescription = () => setShowDescription(shown => !shown);
 
     return (
@@ -183,18 +187,15 @@ function ItemCard({ characterItem, showActions = true, className = '' }: Readonl
 
                     {hasActions && (
                         <div className="card-content__buttons">
-                            {primaryAction && (
+                            {shownAction && (
                                 <Button
-                                    variant={primaryAction.checked ? 'primary' : 'secondary'}
+                                    variant={shownAction.checked ? 'primary' : 'secondary'}
                                     className="item-card__action"
-                                    onClick={primaryAction.onClick}
-                                    disabled={primaryAction.disabled}
-                                    title={primaryAction.icon}
+                                    onClick={shownAction.onClick}
+                                    disabled={shownAction.disabled}
+                                    title={shownAction.icon}
                                 >
-                                    <div
-                                        className="themed-svg"
-                                        data-icon={primaryAction.icon}
-                                    ></div>
+                                    <div className="themed-svg" data-icon={shownAction.icon}></div>
                                 </Button>
                             )}
                             <div className="card-content__buttons-row">

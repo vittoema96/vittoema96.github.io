@@ -31,7 +31,7 @@ function StatTab() {
     // Tapping the selected stat again deselects it
     const select = (next: NonNullable<StatSelection>) =>
         setSelection(prev => (prev?.kind === next.kind && prev.id === next.id ? null : next));
-    const { character } = useCharacter();
+    const { character, readOnly } = useCharacter();
     const { showNd6Popup, showNd20Popup } = usePopup();
 
     // THIS SHOULD BE THE CORRECT WAY TO HANDLE SORTING USING DIFFERENT LANGUAGES
@@ -182,18 +182,22 @@ function StatTab() {
             {/* Implants: only while editing */}
             {isEditing && <ImplantList />}
 
-            {/* Edit Stats Button */}
-            <Button active={isEditing} onClick={toggleEditing}>
-                {!isEditing && allocationAlert && (
-                    <i
-                        className={`fas fa-triangle-exclamation text-${allocationAlert}`}
-                        title={t(
-                            allocationAlert === 'failure' ? 'overspentPoints' : 'unassignedPoints',
-                        )}
-                    />
-                )}{' '}
-                {isEditing ? t('stopEditing') : t('editStats')}
-            </Button>
+            {/* Edit Stats Button (not on a sheet the Overseer reads) */}
+            {!readOnly && (
+                <Button active={isEditing} onClick={toggleEditing}>
+                    {!isEditing && allocationAlert && (
+                        <i
+                            className={`fas fa-triangle-exclamation text-${allocationAlert}`}
+                            title={t(
+                                allocationAlert === 'failure'
+                                    ? 'overspentPoints'
+                                    : 'unassignedPoints',
+                            )}
+                        />
+                    )}{' '}
+                    {isEditing ? t('stopEditing') : t('editStats')}
+                </Button>
+            )}
 
             {/* Last, so it pins over the tab's bottom edge */}
             {isEditing && <StatEditBar selection={selection} />}

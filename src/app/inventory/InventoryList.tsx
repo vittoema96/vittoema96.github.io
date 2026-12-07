@@ -48,7 +48,7 @@ function InventoryList({
         setShowFilterDropdown(false);
     }, [categoryFilter]);
 
-    const { character } = useCharacter();
+    const { character, readOnly } = useCharacter();
 
     // Get subcategories based on main category (sorted alphabetically by translation)
     const getCategories = () => {
@@ -310,12 +310,14 @@ function InventoryList({
                     )}
                 </div>
 
-                <IconButton
-                    variant="primary"
-                    icon="fas fa-plus"
-                    label={t('addItem')}
-                    onClick={() => showAddItemPopup({ itemType: typeFilter })}
-                />
+                {!readOnly && (
+                    <IconButton
+                        variant="primary"
+                        icon="fas fa-plus"
+                        label={t('addItem')}
+                        onClick={() => showAddItemPopup({ itemType: typeFilter })}
+                    />
+                )}
             </div>
 
             {/* Items List - flex:1 pushes the sticky selected panel to the bottom */}

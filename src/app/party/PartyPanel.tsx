@@ -6,6 +6,7 @@ import PartyStatusDot from '@/app/party/PartyStatusDot.tsx';
 import Button from '@/shared/ui/Button.tsx';
 import ListRow from '@/shared/ui/ListRow.tsx';
 import SectionHeader from '@/shared/ui/SectionHeader.tsx';
+import { OVERSEER_ORIGIN } from '@/features/party/partyPool.ts';
 
 /** Settings → Party: create or join a group, or manage the one the active character is in. */
 function PartyPanel() {
@@ -114,11 +115,16 @@ function PartyMemberRow({ member }: Readonly<{ member: RosterMember }>) {
             lead={<PartyStatusDot online={member.online} />}
             title={member.self ? `${name} (${t('partyYou')})` : name}
             subtitle={
-                <>
-                    {origin} · {level}
-                    <br />
-                    {status}
-                </>
+                // The Overseer has no origin or level: its name says what it is
+                member.origin === OVERSEER_ORIGIN ? (
+                    status
+                ) : (
+                    <>
+                        {origin} · {level}
+                        <br />
+                        {status}
+                    </>
+                )
             }
         />
     );

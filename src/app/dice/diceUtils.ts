@@ -37,30 +37,57 @@ export const getHitLocationFromRoll = (roll: number, creatureType: CreatureType)
     // 18-20: Right Leg
 
     if (creatureType === 'humanoid') {
-        if (roll <= 2) { return 'head';  }
-        if (roll <= 8) { return 'torso'; }
-        if (roll <= 11) { return 'leftArm'; }
-        if (roll <= 14) { return 'rightArm'; }
-        if (roll <= 17) { return 'leftLeg'; }
+        if (roll <= 2) {
+            return 'head';
+        }
+        if (roll <= 8) {
+            return 'torso';
+        }
+        if (roll <= 11) {
+            return 'leftArm';
+        }
+        if (roll <= 14) {
+            return 'rightArm';
+        }
+        if (roll <= 17) {
+            return 'leftLeg';
+        }
         return 'rightLeg';
     }
-    if(creatureType === "mrHandy") {
-        if (roll <= 2) { return 'robotPartOptics'; }
-        if (roll <= 8) { return 'robotPartBody'; }
-        if (roll <= 11) { return 'robotPartArm1'; }
-        if (roll <= 14) { return 'robotPartArm2'; }
-        if (roll <= 17) { return 'robotPartArm3'; }
+    if (creatureType === 'mrHandy') {
+        if (roll <= 2) {
+            return 'robotPartOptics';
+        }
+        if (roll <= 8) {
+            return 'robotPartBody';
+        }
+        if (roll <= 11) {
+            return 'robotPartArm1';
+        }
+        if (roll <= 14) {
+            return 'robotPartArm2';
+        }
+        if (roll <= 17) {
+            return 'robotPartArm3';
+        }
         return 'robotPartThrusters';
     }
     if (creatureType === 'securitron') {
         // Securitron table (Settlers DLC): no legs, a single wheel
-        if (roll <= 2) { return 'head'; }
-        if (roll <= 11) { return 'torso'; }
-        if (roll <= 14) { return 'leftArm'; }
-        if (roll <= 17) { return 'rightArm'; }
+        if (roll <= 2) {
+            return 'head';
+        }
+        if (roll <= 11) {
+            return 'torso';
+        }
+        if (roll <= 14) {
+            return 'leftArm';
+        }
+        if (roll <= 17) {
+            return 'rightArm';
+        }
         return 'robotPartWheel';
     }
 
     return 'torso'; // Fallback
 };
-

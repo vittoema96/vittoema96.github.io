@@ -1,6 +1,7 @@
 import { createContext, ReactNode, useCallback, useContext, useMemo } from 'react';
 import { calculateCharacter } from '@/features/character/calculations/characterCalculations.ts';
 import { useActiveCharacter, useSaveStore } from '@/app/character/useSaveStore.ts';
+import type { RawCharacter } from '@/features/character/model/types.ts';
 
 function useCharacterProviderValue() {
     const {
@@ -52,6 +53,8 @@ function useCharacterProviderValue() {
             quarantined,
             removeQuarantined,
             resetAll,
+            /** True for a sheet shown to the Overseer: changes are ignored. */
+            readOnly: false as boolean,
         }),
         [
             rawCharacter,
@@ -87,5 +90,33 @@ export const useCharacter = (): CharacterContextValue => {
 
 export function CharacterProvider({ children }: Readonly<{ children: ReactNode }>) {
     const value = useCharacterProviderValue();
+    return <CharacterContext.Provider value={value}>{children}</CharacterContext.Provider>;
+}
+
+const ignoreUpdate: CharacterContextValue['updateCharacter'] = () => {};
+const ignoreAction = () => {};
+
+/**
+ * Shows another character (a party member's sheet, for the Overseer) with the normal tabs: every
+ * change made through the context is ignored, so nothing is ever written to it or to the slots.
+ */
+export function ReadOnlyCharacterProvider({
+    save,
+    children,
+}: Readonly<{ save: RawCharacter; children: ReactNode }>) {
+    const outer = useCharacter();
+    const character = useMemo(() => calculateCharacter(save), [save]);
+    const value = useMemo<CharacterContextValue>(
+        () => ({
+            ...outer,
+            rawCharacter: save,
+            character,
+            updateCharacter: ignoreUpdate,
+            replenishLuck: ignoreAction,
+            spendLuck: ignoreAction,
+            readOnly: true,
+        }),
+        [outer, save, character],
+    );
     return <CharacterContext.Provider value={value}>{children}</CharacterContext.Provider>;
 }

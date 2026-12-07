@@ -14,7 +14,13 @@ export type MapMarkerItemProps = Readonly<{
     onLongPress: (code: string) => void;
 }>;
 
-function MapMarkerItem({ marker, scale, activeMarkerCode, markerRefs, onLongPress }: MapMarkerItemProps) {
+function MapMarkerItem({
+    marker,
+    scale,
+    activeMarkerCode,
+    markerRefs,
+    onLongPress,
+}: MapMarkerItemProps) {
     const longPressHandlers = useLongPress(() => {
         onLongPress(marker.code);
     });
@@ -23,39 +29,45 @@ function MapMarkerItem({ marker, scale, activeMarkerCode, markerRefs, onLongPres
         <div
             key={marker.code}
             className="map-marker"
-            ref={(element) => {
+            ref={element => {
                 markerRefs.current[marker.code] = element;
             }}
             style={{
                 position: 'absolute',
                 pointerEvents: 'auto',
-                left: `${marker.x}%`, top: `${marker.y}%`,
-                transform: `translate(-50%, -50%) scale(${1/(scale??1)})`,
+                left: `${marker.x}%`,
+                top: `${marker.y}%`,
+                transform: `translate(-50%, -50%) scale(${1 / (scale ?? 1)})`,
                 zIndex: marker.code === activeMarkerCode ? 10 : 1,
             }}
             {...longPressHandlers}
-            onContextMenu={(e) => e.preventDefault()}
+            onContextMenu={e => e.preventDefault()}
         >
-            {scale > MARKER_TEXT_THRESHOLD && marker.code === activeMarkerCode && <span
-                style={{
-                    position: 'absolute',
-                    bottom: '100%',
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    pointerEvents: 'none',
-                    textAlign: 'center',
-                    width: 'max-content',
-                    maxWidth: '140px',
-                    whiteSpace: 'normal',
-                    wordWrap: 'break-word',
-                    textShadow: [
-                        '-1px -1px 0 var(--background-color)',
-                        ' 1px -1px 0 var(--background-color)',
-                        '-1px  1px 0 var(--background-color)',
-                        ' 1px  1px 0 var(--background-color)',
-                        '0 0 6px var(--background-color)',
-                    ].join(','),
-                }}>{marker.id}</span>}
+            {scale > MARKER_TEXT_THRESHOLD && marker.code === activeMarkerCode && (
+                <span
+                    style={{
+                        position: 'absolute',
+                        bottom: '100%',
+                        left: '50%',
+                        transform: 'translateX(-50%)',
+                        pointerEvents: 'none',
+                        textAlign: 'center',
+                        width: 'max-content',
+                        maxWidth: '140px',
+                        whiteSpace: 'normal',
+                        wordWrap: 'break-word',
+                        textShadow: [
+                            '-1px -1px 0 var(--background-color)',
+                            ' 1px -1px 0 var(--background-color)',
+                            '-1px  1px 0 var(--background-color)',
+                            ' 1px  1px 0 var(--background-color)',
+                            '0 0 6px var(--background-color)',
+                        ].join(','),
+                    }}
+                >
+                    {marker.id}
+                </span>
+            )}
             <div id={marker.code}>
                 <MapMarkerIcon
                     category={marker.category}
@@ -68,5 +80,3 @@ function MapMarkerItem({ marker, scale, activeMarkerCode, markerRefs, onLongPres
 }
 
 export default MapMarkerItem;
-
-

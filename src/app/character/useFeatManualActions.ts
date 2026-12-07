@@ -12,7 +12,7 @@ import FeatD20TablePopup, {
 
 export function useFeatManualActions() {
     const { t } = useTranslation();
-    const { character, updateCharacter } = useCharacter();
+    const { character, updateCharacter, readOnly } = useCharacter();
     const { open, showAlert, showConfirm, showNd6Popup, showD20Popup } = usePopup();
     const groupAp = useGroupAp();
     const actions = getManualActions(character);
@@ -104,7 +104,8 @@ export function useFeatManualActions() {
     };
 
     return (id: string) => {
-        const action = actions.get(id);
+        // No manual actions on a sheet the Overseer reads
+        const action = readOnly ? undefined : actions.get(id);
         return action ? { label: action.label, onClick: () => activate(action) } : undefined;
     };
 }

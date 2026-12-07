@@ -24,7 +24,7 @@ import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
  */
 function CompanionTab() {
     const { t } = useTranslation();
-    const { character, updateCharacter } = useCharacter();
+    const { character, updateCharacter, readOnly } = useCharacter();
     const companion = character.companion!; // TODO better check for companion existence
     const { showD20Popup } = usePopup();
     const [isEditing, setIsEditing] = useState(false);
@@ -184,16 +184,18 @@ function CompanionTab() {
                 ))}
             </div>
 
-            {/* Edit Stats Button - Right after SPECIAL/BODY-MIND */}
-            <Button
-                active={isEditing}
-                onClick={() => {
-                    setIsEditing(!isEditing);
-                    setSelection(null);
-                }}
-            >
-                {isEditing ? t('stopEditing') : t('editStats')}
-            </Button>
+            {/* Edit Stats Button - Right after SPECIAL/BODY-MIND (not on a read-only sheet) */}
+            {!readOnly && (
+                <Button
+                    active={isEditing}
+                    onClick={() => {
+                        setIsEditing(!isEditing);
+                        setSelection(null);
+                    }}
+                >
+                    {isEditing ? t('stopEditing') : t('editStats')}
+                </Button>
+            )}
 
             {/* Compact Stats Row: Melee/Guns/Other + Init/Def */}
             <div className={'row l-distributed'}>

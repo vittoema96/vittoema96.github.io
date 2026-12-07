@@ -19,8 +19,14 @@ import {
 export const useInventoryActions = () => {
     const { t } = useTranslation();
     const { character, updateCharacter } = useCharacter();
-    const { showAlert, showChoice, showConfirm, showToast, showTradeItemPopup, showDeleteItemPopup } =
-        usePopup();
+    const {
+        showAlert,
+        showChoice,
+        showConfirm,
+        showToast,
+        showTradeItemPopup,
+        showDeleteItemPopup,
+    } = usePopup();
 
     const sellItem = (characterItem: CharacterItem | CustomItem) => {
         // Validate if item can be sold
@@ -62,8 +68,7 @@ export const useInventoryActions = () => {
         ) {
             return;
         }
-        const equip = (side?: Side) =>
-            updateCharacter(prev => equipStack(prev, uid, side));
+        const equip = (side?: Side) => updateCharacter(prev => equipStack(prev, uid, side));
 
         if (
             isType(itemData, 'apparel') &&
@@ -83,21 +88,18 @@ export const useInventoryActions = () => {
         if (!uid || !perk) {
             return;
         }
-        showConfirm(
-            t('rareBookReadConfirm', { book: t(characterItem.id), perk: t(perk) }),
-            () => {
-                let read = false;
-                updateCharacter(prev => {
-                    const update = readRareBookStack(prev, uid);
-                    read = update !== null;
-                    return update ?? {};
-                });
-                showToast(
-                    read ? t('rareBookReadDone', { perk: t(perk) }) : t('itemNoLongerAvailable'),
-                    read ? 'info' : 'danger',
-                );
-            },
-        );
+        showConfirm(t('rareBookReadConfirm', { book: t(characterItem.id), perk: t(perk) }), () => {
+            let read = false;
+            updateCharacter(prev => {
+                const update = readRareBookStack(prev, uid);
+                read = update !== null;
+                return update ?? {};
+            });
+            showToast(
+                read ? t('rareBookReadDone', { perk: t(perk) }) : t('itemNoLongerAvailable'),
+                read ? 'info' : 'danger',
+            );
+        });
     };
 
     const consumeItem = (characterItem: CharacterItem) => {

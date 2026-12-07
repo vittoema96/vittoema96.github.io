@@ -67,3 +67,167 @@
 .transfer-toast ul ul {
     list-style: circle;
 }
+
+/* Overseer terminal */
+.app-header__party.app-header__party--end {
+    padding: var(--space-xs) 0 var(--space-xs) var(--space-m);
+    border-right: none;
+    border-left: var(--border-primary-thick);
+}
+.app-header__party--static {
+    cursor: default;
+}
+.overseer-pools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: var(--space-s);
+}
+.overseer-pool {
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-xs);
+}
+.overseer-pool__label {
+    font-size: var(--fs-xs);
+    letter-spacing: 0.05em;
+    text-align: center;
+    text-transform: uppercase;
+    opacity: var(--opacity-soft);
+}
+.overseer-wip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-m);
+    min-height: 40vh;
+    text-align: center;
+}
+.overseer-wip__icon {
+    font-size: var(--fs-2xl);
+}
+.overseer-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+}
+.overseer-sheet__bar select {
+    flex: 1;
+    min-width: 0;
+}
+.overseer-sheet__hint {
+    text-align: center;
+}
+/* Fields of a read-only sheet do not take input: changes would be ignored anyway */
+.overseer-sheet__body :is(input, select, textarea) {
+    pointer-events: none;
+}
+.overseer-roster {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+}
+.overseer-roster__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4rem 2.25rem 2.75rem 2.25rem;
+    gap: var(--space-xs);
+    align-items: center;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.overseer-roster__row > :first-child {
+    text-align: start;
+}
+.overseer-roster__head {
+    font-size: var(--fs-2xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: var(--opacity-muted);
+    /* Lines up with the rows: their padding plus their border */
+    padding: 0 calc(var(--space-m) + 1px);
+}
+.overseer-roster__player {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    width: 100%;
+    min-width: 0;
+    padding: var(--space-s) var(--space-m);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    border: var(--border-primary-thin);
+    border-radius: var(--radius-m);
+    cursor: pointer;
+}
+.overseer-roster__player:not(:disabled):hover {
+    background: var(--secondary-color);
+}
+.overseer-roster__player:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+.overseer-roster__player:disabled {
+    cursor: default;
+    opacity: var(--opacity-muted);
+    border-style: dashed;
+}
+.overseer-roster__player.is-hurt {
+    --hp-color: var(--warning-color);
+}
+.overseer-roster__player.is-critical {
+    --hp-color: var(--failure-color);
+}
+.overseer-roster__player:is(.is-hurt, .is-critical) {
+    border-color: var(--hp-color);
+}
+.overseer-roster__player:is(.is-hurt, .is-critical) .overseer-roster__hp {
+    color: var(--hp-color);
+}
+.overseer-roster__name {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    min-width: 0;
+    font-size: var(--fs-m);
+}
+.overseer-roster__name .status-dot {
+    flex: none;
+}
+/* Long names wrap to a second line, then end with an ellipsis */
+.overseer-roster__name-text {
+    min-width: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    line-height: 1.15;
+}
+.overseer-roster__sub {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.overseer-roster__bar {
+    display: block;
+    height: 0.25rem;
+    border-radius: var(--radius-pill);
+    background: var(--secondary-color);
+    overflow: hidden;
+}
+.overseer-roster__bar > span {
+    display: block;
+    height: 100%;
+    background: var(--primary-color);
+}
+.overseer-roster__player:is(.is-hurt, .is-critical) .overseer-roster__bar > span {
+    background: var(--hp-color);
+}
+.overseer-roster__sub {
+    font-size: var(--fs-xs);
+    opacity: var(--opacity-soft);
+}

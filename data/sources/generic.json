@@ -2286,5 +2286,81 @@
   "customDefinitionHint": {
     "en": "Stats are yours: they are not checked against the rulebook.",
     "it": "Le statistiche le imposti tu: non vengono verificate con il manuale."
+  },
+  "overseer": {
+    "en": "Overseer",
+    "it": "Sovrintendente"
+  },
+  "overseerTerminal": {
+    "en": "Overseer terminal",
+    "it": "Terminale del Sovrintendente"
+  },
+  "overseerTerminalHint": {
+    "en": "For the GM: run a party without a character.",
+    "it": "Per il GM: gestisci un gruppo senza personaggio."
+  },
+  "overseerOpen": {
+    "en": "Open",
+    "it": "Apri"
+  },
+  "overseerExit": {
+    "en": "Back to characters",
+    "it": "Torna ai personaggi"
+  },
+  "overseerExitHint": {
+    "en": "The Overseer stays in the party: open the terminal again from Settings → Characters.",
+    "it": "Il Sovrintendente resta nel gruppo: riapri il terminale da Impostazioni → Personaggi."
+  },
+  "overseerAP": {
+    "en": "Overseer AP",
+    "it": "PA del Sovrintendente"
+  },
+  "overseerAPShort": {
+    "en": "GM",
+    "it": "GM"
+  },
+  "overseerBackToParty": {
+    "en": "Back to the party",
+    "it": "Torna al gruppo"
+  },
+  "overseerPlayer": {
+    "en": "Player",
+    "it": "Giocatore"
+  },
+  "overseerReadOnly": {
+    "en": "Read-only · updated {{date}}",
+    "it": "Sola lettura · aggiornato {{date}}"
+  },
+  "overseerNoSheet": {
+    "en": "no sheet shared yet",
+    "it": "nessuna scheda condivisa"
+  },
+  "overseerNotJoined": {
+    "en": "Create a party and share its code with your players, or enter the code of an existing one.",
+    "it": "Crea un gruppo e condividi il codice con i giocatori, o inserisci il codice di un gruppo esistente."
+  },
+  "overseerInvalidCode": {
+    "en": "Invalid code.",
+    "it": "Codice non valido."
+  },
+  "workInProgress": {
+    "en": "Work in progress",
+    "it": "Lavori in corso"
+  },
+  "workInProgressHint": {
+    "en": "This tab is not ready yet.",
+    "it": "Questa scheda non è ancora pronta."
+  },
+  "overseerColLuck": {
+    "en": "Lck",
+    "it": "Fort"
+  },
+  "overseerColInitiative": {
+    "en": "Init",
+    "it": "Iniz"
+  },
+  "overseerSheetUnreadable": {
+    "en": "sheet not readable",
+    "it": "scheda non leggibile"
   }
 }
