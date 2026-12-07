@@ -113,6 +113,8 @@ export interface RawCharacter {
     unlockedRarePerks: PerkId[];
     /** Installed implants (house rule), one of each */
     implants: ImplantId[];
+    /** Active character effects, as effect strings (e.g. `effectAddicted:chemBuffout`) */
+    activeEffects: string[];
 
     currentLuck?: number | undefined;
     currentHp?: number | undefined;

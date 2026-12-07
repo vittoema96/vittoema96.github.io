@@ -67,7 +67,7 @@ function EquippedApparel() {
     rows.sort((a, b) => a.order - b.order);
 
     return (
-        <ul className="equipped-apparel section-label">
+        <ul className="equipped-apparel section-label" data-label={t('equippedArmor')}>
             {rows.map(row => (
                 <li key={row.key} className="equipped-apparel__row">
                     <span className="equipped-apparel__name">{row.name}</span>

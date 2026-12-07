@@ -108,6 +108,7 @@ export function calculateCharacter(raw: RawCharacter): Character {
         perks,
         unlockedRarePerks: raw.unlockedRarePerks,
         implants: raw.implants,
+        activeEffects: raw.activeEffects,
         maxImplants: getMaxImplants(raw.special.endurance),
         mapCodes: raw.mapCodes,
         companion,

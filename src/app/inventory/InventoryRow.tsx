@@ -41,8 +41,12 @@ function InventoryRow({
     let itemData;
     if ('id' in characterItem) {
         itemData =
-            getModifiedItemData(characterItem, character.perks) ??
-            getItemDefinition(characterItem)!;
+            getModifiedItemData(
+                characterItem,
+                character.perks,
+                character.items,
+                character.activeEffects,
+            ) ?? getItemDefinition(characterItem)!;
     } else {
         itemData = characterItem;
     }

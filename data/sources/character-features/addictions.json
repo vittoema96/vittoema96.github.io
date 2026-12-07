@@ -1,0 +1,114 @@
+{
+  "addictionAlcohol": {
+    "en": "Alcohol",
+    "it": "Alcol",
+    "_description": {
+      "en": "Whenever you are not under the effects of an alcoholic drink, the difficulty of CHA and AGI tests increases by +1.",
+      "it": "Quando non si è sotto gli effetti dell'alcol, la difficoltà delle prove di CAR e AGI aumenta di +1."
+    }
+  },
+  "addictionBuffout": {
+    "en": "Buffout",
+    "it": "Buffout",
+    "_description": {
+      "en": "Whenever you are not under the effects of a type of Buffout (Buffout, Buffjet or Bufftats), the difficulty of all STR and END tests increases by +1.",
+      "it": "Quando non si è sotto l'effetto di un qualche tipo di Buffout (Buffout, Buffjet o Bufftat), la difficoltà di tutte le prove di FOR e COS aumenta di +1."
+    }
+  },
+  "addictionCalmex": {
+    "en": "Calmex",
+    "it": "Calmex",
+    "_description": {
+      "en": "Whenever you are not under the effects of Calmex, you suffer complications on AGI tests on all rolls of 18 or higher.",
+      "it": "Quando non si è sotto gli effetti del Calmex, si subiscono complicazioni sulle prove di AGI con un risultato di 18 o più."
+    }
+  },
+  "addictionDaddyO": {
+    "en": "Daddy-O",
+    "it": "Daddy-O",
+    "_description": {
+      "en": "Whenever you are not under the effects of Daddy-O, the difficulty of all PER and INT tests increases by +1.",
+      "it": "Quando non si è sotto l'effetto del Daddy-O, la difficoltà di tutte le prove di PER e INT aumenta di +1."
+    }
+  },
+  "addictionDayTripper": {
+    "en": "Day Tripper",
+    "it": "Daytripper",
+    "_description": {
+      "en": "Whenever you are not under the effects of Day Tripper, the difficulty of all CHA and LCK tests increases by +1.",
+      "it": "Quando non si è sotto gli effetti del Daytripper, la difficoltà di tutte le prove di CAR e FRT aumenta di +1."
+    }
+  },
+  "addictionFury": {
+    "en": "Fury",
+    "it": "Fury",
+    "_description": {
+      "en": "Whenever you are not under the effects of Fury, the difficulty of all STR and PER tests increases by +1.",
+      "it": "Quando non si è sotto gli effetti del Fury, la difficoltà di tutte le prove di FOR e PER aumenta di +1."
+    }
+  },
+  "addictionJet": {
+    "en": "Jet",
+    "it": "Jet",
+    "_description": {
+      "en": "Whenever you are not under the effects of a type of Jet (Jet or Jet Fuel; Ultra Jet has its own addiction), the difficulty of all AGI tests increases by +1.",
+      "it": "Quando non si è sotto l'effetto di un qualche tipo di Jet (Jet o Jet Fuel; l'Ultra Jet ha una dipendenza a parte), la difficoltà di tutte le prove di AGI aumenta di +1."
+    }
+  },
+  "addictionMedX": {
+    "en": "Med-X",
+    "it": "Med-X",
+    "_description": {
+      "en": "Whenever you are not under the effects of Med-X, the difficulty of all AGI tests increases by +1 and you suffer +1 CD damage from all physical attacks.",
+      "it": "Quando non si è sotto gli effetti del Med-X, la difficoltà di tutte le prove di AGI aumenta di +1 e si subisce +1 CD di danno da ogni attacco fisico."
+    }
+  },
+  "addictionMentats": {
+    "en": "Mentats",
+    "it": "Mentat",
+    "_description": {
+      "en": "Whenever you are not under the effects of a type of Mentats (ordinary, Berry, Grape or Orange), the difficulty of all CHA tests increases by +1.",
+      "it": "Quando non si è sotto l'effetto di un qualche tipo di Mentat (normali, ai Frutti di bosco, all'Uva o all'Arancia), la difficoltà di tutte le prove di CAR aumenta di +1."
+    }
+  },
+  "addictionOverdrive": {
+    "en": "Overdrive",
+    "it": "Overdrive",
+    "_description": {
+      "en": "Whenever you are not under the effects of Overdrive, the difficulty of all STR and AGI tests increases by +1.",
+      "it": "Quando non si è sotto gli effetti dell'Overdrive, la difficoltà di tutte le prove di FOR e AGI aumenta di +1."
+    }
+  },
+  "addictionPsycho": {
+    "en": "Psycho",
+    "it": "Psycho",
+    "_description": {
+      "en": "Whenever you are not under the effects of a type of Psycho (ordinary, Psycho Jet, Psychobuff or Psychotats), the difficulty of all STR tests increases by +1 and you suffer +1 CD damage from all physical attacks.",
+      "it": "Quando non si è sotto l'effetto di un qualche tipo di Psycho (normale, Psycho Jet, Psychobuff o Psychotat), la difficoltà di tutte le prove di FOR aumenta di +1 e si subisce +1 CD di danno da ogni attacco fisico."
+    }
+  },
+  "addictionStealthBoy": {
+    "en": "Stealth Boy",
+    "it": "Stealth Boy",
+    "_description": {
+      "en": "Until cured, the difficulty of PER and INT tests increases by +2, and of CHA tests by +1.",
+      "it": "Finché non si è curati, la difficoltà delle prove di PER e INT aumenta di +2 e quella delle prove di CAR di +1."
+    }
+  },
+  "addictionUltraJet": {
+    "en": "Ultra Jet",
+    "it": "Ultra Jet",
+    "_description": {
+      "en": "Whenever you are not under the effects of Ultra Jet, the difficulty of all AGI tests increases by +1, and you generate one fewer AP whenever you succeed at a skill test (minimum 0). This addiction is permanent and cannot be cured by any known means.",
+      "it": "Quando non si è sotto gli effetti dell'Ultra Jet, la difficoltà di tutte le prove di AGI aumenta di +1 e si genera 1 PA in meno ogni volta che si ha successo in una prova di abilità (minimo 0). La dipendenza è permanente e non esistono mezzi conosciuti per curarla."
+    }
+  },
+  "addictionXCell": {
+    "en": "X-Cell",
+    "it": "X-Cell",
+    "_description": {
+      "en": "Whenever you are not under the effects of X-Cell, the difficulty of all tests increases by +1.",
+      "it": "Quando non si è sotto gli effetti dell'X-Cell, la difficoltà di tutte le prove aumenta di +1."
+    }
+  }
+}

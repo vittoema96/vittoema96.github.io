@@ -221,6 +221,10 @@
     width: 1.8rem;
     height: 1.8rem;
 }
+/* Modify button of an add-popup preview: smaller than the primary action */
+.item-card__action--preview {
+    min-height: 0;
+}
 .item-card__action.btn--primary .themed-svg {
     background-color: var(--secondary-color);
 }
@@ -341,6 +345,9 @@
 }
 .item-card__main--actions {
     grid-template-columns: minmax(0, 1fr) 3.5rem;
+}
+.item-card__main--preview-actions {
+    grid-template-columns: minmax(0, 1fr) 2.5rem;
 }
 .item-card--other .item-card__main,
 .item-card--custom .item-card__main {

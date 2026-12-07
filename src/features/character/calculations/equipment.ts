@@ -6,6 +6,7 @@ import {
     normalizeWeaponQualities,
 } from '@/features/item/effects.ts';
 import { isType } from '@/features/item/utils.ts';
+import { getDynamicLegendaryEffects } from '@/features/item/dynamicLegendaryEffects.ts';
 import type { PerkId } from '@/features/character/feats/perks.ts';
 import type { FeatSelection } from '@/features/character/feats/types.ts';
 import {
@@ -37,12 +38,15 @@ export function getModifiedItemData(
     item: CharacterItem | null | undefined,
     perks: PerkId[] = [],
     inventoryItems: CharacterItem[] = [],
+    activeEffects: readonly string[] = [],
 ) {
     const data = getModdedItemData(item);
     if (!isType(data, 'weapon')) {
         return data;
     }
-    const modified = getWeaponItemEffects(data, perks, inventoryItems).reduce(
+    const featEffects = getWeaponItemEffects(data, perks, inventoryItems);
+    const legendaryEffects = getDynamicLegendaryEffects(item?.mods ?? [], activeEffects);
+    const modified = [...featEffects, ...legendaryEffects].reduce(
         (modified, effect) => applyEffect(modified, effect),
         data,
     );

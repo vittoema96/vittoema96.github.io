@@ -158,6 +158,10 @@ export const RawCharacterSchema = z.object({
         .array(z.enum(IMPLANT_IDS))
         .default([])
         .transform(ids => [...new Set(ids)]),
+    activeEffects: z
+        .array(z.string().max(64))
+        .default([])
+        .transform(effects => [...new Set(effects)]),
 
     // TODO: enforce non-negative resource values after the legacy migration window.
     currentHp: z.number().optional(),

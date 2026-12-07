@@ -100,7 +100,8 @@ function TradeItemPopup({
                         id: characterItem.id,
                         quantity,
                         equipped: false,
-                        mods: [],
+                        // Mods and legendary effect chosen before buying (add popup)
+                        mods: characterItem.mods,
                     },
                     { caps: total },
                 );

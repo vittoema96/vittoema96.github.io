@@ -30,7 +30,8 @@ export function getWeaponStats(
     // weapon's own (mods included), never the player's perks or bonuses.
     const isStranger = roller === 'mysteriousStranger';
     const perks = isStranger ? [] : character.perks;
-    const itemData = getModifiedItemData(characterItem, perks, character.items);
+    const activeEffects = isStranger ? [] : character.activeEffects;
+    const itemData = getModifiedItemData(characterItem, perks, character.items, activeEffects);
 
     if (!isType(itemData, 'weapon')) {
         return null;

@@ -80,8 +80,16 @@ function InventoryList({
 
         // Apply sorting
         filtered.sort((a, b) => {
-            const aData = getModifiedItemData(a, character.perks) ?? getItemDefinition(a);
-            const bData = getModifiedItemData(b, character.perks) ?? getItemDefinition(b);
+            // Same data as the cards: perks, inventory and active effects (Junkie's)
+            const getData = (item: typeof a) =>
+                getModifiedItemData(
+                    item,
+                    character.perks,
+                    character.items,
+                    character.activeEffects,
+                ) ?? getItemDefinition(item);
+            const aData = getData(a);
+            const bData = getData(b);
 
             if (!aData || !bData) {
                 return 0;
@@ -150,7 +158,17 @@ function InventoryList({
         });
 
         return filtered;
-    }, [items, typeFilter, categoryFilter, sortBy, isAscendingDirection, character.perks, t]);
+    }, [
+        items,
+        typeFilter,
+        categoryFilter,
+        sortBy,
+        isAscendingDirection,
+        character.perks,
+        character.items,
+        character.activeEffects,
+        t,
+    ]);
 
     const selectedItem = selectedItemId
         ? [...processedItems, ...character.customItems].find(item => item.uid === selectedItemId)

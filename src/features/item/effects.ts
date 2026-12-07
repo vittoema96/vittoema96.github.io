@@ -365,13 +365,25 @@ export function getModdedItemData(
         return (Number(value) || 0) * multiplier;
     };
 
+    // Wanderer's DLC: a Legendary Item has 5 times the base cost and is 2 rarity higher (max 6).
+    // The mods add their cost on top of the multiplied base.
+    const isLegendary = characterItem.mods.some(modId => legendaryEffects[modId] !== undefined);
+    const LEGENDARY_COST_MULTIPLIER = 5;
+    const LEGENDARY_RARITY_BONUS = 2;
+    const MAX_RARITY = 6;
+
+    const baseCost = Number(itemData.COST) || 0;
     const COST =
         itemData.COST === '-'
             ? '-'
             : modsData.reduce(
                   (total, mod) => total + getValue(mod, { COST: 0, ...mod }.COST),
-                  Number(itemData.COST) || 0,
+                  isLegendary ? baseCost * LEGENDARY_COST_MULTIPLIER : baseCost,
               );
+    const RARITY =
+        itemData.RARITY === '-' || !isLegendary
+            ? itemData.RARITY
+            : Math.min(MAX_RARITY, itemData.RARITY + LEGENDARY_RARITY_BONUS);
     const WEIGHT =
         itemData.WEIGHT === '-'
             ? '-'
@@ -385,6 +397,7 @@ export function getModdedItemData(
             ...baseItemData,
             COST,
             WEIGHT,
+            RARITY,
         },
         modsData,
     );

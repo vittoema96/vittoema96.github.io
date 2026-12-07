@@ -28,6 +28,11 @@ import './ModifyItemPopup.css';
 export interface ModifyItemPopupProps {
     onClose: () => void;
     characterItem: CharacterItem;
+    /**
+     * Draft mode, for an item not owned yet (add and buy popups): confirm returns the chosen mods
+     * instead of saving them. Nothing to pay and no skill check: the mods are part of the item.
+     */
+    onApply?: (mods: string[]) => void;
 }
 
 interface SlotOption {
@@ -46,12 +51,19 @@ interface SlotData {
     buy: boolean | undefined;
 }
 
-function ModifyItemPopup({ onClose, characterItem }: Readonly<ModifyItemPopupProps>) {
+function ModifyItemPopup({ onClose, characterItem, onApply }: Readonly<ModifyItemPopupProps>) {
+    const isDraft = onApply !== undefined;
     const { t } = useTranslation();
     const { character, updateCharacter } = useCharacter();
     const { showAlert } = usePopup();
     const weightUnit = useWeightUnit();
-    const itemData = getModifiedItemData(characterItem, character.perks);
+    // Same data as the cards: perks, inventory and active effects (Junkie's)
+    const itemData = getModifiedItemData(
+        characterItem,
+        character.perks,
+        character.items,
+        character.activeEffects,
+    );
 
     const { showTooltip } = useTooltip();
 
@@ -176,11 +188,20 @@ function ModifyItemPopup({ onClose, characterItem }: Readonly<ModifyItemPopupPro
     const getPreviewData = () => {
         const newMods = getSelectedMods();
         const previewItem = { ...characterItem, mods: newMods };
-        return getModifiedItemData(previewItem, character.perks);
+        return getModifiedItemData(
+            previewItem,
+            character.perks,
+            character.items,
+            character.activeEffects,
+        );
     };
 
     const handleConfirm = () => {
         const newMods = getSelectedMods();
+        if (isDraft) {
+            onApply(newMods);
+            return;
+        }
         const totalCost = calculateCost();
 
         if (totalCost > 0 && character.caps < totalCost) {
@@ -249,7 +270,7 @@ function ModifyItemPopup({ onClose, characterItem }: Readonly<ModifyItemPopupPro
             title={itemData.ID}
             onConfirm={handleConfirm}
             onClose={onClose}
-            confirmDisabled={totalCost > character.caps}
+            confirmDisabled={!isDraft && totalCost > character.caps}
             size="wide"
         >
             {/* Compact Stats Bar */}
@@ -399,6 +420,7 @@ function ModifyItemPopup({ onClose, characterItem }: Readonly<ModifyItemPopupPro
             <div className={`mod-slots-container ${useTwoColumns ? 'mod-slots-two-columns' : ''}`}>
                 {Object.entries(slotsData).map(([slot, data]) => {
                     const needsToBuy =
+                        !isDraft &&
                         data.selectedMod !== undefined &&
                         data.buy !== undefined &&
                         !characterItem.mods.includes(data.selectedMod.id);
@@ -528,7 +550,7 @@ function ModifyItemPopup({ onClose, characterItem }: Readonly<ModifyItemPopupPro
                 })}
             </div>
 
-            {hasModChanges && (
+            {hasModChanges && !isDraft && (
                 <>
                     <hr />
 

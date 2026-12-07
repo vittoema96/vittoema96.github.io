@@ -51,6 +51,14 @@
             "it": "L'attacco colpisce un bersaglio aggiuntivo a distanza Ravvicinata dal bersaglio principale per ogni Effetto ottenuto. Ogni bersaglio aggiuntivo consuma 1 unità di munizioni aggiuntiva dall'arma."
         }
     },
+    "effectAddicted": {
+        "en": "Addicted",
+        "it": "Dipendente",
+        "_description": {
+            "en": "You are addicted to the substance named in brackets. Until cured, you suffer its withdrawal symptoms. Some weapons, such as Junkie's, gain effects for each addiction you are suffering from.",
+            "it": "Sei dipendente dalla sostanza indicata tra parentesi. Finché non sei curato ne subisci i sintomi d'astinenza. Alcune armi, come quelle Drogato, ottengono effetti per ogni dipendenza da cui sei affetto."
+        }
+    },
     "effectChemDuration": {
         "en": "Chem Duration",
         "it": "Durata Sostanze",

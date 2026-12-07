@@ -6,6 +6,7 @@ import { GenericPopupProps } from '@/shared/ui/types.ts';
 import Button from '@/shared/ui/Button.tsx';
 import { Field, FormGrid } from '@/shared/ui/Field.tsx';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
+import SubTabs from '@/shared/ui/SubTabs.tsx';
 import useInputNumberState from '@/shared/hooks/useInputNumberState.ts';
 import { ITEM_TYPE_MAP, ItemCategory, ItemType } from '@/features/item/types.ts';
 import ItemCard from '@/app/inventory/cards/ItemCard.tsx';
@@ -17,6 +18,7 @@ import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import { useWeightUnit } from '@/app/settings/useWeightUnit.ts';
 import { convertWeight, parseDisplayedWeight } from '@/shared/utils/weight.ts';
 import { AddImplantContent } from '@/app/character/ImplantList.tsx';
+import { AddAddictionContent } from '@/app/character/ActiveEffectsDisplay.tsx';
 import AddCustomDefinitionContent, {
     CUSTOM_DEFINITION_TYPES,
     CustomDefinitionType,
@@ -24,8 +26,11 @@ import AddCustomDefinitionContent, {
 import RarityOptions from '@/app/inventory/RarityOptions.tsx';
 
 export interface AddItemPopupProps extends GenericPopupProps {
-    /** implant: the implants (STAT tab, edit mode), installed for free or bought */
-    itemType: ItemType | 'implant';
+    /**
+     * implant: the implants (STAT tab, edit mode), installed for free or bought.
+     * addiction: an addiction for the STAT tab active effects (nothing to buy).
+     */
+    itemType: ItemType | 'implant' | 'addiction';
 }
 
 type RarityOperator = '=' | '>=' | '<=';
@@ -34,7 +39,9 @@ const RARITY_OPERATOR_SYMBOLS: Record<RarityOperator, string> = { '=': '=', '>='
 
 const BUY_MAX_QUANTITY = 999;
 
-function isCustomDefinitionType(type: ItemType | 'implant'): type is CustomDefinitionType {
+function isCustomDefinitionType(
+    type: ItemType | 'implant' | 'addiction',
+): type is CustomDefinitionType {
     return (CUSTOM_DEFINITION_TYPES as readonly string[]).includes(type);
 }
 
@@ -58,7 +65,7 @@ function AddItemPopup({ onClose, itemType }: Readonly<AddItemPopupProps>) {
 
     const footerChildren = (
         <>
-            {!isCustomMode && (
+            {!isCustomMode && itemType !== 'addiction' && (
                 <Button
                     variant="primary"
                     grow
@@ -71,17 +78,18 @@ function AddItemPopup({ onClose, itemType }: Readonly<AddItemPopupProps>) {
                     {t('buy')}
                 </Button>
             )}
-
-            {canCreateCustom && (
-                <Button grow onClick={() => setIsCustomMode(!isCustomMode)}>
-                    {t(isCustomMode ? 'backToList' : 'customItem')}
-                </Button>
-            )}
         </>
     );
 
     let content;
-    if (itemType === 'implant') {
+    if (itemType === 'addiction') {
+        content = (
+            <AddAddictionContent
+                setIsFormValid={setIsFormValid}
+                setOnConfirmCallback={setOnConfirmCallback}
+            />
+        );
+    } else if (itemType === 'implant') {
         content = (
             <AddImplantContent
                 setIsFormValid={setIsFormValid}
@@ -119,6 +127,8 @@ function AddItemPopup({ onClose, itemType }: Readonly<AddItemPopupProps>) {
     let title = isCustomMode ? 'customItem' : 'chooseItem';
     if (itemType === 'implant') {
         title = 'chooseImplant';
+    } else if (itemType === 'addiction') {
+        title = 'addAddiction';
     }
 
     return (
@@ -131,8 +141,18 @@ function AddItemPopup({ onClose, itemType }: Readonly<AddItemPopupProps>) {
             onClose={onClose}
             confirmDisabled={!isFormValid}
             footerChildren={footerChildren}
-            size={itemType === 'implant' ? 'default' : 'wide'}
+            size={itemType === 'implant' || itemType === 'addiction' ? 'default' : 'wide'}
         >
+            {canCreateCustom && (
+                <SubTabs
+                    tabs={[
+                        { id: 'list', label: t('backToList') },
+                        { id: 'custom', label: t('customTab') },
+                    ]}
+                    active={isCustomMode ? 'custom' : 'list'}
+                    onSelect={tab => setIsCustomMode(tab === 'custom')}
+                />
+            )}
             {content}
         </BasePopup>
     );
@@ -153,9 +173,14 @@ function AddItemFromListContent({
 }>) {
     const { t } = useTranslation();
     const { addItem } = useItemManagement();
-    const { showTradeItemPopup } = usePopup();
+    const { showTradeItemPopup, showModifyItemPopup } = usePopup();
 
     const [selectedItem, setSelectedItem] = useState<BaseItem>();
+    // Mods and legendary effect chosen before adding or buying; a new item starts without
+    const [mods, setMods] = useState<string[]>([]);
+    useEffect(() => {
+        setMods([]);
+    }, [selectedItem]);
     const [quantity, setQuantity] = useInputNumberState(1);
     const [categoryFilter, setCategoryFilter] = useState<ItemCategory>();
     const [rarityFilter, setRarityFilter] = useState<number>();
@@ -236,14 +261,14 @@ function AddItemFromListContent({
                     id: selectedItem.ID,
                     quantity,
                     equipped: false,
-                    mods: [],
+                    mods,
                 },
                 tradeMode: 'buy',
                 initialQuantity: quantity,
                 maxQuantity: BUY_MAX_QUANTITY,
             });
         });
-    }, [quantity, selectedItem, setOnBuyCallback, showTradeItemPopup]);
+    }, [quantity, selectedItem, mods, setOnBuyCallback, showTradeItemPopup]);
 
     const handleConfirm = useCallback(() => {
         if (selectedItem && quantity) {
@@ -251,10 +276,10 @@ function AddItemFromListContent({
                 id: selectedItem.ID,
                 quantity: quantity,
                 equipped: false,
-                mods: [],
+                mods,
             });
         }
-    }, [selectedItem, quantity, addItem]);
+    }, [selectedItem, quantity, mods, addItem]);
 
     // Registra la callback quando cambia
     useEffect(() => {
@@ -284,9 +309,12 @@ function AddItemFromListContent({
             id: selectedItem.ID,
             quantity,
             equipped: false,
-            mods: [],
+            mods,
         };
-    }, [quantity, selectedItem]);
+    }, [quantity, selectedItem, mods]);
+
+    // Weapons and apparel can get mods and a legendary effect before they are added
+    const isModdable = isType(selectedItem, 'weapon') || isType(selectedItem, 'apparel');
 
     return (
         <>
@@ -361,7 +389,19 @@ function AddItemFromListContent({
             </FormGrid>
 
             {previewCharacterItem && (
-                <ItemCard characterItem={previewCharacterItem} showActions={false} />
+                <ItemCard
+                    characterItem={previewCharacterItem}
+                    showActions={false}
+                    onModify={
+                        isModdable
+                            ? () =>
+                                  showModifyItemPopup({
+                                      characterItem: previewCharacterItem,
+                                      onApply: setMods,
+                                  })
+                            : undefined
+                    }
+                />
             )}
         </>
     );

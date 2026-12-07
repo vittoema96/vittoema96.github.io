@@ -159,8 +159,15 @@
         drop-shadow(0 0 2px var(--background-color));
 }
 
-/* Framed box label (equipped apparel, active effects) */
+/* Framed box label (equipped apparel, active effects): the text is the data-label attribute.
+   .section-label-title is the same label as a real element, for a label with controls in it. */
 .section-label::after {
+    content: '▸ ' attr(data-label);
+}
+
+.section-label::after,
+.section-label-title {
+    text-transform: uppercase;
     position: absolute;
     top: -0.6rem;
     left: 1rem;

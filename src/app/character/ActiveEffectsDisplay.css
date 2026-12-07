@@ -1,24 +1,42 @@
 /* Equipped Armor Effects Display */
 .equipped-armor-effects {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-l);
-    padding: var(--space-xl);
-    margin: var(--space-l) 0;
-    background: linear-gradient(
-        135deg,
-        var(--primary-color-faint) 0%,
-        color-mix(in srgb, black 35%, transparent) 100%
-    );
-    border: 1px solid var(--primary-color-translucent);
-    border-left: 4px solid var(--primary-color);
-    box-shadow: inset 0 0 1rem var(--primary-color-faint);
     position: relative;
+    margin: var(--space-l) 0;
+    padding: var(--space-l) var(--space-xl) var(--space-m);
+    border: 1px solid var(--primary-color-translucent);
+    border-left: 3px solid var(--primary-color);
+    background: color-mix(in srgb, black 25%, transparent);
     user-select: none;
 }
 
-.equipped-armor-effects::after {
-    content: '▸ ACTIVE EFFECTS';
+/* No effect yet: no frame, only the label with its "+" */
+.equipped-armor-effects--empty {
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+.equipped-armor-effects--empty .section-label-title {
+    position: static;
+    display: inline-block;
+}
+
+/* "+" in the box label: adds an addiction */
+.equipped-armor-effects__add {
+    margin-left: var(--space-m);
+    padding: 0 var(--space-s);
+    border: 1px solid var(--primary-color);
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--primary-color);
+    font: inherit;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.equipped-armor-effects__add:hover {
+    background: var(--primary-color);
+    color: var(--secondary-color);
 }
 
 .equipped-armor-effects__list {

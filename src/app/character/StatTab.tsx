@@ -137,7 +137,7 @@ function StatTab() {
             {!isEditing && (
                 <>
                     {/* Active Effects from Equipped Armor */}
-                    <ActiveEffectsDisplay />
+                    <ActiveEffectsDisplay canAddEffects />
 
                     {/* Damage Reduction Display */}
                     <DamageReductionDisplay />

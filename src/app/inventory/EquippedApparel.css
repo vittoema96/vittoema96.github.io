@@ -14,10 +14,6 @@
     user-select: none;
 }
 
-.equipped-apparel::after {
-    content: '▸ EQUIPPED ARMOR';
-}
-
 .equipped-apparel__row {
     display: flex;
     align-items: baseline;

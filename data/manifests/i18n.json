@@ -155,6 +155,7 @@
     "item-features/effects.json",
     "item-features/qualities.json",
     "character-features/partialFeats.json",
-    "character-features/implants.json"
+    "character-features/implants.json",
+    "character-features/addictions.json"
   ]
 }

@@ -587,6 +587,10 @@
     "en": "Custom Item",
     "it": "Oggetto Custom"
   },
+  "customTab": {
+    "en": "Custom",
+    "it": "Custom"
+  },
   "damage": {
     "en": "Damage",
     "it": "Danni"
@@ -2262,6 +2266,26 @@
   "locations": {
     "en": "Locations",
     "it": "Parti del Corpo"
+  },
+  "addAddiction": {
+    "en": "Add addiction",
+    "it": "Aggiungi dipendenza"
+  },
+  "removeAddictionConfirm": {
+    "en": "Remove the addiction to {{name}}?",
+    "it": "Rimuovere la dipendenza da {{name}}?"
+  },
+  "substance": {
+    "en": "Substance",
+    "it": "Sostanza"
+  },
+  "activeEffects": {
+    "en": "Active effects",
+    "it": "Effetti attivi"
+  },
+  "equippedArmor": {
+    "en": "Equipped armor",
+    "it": "Armatura equipaggiata"
   },
   "addictive": {
     "en": "Addictive",

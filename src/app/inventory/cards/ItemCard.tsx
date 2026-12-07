@@ -118,6 +118,11 @@ interface ItemCardProps {
     characterItem: CharacterItem | CustomItem;
     /** Off for previews: no primary action, description or modify buttons. */
     showActions?: boolean;
+    /**
+     * Preview of an item not owned yet (add popup): its action is choosing mods and legendary
+     * effect, with the description button below.
+     */
+    onModify?: (() => void) | undefined;
     className?: string;
 }
 
@@ -125,7 +130,12 @@ interface ItemCardProps {
  * Card of one inventory item: header (name, cost, weight, rarity), the body of its kind,
  * the action buttons on the right, tags below and the description overlay.
  */
-function ItemCard({ characterItem, showActions = true, className = '' }: Readonly<ItemCardProps>) {
+function ItemCard({
+    characterItem,
+    showActions = true,
+    onModify,
+    className = '',
+}: Readonly<ItemCardProps>) {
     const { t } = useTranslation();
     const { showModifyItemPopup, showCustomItemPopup } = usePopup();
     const weightUnit = useWeightUnit();
@@ -149,7 +159,9 @@ function ItemCard({ characterItem, showActions = true, className = '' }: Readonl
         canAct &&
         (view.kind === 'custom' || ('definition' in characterItem && !!characterItem.definition));
     const shownAction = canAct ? primaryAction : undefined;
-    const hasActions = showActions && (shownAction || hasInfo || modifyItem || editCustom);
+    const previewModify = readOnly ? undefined : onModify;
+    const hasActions =
+        !!previewModify || (showActions && (shownAction || hasInfo || modifyItem || editCustom));
     const toggleDescription = () => setShowDescription(shown => !shown);
 
     return (
@@ -182,7 +194,15 @@ function ItemCard({ characterItem, showActions = true, className = '' }: Readonl
             </div>
 
             <div className="card-content card-content--compact">
-                <div className={`item-card__main ${hasActions ? 'item-card__main--actions' : ''}`}>
+                <div
+                    className={[
+                        'item-card__main',
+                        hasActions && 'item-card__main--actions',
+                        previewModify && 'item-card__main--preview-actions',
+                    ]
+                        .filter(Boolean)
+                        .join(' ')}
+                >
                     <ItemCardBody view={view} />
 
                     {hasActions && (
@@ -196,6 +216,16 @@ function ItemCard({ characterItem, showActions = true, className = '' }: Readonl
                                     title={shownAction.icon}
                                 >
                                     <div className="themed-svg" data-icon={shownAction.icon}></div>
+                                </Button>
+                            )}
+                            {previewModify && (
+                                <Button
+                                    className="item-card__action item-card__action--preview"
+                                    onClick={previewModify}
+                                    title={t('modify')}
+                                    aria-label={t('modify')}
+                                >
+                                    <i className="fas fa-wrench"></i>
                                 </Button>
                             )}
                             <div className="card-content__buttons-row">
