@@ -92,7 +92,7 @@ export function TooltipProvider({ children }: Readonly<React.PropsWithChildren>)
                     if (isSameElement && stateRef.current.isVisible) {
                         hideTooltip();
                     } else {
-                        showTooltip(t(tooltipId), clickedTag);
+                        showTooltip(clickedTag.dataset['tooltipText'] ?? t(tooltipId), clickedTag);
                     }
                 } else if (stateRef.current.isVisible) {
                     hideTooltip();
