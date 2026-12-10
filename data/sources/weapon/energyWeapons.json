@@ -123,12 +123,20 @@
             "it": "Fucile al Plasma"
         }
     },
-    "weaponTeslaRifle": {
-        "en": "Tesla Rifle",
-        "it": "Fucile Tesla",
+    "weaponTeslaRifleWanderers": {
+        "en": "Tesla Rifle (Wanderers)",
+        "it": "Fucile Tesla (Wanderers)",
         "_description": {
             "en": "An odd blend of advanced technology and jury-rigged components, a Tesla Rifle can shoot deadly arcs of electricity that jump from enemy to enemy, injuring anyone caught nearby.",
             "it": "Uno strano mix di tecnologia avanzata e componenti di fortuna: un fucile Tesla può sparare archi di elettricità mortali che saltano da un nemico all'altro, ferendo chiunque si trovi nelle vicinanze."
+        }
+    },
+    "weaponTeslaRifleSettlers": {
+        "en": "Tesla Rifle (Settlers)",
+        "it": "Fucile Tesla (Settlers)",
+        "_description": {
+            "en": "The Settlers' version of the Tesla Rifle: 4 CD instead of 5, with fewer compatible mods.",
+            "it": "La versione dei Settlers del Fucile Tesla: 4 DC invece di 5, con meno modifiche compatibili."
         }
     },
     "weaponLaer": {

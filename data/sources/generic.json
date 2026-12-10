@@ -1,2390 +1,2382 @@
 {
-  "activate": {
-    "en": "Activate",
-    "it": "Attiva"
-  },
-  "actions": {
-    "en": "Actions",
-    "it": "Azioni"
-  },
-  "characterData": {
-    "en": "Character",
-    "it": "Personaggio"
-  },
-  "dataSections": {
-    "en": "Data sections",
-    "it": "Sezioni dati"
-  },
-  "minorActions": {
-    "en": "Minor Actions",
-    "it": "Azioni minori"
-  },
-  "majorActions": {
-    "en": "Major Actions",
-    "it": "Azioni maggiori"
-  },
-  "actionsIntro": {
-    "en": "During combat, each character takes a turn and can attempt one minor action and one major action.\n\nA minor action represents something quick or supportive of a major action, such as aiming or drawing a weapon.\n\nA major action represents something that involves more concentration or effort, such as attacking an opponent, defending yourself, hacking a computer, or picking a lock.\n\nYou can spend 1 Action Point to take one additional minor action, or 2 Action Points to take one additional major action. Any skill test attempted as part of that second major action has its difficulty increased by 1. You cannot take more than two minor actions or two major actions on your turn, and you cannot take more than one movement action per turn.",
-    "it": "Durante il combattimento, ogni personaggio effettua un turno e può tentare un'azione minore e un'azione maggiore. \n\nUn'azione minore rappresenta qualcosa di rapido o di supporto a un'azione maggiore, come mirare o estrarre un'arma.\n\nUn'azione maggiore rappresenta qualcosa che richiede più concentrazione o impegno, come attaccare un avversario, difendersi, hackerare un computer o scassinare una serratura.\n\nPuoi spendere 1 Punto Azione per effettuare un'azione minore aggiuntiva, oppure 2 Punti Azione per effettuare un'azione maggiore aggiuntiva. La difficoltà di ogni prova di abilità effettuata come parte di quella seconda azione maggiore aumenta di 1. Non puoi effettuare più di due azioni minori o due azioni maggiori durante il tuo turno, né più di un'azione di movimento per turno."
-  },
-  "actionAim": {
-    "en": "Aim",
-    "it": "Mirare"
-  },
-  "actionAimDescription": {
-    "en": "Re-roll 1d20 on the first attack roll you make this turn.",
-    "it": "Rilancia 1d20 del primo tiro d'attacco che effettui durante questo turno."
-  },
-  "actionDrawItem": {
-    "en": "Draw Item",
-    "it": "Estrarre oggetto"
-  },
-  "actionDrawItemDescription": {
-    "en": "Draw one item carried on your person or pick up an object within reach. You may also put an item away.",
-    "it": "Estrai un oggetto che porti con te o raccogli un oggetto a portata di mano. Puoi anche riporre un oggetto."
-  },
-  "actionInteract": {
-    "en": "Interact",
-    "it": "Interagire"
-  },
-  "actionInteractDescription": {
-    "en": "Interact with your equipment or environment in a simple way, such as opening a door or pushing a button.",
-    "it": "Interagisci in modo semplice con l'equipaggiamento o l'ambiente, per esempio aprendo una porta o premendo un pulsante."
-  },
-  "actionMove": {
-    "en": "Move",
-    "it": "Movimento"
-  },
-  "actionMoveDescription": {
-    "en": "Move up to one zone, to any position within Medium range, or stand up from prone. You cannot take Sprint in the same turn.",
-    "it": "Muoviti fino a una zona, in una posizione entro Gittata media, oppure rialzati da prono. Non puoi usare l'azione Scattare nello stesso turno."
-  },
-  "actionTakeChem": {
-    "en": "Take Chem",
-    "it": "Assumere Sostanze"
-  },
-  "actionTakeChemDescription": {
-    "en": "Administer a chem you are holding to yourself or a willing character within reach. Draw it first if necessary.",
-    "it": "Somministra una sostanza che stai tenendo a te stesso o a un personaggio consenziente a portata di mano. Se necessario, estraila prima."
-  },
-  "actionAssist": {
-    "en": "Assist",
-    "it": "Assistere"
-  },
-  "actionAssistDescription": {
-    "en": "Assist another character with their next test, providing assistance when they attempt it on their turn. If you have not acted yet this round, you may give up your turn later to assist an ally with a skill test.",
-    "it": "Assisti un altro personaggio nella sua prossima prova, fornendo assistenza quando lo effettua durante il suo turno. Se non hai ancora agito in questo round, puoi rinunciare più avanti al tuo turno per assistere un alleato in una prova di abilità."
-  },
-  "actionAttack": {
-    "en": "Attack",
-    "it": "Attaccare"
-  },
-  "actionAttackDescription": {
-    "en": "Make a melee or ranged attack, following the rules for making an attack.",
-    "it": "Effettua un attacco in mischia o a distanza, seguendo le regole per effettuare un attacco."
-  },
-  "actionCommandNpc": {
-    "en": "Command an NPC",
-    "it": "Dare Ordini a un PNG"
-  },
-  "actionCommandNpcDescription": {
-    "en": "Choose one major action for an allied NPC under your command. If it requires a test, you automatically assist using CHA + Speech for a person, CHA + Survival for an animal, or INT + Science for a robot.",
-    "it": "Scegli un'azione maggiore per un PNG alleato sotto il tuo comando. Se richiede una prova, lo assisti automaticamente usando CAR + Oratoria per una persona, CAR + Sopravvivenza per un animale o INT + Scienza per un robot."
-  },
-  "actionFirstAid": {
-    "en": "First Aid",
-    "it": "Primo soccorso"
-  },
-  "actionFirstAidDescription": {
-    "en": "Make an INT + Medicine test with a difficulty equal to the patient's number of injuries (+1 difficulty when treating yourself). On a success, heal HP equal to your Medicine rating, treat one injury, or stabilize a dying patient. When administering a stimpak as part of First Aid, the patient regains 4 HP in addition to any other effects, and AP spent to heal additional HP restore 2 HP per AP instead of 1. For robots and other machines, use INT + Repair instead, with difficulty 2 plus their injuries.",
-    "it": "Effettua una prova di INT + Medicina con difficoltà pari al numero di ferite del paziente (+1 difficoltà se tratti te stesso). Se riesci, cura HP pari al tuo grado di Medicina, tratta una ferita o stabilizza un paziente morente. Quando somministri uno stimpak come parte del Primo soccorso, il paziente recupera 4 HP in aggiunta agli altri effetti e i PA spesi per curare HP aggiuntivi curano 2 HP ciascuno invece di 1. Per robot e altre macchine usa invece INT + Riparare, con difficoltà pari a 2 più le loro ferite."
-  },
-  "actionFirstAidRobot": {
-    "en": "First Aid (Robot)",
-    "it": "Primo Soccorso (Robot)"
-  },
-  "actionFirstAidRobotDescription": {
-    "en": "Make an INT + Repair test with a difficulty equal to 2 plus the patient's number of injuries (+1 difficulty when repairing yourself). On a success, restore HP equal to your Repair rating, treat one injury, or stabilize a dying robot. When using a robot repair kit as part of First Aid (Robot), the patient regains 4 HP or treats one injury in addition to any other repairs, and AP spent to repair additional HP restore 2 HP per AP instead of 1.",
-    "it": "Effettua una prova di INT + Riparare con difficoltà pari a 2 più il numero di ferite del paziente (+1 difficoltà se ripari te stesso). Se riesci, ripristina HP pari al tuo grado di Riparare, tratta una ferita o stabilizza un robot morente. Quando usi un kit di riparazione per robot come parte del Primo Soccorso (Robot), il paziente recupera 4 HP o cura una ferita in aggiunta alle altre riparazioni, e i PA spesi per ripristinare HP aggiuntivi ripristinano 2 HP ciascuno invece di 1."
-  },
-  "actionDefend": {
-    "en": "Defend",
-    "it": "Difendere"
-  },
-  "actionDefendDescription": {
-    "en": "Make an AGI + Athletics test against your Defense. On a success, increase your Defense by 1; you may spend 2 AP for another +1.",
-    "it": "Effettua una prova di AGI + Atletica contro la tua Difesa. Se riesci, aumenta la Difesa di 1; puoi spendere 2 PA per un ulteriore +1."
-  },
-  "actionPass": {
-    "en": "Pass",
-    "it": "Passare il Turno"
-  },
-  "actionPassDescription": {
-    "en": "Choose not to do anything.",
-    "it": "Scegli di non fare nulla."
-  },
-  "actionRally": {
-    "en": "Rally",
-    "it": "Prendere Fiato"
-  },
-  "actionRallyDescription": {
-    "en": "Make an END + Survival test at difficulty 0 and save any Action Points you generate. The gamemaster may allow a different attribute + skill, such as CHA + Speech to inspire your allies.",
-    "it": "Effettua una prova di COS + Sopravvivenza a difficoltà 0 e conserva gli eventuali Punti Azione generati. Il gamemaster può consentire un diverso attributo + abilità, come CAR + Oratoria per ispirare gli alleati."
-  },
-  "actionReady": {
-    "en": "Ready",
-    "it": "Preparare l'Azione"
-  },
-  "actionReadyDescription": {
-    "en": "Describe a situation and choose a major action to perform when it occurs before the start of your next turn. You perform it immediately, interrupting other characters as necessary. If multiple characters ready for the same situation, resolve their actions in initiative order.",
-    "it": "Descrivi una situazione e scegli un'azione maggiore da eseguire quando si verifica prima dell'inizio del tuo prossimo turno. Eseguila immediatamente, interrompendo se necessario le azioni degli altri personaggi. Se più personaggi si preparano per la stessa situazione, risolvete le loro azioni in ordine di iniziativa."
-  },
-  "actionSprint": {
-    "en": "Sprint",
-    "it": "Scattare"
-  },
-  "actionSprintDescription": {
-    "en": "Move up to two zones, to anywhere within Long range. You cannot take Move in the same turn.",
-    "it": "Muoviti fino a due zone, in qualsiasi punto entro Gittata lunga. Non puoi usare l'azione Movimento nello stesso turno."
-  },
-  "actionTest": {
-    "en": "Test",
-    "it": "Prova"
-  },
-  "actionTestDescription": {
-    "en": "Perform a skill test for an action not covered by another action, with the gamemaster's permission.",
-    "it": "Effettua una prova di abilità per un'azione non coperta da un'altra azione, con il permesso del gamemaster."
-  },
-  "activeCharacter": {
-    "en": "Active Character",
-    "it": "Personaggio Attivo"
-  },
-  "addItem": {
-    "en": "Add Item",
-    "it": "Aggiungi Oggetto"
-  },
-  "addPerk": {
-    "en": "Add Perk",
-    "it": "Aggiungi Talento"
-  },
-  "adds": {
-    "en": "Adds",
-    "it": "Aggiunge"
-  },
-  "addTrait": {
-    "en": "Add Trait",
-    "it": "Aggiungi Tratto"
-  },
-  "agility": {
-    "en": "Agility",
-    "it": "Agilità"
-  },
-  "aid": {
-    "en": "Aid",
-    "it": "Aiuto"
-  },
-  "aim": {
-    "en": "Aim",
-    "it": "Mirare"
-  },
-  "all": {
-    "en": "All",
-    "it": "Tutti"
-  },
-  "ammo": {
-    "en": "Ammo",
-    "it": "Muniz."
-  },
-  "ammoCost": {
-    "en": "Ammo Cost",
-    "it": "Cost Muniz."
-  },
-  "ammoType": {
-    "en": "Ammo Type",
-    "it": "Tipo di Muniz."
-  },
-  "ammoUsedBy": {
-    "en": "Ammo used by",
-    "it": "Muniz. usate da"
-  },
-  "amount": {
-    "en": "Amount",
-    "it": "Quantità"
-  },
-  "anything": {
-    "en": "Anything",
-    "it": "Qualsiasi cosa"
-  },
-  "ap": {
-    "en": "AP",
-    "it": "PA"
-  },
-  "apCost": {
-    "en": "AP Cost",
-    "it": "Costo PA"
-  },
-  "apparel": {
-    "en": "Apparel",
-    "it": "Abbigl."
-  },
-  "apparelLayer": {
-    "en": "Layer",
-    "it": "Strato"
-  },
-  "apparelLayer_both": {
-    "en": "Both",
-    "it": "Entrambi"
-  },
-  "apparelLayer_over": {
-    "en": "Over",
-    "it": "Sopra"
-  },
-  "apparelLayer_under": {
-    "en": "Under",
-    "it": "Sotto"
-  },
-  "applied": {
-    "en": "Applied",
-    "it": "Applicata"
-  },
-  "appliedMods": {
-    "en": "Applied Mods",
-    "it": "Mod Applicate"
-  },
-  "apply": {
-    "en": "Apply",
-    "it": "Applica"
-  },
-  "arm": {
-    "en": "Arm",
-    "it": "Braccio"
-  },
-  "armor": {
-    "en": "Armor",
-    "it": "Armatura"
-  },
-  "arms": {
-    "en": "Arms",
-    "it": "Braccia"
-  },
-  "assaultron": {
-    "en": "Assaultron",
-    "it": "Assaultron"
-  },
-  "athletics": {
-    "en": "Athletics",
-    "it": "Atletica"
-  },
-  "attacks": {
-    "en": "Attacks",
-    "it": "Attacchi"
-  },
-  "availableMods": {
-    "en": "Available Mods",
-    "it": "Mod Disponibili"
-  },
-  "availableSkillPoints": {
-    "en": "Skill Points",
-    "it": "Punti Abilità"
-  },
-  "availableSpecial": {
-    "en": "S.P.E.C.I.A.L. Points",
-    "it": "Punti S.P.E.C.I.A.L."
-  },
-  "availableSpecialtyPoints": {
-    "en": "Specialty Pt",
-    "it": "Pt. Specialità"
-  },
-  "backgroundPlaceholder": {
-    "en": "Write your background here...",
-    "it": "Scrivi il tuo background qui..."
-  },
-  "backToList": {
-    "en": "List",
-    "it": "Lista"
-  },
-  "barter": {
-    "en": "Barter",
-    "it": "Commercio"
-  },
-  "benefit": {
-    "en": "Benefit",
-    "it": "Beneficio"
-  },
-  "bigGuns": {
-    "en": "Big Guns",
-    "it": "Armi Pesanti"
-  },
-  "body": {
-    "en": "Body",
-    "it": "Corpo"
-  },
-  "bootWelcome": {
-    "en": "WELCOME, OVERSEER",
-    "it": "BENVENUTO, SOVRINTENDENTE"
-  },
-  "boughtForCaps": {
-    "en": "Bought for {{caps}} caps!",
-    "it": "Comprato per {{caps}} tappi!"
-  },
-  "bows": {
-    "en": "Bows",
-    "it": "Archi"
-  },
-  "brotherhoodInitiate": {
-    "en": "Brotherhood Initiate",
-    "it": "Iniziato della CdA"
-  },
-  "brotherhoodOutcast": {
-    "en": "Brotherhood Outcast",
-    "it": "Reietto della CdA"
-  },
-  "buy": {
-    "en": "Buy",
-    "it": "Compra"
-  },
-  "buying": {
-    "en": "Buying",
-    "it": "Comprare"
-  },
-  "buyMods": {
-    "en": "Buy mods",
-    "it": "Compra mod"
-  },
-  "cancel": {
-    "en": "Cancel",
-    "it": "Annulla"
-  },
-  "cannotDeleteItem": {
-    "en": "Cannot delete this item!",
-    "it": "Non puoi eliminare questo oggetto!"
-  },
-  "cannotSellItem": {
-    "en": "Cannot sell this item!",
-    "it": "Non puoi vendere questo oggetto!"
-  },
-  "caps": {
-    "en": "Caps",
-    "it": "Tappi"
-  },
-  "change": {
-    "en": "Change",
-    "it": "Cambia"
-  },
-  "characterImportSuccess": {
-    "en": "Character imported successfully!",
-    "it": "Personaggio importato con successo!"
-  },
-  "characters": {
-    "en": "Characters",
-    "it": "Personaggi"
-  },
-  "characterSlots": {
-    "en": "Character Slots",
-    "it": "Slot Personaggi"
-  },
-  "charisma": {
-    "en": "Charisma",
-    "it": "Carisma"
-  },
-  "childOfAtom": {
-    "en": "Child of Atom",
-    "it": "Figlio dell'Atomo"
-  },
-  "chooseItem": {
-    "en": "Choose an Item",
-    "it": "Scegli un oggetto"
-  },
-  "close": {
-    "en": "Close",
-    "it": "Chiudi"
-  },
-  "clothing": {
-    "en": "Clothing",
-    "it": "Vestiti"
-  },
-  "combatArmor": {
-    "en": "Combat Armor",
-    "it": "Arm. da Combattimento"
-  },
-  "companion": {
-    "en": "Companion",
-    "it": "Compagno"
-  },
-  "companionNamePlaceholder": {
-    "en": "Companion Name...",
-    "it": "Nome Compagno..."
-  },
-  "companionTypeBodyMind": {
-    "en": "BODY/MIND-based Companion",
-    "it": "Compagno basato su CORPO/MENTE"
-  },
-  "companionTypeSpecial": {
-    "en": "SPECIAL-based Companion",
-    "it": "Compagno basato su SPECIAL"
-  },
-  "complexity": {
-    "en": "Complexity",
-    "it": "Complessità"
-  },
-  "confirm": {
-    "en": "Confirm",
-    "it": "Conferma"
-  },
-  "choose": {
-    "en": "Choose",
-    "it": "Scelta"
-  },
-  "equipSide": {
-    "en": "On which side do you want to equip?",
-    "it": "Su che lato vuoi equipaggiarlo?"
-  },
-  "confirmDeleteCharacter": {
-    "en": "Are you really sure you want to DELETE YOUR CHARACTER?",
-    "it": "Sei davvero sicuro di voler ELIMINARE IL TUO PERSONAGGIO?"
-  },
-  "confirmDeleteItem": {
-    "en": "Delete {{quantity}}x {{itemName}}? This action cannot be undone.",
-    "it": "Eliminare {{quantity}}x {{itemName}}? Questa azione non può essere annullata."
-  },
-  "confirmGunFu": {
-    "en": "Each extra target within Close range of the first one suffers the same damage, for 1 AP and 1 ammo.",
-    "it": "Ogni bersaglio extra a distanza ravvicinata dal primo subisce lo stesso danno, per 1 PA e 1 munizione."
-  },
-  "confirmSuppressor": {
-    "en": "The enemy is suppressed until the end of their next turn: their attacks deal {{cd}} CD less damage.",
-    "it": "Il nemico è soppresso fino alla fine del suo turno successivo: i suoi attacchi infliggono {{cd}} DC di danno in meno."
-  },
-  "confirmTenderizer": {
-    "en": "The enemy is vulnerable until the end of their next turn: every attack against them deals +{{cd}} CD.",
-    "it": "Il nemico è vulnerabile fino alla fine del suo turno successivo: ogni attacco contro di lui infligge +{{cd}} DC."
-  },
-  "confirmExplodingPalm": {
-    "en": "Each Effect rolled deals {{cd}} CD Physical damage to one enemy within Close range of the target, starting with those within its Reach.",
-    "it": "Ogni Effetto ottenuto infligge {{cd}} DC di danni Fisici a un nemico a distanza Ravvicinata dal bersaglio, partendo da quelli a sua portata."
-  },
-  "confirmArmsBreaking": {
-    "en": "A weapon the target is wielding breaks and cannot be used until repaired.",
-    "it": "Un'arma impugnata dal bersaglio si rompe e non può essere usata finché non viene riparata."
-  },
-  "confirmHackAndSlash": {
-    "en": "Each extra enemy within Reach also takes the attack's full damage. Each one costs AP equal to its Defense.",
-    "it": "Ogni nemico extra a portata subisce anch'esso tutti i danni dell'attacco. Ognuno costa PA pari alla sua Difesa."
-  },
-  "confirmQuickHands": {
-    "en": "The weapon's Fire Rate is doubled for this attack.",
-    "it": "La Cadenza di Fuoco dell'arma raddoppia per questo attacco."
-  },
-  "confirmDisarm": {
-    "en": "The opponent drops one weapon they are holding.",
-    "it": "L'avversario lascia cadere un'arma che impugna."
-  },
-  "extraTargets": {
-    "en": "Extra targets",
-    "it": "Bersagli extra"
-  },
-  "targetDefense": {
-    "en": "Target Defense",
-    "it": "Difesa bersaglio"
-  },
-  "freeRerolls": {
-    "en": "↻ Free re-rolls: {{count}}",
-    "it": "↻ Rilanci gratis: {{count}}"
-  },
-  "extraD20": {
-    "en": "Extra d20",
-    "it": "d20 extra"
-  },
-  "missFortuneLimb": {
-    "en": "A random limb of the enemy suffers a critical hit.",
-    "it": "Un arto casuale del nemico subisce un colpo critico."
-  },
-  "missFortuneWeapon": {
-    "en": "The enemy's weapon breaks and deals its damage to their arm.",
-    "it": "L'arma del nemico si rompe e infligge al suo braccio un danno pari al proprio valore di danno."
-  },
-  "missFortuneExplosive": {
-    "en": "An explosive the enemy carries explodes, dealing its damage to them.",
-    "it": "Un esplosivo portato dal nemico esplode, infliggendogli un danno pari al proprio valore di danno."
-  },
-  "missFortuneProne": {
-    "en": "The enemy is knocked prone.",
-    "it": "Il nemico viene atterrato."
-  },
-  "apSpendExtraZone": {
-    "en": "Move one additional zone with this Sprint.",
-    "it": "Ti muovi di una zona in più con questo Scatto."
-  },
-  "apSpendSquadManeuversHour": {
-    "en": "Keep the hurried pace for one more hour.",
-    "it": "Mantieni il passo spedito per un'altra ora."
-  },
-  "apSpendSquadManeuversAlly": {
-    "en": "With your extra Move minor action, bring an ally in the zone you reach to within your reach.",
-    "it": "Con la tua azione minore di Movimento aggiuntiva, porti a portata un alleato nella zona in cui arrivi."
-  },
-  "apSpendFieldSurgeon": {
-    "en": "Stimpak: heal {{hp}} more HP.\nRadAway: remove {{rads}} more Radiation damage.",
-    "it": "Stimpak: curi {{hp}} HP in più.\nRadAway: rimuovi {{rads}} danni da Radiazioni in più."
-  },
-  "apSpendQuackSurgeon": {
-    "en": "The patient heals {{hp}} more HP.",
-    "it": "Il paziente recupera {{hp}} HP in più."
-  },
-  "apSpendGreenThumb": {
-    "en": "You gather {{items}} items from the Foraging table.",
-    "it": "Raccogli {{items}} oggetti dalla tabella del Foraggiamento."
-  },
-  "apSpendLightStep": {
-    "en": "Ignore {{count}} complications on this Agility test.",
-    "it": "Ignori {{count}} complicazioni in questa prova di Agilità."
-  },
-  "apGainRetribution": {
-    "en": "Your DR stopped all the damage of an attack?\n\nRecover {{hp}} HP and add {{ap}} AP to the group pool.",
-    "it": "La tua RD ha bloccato tutti i danni di un attacco?\n\nRecuperi {{hp}} HP e aggiungi {{ap}} PA alla riserva del gruppo."
-  },
-  "apGainRareRetribution": {
-    "en": "An enemy missed you with a melee attack while you Defended?\n\nRecover {{hp}} HP and add {{ap}} AP to the group pool.",
-    "it": "Un nemico ti ha mancato con un attacco in mischia mentre usavi Difendere?\n\nRecuperi {{hp}} HP e aggiungi {{ap}} PA alla riserva del gruppo."
-  },
-  "apGainTakingOneForTheTeam": {
-    "en": "You took an ally's damage?\n\nAdd {{ap}} AP to the group pool.",
-    "it": "Hai subito i danni al posto di un alleato?\n\nAggiungi {{ap}} PA alla riserva del gruppo."
-  },
-  "confirmSlayer": {
-    "en": "Spend 1 Luck point to activate Slayer?\n\nYou will immediately deal a critical hit and an injury at the hit location.",
-    "it": "Spendere 1 punto Fortuna per attivare Sterminatore?\n\nInfliggerai immediatamente un colpo critico e una ferita nel punto d’impatto."
-  },
-  "confirmBetterCriticals": {
-    "en": "Spend 1 Luck point to activate Better Criticals?\n\nYou will immediately deal a critical hit, causing an injury.",
-    "it": "Spendere 1 punto Fortuna per attivare Critici Migliorati?\n\nInfliggerai immediatamente un colpo critico, causando una ferita."
-  },
-  "cost": {
-    "en": "Cost",
-    "it": "Costo"
-  },
-  "crit": {
-    "en": "Crit",
-    "it": "Critico"
-  },
-  "crtDisplayEffects": {
-    "en": "Display Effects",
-    "it": "Effetti Schermo"
-  },
-  "currency": {
-    "en": "Currency",
-    "it": "Valuta"
-  },
-  "current": {
-    "en": "Current",
-    "it": "Attuale"
-  },
-  "custom": {
-    "en": "Custom",
-    "it": "Personalizzati"
-  },
-  "customItem": {
-    "en": "Custom Item",
-    "it": "Oggetto Custom"
-  },
-  "customTab": {
-    "en": "Custom",
-    "it": "Custom"
-  },
-  "damage": {
-    "en": "Damage",
-    "it": "Danni"
-  },
-  "damageDice": {
-    "en": "Damage Dice",
-    "it": "Dadi Danno"
-  },
-  "damagePoison": {
-    "en": "Poison",
-    "it": "Veleno"
-  },
-  "damageRating": {
-    "en": "Damage Rating",
-    "it": "Grado di Danno"
-  },
-  "damageReduction": {
-    "en": "DR",
-    "it": "RD"
-  },
-  "damageReductionFull": {
-    "en": "Damage Resistance",
-    "it": "Resistenza ai Danni"
-  },
-  "damageType": {
-    "en": "Damage Type",
-    "it": "Tipo di Danno"
-  },
-  "dataWipeAlert": {
-    "en": "Local data was wiped",
-    "it": "Dati locali eliminati"
-  },
-  "default_add_item_option": {
-    "en": "Select %s to Add",
-    "it": "Scegli %s da Aggiungere"
-  },
-  "defense": {
-    "en": "Defense",
-    "it": "Difesa"
-  },
-  "delete": {
-    "en": "Delete",
-    "it": "Elimina"
-  },
-  "deleteCharacterAlert": {
-    "en": "Are you really sure you want to DELETE YOUR CHARACTER and EVERY OTHER SAVED DATA?",
-    "it": "Sei davvero sicuro di CANCELLARE IL TUO PERSONAGGIO e OGNI ALTRO DATO SALVATO?"
-  },
-  "deleteMarker": {
-    "en": "Do you really want to delete the marker?",
-    "it": "Vuoi davvero eliminare l'indicatore?"
-  },
-  "derivedStats": {
-    "en": "Derived Stats",
-    "it": "Statistiche Derivate"
-  },
-  "description": {
-    "en": "Description",
-    "it": "Descrizione"
-  },
-  "descriptionOptional": {
-    "en": "Optional description...",
-    "it": "Descrizione opzionale..."
-  },
-  "diceToRoll": {
-    "en": "Dice to roll",
-    "it": "Dadi da lanciare"
-  },
-  "dog": {
-    "en": "Dog",
-    "it": "Cane"
-  },
-  "downloadPG": {
-    "en": "Download PG",
-    "it": "Scarica PG"
-  },
-  "drinks": {
-    "en": "Drinks",
-    "it": "Bevande"
-  },
-  "durationInstant": {
-    "en": "Instant",
-    "it": "Istantaneo"
-  },
-  "durationLasting": {
-    "en": "Lasting",
-    "it": "Durevole"
-  },
-  "durationShort": {
-    "en": "Short",
-    "it": "Breve"
-  },
-  "edit": {
-    "en": "Edit",
-    "it": "Modifica"
-  },
-  "editItemName": {
-    "en": "Edit item name",
-    "it": "Modifica nome oggetto"
-  },
-  "editStats": {
-    "en": "Edit Stats",
-    "it": "Modifica Statistiche"
-  },
-  "emptySlot": {
-    "en": "Empty Slot",
-    "it": "Slot Vuoto"
-  },
-  "endurance": {
-    "en": "Endurance",
-    "it": "Costituzione"
-  },
-  "energy": {
-    "en": "Energy",
-    "it": "Energia"
-  },
-  "energyRes": {
-    "en": "Energy Res",
-    "it": "Res. Energia"
-  },
-  "energyWeapons": {
-    "en": "Energy Weapons",
-    "it": "Armi a Energia"
-  },
-  "equipped": {
-    "en": "Equipped",
-    "it": "Equipaggiato"
-  },
-  "errorLoadingItems": {
-    "en": "Error loading items",
-    "it": "Errore nel caricamento oggetti"
-  },
-  "explosiveRes": {
-    "en": "Explosive Res",
-    "it": "Res. Esplosivi"
-  },
-  "explosives": {
-    "en": "Explosives",
-    "it": "Esplosivi"
-  },
-  "export": {
-    "en": "Export",
-    "it": "Esporta"
-  },
-  "extraHits": {
-    "en": "Extra Hits",
-    "it": "Colpi Extra"
-  },
-  "eyebot": {
-    "en": "Eyebot",
-    "it": "Eyebot"
-  },
-  "fallDamageRes": {
-    "en": "Fall Damage Res",
-    "it": "Res. Caduta"
-  },
-  "fileReadError": {
-    "en": "Error reading the file.",
-    "it": "Errore nella lettura del file."
-  },
-  "filterByRarity": {
-    "en": "Filter by rarity",
-    "it": "Filtra per rarità"
-  },
-  "filterByType": {
-    "en": "Filter by type",
-    "it": "Filtra per tipo"
-  },
-  "fireRate": {
-    "en": "Fire Rate",
-    "it": "Cadenza di Fuoco"
-  },
-  "food": {
-    "en": "Food",
-    "it": "Cibo"
-  },
-  "ghoul": {
-    "en": "Ghoul",
-    "it": "Ghoul"
-  },
-  "guns": {
-    "en": "Guns",
-    "it": "Proiettile"
-  },
-  "head": {
-    "en": "Head",
-    "it": "Testa"
-  },
-  "headgear": {
-    "en": "Headgear",
-    "it": "Copricapo"
-  },
-  "hitLocation": {
-    "en": "Hit Location",
-    "it": "Punto d'Impatto"
-  },
-  "hitTorso": {
-    "en": "Hit Torso?",
-    "it": "Mirare al Torso?"
-  },
-  "hp": {
-    "en": "HP",
-    "it": "HP"
-  },
-  "hpDamageWarningToast": {
-    "en": "You suffered ≥5 points of damage. You may have suffered an injury.",
-    "it": "Hai subito ≥5 danni. Potresti aver riportato una ferita."
-  },
-  "humanoid": {
-    "en": "Humanoid",
-    "it": "Umanoide"
-  },
-  "immune": {
-    "en": "Immune",
-    "it": "Immune"
-  },
-  "import": {
-    "en": "Import",
-    "it": "Importa"
-  },
-  "importFailed": {
-    "en": "Import failed",
-    "it": "Importazione fallita"
-  },
-  "importPG": {
-    "en": "Import PG",
-    "it": "Importa PG"
-  },
-  "initiative": {
-    "en": "Initiative",
-    "it": "Iniziativa"
-  },
-  "encumbrance": {
-    "en": "Overencumbered",
-    "it": "Sovraccarico"
-  },
-  "encumbranceThreshold": {
-    "en": "Overencumbered (>{{weight}}{{unit}})",
-    "it": "Sovraccarico (>{{weight}}{{unit}})"
-  },
-  "encumbranceDescription": {
-    "en": "All Strength or Agility-based tests have their difficulty increased by 1, Sprint actions cannot be performed, and Initiative is reduced by 1. If the character carries [[wt:25]] or more above their carry weight, the difficulty of these tests increases by an additional 1 and Initiative is reduced by an additional 1. For every additional [[wt:25]] above the character's carry weight, these penalties increase by 1. If the character carries twice their carry weight, they cannot move, automatically fail any Strength or Agility-based tests, and their Initiative is 0.",
-    "it": "Tutte le prove basate su Forza o Agilità aumentano la difficoltà di 1, non è possibile effettuare azioni di Scatto e l'Iniziativa è ridotta di 1. Se si trasportano [[wt:25]] o più rispetto al peso trasportabile, la difficoltà di queste prove aumenta di un ulteriore 1 e l'Iniziativa è ridotta di un altro 1. Per ogni ulteriore [[wt:25]] rispetto al peso trasportabile, le penalità aumentano di 1. Se si trasporta il doppio del peso trasportabile, non ci si può muovere, si fallisce automaticamente ogni prova basata su Forza o Agilità e l'Iniziativa è 0."
-  },
-  "encumbranceDoubleDescription": {
-    "en": "The character cannot move, all Strength and Agility-based tests automatically fail, and Initiative is reduced to 0.",
-    "it": "Il personaggio non può muoversi, tutte le prove basate su Forza e Agilità falliscono automaticamente e l’Iniziativa è ridotta a 0."
-  },
-  "encumbranceTestPenalty": {
-    "en": "Encumbrance: Difficulty +{{difficulty}}",
-    "it": "Sovraccarico: Difficoltà +{{difficulty}}"
-  },
-  "encumbranceTestFailure": {
-    "en": "Encumbrance: AUTO-FAIL",
-    "it": "Sovraccarico: AUTO-FALLIMENTO"
-  },
-  "intelligence": {
-    "en": "Intelligence",
-    "it": "Intelligenza"
-  },
-  "invalidCapsAlert": {
-    "en": "CAPS value is invalid!",
-    "it": "TAPPI non validi!"
-  },
-  "invalidCharacterFileError": {
-    "en": "Error: Invalid character file format.",
-    "it": "Errore: Formato file personaggio non valido."
-  },
-  "invalidHpAlert": {
-    "en": "HP value is invalid!",
-    "it": "HP non validi!"
-  },
-  "invalidJsonFileError": {
-    "en": "Error: The selected file is not a valid JSON file.",
-    "it": "Errore: Il file selezionato non è un file JSON valido."
-  },
-  "invalidLuckAlert": {
-    "en": "LUCK value is invalid!",
-    "it": "FORTUNA non valida!"
-  },
-  "itemDeleted": {
-    "en": "Item deleted.",
-    "it": "Oggetto eliminato."
-  },
-  "junk": {
-    "en": "Junk Materials",
-    "it": "Materiali"
-  },
-  "magazine": {
-    "en": "Magazines",
-    "it": "Riviste"
-  },
-  "magazinePerkLearned": {
-    "en": "If learned",
-    "it": "Se appreso"
-  },
-  "magazinePerkTemporary": {
-    "en": "Temporary perk",
-    "it": "Talento temporaneo"
-  },
-  "rareBook": {
-    "en": "Rare Books",
-    "it": "Libri Rari"
-  },
-  "rareBookPerk": {
-    "en": "Rare perk",
-    "it": "Talento raro"
-  },
-  "rareBookAlreadyUnlocked": {
-    "en": "Already unlocked: reading it again unlocks nothing new.",
-    "it": "Già sbloccato: leggerlo di nuovo non sblocca nulla."
-  },
-  "rareBookReadConfirm": {
-    "en": "Spend an hour reading {{book}}? The book is used up and unlocks the rare perk {{perk}}, which you can then take when you level up.",
-    "it": "Passare un’ora a leggere {{book}}? Il libro viene consumato e sblocca il talento raro {{perk}}, che potrai scegliere al prossimo avanzamento di livello."
-  },
-  "rareBookReadDone": {
-    "en": "Rare perk {{perk}} unlocked.",
-    "it": "Talento raro {{perk}} sbloccato."
-  },
-  "language": {
-    "en": "Language",
-    "it": "Lingua"
-  },
-  "leatherArmor": {
-    "en": "Leather Armor",
-    "it": "Arm. di Cuoio"
-  },
-  "left": {
-    "en": "Left",
-    "it": "Sx"
-  },
-  "leftArm": {
-    "en": "Left Arm",
-    "it": "Braccio Sinistro"
-  },
-  "leftLeg": {
-    "en": "Left Leg",
-    "it": "Gamba Sinistra"
-  },
-  "leg": {
-    "en": "Leg",
-    "it": "Gamba"
-  },
-  "legionaryArmor": {
-    "en": "Legionary Armor",
-    "it": "Arm. da Legionario"
-  },
-  "legionDenarius": {
-    "en": "Legion Denarius",
-    "it": "Legion Denarius"
-  },
-  "legs": {
-    "en": "Legs",
-    "it": "Gambe"
-  },
-  "level": {
-    "en": "Level",
-    "it": "Livello"
-  },
-  "loadingItems": {
-    "en": "Loading items...",
-    "it": "Caricamento oggetti..."
-  },
-  "localDataWiped": {
-    "en": "Local data was wiped",
-    "it": "I dati locali sono stati cancellati"
-  },
-  "lockpick": {
-    "en": "Lockpick",
-    "it": "Scassinare"
-  },
-  "luck": {
-    "en": "Luck",
-    "it": "Fortuna"
-  },
-  "luckCost": {
-    "en": "Luck Cost",
-    "it": "Costo Fortuna"
-  },
-  "marineArmor": {
-    "en": "Marine Armor",
-    "it": "Arm. Marine"
-  },
-  "medicine": {
-    "en": "Medicine",
-    "it": "Medicina"
-  },
-  "chems": {
-    "en": "Chems",
-    "it": "Sostanze"
-  },
-  "melee": {
-    "en": "Melee",
-    "it": "Mischia"
-  },
-  "melee-damage": {
-    "en": "Melee Damage",
-    "it": "Danno in Mischia"
-  },
-  "meleeDamage": {
-    "en": "Melee Damage",
-    "it": "Danno Mischia"
-  },
-  "meleeRes": {
-    "en": "Melee Res",
-    "it": "Res. Mischia"
-  },
-  "meleeWeapons": {
-    "en": "Melee Weapons",
-    "it": "Armi da Mischia"
-  },
-  "meltdownResult": {
-    "en": "{{effectCount}} enemies hit for {{effectCount}} Energy damage each!",
-    "it": "{{effectCount}} nemici colpiti per {{effectCount}} danni da Energia ciascuno!"
-  },
-  "meltdownRollDice": {
-    "en": "Roll {{diceCount}} Combat Dice",
-    "it": "Lancia {{diceCount}} Dadi Combattimento"
-  },
-  "meltdownTitle": {
-    "en": "Meltdown - Enemy Explosion",
-    "it": "Meltdown - Esplosione Nemica"
-  },
-  "metalArmor": {
-    "en": "Metal Armor",
-    "it": "Arm. di Metallo"
-  },
-  "mind": {
-    "en": "Mind",
-    "it": "Mente"
-  },
-  "minutemen": {
-    "en": "Minutemen",
-    "it": "Minutemen"
-  },
-  "misc": {
-    "en": "Miscellaneous",
-    "it": "Miscellanea"
-  },
-  "modEffects": {
-    "en": "Mod Effects",
-    "it": "Effetti Mod"
-  },
-  "modHeavyTireIron": {
-    "en": "Heavy Tire Iron",
-    "it": "Leva Pesante"
-  },
-  "modHeavyTireIronDescription": {
-    "en": "+1 damage CD",
-    "it": "+1 danno DC"
-  },
-  "modify": {
-    "en": "Modify",
-    "it": "Modifica"
-  },
-  "modifyItem": {
-    "en": "Modify Item",
-    "it": "Modifica Oggetto"
-  },
-  "modSlotBallisticWeave": {
-    "en": "Ballistic Weave",
-    "it": "Trama Balistica"
-  },
-  "modSlotBarrel": {
-    "en": "Barrel",
-    "it": "Canna"
-  },
-  "modSlotCapacitor": {
-    "en": "Capacitor",
-    "it": "Condensatore"
-  },
-  "modSlotDish": {
-    "en": "Dish",
-    "it": "Disco"
-  },
-  "modSlotFuel": {
-    "en": "Fuel",
-    "it": "Combustibile"
-  },
-  "modSlotGrip": {
-    "en": "Grip",
-    "it": "Impugnatura"
-  },
-  "modSlotImprovement": {
-    "en": "Improvement",
-    "it": "Miglioramento"
-  },
-  "modSlotLegendary": {
-    "en": "Legendary Eff.",
-    "it": "Eff. Leggendario"
-  },
-  "modSlotLining": {
-    "en": "Lining",
-    "it": "Fodera"
-  },
-  "modSlotMagazine": {
-    "en": "Magazine",
-    "it": "Caricatore"
-  },
-  "modSlotMaterial": {
-    "en": "Material",
-    "it": "Materiale"
-  },
-  "modSlotMelee": {
-    "en": "Melee Mod",
-    "it": "Mod Mischia"
-  },
-  "modSlotMisc": {
-    "en": "Misc",
-    "it": "Varie"
-  },
-  "modSlotMuzzle": {
-    "en": "Muzzle",
-    "it": "Bocca"
-  },
-  "modSlotNozzle": {
-    "en": "Nozzle",
-    "it": "Ugello"
-  },
-  "modSlotPropellantTank": {
-    "en": "Propellant Tank",
-    "it": "Serbatoio Propellente"
-  },
-  "modSlotReceiver": {
-    "en": "Receiver",
-    "it": "Castello"
-  },
-  "modSlotRobotArmor": {
-    "en": "Armor",
-    "it": "Armatura"
-  },
-  "modSlotRobotModule": {
-    "en": "Module {{number}}",
-    "it": "Modulo {{number}}"
-  },
-  "modSlotRobotPlating": {
-    "en": "Plating",
-    "it": "Placcatura"
-  },
-  "modSlotSight": {
-    "en": "Sight",
-    "it": "Mirino"
-  },
-  "modSlotStock": {
-    "en": "Stock",
-    "it": "Calcio"
-  },
-  "modSlotVaultSuit": {
-    "en": "Vault Suit Lining",
-    "it": "Fodera Tuta Vault"
-  },
-  "modSlotUnderarmorLining": {
-    "en": "Underarmor Lining",
-    "it": "Rivestimento Sottoarmatura"
-  },
-  "modSlotWeave": {
-    "en": "Weave",
-    "it": "Trama"
-  },
-  "modSpikedTireIron": {
-    "en": "Spiked Tire Iron",
-    "it": "Leva Chiodata"
-  },
-  "modSpikedTireIronDescription": {
-    "en": "+1 damage CD, gains Piercing 1",
-    "it": "+1 danno DC, ottiene Penetrante 1"
-  },
-  "mrHandy": {
-    "en": "Mr. Handy",
-    "it": "Mr. Handy"
-  },
-  "mrHandyWeapons": {
-    "en": "Mr Handy Weapons",
-    "it": "Armi Mr Handy"
-  },
-  "na": {
-    "en": "N/A",
-    "it": "N/A"
-  },
-  "name": {
-    "en": "Name",
-    "it": "Nome"
-  },
-  "namePlaceholder": {
-    "en": "Character Name...",
-    "it": "Nome Personaggio..."
-  },
-  "ncr": {
-    "en": "NCR",
-    "it": "NCR"
-  },
-  "ncrDollars": {
-    "en": "NCR Dollars",
-    "it": "Dollari NCR"
-  },
-  "nightkin": {
-    "en": "Nightkin",
-    "it": "Nightkin"
-  },
-  "noCharacterInSlot": {
-    "en": "No character in this slot",
-    "it": "Nessun personaggio in questo slot"
-  },
-  "noDescription": {
-    "en": "No description available",
-    "it": "Nessuna descrizione disponibile"
-  },
-  "noFlicker": {
-    "en": "No Flicker",
-    "it": "Stabile"
-  },
-  "noItems": {
-    "en": "No items",
-    "it": "Nessun oggetto"
-  },
-  "noItemsFound": {
-    "en": "No items found",
-    "it": "Nessun oggetto trovato"
-  },
-  "noModsApplied": {
-    "en": "No mods applied",
-    "it": "Nessuna mod applicata"
-  },
-  "noModsAvailable": {
-    "en": "No compatible mods in inventory",
-    "it": "Nessuna mod compatibile nell'inventario"
-  },
-  "none": {
-    "en": "-",
-    "it": "-"
-  },
-  "noPerk": {
-    "en": "No Perk",
-    "it": "Nessun Talento"
-  },
-  "noPerksAvailable": {
-    "en": "No perks available",
-    "it": "Nessun talento disponibile"
-  },
-  "notEnoughAmmoAlert": {
-    "en": "You don't have enough AMMO to do it!",
-    "it": "Non hai abbastanza MUNIZIONI per farlo!"
-  },
-  "notEnoughApAlert": {
-    "en": "The group pool doesn't have enough AP to do it!",
-    "it": "La riserva del gruppo non ha abbastanza PA per farlo!"
-  },
-  "notEnoughCaps": {
-    "en": "Not enough caps!",
-    "it": "Tappi insufficienti!"
-  },
-  "notEnoughLuckAlert": {
-    "en": "You don't have enough LUCK to do it!",
-    "it": "Non hai abbastanza FORTUNA per farlo!"
-  },
-  "noTrait": {
-    "en": "No Trait",
-    "it": "Nessun Tratto"
-  },
-  "noTraitsAvailable": {
-    "en": "No traits available",
-    "it": "Nessun tratto disponibile"
-  },
-  "off": {
-    "en": "Off",
-    "it": "Off"
-  },
-  "on": {
-    "en": "On",
-    "it": "On"
-  },
-  "origin": {
-    "en": "Origin",
-    "it": "Origine"
-  },
-  "originTraits": {
-    "en": "Origin Traits",
-    "it": "Tratti dell'Origine"
-  },
-  "other": {
-    "en": "Other",
-    "it": "Altro"
-  },
-  "backpack": {
-    "en": "Backpack",
-    "it": "Zaino"
-  },
-  "outfit": {
-    "en": "Outfit",
-    "it": "Completi"
-  },
-  "penalty": {
-    "en": "Penalty",
-    "it": "Penalità"
-  },
-  "unimplementedDisclaimer": {
-    "en": "Not automated: the rules of this effect must be applied by the player.",
-    "it": "Non automatizzato: le regole di questo effetto devono essere applicate dal giocatore."
-  },
-  "perception": {
-    "en": "Perception",
-    "it": "Percezione"
-  },
-  "perks": {
-    "en": "Perks",
-    "it": "Talenti"
-  },
-  "physical": {
-    "en": "Physical",
-    "it": "Fisici"
-  },
-  "physicalRes": {
-    "en": "Physical Res",
-    "it": "Res. Fisica"
-  },
-  "pilot": {
-    "en": "Pilot",
-    "it": "Pilotare"
-  },
-  "poison": {
-    "en": "Poison",
-    "it": "Veleno"
-  },
-  "prewarMoney": {
-    "en": "Pre-war Money",
-    "it": "Denaro Prebellico"
-  },
-  "price": {
-    "en": "Price",
-    "it": "Prezzo"
-  },
-  "protectron": {
-    "en": "Protectron",
-    "it": "Protectron"
-  },
-  "protects": {
-    "en": "Protects",
-    "it": "Protegge"
-  },
-  "quantity": {
-    "en": "Quantity",
-    "it": "Quantità"
-  },
-  "radiation": {
-    "en": "Rads",
-    "it": "Rads"
-  },
-  "radiationRes": {
-    "en": "Radiation Res",
-    "it": "Res. Radiazioni"
-  },
-  "raiderArmor": {
-    "en": "Raider Armor",
-    "it": "Arm. da Predone"
-  },
-  "range": {
-    "en": "Range",
-    "it": "Gittata"
-  },
-  "rangeC": {
-    "en": "C",
-    "it": "R"
-  },
-  "rangeCFull": {
-    "en": "Close",
-    "it": "Ravvicinata"
-  },
-  "rangeE": {
-    "en": "E",
-    "it": "E"
-  },
-  "rangeEFull": {
-    "en": "Extreme",
-    "it": "Estrema"
-  },
-  "rangeL": {
-    "en": "L",
-    "it": "L"
-  },
-  "rangeLFull": {
-    "en": "Long",
-    "it": "Lunga"
-  },
-  "rangeM": {
-    "en": "M",
-    "it": "M"
-  },
-  "rangeMFull": {
-    "en": "Medium",
-    "it": "Media"
-  },
-  "rangeR": {
-    "en": "R",
-    "it": "P"
-  },
-  "rangeRFull": {
-    "en": "Reach",
-    "it": "Portata"
-  },
-  "rarity": {
-    "en": "Rarity",
-    "it": "Rarità"
-  },
-  "rarity0": {
-    "en": "Very Common (0)",
-    "it": "Molto Comune (0)"
-  },
-  "rarity1": {
-    "en": "Common (1)",
-    "it": "Comune (1)"
-  },
-  "rarity2": {
-    "en": "Uncommon (2)",
-    "it": "Non Comune (2)"
-  },
-  "rarity3": {
-    "en": "Rare (3)",
-    "it": "Raro (3)"
-  },
-  "rarity4": {
-    "en": "Very Rare (4)",
-    "it": "Molto Raro (4)"
-  },
-  "rarity5": {
-    "en": "Legendary (5)",
-    "it": "Leggendario (5)"
-  },
-  "rarity6": {
-    "en": "Mythical (6)",
-    "it": "Mitico (6)"
-  },
-  "rate": {
-    "en": "Rate",
-    "it": "Tasso"
-  },
-  "remove": {
-    "en": "Remove",
-    "it": "Rimuovi"
-  },
-  "removes": {
-    "en": "Removes",
-    "it": "Rimuove"
-  },
-  "repair": {
-    "en": "Repair",
-    "it": "Riparare"
-  },
-  "replenishLuckAlert": {
-    "en": "Do you really want to replenish luck?",
-    "it": "Vuoi davvero ripristinare la tua fortuna?"
-  },
-  "replenishLuckConfirm": {
-    "en": "Replenish luck to maximum?",
-    "it": "Ripristinare la fortuna al massimo?"
-  },
-  "reroll": {
-    "en": "Reroll",
-    "it": "Rilancia"
-  },
-  "rerollHitLocation": {
-    "en": "Reroll Hit Location",
-    "it": "Ritira Punto d'Impatto"
-  },
-  "reportBug": {
-    "en": "Report a bug",
-    "it": "Segnala un bug"
-  },
-  "resetMemory": {
-    "en": "RESET MEMORY",
-    "it": "RESET MEMORIA"
-  },
-  "right": {
-    "en": "Right",
-    "it": "Dx"
-  },
-  "rightArm": {
-    "en": "Right Arm",
-    "it": "Braccio Destro"
-  },
-  "rightLeg": {
-    "en": "Right Leg",
-    "it": "Gamba Destra"
-  },
-  "robobrain": {
-    "en": "Robobrain",
-    "it": "Robobrain"
-  },
-  "robotPart": {
-    "en": "Robot Parts",
-    "it": "Parti Robot"
-  },
-  "robotPartArm1": {
-    "en": "Arm 1",
-    "it": "Braccio 1"
-  },
-  "robotPartArm2": {
-    "en": "Arm 2",
-    "it": "Braccio 2"
-  },
-  "robotPartArm3": {
-    "en": "Arm 3",
-    "it": "Braccio 3"
-  },
-  "robotPartWheel": {
-    "en": "Wheel",
-    "it": "Ruota"
-  },
-  "roll": {
-    "en": "Roll",
-    "it": "Lancia"
-  },
-  "save": {
-    "en": "Save",
-    "it": "Salva"
-  },
-  "science": {
-    "en": "Science",
-    "it": "Scienza"
-  },
-  "scoutArmor": {
-    "en": "Scout Armor",
-    "it": "Arm. Scout"
-  },
-  "searchItems": {
-    "en": "Search items...",
-    "it": "Cerca oggetti..."
-  },
-  "securitron": {
-    "en": "Securitron",
-    "it": "Securitron"
-  },
-  "selectableTraits": {
-    "en": "Selectable Traits",
-    "it": "Tratti Selezionabili"
-  },
-  "selectDiceAlert": {
-    "en": "Select some dice to (re)roll!",
-    "it": "Seleziona dei dadi da (ri)lanciare!"
-  },
-  "selectPerk": {
-    "en": "Select Perk",
-    "it": "Seleziona Talento"
-  },
-  "selectTrait": {
-    "en": "Select Trait",
-    "it": "Seleziona Tratto"
-  },
-  "selling": {
-    "en": "Selling",
-    "it": "Vendere"
-  },
-  "settings": {
-    "en": "Settings",
-    "it": "Impostazioni"
-  },
-  "region": {
-    "en": "Region",
-    "it": "Regione"
-  },
-  "showDescription": {
-    "en": "Show Description",
-    "it": "Mostra Descrizione"
-  },
-  "showUnavailable": {
-    "en": "Show unavailable perks",
-    "it": "Mostra talenti non disponibili"
-  },
-  "skill": {
-    "en": "Skill",
-    "it": "Abilità"
-  },
-  "skills": {
-    "en": "Skills",
-    "it": "Abilità"
-  },
-  "smallGuns": {
-    "en": "Small Guns",
-    "it": "Armi Leggere"
-  },
-  "sneak": {
-    "en": "Sneak",
-    "it": "Furtività"
-  },
-  "sneakAttack": {
-    "en": "Sneak Attack",
-    "it": "Attacco Furtivo"
-  },
-  "soldForCaps": {
-    "en": "Sold for {{caps}} caps!",
-    "it": "Venduto per {{caps}} tappi!"
-  },
-  "sortByLevel": {
-    "en": "Sort by Level",
-    "it": "Ordina per Livello"
-  },
-  "sortByName": {
-    "en": "Sort by name",
-    "it": "Ordina per nome"
-  },
-  "sortByNumber": {
-    "en": "Sort by damage/DR/HP",
-    "it": "Ordina per danno/RD/HP"
-  },
-  "sortByRarity": {
-    "en": "Sort by rarity",
-    "it": "Ordina per rarità"
-  },
-  "sortByTotal": {
-    "en": "Sort by Total Requirements",
-    "it": "Ordina per Requisiti Totali"
-  },
-  "soundEffects": {
-    "en": "Sound Effects",
-    "it": "Effetti Sonori"
-  },
-  "special": {
-    "en": "S.P.E.C.I.A.L.",
-    "it": "S.P.E.C.I.A.L."
-  },
-  "specialty": {
-    "en": "Specialty",
-    "it": "Specialità"
-  },
-  "speech": {
-    "en": "Speech",
-    "it": "Oratoria"
-  },
-  "stopEditing": {
-    "en": "Stop Editing",
-    "it": "Smetti di Modificare"
-  },
-  "strength": {
-    "en": "Strength",
-    "it": "Forza"
-  },
-  "successes": {
-    "en": "Successes",
-    "it": "Successi"
-  },
-  "summonStranger": {
-    "en": "Summon Stranger (Luck)",
-    "it": "Evoca Alleato (Fortuna)"
-  },
-  "superMutant": {
-    "en": "Super Mutant",
-    "it": "Supermutante"
-  },
-  "survival": {
-    "en": "Survival",
-    "it": "Sopravvivenza"
-  },
-  "survivor": {
-    "en": "Survivor",
-    "it": "Sopravvissuto"
-  },
-  "synth": {
-    "en": "Gen 3 Synth",
-    "it": "Gen 3 Synth"
-  },
-  "syntheticArmor": {
-    "en": "Synthetic Armor",
-    "it": "Armatura Sintetica"
-  },
-  "target": {
-    "en": "Target",
-    "it": "Target"
-  },
-  "theme": {
-    "en": "Theme",
-    "it": "Tema"
-  },
-  "throwing": {
-    "en": "Throwing",
-    "it": "Lanciare"
-  },
-  "torso": {
-    "en": "Torso",
-    "it": "Torso"
-  },
-  "total": {
-    "en": "Total",
-    "it": "Totale"
-  },
-  "threeFamilies": {
-    "en": "Three Families",
-    "it": "Le Tre Famiglie"
-  },
-  "enclaveRemnant": {
-    "en": "Enclave Remnant",
-    "it": "Superstite dell’Enclave"
-  },
-  "courier": {
-    "en": "Courier",
-    "it": "Corriere"
-  },
-  "followerOfTheApocalypse": {
-    "en": "Follower of the Apocalypse",
-    "it": "Seguace dell’Apocalisse"
-  },
-  "totalCost": {
-    "en": "Total Cost",
-    "it": "Costo Totale"
-  },
-  "totalDamage": {
-    "en": "Total Damage",
-    "it": "Danno Totale"
-  },
-  "totalEffects": {
-    "en": "Total Effects",
-    "it": "Effetti Totali"
-  },
-  "traits": {
-    "en": "Traits",
-    "it": "Tratti"
-  },
-  "tribal": {
-    "en": "Tribal",
-    "it": "Tribale"
-  },
-  "type": {
-    "en": "Type",
-    "it": "Tipo"
-  },
-  "unarmed": {
-    "en": "Unarmed",
-    "it": "Senza Armi"
-  },
-  "unarmedDamage": {
-    "en": "Unarmed Damage",
-    "it": "Danno Senz'Armi"
-  },
-  "unlock": {
-    "en": "Unlock",
-    "it": "Sblocca"
-  },
-  "mapLocationCode": {
-    "en": "Location code",
-    "it": "Codice località"
-  },
-  "updateAvailable": {
-    "en": "New version available!",
-    "it": "Nuova versione disponibile!"
-  },
-  "updateNow": {
-    "en": "Update",
-    "it": "Aggiorna"
-  },
-  "useFunctionalityComingSoon": {
-    "en": "Use functionality coming soon!",
-    "it": "Funzionalità di utilizzo in arrivo!"
-  },
-  "vaultDweller": {
-    "en": "Vault Dweller",
-    "it": "Abitante del Vault"
-  },
-  "viperInitiate": {
-    "en": "Viper Initiate",
-    "it": "Iniziato dei Vipers"
-  },
-  "vaultTecSecurity": {
-    "en": "Vault-Tec Security Armor",
-    "it": "Arm. Sicurezza VaultTec"
-  },
-  "warning": {
-    "en": "Warning",
-    "it": "Attenzione"
-  },
-  "weapon": {
-    "en": "Weapons",
-    "it": "Armi"
-  },
-  "weaponId": {
-    "en": "Weapon",
-    "it": "Arma"
-  },
-  "weight": {
-    "en": "Weight",
-    "it": "Peso"
-  },
-  "weightUnit": {
-    "en": "Weight unit",
-    "it": "Unità di peso"
-  },
-  "partyTitle": {
-    "en": "Party",
-    "it": "Gruppo"
-  },
-  "partyCodeLabel": {
-    "en": "Party code",
-    "it": "Codice gruppo"
-  },
-  "partyJoin": {
-    "en": "Join",
-    "it": "Entra"
-  },
-  "partyLeave": {
-    "en": "Leave party",
-    "it": "Esci dal Gruppo"
-  },
-  "partyNotJoined": {
-    "en": "Not in a party. Create one or enter a code shared by your group.",
-    "it": "Non sei in un gruppo. Creane uno o inserisci un codice condiviso dal tuo gruppo."
-  },
-  "partyGroupAP": {
-    "en": "Group AP",
-    "it": "PA di gruppo"
-  },
-  "partyWaiting": {
-    "en": "Waiting for others to join this code...",
-    "it": "In attesa che altri entrino con questo codice..."
-  },
-  "partyPoolShort": {
-    "en": "AP",
-    "it": "PA"
-  },
-  "partyCreate": {
-    "en": "Create party",
-    "it": "Crea gruppo"
-  },
-  "partyCopy": {
-    "en": "Copy",
-    "it": "Copia"
-  },
-  "partyCopied": {
-    "en": "Copied",
-    "it": "Copiato"
-  },
-  "partyShareHint": {
-    "en": "Share this code with your group. Anyone who has it can join.",
-    "it": "Condividi questo codice con il tuo gruppo. Chiunque lo abbia può entrare."
-  },
-  "partyPlayers": {
-    "en": "Players ({{count}})",
-    "it": "Giocatori ({{count}})"
-  },
-  "partyUnnamed": {
-    "en": "Unnamed",
-    "it": "Senza nome"
-  },
-  "partyYou": {
-    "en": "you",
-    "it": "tu"
-  },
-  "partyLevelShort": {
-    "en": "Lv",
-    "it": "Liv"
-  },
-  "partyNoOrigin": {
-    "en": "No origin",
-    "it": "Nessuna origine"
-  },
-  "partyNoLevel": {
-    "en": "No level",
-    "it": "Nessun livello"
-  },
-  "system": {
-    "en": "System",
-    "it": "Sistema"
-  },
-  "party": {
-    "en": "Party",
-    "it": "Gruppo"
-  },
-  "partyNeedGroup": {
-    "en": "You are not in a party. Your AP are only saved on this character. Join a party in Settings → Party to share them.",
-    "it": "Non sei in un gruppo. I tuoi PA restano solo su questo personaggio. Entra in un gruppo da Impostazioni → Gruppo per condividerli."
-  },
-  "partyButton": {
-    "en": "Group AP",
-    "it": "PA di gruppo"
-  },
-  "partySyncSynced": {
-    "en": "Synced",
-    "it": "Sincronizzato"
-  },
-  "partySyncPending": {
-    "en": "Saving on the relays...",
-    "it": "Salvataggio sui relay in corso..."
-  },
-  "partySyncOffline": {
-    "en": "Offline: value saved on this device",
-    "it": "Offline: valore salvato su questo dispositivo"
-  },
-  "partyOnline": {
-    "en": "Online",
-    "it": "Online"
-  },
-  "partyOffline": {
-    "en": "Offline",
-    "it": "Offline"
-  },
-  "partyLastSeen": {
-    "en": "Offline · last seen {{date}}",
-    "it": "Offline · ultimo accesso {{date}}"
-  },
-  "perkRequirement_notRobot": {
-    "en": "Not a robot",
-    "it": "Non robot"
-  },
-  "perkRequirement_notGhoul": {
-    "en": "Not a ghoul",
-    "it": "Non ghoul"
-  },
-  "perkRequirement_notRadiationImmune": {
-    "en": "Not immune to radiation",
-    "it": "Non immune alle radiazioni"
-  },
-  "perkRequirement_noCompanion": {
-    "en": "No companion",
-    "it": "Nessun compagno"
-  },
-  "perkRequirement_rarePerk": {
-    "en": "Rare book",
-    "it": "Libro raro"
-  },
-  "modSlotFrame": {
-    "en": "Frame",
-    "it": "Telaio"
-  },
-  "modSlotContainer": {
-    "en": "Container",
-    "it": "Contenitore"
-  },
-  "modSlotConcentrate": {
-    "en": "Concentrate",
-    "it": "Concentrato"
-  },
-  "unreadableSaves": {
-    "en": "Unreadable saves",
-    "it": "Salvataggi illeggibili"
-  },
-  "unreadableSavesInfo": {
-    "en": "These saved characters could not be loaded. They are kept unchanged: export them to keep a copy, or delete them.",
-    "it": "Questi personaggi salvati non sono stati caricati. Sono conservati senza modifiche: esportali per tenerne una copia, oppure eliminali."
-  },
-  "unreadableSaveSlot": {
-    "en": "Slot {{slot}}",
-    "it": "Slot {{slot}}"
-  },
-  "unreadableSaveAllSlots": {
-    "en": "All slots",
-    "it": "Tutti gli slot"
-  },
-  "confirmDeleteUnreadableSave": {
-    "en": "Delete this unreadable save for good? Export it first if you might need it.",
-    "it": "Eliminare definitivamente questo salvataggio illeggibile? Esportalo prima se potrebbe servirti."
-  },
-  "itemNoLongerAvailable": {
-    "en": "This item is no longer in the inventory: nothing was changed.",
-    "it": "Questo oggetto non è più nell'inventario: non è stato modificato nulla."
-  },
-  "partySend": {
-    "en": "Send",
-    "it": "Invia"
-  },
-  "partySendItemTitle": {
-    "en": "Send item",
-    "it": "Invia oggetto"
-  },
-  "partySendTo": {
-    "en": "Send to",
-    "it": "Invia a"
-  },
-  "partySendOfflineHint": {
-    "en": "{{name}} is offline: they will receive it the next time they open the app.",
-    "it": "{{name}} è offline: lo riceverà la prossima volta che apre l'app."
-  },
-  "partyItemSendFailed": {
-    "en": "Could not reach the party relays: nothing was sent to {{name}} and the item is back in your inventory.",
-    "it": "Impossibile raggiungere i relay del party: a {{name}} non è stato inviato nulla e l'oggetto è tornato nell'inventario."
-  },
-  "partyItemsReceived": {
-    "en": "Received ({{count}})",
-    "it": "Ricevuti ({{count}})"
-  },
-  "partyItemsSent": {
-    "en": "Sent ({{count}})",
-    "it": "Inviati ({{count}})"
-  },
-  "partyFrom": {
-    "en": "From {{name}}",
-    "it": "Da {{name}}"
-  },
-  "partyTo": {
-    "en": "To {{name}}",
-    "it": "A {{name}}"
-  },
-  "craftItem": {
-    "en": "Craft Item",
-    "it": "Crea Oggetto"
-  },
-  "craft": {
-    "en": "Craft",
-    "it": "Crea"
-  },
-  "craftSucceeded": {
-    "en": "Succeeded",
-    "it": "Riuscita"
-  },
-  "craftFailed": {
-    "en": "Failed",
-    "it": "Fallita"
-  },
-  "craftingStation": {
-    "en": "Crafting station",
-    "it": "Banco di lavoro"
-  },
-  "stationChemistry": {
-    "en": "Chemistry Station",
-    "it": "Laboratorio Chimico"
-  },
-  "stationCooking": {
-    "en": "Cooking Station",
-    "it": "Cucina da Campo"
-  },
-  "stationWeapons": {
-    "en": "Weapons Workbench",
-    "it": "Banco da Lavoro per Armi"
-  },
-  "stationArmor": {
-    "en": "Armor Workbench",
-    "it": "Banco da Lavoro per Armature"
-  },
-  "stationRobot": {
-    "en": "Robot Workbench",
-    "it": "Banco da Lavoro per Robot"
-  },
-  "recipes": {
-    "en": "Recipes",
-    "it": "Ricette"
-  },
-  "recipeLocked": {
-    "en": "Recipe not known",
-    "it": "Ricetta non conosciuta"
-  },
-  "difficulty": {
-    "en": "Difficulty",
-    "it": "Difficoltà"
-  },
-  "difficultyShort": {
-    "en": "DIF {{value}}",
-    "it": "DIF {{value}}"
-  },
-  "rollTargetNumber": {
-    "en": "Target: {{value}}",
-    "it": "Bersaglio: {{value}}"
-  },
-  "rollCritical": {
-    "en": "Critical ≤ {{value}}",
-    "it": "Critico ≤ {{value}}"
-  },
-  "rollComplication": {
-    "en": "Complication ≥ {{value}}",
-    "it": "Complicazione ≥ {{value}}"
-  },
-  "rollSucceeded": {
-    "en": "Succeeded",
-    "it": "Riuscito"
-  },
-  "rollFailed": {
-    "en": "Failed",
-    "it": "Fallito"
-  },
-  "ammoShort": {
-    "en": "ammo",
-    "it": "mun."
-  },
-  "rollEffectArc": {
-    "en": "+{{n}} targets",
-    "it": "+{{n}} bersagli"
-  },
-  "rollEffectBreaking": {
-    "en": "−{{n}} cover/DR",
-    "it": "−{{n}} copertura/RD"
-  },
-  "rollEffectBurst": {
-    "en": "+{{n}} targets",
-    "it": "+{{n}} bersagli"
-  },
-  "rollEffectFreeze": {
-    "en": "{{n}} vs ½ END",
-    "it": "{{n}} vs ½ COS"
-  },
-  "rollEffectPersistent": {
-    "en": "{{n}} rounds",
-    "it": "{{n}} round"
-  },
-  "rollEffectPiercing": {
-    "en": "−{{value}} DR",
-    "it": "−{{value}} RD"
-  },
-  "rollEffectRadioactive": {
-    "en": "+{{n}} rads",
-    "it": "+{{n}} rad"
-  },
-  "rollEffectSpread": {
-    "en": "+{{n}} hits",
-    "it": "+{{n}} colpi"
-  },
-  "test": {
-    "en": "Test",
-    "it": "Prova"
-  },
-  "recipeRarity": {
-    "en": "Recipe",
-    "it": "Ricetta"
-  },
-  "recipeRarity_common": {
-    "en": "Common",
-    "it": "Comune"
-  },
-  "recipeRarity_uncommon": {
-    "en": "Uncommon",
-    "it": "Inusuale"
-  },
-  "recipeRarity_rare": {
-    "en": "Rare",
-    "it": "Rara"
-  },
-  "ingredients": {
-    "en": "Ingredients",
-    "it": "Ingredienti"
-  },
-  "recipeRareGm": {
-    "en": "Rare recipe: learned from someone or found written down, at the GM's discretion.",
-    "it": "Ricetta rara: si impara da qualcuno o trovandola scritta, a discrezione del GM."
-  },
-  "recipeNeedsPerks": {
-    "en": "You need the perks in red to know this recipe.",
-    "it": "Ti servono i talenti in rosso per conoscere questa ricetta."
-  },
-  "recipeMissingIngredients": {
-    "en": "You are missing the ingredients in red.",
-    "it": "Ti mancano gli ingredienti in rosso."
-  },
-  "recipeNoRollNeeded": {
-    "en": "Difficulty 0: you succeed without rolling.",
-    "it": "Difficoltà 0: riesci senza tirare."
-  },
-  "recipeRollThenReport": {
-    "en": "Roll the test, then tell whether it succeeded.",
-    "it": "Tira la prova, poi indica se è riuscita."
-  },
-  "recipeFailureLosesIngredients": {
-    "en": "On a failure the ingredients are used up.",
-    "it": "Se fallisce, gli ingredienti vanno persi."
-  },
-  "craftUnavailable": {
-    "en": "The ingredients are no longer available.",
-    "it": "Gli ingredienti non sono più disponibili."
-  },
-  "craftSucceededToast": {
-    "en": "Crafted: {{name}} ×{{quantity}}",
-    "it": "Creato: {{name}} ×{{quantity}}"
-  },
-  "craftFailedIngredientsLostToast": {
-    "en": "Crafting failed: the ingredients are used up.",
-    "it": "Creazione fallita: gli ingredienti sono andati persi."
-  },
-  "craftFailedIngredientsKeptToast": {
-    "en": "Crafting failed: you keep the materials.",
-    "it": "Creazione fallita: tieni i materiali."
-  },
-  "modRecipeItemFilter": {
-    "en": "Filter mods by item",
-    "it": "Filtra le mod per oggetto"
-  },
-  "modRecipeAllItems": {
-    "en": "All items",
-    "it": "Tutti gli oggetti"
-  },
-  "modRecipeOwnedItems": {
-    "en": "In your inventory",
-    "it": "Nel tuo inventario"
-  },
-  "modRecipeOtherItems": {
-    "en": "Other items",
-    "it": "Altri oggetti"
-  },
-  "searchRecipes": {
-    "en": "Search recipes",
-    "it": "Cerca ricette"
-  },
-  "noRecipes": {
-    "en": "No recipes match.",
-    "it": "Nessuna ricetta corrisponde."
-  },
-  "modRecipeSlot": {
-    "en": "Slot",
-    "it": "Slot"
-  },
-  "modRecipeUsedBy": {
-    "en": "Fits",
-    "it": "Compatibile con"
-  },
-  "modRecipeNotCraftable": {
-    "en": "Mods cannot be crafted in the app yet: after crafting one at the table, install it from Modify.",
-    "it": "Le mod non si possono ancora creare nell'app: dopo averla creata al tavolo, installala da Modifica."
-  },
-  "crafting": {
-    "en": "Crafting",
-    "it": "Creazione"
-  },
-  "item": {
-    "en": "Item",
-    "it": "Oggetto"
-  },
-  "value": {
-    "en": "Value",
-    "it": "Valore"
-  },
-  "background": {
-    "en": "Background",
-    "it": "Background"
-  },
-  "implants": {
-    "en": "Implants",
-    "it": "Impianti"
-  },
-  "addImplant": {
-    "en": "Add implant",
-    "it": "Aggiungi impianto"
-  },
-  "homebrew": {
-    "en": "Homebrew",
-    "it": "Homebrew"
-  },
-  "implantBlock_installed": {
-    "en": "Already installed",
-    "it": "Già installato"
-  },
-  "implantBlock_noSlots": {
-    "en": "Implant limit reached (Endurance - 4)",
-    "it": "Limite di impianti raggiunto (Costituzione - 4)"
-  },
-  "implantBlock_specialCap": {
-    "en": "It would raise the S.P.E.C.I.A.L. above 10 or its maximum",
-    "it": "Porterebbe lo S.P.E.C.I.A.L. oltre 10 o oltre il suo massimo"
-  },
-  "unassignedPoints": {
-    "en": "Points to assign",
-    "it": "Punti da assegnare"
-  },
-  "overspentPoints": {
-    "en": "More points used than available",
-    "it": "Usati più punti di quelli disponibili"
-  },
-  "implant": {
-    "en": "Implant",
-    "it": "Impianto"
-  },
-  "chooseImplant": {
-    "en": "Choose implant",
-    "it": "Scegli impianto"
-  },
-  "copyFrom": {
-    "en": "Copy from",
-    "it": "Copia da"
-  },
-  "damageTypes": {
-    "en": "Damage Types",
-    "it": "Tipi di Danno"
-  },
-  "qualities": {
-    "en": "Qualities",
-    "it": "Qualità"
-  },
-  "effects": {
-    "en": "Effects",
-    "it": "Effetti"
-  },
-  "locations": {
-    "en": "Locations",
-    "it": "Parti del Corpo"
-  },
-  "addAddiction": {
-    "en": "Add addiction",
-    "it": "Aggiungi dipendenza"
-  },
-  "removeAddictionConfirm": {
-    "en": "Remove the addiction to {{name}}?",
-    "it": "Rimuovere la dipendenza da {{name}}?"
-  },
-  "substance": {
-    "en": "Substance",
-    "it": "Sostanza"
-  },
-  "activeEffects": {
-    "en": "Active effects",
-    "it": "Effetti attivi"
-  },
-  "equippedArmor": {
-    "en": "Equipped armor",
-    "it": "Armatura equipaggiata"
-  },
-  "addictive": {
-    "en": "Addictive",
-    "it": "Dipendenza"
-  },
-  "radioactive": {
-    "en": "Radioactive",
-    "it": "Radioattivo"
-  },
-  "aidDuration": {
-    "en": "Duration",
-    "it": "Durata"
-  },
-  "effectSpecialMaxWeightTag": {
-    "en": "Carry +{{weight}}",
-    "it": "Carico +{{weight}}"
-  },
-  "effectSpecialMaxWeightFormula": {
-    "en": "Max carry weight +STR × {{perStrength}}\nWith STR {{strength}}: +{{weight}}",
-    "it": "Peso trasportabile massimo +FOR × {{perStrength}}\nCon FOR {{strength}}: +{{weight}}"
-  },
-  "customDefinitionHint": {
-    "en": "Stats are yours: they are not checked against the rulebook.",
-    "it": "Le statistiche le imposti tu: non vengono verificate con il manuale."
-  },
-  "overseer": {
-    "en": "Overseer",
-    "it": "Sovrintendente"
-  },
-  "overseerTerminal": {
-    "en": "Overseer terminal",
-    "it": "Terminale del Sovrintendente"
-  },
-  "overseerTerminalHint": {
-    "en": "For the GM: run a party without a character.",
-    "it": "Per il GM: gestisci un gruppo senza personaggio."
-  },
-  "overseerOpen": {
-    "en": "Open",
-    "it": "Apri"
-  },
-  "overseerExit": {
-    "en": "Back to characters",
-    "it": "Torna ai personaggi"
-  },
-  "overseerExitHint": {
-    "en": "The Overseer stays in the party: open the terminal again from Settings → Characters.",
-    "it": "Il Sovrintendente resta nel gruppo: riapri il terminale da Impostazioni → Personaggi."
-  },
-  "overseerAP": {
-    "en": "Overseer AP",
-    "it": "PA del Sovrintendente"
-  },
-  "overseerAPShort": {
-    "en": "GM",
-    "it": "GM"
-  },
-  "overseerBackToParty": {
-    "en": "Back to the party",
-    "it": "Torna al gruppo"
-  },
-  "overseerPlayer": {
-    "en": "Player",
-    "it": "Giocatore"
-  },
-  "overseerReadOnly": {
-    "en": "Read-only · updated {{date}}",
-    "it": "Sola lettura · aggiornato {{date}}"
-  },
-  "overseerNoSheet": {
-    "en": "no sheet shared yet",
-    "it": "nessuna scheda condivisa"
-  },
-  "overseerNotJoined": {
-    "en": "Create a party and share its code with your players, or enter the code of an existing one.",
-    "it": "Crea un gruppo e condividi il codice con i giocatori, o inserisci il codice di un gruppo esistente."
-  },
-  "overseerInvalidCode": {
-    "en": "Invalid code.",
-    "it": "Codice non valido."
-  },
-  "workInProgress": {
-    "en": "Work in progress",
-    "it": "Lavori in corso"
-  },
-  "workInProgressHint": {
-    "en": "This tab is not ready yet.",
-    "it": "Questa scheda non è ancora pronta."
-  },
-  "overseerColLuck": {
-    "en": "Lck",
-    "it": "Fort"
-  },
-  "overseerColInitiative": {
-    "en": "Init",
-    "it": "Iniz"
-  },
-  "overseerSheetUnreadable": {
-    "en": "sheet not readable",
-    "it": "scheda non leggibile"
-  }
+    "activate": {
+        "en": "Activate",
+        "it": "Attiva"
+    },
+    "actions": {
+        "en": "Actions",
+        "it": "Azioni"
+    },
+    "characterData": {
+        "en": "Character",
+        "it": "Personaggio"
+    },
+    "dataSections": {
+        "en": "Data sections",
+        "it": "Sezioni dati"
+    },
+    "minorActions": {
+        "en": "Minor Actions",
+        "it": "Azioni minori"
+    },
+    "majorActions": {
+        "en": "Major Actions",
+        "it": "Azioni maggiori"
+    },
+    "actionsIntro": {
+        "en": "During combat, each character takes a turn and can attempt one minor action and one major action.\n\nA minor action represents something quick or supportive of a major action, such as aiming or drawing a weapon.\n\nA major action represents something that involves more concentration or effort, such as attacking an opponent, defending yourself, hacking a computer, or picking a lock.\n\nYou can spend 1 Action Point to take one additional minor action, or 2 Action Points to take one additional major action. Any skill test attempted as part of that second major action has its difficulty increased by 1. You cannot take more than two minor actions or two major actions on your turn, and you cannot take more than one movement action per turn.",
+        "it": "Durante il combattimento, ogni personaggio effettua un turno e può tentare un'azione minore e un'azione maggiore. \n\nUn'azione minore rappresenta qualcosa di rapido o di supporto a un'azione maggiore, come mirare o estrarre un'arma.\n\nUn'azione maggiore rappresenta qualcosa che richiede più concentrazione o impegno, come attaccare un avversario, difendersi, hackerare un computer o scassinare una serratura.\n\nPuoi spendere 1 Punto Azione per effettuare un'azione minore aggiuntiva, oppure 2 Punti Azione per effettuare un'azione maggiore aggiuntiva. La difficoltà di ogni prova di abilità effettuata come parte di quella seconda azione maggiore aumenta di 1. Non puoi effettuare più di due azioni minori o due azioni maggiori durante il tuo turno, né più di un'azione di movimento per turno."
+    },
+    "actionAim": {
+        "en": "Aim",
+        "it": "Mirare"
+    },
+    "actionAimDescription": {
+        "en": "Re-roll 1d20 on the first attack roll you make this turn.",
+        "it": "Rilancia 1d20 del primo tiro d'attacco che effettui durante questo turno."
+    },
+    "actionDrawItem": {
+        "en": "Draw Item",
+        "it": "Estrarre oggetto"
+    },
+    "actionDrawItemDescription": {
+        "en": "Draw one item carried on your person or pick up an object within reach. You may also put an item away.",
+        "it": "Estrai un oggetto che porti con te o raccogli un oggetto a portata di mano. Puoi anche riporre un oggetto."
+    },
+    "actionInteract": {
+        "en": "Interact",
+        "it": "Interagire"
+    },
+    "actionInteractDescription": {
+        "en": "Interact with your equipment or environment in a simple way, such as opening a door or pushing a button.",
+        "it": "Interagisci in modo semplice con l'equipaggiamento o l'ambiente, per esempio aprendo una porta o premendo un pulsante."
+    },
+    "actionMove": {
+        "en": "Move",
+        "it": "Movimento"
+    },
+    "actionMoveDescription": {
+        "en": "Move up to one zone, to any position within Medium range, or stand up from prone. You cannot take Sprint in the same turn.",
+        "it": "Muoviti fino a una zona, in una posizione entro Gittata media, oppure rialzati da prono. Non puoi usare l'azione Scattare nello stesso turno."
+    },
+    "actionTakeChem": {
+        "en": "Take Chem",
+        "it": "Assumere Sostanze"
+    },
+    "actionTakeChemDescription": {
+        "en": "Administer a chem you are holding to yourself or a willing character within reach. Draw it first if necessary.",
+        "it": "Somministra una sostanza che stai tenendo a te stesso o a un personaggio consenziente a portata di mano. Se necessario, estraila prima."
+    },
+    "actionAssist": {
+        "en": "Assist",
+        "it": "Assistere"
+    },
+    "actionAssistDescription": {
+        "en": "Assist another character with their next test, providing assistance when they attempt it on their turn. If you have not acted yet this round, you may give up your turn later to assist an ally with a skill test.",
+        "it": "Assisti un altro personaggio nella sua prossima prova, fornendo assistenza quando lo effettua durante il suo turno. Se non hai ancora agito in questo round, puoi rinunciare più avanti al tuo turno per assistere un alleato in una prova di abilità."
+    },
+    "actionAttack": {
+        "en": "Attack",
+        "it": "Attaccare"
+    },
+    "actionAttackDescription": {
+        "en": "Make a melee or ranged attack, following the rules for making an attack.",
+        "it": "Effettua un attacco in mischia o a distanza, seguendo le regole per effettuare un attacco."
+    },
+    "actionCommandNpc": {
+        "en": "Command an NPC",
+        "it": "Dare Ordini a un PNG"
+    },
+    "actionCommandNpcDescription": {
+        "en": "Choose one major action for an allied NPC under your command. If it requires a test, you automatically assist using CHA + Speech for a person, CHA + Survival for an animal, or INT + Science for a robot.",
+        "it": "Scegli un'azione maggiore per un PNG alleato sotto il tuo comando. Se richiede una prova, lo assisti automaticamente usando CAR + Oratoria per una persona, CAR + Sopravvivenza per un animale o INT + Scienza per un robot."
+    },
+    "actionFirstAid": {
+        "en": "First Aid",
+        "it": "Primo soccorso"
+    },
+    "actionFirstAidDescription": {
+        "en": "Make an INT + Medicine test with a difficulty equal to the patient's number of injuries (+1 difficulty when treating yourself). On a success, heal HP equal to your Medicine rating, treat one injury, or stabilize a dying patient. When administering a stimpak as part of First Aid, the patient regains 4 HP in addition to any other effects, and AP spent to heal additional HP restore 2 HP per AP instead of 1. For robots and other machines, use INT + Repair instead, with difficulty 2 plus their injuries.",
+        "it": "Effettua una prova di INT + Medicina con difficoltà pari al numero di ferite del paziente (+1 difficoltà se tratti te stesso). Se riesci, cura HP pari al tuo grado di Medicina, tratta una ferita o stabilizza un paziente morente. Quando somministri uno stimpak come parte del Primo soccorso, il paziente recupera 4 HP in aggiunta agli altri effetti e i PA spesi per curare HP aggiuntivi curano 2 HP ciascuno invece di 1. Per robot e altre macchine usa invece INT + Riparare, con difficoltà pari a 2 più le loro ferite."
+    },
+    "actionFirstAidRobot": {
+        "en": "First Aid (Robot)",
+        "it": "Primo Soccorso (Robot)"
+    },
+    "actionFirstAidRobotDescription": {
+        "en": "Make an INT + Repair test with a difficulty equal to 2 plus the patient's number of injuries (+1 difficulty when repairing yourself). On a success, restore HP equal to your Repair rating, treat one injury, or stabilize a dying robot. When using a robot repair kit as part of First Aid (Robot), the patient regains 4 HP or treats one injury in addition to any other repairs, and AP spent to repair additional HP restore 2 HP per AP instead of 1.",
+        "it": "Effettua una prova di INT + Riparare con difficoltà pari a 2 più il numero di ferite del paziente (+1 difficoltà se ripari te stesso). Se riesci, ripristina HP pari al tuo grado di Riparare, tratta una ferita o stabilizza un robot morente. Quando usi un kit di riparazione per robot come parte del Primo Soccorso (Robot), il paziente recupera 4 HP o cura una ferita in aggiunta alle altre riparazioni, e i PA spesi per ripristinare HP aggiuntivi ripristinano 2 HP ciascuno invece di 1."
+    },
+    "actionDefend": {
+        "en": "Defend",
+        "it": "Difendere"
+    },
+    "actionDefendDescription": {
+        "en": "Make an AGI + Athletics test against your Defense. On a success, increase your Defense by 1; you may spend 2 AP for another +1.",
+        "it": "Effettua una prova di AGI + Atletica contro la tua Difesa. Se riesci, aumenta la Difesa di 1; puoi spendere 2 PA per un ulteriore +1."
+    },
+    "actionPass": {
+        "en": "Pass",
+        "it": "Passare il Turno"
+    },
+    "actionPassDescription": {
+        "en": "Choose not to do anything.",
+        "it": "Scegli di non fare nulla."
+    },
+    "actionRally": {
+        "en": "Rally",
+        "it": "Prendere Fiato"
+    },
+    "actionRallyDescription": {
+        "en": "Make an END + Survival test at difficulty 0 and save any Action Points you generate. The gamemaster may allow a different attribute + skill, such as CHA + Speech to inspire your allies.",
+        "it": "Effettua una prova di COS + Sopravvivenza a difficoltà 0 e conserva gli eventuali Punti Azione generati. Il gamemaster può consentire un diverso attributo + abilità, come CAR + Oratoria per ispirare gli alleati."
+    },
+    "actionReady": {
+        "en": "Ready",
+        "it": "Preparare l'Azione"
+    },
+    "actionReadyDescription": {
+        "en": "Describe a situation and choose a major action to perform when it occurs before the start of your next turn. You perform it immediately, interrupting other characters as necessary. If multiple characters ready for the same situation, resolve their actions in initiative order.",
+        "it": "Descrivi una situazione e scegli un'azione maggiore da eseguire quando si verifica prima dell'inizio del tuo prossimo turno. Eseguila immediatamente, interrompendo se necessario le azioni degli altri personaggi. Se più personaggi si preparano per la stessa situazione, risolvete le loro azioni in ordine di iniziativa."
+    },
+    "actionSprint": {
+        "en": "Sprint",
+        "it": "Scattare"
+    },
+    "actionSprintDescription": {
+        "en": "Move up to two zones, to anywhere within Long range. You cannot take Move in the same turn.",
+        "it": "Muoviti fino a due zone, in qualsiasi punto entro Gittata lunga. Non puoi usare l'azione Movimento nello stesso turno."
+    },
+    "actionTest": {
+        "en": "Test",
+        "it": "Prova"
+    },
+    "actionTestDescription": {
+        "en": "Perform a skill test for an action not covered by another action, with the gamemaster's permission.",
+        "it": "Effettua una prova di abilità per un'azione non coperta da un'altra azione, con il permesso del gamemaster."
+    },
+    "activeCharacter": {
+        "en": "Active Character",
+        "it": "Personaggio Attivo"
+    },
+    "addItem": {
+        "en": "Add Item",
+        "it": "Aggiungi Oggetto"
+    },
+    "addPerk": {
+        "en": "Add Perk",
+        "it": "Aggiungi Talento"
+    },
+    "adds": {
+        "en": "Adds",
+        "it": "Aggiunge"
+    },
+    "addTrait": {
+        "en": "Add Trait",
+        "it": "Aggiungi Tratto"
+    },
+    "agility": {
+        "en": "Agility",
+        "it": "Agilità"
+    },
+    "aid": {
+        "en": "Aid",
+        "it": "Aiuto"
+    },
+    "aim": {
+        "en": "Aim",
+        "it": "Mirare"
+    },
+    "all": {
+        "en": "All",
+        "it": "Tutti"
+    },
+    "ammo": {
+        "en": "Ammo",
+        "it": "Muniz."
+    },
+    "ammoCost": {
+        "en": "Ammo Cost",
+        "it": "Cost Muniz."
+    },
+    "ammoType": {
+        "en": "Ammo Type",
+        "it": "Tipo di Muniz."
+    },
+    "ammoUsedBy": {
+        "en": "Ammo used by",
+        "it": "Muniz. usate da"
+    },
+    "amount": {
+        "en": "Amount",
+        "it": "Quantità"
+    },
+    "anything": {
+        "en": "Anything",
+        "it": "Qualsiasi cosa"
+    },
+    "ap": {
+        "en": "AP",
+        "it": "PA"
+    },
+    "apCost": {
+        "en": "AP Cost",
+        "it": "Costo PA"
+    },
+    "apparel": {
+        "en": "Apparel",
+        "it": "Abbigl."
+    },
+    "apparelLayer": {
+        "en": "Layer",
+        "it": "Strato"
+    },
+    "apparelLayer_both": {
+        "en": "Both",
+        "it": "Entrambi"
+    },
+    "apparelLayer_over": {
+        "en": "Over",
+        "it": "Sopra"
+    },
+    "apparelLayer_under": {
+        "en": "Under",
+        "it": "Sotto"
+    },
+    "applied": {
+        "en": "Applied",
+        "it": "Applicata"
+    },
+    "appliedMods": {
+        "en": "Applied Mods",
+        "it": "Mod Applicate"
+    },
+    "apply": {
+        "en": "Apply",
+        "it": "Applica"
+    },
+    "arm": {
+        "en": "Arm",
+        "it": "Braccio"
+    },
+    "armor": {
+        "en": "Armor",
+        "it": "Armatura"
+    },
+    "arms": {
+        "en": "Arms",
+        "it": "Braccia"
+    },
+    "assaultron": {
+        "en": "Assaultron",
+        "it": "Assaultron"
+    },
+    "athletics": {
+        "en": "Athletics",
+        "it": "Atletica"
+    },
+    "attacks": {
+        "en": "Attacks",
+        "it": "Attacchi"
+    },
+    "availableMods": {
+        "en": "Available Mods",
+        "it": "Mod Disponibili"
+    },
+    "availableSkillPoints": {
+        "en": "Skill Points",
+        "it": "Punti Abilità"
+    },
+    "availableSpecial": {
+        "en": "S.P.E.C.I.A.L. Points",
+        "it": "Punti S.P.E.C.I.A.L."
+    },
+    "availableSpecialtyPoints": {
+        "en": "Specialty Pt",
+        "it": "Pt. Specialità"
+    },
+    "backgroundPlaceholder": {
+        "en": "Write your background here...",
+        "it": "Scrivi il tuo background qui..."
+    },
+    "backToList": {
+        "en": "List",
+        "it": "Lista"
+    },
+    "barter": {
+        "en": "Barter",
+        "it": "Commercio"
+    },
+    "benefit": {
+        "en": "Benefit",
+        "it": "Beneficio"
+    },
+    "bigGuns": {
+        "en": "Big Guns",
+        "it": "Armi Pesanti"
+    },
+    "body": {
+        "en": "Body",
+        "it": "Corpo"
+    },
+    "bootWelcome": {
+        "en": "WELCOME, OVERSEER",
+        "it": "BENVENUTO, SOVRINTENDENTE"
+    },
+    "boughtForCaps": {
+        "en": "Bought for {{caps}} caps!",
+        "it": "Comprato per {{caps}} tappi!"
+    },
+    "bows": {
+        "en": "Bows",
+        "it": "Archi"
+    },
+    "brotherhoodInitiate": {
+        "en": "Brotherhood Initiate",
+        "it": "Iniziato della CdA"
+    },
+    "brotherhoodOutcast": {
+        "en": "Brotherhood Outcast",
+        "it": "Reietto della CdA"
+    },
+    "buy": {
+        "en": "Buy",
+        "it": "Compra"
+    },
+    "buying": {
+        "en": "Buying",
+        "it": "Comprare"
+    },
+    "buyMods": {
+        "en": "Buy mods",
+        "it": "Compra mod"
+    },
+    "cancel": {
+        "en": "Cancel",
+        "it": "Annulla"
+    },
+    "cannotDeleteItem": {
+        "en": "Cannot delete this item!",
+        "it": "Non puoi eliminare questo oggetto!"
+    },
+    "cannotSellItem": {
+        "en": "Cannot sell this item!",
+        "it": "Non puoi vendere questo oggetto!"
+    },
+    "caps": {
+        "en": "Caps",
+        "it": "Tappi"
+    },
+    "change": {
+        "en": "Change",
+        "it": "Cambia"
+    },
+    "characterImportSuccess": {
+        "en": "Character imported successfully!",
+        "it": "Personaggio importato con successo!"
+    },
+    "characters": {
+        "en": "Characters",
+        "it": "Personaggi"
+    },
+    "characterSlots": {
+        "en": "Character Slots",
+        "it": "Slot Personaggi"
+    },
+    "charisma": {
+        "en": "Charisma",
+        "it": "Carisma"
+    },
+    "childOfAtom": {
+        "en": "Child of Atom",
+        "it": "Figlio dell'Atomo"
+    },
+    "chooseItem": {
+        "en": "Choose an Item",
+        "it": "Scegli un oggetto"
+    },
+    "close": {
+        "en": "Close",
+        "it": "Chiudi"
+    },
+    "clothing": {
+        "en": "Clothing",
+        "it": "Vestiti"
+    },
+    "combatArmor": {
+        "en": "Combat Armor",
+        "it": "Arm. da Combattimento"
+    },
+    "companion": {
+        "en": "Companion",
+        "it": "Compagno"
+    },
+    "companionNamePlaceholder": {
+        "en": "Companion Name...",
+        "it": "Nome Compagno..."
+    },
+    "companionTypeBodyMind": {
+        "en": "BODY/MIND-based Companion",
+        "it": "Compagno basato su CORPO/MENTE"
+    },
+    "companionTypeSpecial": {
+        "en": "SPECIAL-based Companion",
+        "it": "Compagno basato su SPECIAL"
+    },
+    "complexity": {
+        "en": "Complexity",
+        "it": "Complessità"
+    },
+    "confirm": {
+        "en": "Confirm",
+        "it": "Conferma"
+    },
+    "choose": {
+        "en": "Choose",
+        "it": "Scelta"
+    },
+    "equipSide": {
+        "en": "On which side do you want to equip?",
+        "it": "Su che lato vuoi equipaggiarlo?"
+    },
+    "confirmDeleteCharacter": {
+        "en": "Are you really sure you want to DELETE YOUR CHARACTER?",
+        "it": "Sei davvero sicuro di voler ELIMINARE IL TUO PERSONAGGIO?"
+    },
+    "confirmDeleteItem": {
+        "en": "Delete {{quantity}}x {{itemName}}? This action cannot be undone.",
+        "it": "Eliminare {{quantity}}x {{itemName}}? Questa azione non può essere annullata."
+    },
+    "confirmGunFu": {
+        "en": "Each extra target within Close range of the first one suffers the same damage, for 1 AP and 1 ammo.",
+        "it": "Ogni bersaglio extra a distanza ravvicinata dal primo subisce lo stesso danno, per 1 PA e 1 munizione."
+    },
+    "confirmSuppressor": {
+        "en": "The enemy is suppressed until the end of their next turn: their attacks deal {{cd}} CD less damage.",
+        "it": "Il nemico è soppresso fino alla fine del suo turno successivo: i suoi attacchi infliggono {{cd}} DC di danno in meno."
+    },
+    "confirmTenderizer": {
+        "en": "The enemy is vulnerable until the end of their next turn: every attack against them deals +{{cd}} CD.",
+        "it": "Il nemico è vulnerabile fino alla fine del suo turno successivo: ogni attacco contro di lui infligge +{{cd}} DC."
+    },
+    "confirmExplodingPalm": {
+        "en": "Each Effect rolled deals {{cd}} CD Physical damage to one enemy within Close range of the target, starting with those within its Reach.",
+        "it": "Ogni Effetto ottenuto infligge {{cd}} DC di danni Fisici a un nemico a distanza Ravvicinata dal bersaglio, partendo da quelli a sua portata."
+    },
+    "confirmArmsBreaking": {
+        "en": "A weapon the target is wielding breaks and cannot be used until repaired.",
+        "it": "Un'arma impugnata dal bersaglio si rompe e non può essere usata finché non viene riparata."
+    },
+    "confirmHackAndSlash": {
+        "en": "Each extra enemy within Reach also takes the attack's full damage. Each one costs AP equal to its Defense.",
+        "it": "Ogni nemico extra a portata subisce anch'esso tutti i danni dell'attacco. Ognuno costa PA pari alla sua Difesa."
+    },
+    "confirmQuickHands": {
+        "en": "The weapon's Fire Rate is doubled for this attack.",
+        "it": "La Cadenza di Fuoco dell'arma raddoppia per questo attacco."
+    },
+    "confirmDisarm": {
+        "en": "The opponent drops one weapon they are holding.",
+        "it": "L'avversario lascia cadere un'arma che impugna."
+    },
+    "extraTargets": {
+        "en": "Extra targets",
+        "it": "Bersagli extra"
+    },
+    "targetDefense": {
+        "en": "Target Defense",
+        "it": "Difesa bersaglio"
+    },
+    "freeRerolls": {
+        "en": "↻ Free re-rolls: {{count}}",
+        "it": "↻ Rilanci gratis: {{count}}"
+    },
+    "extraD20": {
+        "en": "Extra d20",
+        "it": "d20 extra"
+    },
+    "missFortuneLimb": {
+        "en": "A random limb of the enemy suffers a critical hit.",
+        "it": "Un arto casuale del nemico subisce un colpo critico."
+    },
+    "missFortuneWeapon": {
+        "en": "The enemy's weapon breaks and deals its damage to their arm.",
+        "it": "L'arma del nemico si rompe e infligge al suo braccio un danno pari al proprio valore di danno."
+    },
+    "missFortuneExplosive": {
+        "en": "An explosive the enemy carries explodes, dealing its damage to them.",
+        "it": "Un esplosivo portato dal nemico esplode, infliggendogli un danno pari al proprio valore di danno."
+    },
+    "missFortuneProne": {
+        "en": "The enemy is knocked prone.",
+        "it": "Il nemico viene atterrato."
+    },
+    "apSpendExtraZone": {
+        "en": "Move one additional zone with this Sprint.",
+        "it": "Ti muovi di una zona in più con questo Scatto."
+    },
+    "apSpendSquadManeuversHour": {
+        "en": "Keep the hurried pace for one more hour.",
+        "it": "Mantieni il passo spedito per un'altra ora."
+    },
+    "apSpendSquadManeuversAlly": {
+        "en": "With your extra Move minor action, bring an ally in the zone you reach to within your reach.",
+        "it": "Con la tua azione minore di Movimento aggiuntiva, porti a portata un alleato nella zona in cui arrivi."
+    },
+    "apSpendFieldSurgeon": {
+        "en": "Stimpak: heal {{hp}} more HP.\nRadAway: remove {{rads}} more Radiation damage.",
+        "it": "Stimpak: curi {{hp}} HP in più.\nRadAway: rimuovi {{rads}} danni da Radiazioni in più."
+    },
+    "apSpendQuackSurgeon": {
+        "en": "The patient heals {{hp}} more HP.",
+        "it": "Il paziente recupera {{hp}} HP in più."
+    },
+    "apSpendGreenThumb": {
+        "en": "You gather {{items}} items from the Foraging table.",
+        "it": "Raccogli {{items}} oggetti dalla tabella del Foraggiamento."
+    },
+    "apSpendLightStep": {
+        "en": "Ignore {{count}} complications on this Agility test.",
+        "it": "Ignori {{count}} complicazioni in questa prova di Agilità."
+    },
+    "apGainRetribution": {
+        "en": "Your DR stopped all the damage of an attack?\n\nRecover {{hp}} HP and add {{ap}} AP to the group pool.",
+        "it": "La tua RD ha bloccato tutti i danni di un attacco?\n\nRecuperi {{hp}} HP e aggiungi {{ap}} PA alla riserva del gruppo."
+    },
+    "apGainRareRetribution": {
+        "en": "An enemy missed you with a melee attack while you Defended?\n\nRecover {{hp}} HP and add {{ap}} AP to the group pool.",
+        "it": "Un nemico ti ha mancato con un attacco in mischia mentre usavi Difendere?\n\nRecuperi {{hp}} HP e aggiungi {{ap}} PA alla riserva del gruppo."
+    },
+    "apGainTakingOneForTheTeam": {
+        "en": "You took an ally's damage?\n\nAdd {{ap}} AP to the group pool.",
+        "it": "Hai subito i danni al posto di un alleato?\n\nAggiungi {{ap}} PA alla riserva del gruppo."
+    },
+    "confirmSlayer": {
+        "en": "Spend 1 Luck point to activate Slayer?\n\nYou will immediately deal a critical hit and an injury at the hit location.",
+        "it": "Spendere 1 punto Fortuna per attivare Sterminatore?\n\nInfliggerai immediatamente un colpo critico e una ferita nel punto d’impatto."
+    },
+    "confirmBetterCriticals": {
+        "en": "Spend 1 Luck point to activate Better Criticals?\n\nYou will immediately deal a critical hit, causing an injury.",
+        "it": "Spendere 1 punto Fortuna per attivare Critici Migliorati?\n\nInfliggerai immediatamente un colpo critico, causando una ferita."
+    },
+    "cost": {
+        "en": "Cost",
+        "it": "Costo"
+    },
+    "crit": {
+        "en": "Crit",
+        "it": "Critico"
+    },
+    "crtDisplayEffects": {
+        "en": "Display Effects",
+        "it": "Effetti Schermo"
+    },
+    "currency": {
+        "en": "Currency",
+        "it": "Valuta"
+    },
+    "current": {
+        "en": "Current",
+        "it": "Attuale"
+    },
+    "custom": {
+        "en": "Custom",
+        "it": "Personalizzati"
+    },
+    "customItem": {
+        "en": "Custom Item",
+        "it": "Oggetto Custom"
+    },
+    "customTab": {
+        "en": "Custom",
+        "it": "Custom"
+    },
+    "damage": {
+        "en": "Damage",
+        "it": "Danni"
+    },
+    "damageDice": {
+        "en": "Damage Dice",
+        "it": "Dadi Danno"
+    },
+    "damagePoison": {
+        "en": "Poison",
+        "it": "Veleno"
+    },
+    "damageRating": {
+        "en": "Damage Rating",
+        "it": "Grado di Danno"
+    },
+    "damageReduction": {
+        "en": "DR",
+        "it": "RD"
+    },
+    "damageReductionFull": {
+        "en": "Damage Resistance",
+        "it": "Resistenza ai Danni"
+    },
+    "damageType": {
+        "en": "Damage Type",
+        "it": "Tipo di Danno"
+    },
+    "dataWipeAlert": {
+        "en": "Local data was wiped",
+        "it": "Dati locali eliminati"
+    },
+    "default_add_item_option": {
+        "en": "Select %s to Add",
+        "it": "Scegli %s da Aggiungere"
+    },
+    "defense": {
+        "en": "Defense",
+        "it": "Difesa"
+    },
+    "delete": {
+        "en": "Delete",
+        "it": "Elimina"
+    },
+    "deleteCharacterAlert": {
+        "en": "Are you really sure you want to DELETE YOUR CHARACTER and EVERY OTHER SAVED DATA?",
+        "it": "Sei davvero sicuro di CANCELLARE IL TUO PERSONAGGIO e OGNI ALTRO DATO SALVATO?"
+    },
+    "deleteMarker": {
+        "en": "Do you really want to delete the marker?",
+        "it": "Vuoi davvero eliminare l'indicatore?"
+    },
+    "derivedStats": {
+        "en": "Derived Stats",
+        "it": "Statistiche Derivate"
+    },
+    "description": {
+        "en": "Description",
+        "it": "Descrizione"
+    },
+    "descriptionOptional": {
+        "en": "Optional description...",
+        "it": "Descrizione opzionale..."
+    },
+    "diceToRoll": {
+        "en": "Dice to roll",
+        "it": "Dadi da lanciare"
+    },
+    "dog": {
+        "en": "Dog",
+        "it": "Cane"
+    },
+    "downloadPG": {
+        "en": "Download PG",
+        "it": "Scarica PG"
+    },
+    "drinks": {
+        "en": "Drinks",
+        "it": "Bevande"
+    },
+    "durationInstant": {
+        "en": "Instant",
+        "it": "Istantaneo"
+    },
+    "durationLasting": {
+        "en": "Lasting",
+        "it": "Durevole"
+    },
+    "durationShort": {
+        "en": "Short",
+        "it": "Breve"
+    },
+    "edit": {
+        "en": "Edit",
+        "it": "Modifica"
+    },
+    "editItemName": {
+        "en": "Edit item name",
+        "it": "Modifica nome oggetto"
+    },
+    "editStats": {
+        "en": "Edit Stats",
+        "it": "Modifica Statistiche"
+    },
+    "emptySlot": {
+        "en": "Empty Slot",
+        "it": "Slot Vuoto"
+    },
+    "endurance": {
+        "en": "Endurance",
+        "it": "Costituzione"
+    },
+    "energy": {
+        "en": "Energy",
+        "it": "Energia"
+    },
+    "energyRes": {
+        "en": "Energy Res",
+        "it": "Res. Energia"
+    },
+    "energyWeapons": {
+        "en": "Energy Weapons",
+        "it": "Armi a Energia"
+    },
+    "equipped": {
+        "en": "Equipped",
+        "it": "Equipaggiato"
+    },
+    "errorLoadingItems": {
+        "en": "Error loading items",
+        "it": "Errore nel caricamento oggetti"
+    },
+    "explosiveRes": {
+        "en": "Explosive Res",
+        "it": "Res. Esplosivi"
+    },
+    "explosives": {
+        "en": "Explosives",
+        "it": "Esplosivi"
+    },
+    "export": {
+        "en": "Export",
+        "it": "Esporta"
+    },
+    "extraHits": {
+        "en": "Extra Hits",
+        "it": "Colpi Extra"
+    },
+    "eyebot": {
+        "en": "Eyebot",
+        "it": "Eyebot"
+    },
+    "fallDamageRes": {
+        "en": "Fall Damage Res",
+        "it": "Res. Caduta"
+    },
+    "fileReadError": {
+        "en": "Error reading the file.",
+        "it": "Errore nella lettura del file."
+    },
+    "filterByRarity": {
+        "en": "Filter by rarity",
+        "it": "Filtra per rarità"
+    },
+    "filterByType": {
+        "en": "Filter by type",
+        "it": "Filtra per tipo"
+    },
+    "fireRate": {
+        "en": "Fire Rate",
+        "it": "Cadenza di Fuoco"
+    },
+    "food": {
+        "en": "Food",
+        "it": "Cibo"
+    },
+    "ghoul": {
+        "en": "Ghoul",
+        "it": "Ghoul"
+    },
+    "guns": {
+        "en": "Guns",
+        "it": "Proiettile"
+    },
+    "head": {
+        "en": "Head",
+        "it": "Testa"
+    },
+    "headgear": {
+        "en": "Headgear",
+        "it": "Copricapo"
+    },
+    "hitLocation": {
+        "en": "Hit Location",
+        "it": "Punto d'Impatto"
+    },
+    "hitTorso": {
+        "en": "Hit Torso?",
+        "it": "Mirare al Torso?"
+    },
+    "hp": {
+        "en": "HP",
+        "it": "HP"
+    },
+    "hpDamageWarningToast": {
+        "en": "You suffered ≥5 points of damage. You may have suffered an injury.",
+        "it": "Hai subito ≥5 danni. Potresti aver riportato una ferita."
+    },
+    "humanoid": {
+        "en": "Humanoid",
+        "it": "Umanoide"
+    },
+    "immune": {
+        "en": "Immune",
+        "it": "Immune"
+    },
+    "import": {
+        "en": "Import",
+        "it": "Importa"
+    },
+    "importFailed": {
+        "en": "Import failed",
+        "it": "Importazione fallita"
+    },
+    "importPG": {
+        "en": "Import PG",
+        "it": "Importa PG"
+    },
+    "initiative": {
+        "en": "Initiative",
+        "it": "Iniziativa"
+    },
+    "encumbrance": {
+        "en": "Overencumbered",
+        "it": "Sovraccarico"
+    },
+    "encumbranceThreshold": {
+        "en": "Overencumbered (>{{weight}}{{unit}})",
+        "it": "Sovraccarico (>{{weight}}{{unit}})"
+    },
+    "encumbranceDescription": {
+        "en": "All Strength or Agility-based tests have their difficulty increased by 1, Sprint actions cannot be performed, and Initiative is reduced by 1. If the character carries [[wt:25]] or more above their carry weight, the difficulty of these tests increases by an additional 1 and Initiative is reduced by an additional 1. For every additional [[wt:25]] above the character's carry weight, these penalties increase by 1. If the character carries twice their carry weight, they cannot move, automatically fail any Strength or Agility-based tests, and their Initiative is 0.",
+        "it": "Tutte le prove basate su Forza o Agilità aumentano la difficoltà di 1, non è possibile effettuare azioni di Scatto e l'Iniziativa è ridotta di 1. Se si trasportano [[wt:25]] o più rispetto al peso trasportabile, la difficoltà di queste prove aumenta di un ulteriore 1 e l'Iniziativa è ridotta di un altro 1. Per ogni ulteriore [[wt:25]] rispetto al peso trasportabile, le penalità aumentano di 1. Se si trasporta il doppio del peso trasportabile, non ci si può muovere, si fallisce automaticamente ogni prova basata su Forza o Agilità e l'Iniziativa è 0."
+    },
+    "encumbranceDoubleDescription": {
+        "en": "The character cannot move, all Strength and Agility-based tests automatically fail, and Initiative is reduced to 0.",
+        "it": "Il personaggio non può muoversi, tutte le prove basate su Forza e Agilità falliscono automaticamente e l’Iniziativa è ridotta a 0."
+    },
+    "encumbranceTestPenalty": {
+        "en": "Encumbrance: Difficulty +{{difficulty}}",
+        "it": "Sovraccarico: Difficoltà +{{difficulty}}"
+    },
+    "encumbranceTestFailure": {
+        "en": "Encumbrance: AUTO-FAIL",
+        "it": "Sovraccarico: AUTO-FALLIMENTO"
+    },
+    "intelligence": {
+        "en": "Intelligence",
+        "it": "Intelligenza"
+    },
+    "invalidCapsAlert": {
+        "en": "CAPS value is invalid!",
+        "it": "TAPPI non validi!"
+    },
+    "invalidCharacterFileError": {
+        "en": "Error: Invalid character file format.",
+        "it": "Errore: Formato file personaggio non valido."
+    },
+    "invalidHpAlert": {
+        "en": "HP value is invalid!",
+        "it": "HP non validi!"
+    },
+    "invalidJsonFileError": {
+        "en": "Error: The selected file is not a valid JSON file.",
+        "it": "Errore: Il file selezionato non è un file JSON valido."
+    },
+    "invalidLuckAlert": {
+        "en": "LUCK value is invalid!",
+        "it": "FORTUNA non valida!"
+    },
+    "itemDeleted": {
+        "en": "Item deleted.",
+        "it": "Oggetto eliminato."
+    },
+    "junk": {
+        "en": "Junk Materials",
+        "it": "Materiali"
+    },
+    "magazine": {
+        "en": "Magazines",
+        "it": "Riviste"
+    },
+    "magazinePerkLearned": {
+        "en": "If learned",
+        "it": "Se appreso"
+    },
+    "magazinePerkTemporary": {
+        "en": "Temporary perk",
+        "it": "Talento temporaneo"
+    },
+    "rareBook": {
+        "en": "Rare Books",
+        "it": "Libri Rari"
+    },
+    "rareBookPerk": {
+        "en": "Rare perk",
+        "it": "Talento raro"
+    },
+    "rareBookAlreadyUnlocked": {
+        "en": "Already unlocked: reading it again unlocks nothing new.",
+        "it": "Già sbloccato: leggerlo di nuovo non sblocca nulla."
+    },
+    "rareBookReadConfirm": {
+        "en": "Spend an hour reading {{book}}? The book is used up and unlocks the rare perk {{perk}}, which you can then take when you level up.",
+        "it": "Passare un’ora a leggere {{book}}? Il libro viene consumato e sblocca il talento raro {{perk}}, che potrai scegliere al prossimo avanzamento di livello."
+    },
+    "rareBookReadDone": {
+        "en": "Rare perk {{perk}} unlocked.",
+        "it": "Talento raro {{perk}} sbloccato."
+    },
+    "language": {
+        "en": "Language",
+        "it": "Lingua"
+    },
+    "leatherArmor": {
+        "en": "Leather Armor",
+        "it": "Arm. di Cuoio"
+    },
+    "left": {
+        "en": "Left",
+        "it": "Sx"
+    },
+    "leftArm": {
+        "en": "Left Arm",
+        "it": "Braccio Sinistro"
+    },
+    "leftLeg": {
+        "en": "Left Leg",
+        "it": "Gamba Sinistra"
+    },
+    "leg": {
+        "en": "Leg",
+        "it": "Gamba"
+    },
+    "legionaryArmor": {
+        "en": "Legionary Armor",
+        "it": "Arm. da Legionario"
+    },
+    "legionDenarius": {
+        "en": "Legion Denarius",
+        "it": "Legion Denarius"
+    },
+    "legs": {
+        "en": "Legs",
+        "it": "Gambe"
+    },
+    "level": {
+        "en": "Level",
+        "it": "Livello"
+    },
+    "loadingItems": {
+        "en": "Loading items...",
+        "it": "Caricamento oggetti..."
+    },
+    "localDataWiped": {
+        "en": "Local data was wiped",
+        "it": "I dati locali sono stati cancellati"
+    },
+    "lockpick": {
+        "en": "Lockpick",
+        "it": "Scassinare"
+    },
+    "luck": {
+        "en": "Luck",
+        "it": "Fortuna"
+    },
+    "luckCost": {
+        "en": "Luck Cost",
+        "it": "Costo Fortuna"
+    },
+    "marineArmor": {
+        "en": "Marine Armor",
+        "it": "Arm. Marine"
+    },
+    "medicine": {
+        "en": "Medicine",
+        "it": "Medicina"
+    },
+    "chems": {
+        "en": "Chems",
+        "it": "Sostanze"
+    },
+    "melee": {
+        "en": "Melee",
+        "it": "Mischia"
+    },
+    "melee-damage": {
+        "en": "Melee Damage",
+        "it": "Danno in Mischia"
+    },
+    "meleeDamage": {
+        "en": "Melee Damage",
+        "it": "Danno Mischia"
+    },
+    "meleeRes": {
+        "en": "Melee Res",
+        "it": "Res. Mischia"
+    },
+    "meleeWeapons": {
+        "en": "Melee Weapons",
+        "it": "Armi da Mischia"
+    },
+    "meltdownResult": {
+        "en": "{{effectCount}} enemies hit for {{effectCount}} Energy damage each!",
+        "it": "{{effectCount}} nemici colpiti per {{effectCount}} danni da Energia ciascuno!"
+    },
+    "meltdownRollDice": {
+        "en": "Roll {{diceCount}} Combat Dice",
+        "it": "Lancia {{diceCount}} Dadi Combattimento"
+    },
+    "meltdownTitle": {
+        "en": "Meltdown - Enemy Explosion",
+        "it": "Meltdown - Esplosione Nemica"
+    },
+    "metalArmor": {
+        "en": "Metal Armor",
+        "it": "Arm. di Metallo"
+    },
+    "mind": {
+        "en": "Mind",
+        "it": "Mente"
+    },
+    "minutemen": {
+        "en": "Minutemen",
+        "it": "Minutemen"
+    },
+    "misc": {
+        "en": "Miscellaneous",
+        "it": "Miscellanea"
+    },
+    "modEffects": {
+        "en": "Mod Effects",
+        "it": "Effetti Mod"
+    },
+    "modHeavyTireIron": {
+        "en": "Heavy Tire Iron",
+        "it": "Leva Pesante"
+    },
+    "modHeavyTireIronDescription": {
+        "en": "+1 damage CD",
+        "it": "+1 danno DC"
+    },
+    "modify": {
+        "en": "Modify",
+        "it": "Modifica"
+    },
+    "modifyItem": {
+        "en": "Modify Item",
+        "it": "Modifica Oggetto"
+    },
+    "modSlotBallisticWeave": {
+        "en": "Ballistic Weave",
+        "it": "Trama Balistica"
+    },
+    "modSlotBarrel": {
+        "en": "Barrel",
+        "it": "Canna"
+    },
+    "modSlotCapacitor": {
+        "en": "Capacitor",
+        "it": "Condensatore"
+    },
+    "modSlotDish": {
+        "en": "Dish",
+        "it": "Disco"
+    },
+    "modSlotFuel": {
+        "en": "Fuel",
+        "it": "Combustibile"
+    },
+    "modSlotGrip": {
+        "en": "Grip",
+        "it": "Impugnatura"
+    },
+    "modSlotImprovement": {
+        "en": "Improvement",
+        "it": "Miglioramento"
+    },
+    "modSlotLegendary": {
+        "en": "Legendary Eff.",
+        "it": "Eff. Leggendario"
+    },
+    "modSlotLining": {
+        "en": "Lining",
+        "it": "Fodera"
+    },
+    "modSlotMagazine": {
+        "en": "Magazine",
+        "it": "Caricatore"
+    },
+    "modSlotMaterial": {
+        "en": "Material",
+        "it": "Materiale"
+    },
+    "modSlotMelee": {
+        "en": "Melee Mod",
+        "it": "Mod Mischia"
+    },
+    "modSlotMisc": {
+        "en": "Misc",
+        "it": "Varie"
+    },
+    "modSlotMuzzle": {
+        "en": "Muzzle",
+        "it": "Bocca"
+    },
+    "modSlotNozzle": {
+        "en": "Nozzle",
+        "it": "Ugello"
+    },
+    "modSlotPropellantTank": {
+        "en": "Propellant Tank",
+        "it": "Serbatoio Propellente"
+    },
+    "modSlotReceiver": {
+        "en": "Receiver",
+        "it": "Castello"
+    },
+    "modSlotRobotArmor": {
+        "en": "Armor",
+        "it": "Armatura"
+    },
+    "modSlotRobotModule": {
+        "en": "Module {{number}}",
+        "it": "Modulo {{number}}"
+    },
+    "modSlotRobotPlating": {
+        "en": "Plating",
+        "it": "Placcatura"
+    },
+    "modSlotSight": {
+        "en": "Sight",
+        "it": "Mirino"
+    },
+    "modSlotStock": {
+        "en": "Stock",
+        "it": "Calcio"
+    },
+    "modSlotVaultSuit": {
+        "en": "Vault Suit Lining",
+        "it": "Fodera Tuta Vault"
+    },
+    "modSlotUnderarmorLining": {
+        "en": "Underarmor Lining",
+        "it": "Rivestimento Sottoarmatura"
+    },
+    "modSlotWeave": {
+        "en": "Weave",
+        "it": "Trama"
+    },
+    "modSpikedTireIron": {
+        "en": "Spiked Tire Iron",
+        "it": "Leva Chiodata"
+    },
+    "modSpikedTireIronDescription": {
+        "en": "+1 damage CD, gains Piercing 1",
+        "it": "+1 danno DC, ottiene Penetrante 1"
+    },
+    "mrHandy": {
+        "en": "Mr. Handy",
+        "it": "Mr. Handy"
+    },
+    "mrHandyWeapons": {
+        "en": "Mr Handy Weapons",
+        "it": "Armi Mr Handy"
+    },
+    "na": {
+        "en": "N/A",
+        "it": "N/A"
+    },
+    "name": {
+        "en": "Name",
+        "it": "Nome"
+    },
+    "namePlaceholder": {
+        "en": "Character Name...",
+        "it": "Nome Personaggio..."
+    },
+    "ncr": {
+        "en": "NCR",
+        "it": "NCR"
+    },
+    "ncrDollars": {
+        "en": "NCR Dollars",
+        "it": "Dollari NCR"
+    },
+    "nightkin": {
+        "en": "Nightkin",
+        "it": "Nightkin"
+    },
+    "noCharacterInSlot": {
+        "en": "No character in this slot",
+        "it": "Nessun personaggio in questo slot"
+    },
+    "noDescription": {
+        "en": "No description available",
+        "it": "Nessuna descrizione disponibile"
+    },
+    "noFlicker": {
+        "en": "No Flicker",
+        "it": "Stabile"
+    },
+    "noItems": {
+        "en": "No items",
+        "it": "Nessun oggetto"
+    },
+    "noItemsFound": {
+        "en": "No items found",
+        "it": "Nessun oggetto trovato"
+    },
+    "noModsApplied": {
+        "en": "No mods applied",
+        "it": "Nessuna mod applicata"
+    },
+    "noModsAvailable": {
+        "en": "No compatible mods in inventory",
+        "it": "Nessuna mod compatibile nell'inventario"
+    },
+    "none": {
+        "en": "-",
+        "it": "-"
+    },
+    "noPerk": {
+        "en": "No Perk",
+        "it": "Nessun Talento"
+    },
+    "noPerksAvailable": {
+        "en": "No perks available",
+        "it": "Nessun talento disponibile"
+    },
+    "notEnoughAmmoAlert": {
+        "en": "You don't have enough AMMO to do it!",
+        "it": "Non hai abbastanza MUNIZIONI per farlo!"
+    },
+    "notEnoughApAlert": {
+        "en": "The group pool doesn't have enough AP to do it!",
+        "it": "La riserva del gruppo non ha abbastanza PA per farlo!"
+    },
+    "notEnoughCaps": {
+        "en": "Not enough caps!",
+        "it": "Tappi insufficienti!"
+    },
+    "notEnoughLuckAlert": {
+        "en": "You don't have enough LUCK to do it!",
+        "it": "Non hai abbastanza FORTUNA per farlo!"
+    },
+    "noTrait": {
+        "en": "No Trait",
+        "it": "Nessun Tratto"
+    },
+    "noTraitsAvailable": {
+        "en": "No traits available",
+        "it": "Nessun tratto disponibile"
+    },
+    "off": {
+        "en": "Off",
+        "it": "Off"
+    },
+    "on": {
+        "en": "On",
+        "it": "On"
+    },
+    "origin": {
+        "en": "Origin",
+        "it": "Origine"
+    },
+    "originTraits": {
+        "en": "Origin Traits",
+        "it": "Tratti dell'Origine"
+    },
+    "other": {
+        "en": "Other",
+        "it": "Altro"
+    },
+    "backpack": {
+        "en": "Backpack",
+        "it": "Zaino"
+    },
+    "outfit": {
+        "en": "Outfit",
+        "it": "Completi"
+    },
+    "penalty": {
+        "en": "Penalty",
+        "it": "Penalità"
+    },
+    "unimplementedDisclaimer": {
+        "en": "Not automated: the rules of this effect must be applied by the player.",
+        "it": "Non automatizzato: le regole di questo effetto devono essere applicate dal giocatore."
+    },
+    "perception": {
+        "en": "Perception",
+        "it": "Percezione"
+    },
+    "perks": {
+        "en": "Perks",
+        "it": "Talenti"
+    },
+    "physical": {
+        "en": "Physical",
+        "it": "Fisici"
+    },
+    "physicalRes": {
+        "en": "Physical Res",
+        "it": "Res. Fisica"
+    },
+    "pilot": {
+        "en": "Pilot",
+        "it": "Pilotare"
+    },
+    "poison": {
+        "en": "Poison",
+        "it": "Veleno"
+    },
+    "prewarMoney": {
+        "en": "Pre-war Money",
+        "it": "Denaro Prebellico"
+    },
+    "price": {
+        "en": "Price",
+        "it": "Prezzo"
+    },
+    "protectron": {
+        "en": "Protectron",
+        "it": "Protectron"
+    },
+    "protects": {
+        "en": "Protects",
+        "it": "Protegge"
+    },
+    "quantity": {
+        "en": "Quantity",
+        "it": "Quantità"
+    },
+    "radiation": {
+        "en": "Rads",
+        "it": "Rads"
+    },
+    "radiationRes": {
+        "en": "Radiation Res",
+        "it": "Res. Radiazioni"
+    },
+    "raiderArmor": {
+        "en": "Raider Armor",
+        "it": "Arm. da Predone"
+    },
+    "range": {
+        "en": "Range",
+        "it": "Gittata"
+    },
+    "rangeC": {
+        "en": "C",
+        "it": "R"
+    },
+    "rangeCFull": {
+        "en": "Close",
+        "it": "Ravvicinata"
+    },
+    "rangeE": {
+        "en": "E",
+        "it": "E"
+    },
+    "rangeEFull": {
+        "en": "Extreme",
+        "it": "Estrema"
+    },
+    "rangeL": {
+        "en": "L",
+        "it": "L"
+    },
+    "rangeLFull": {
+        "en": "Long",
+        "it": "Lunga"
+    },
+    "rangeM": {
+        "en": "M",
+        "it": "M"
+    },
+    "rangeMFull": {
+        "en": "Medium",
+        "it": "Media"
+    },
+    "rangeR": {
+        "en": "R",
+        "it": "P"
+    },
+    "rangeRFull": {
+        "en": "Reach",
+        "it": "Portata"
+    },
+    "rarity": {
+        "en": "Rarity",
+        "it": "Rarità"
+    },
+    "rarity0": {
+        "en": "Very Common (0)",
+        "it": "Molto Comune (0)"
+    },
+    "rarity1": {
+        "en": "Common (1)",
+        "it": "Comune (1)"
+    },
+    "rarity2": {
+        "en": "Uncommon (2)",
+        "it": "Non Comune (2)"
+    },
+    "rarity3": {
+        "en": "Rare (3)",
+        "it": "Raro (3)"
+    },
+    "rarity4": {
+        "en": "Very Rare (4)",
+        "it": "Molto Raro (4)"
+    },
+    "rarity5": {
+        "en": "Legendary (5)",
+        "it": "Leggendario (5)"
+    },
+    "rarity6": {
+        "en": "Mythical (6)",
+        "it": "Mitico (6)"
+    },
+    "rate": {
+        "en": "Rate",
+        "it": "Tasso"
+    },
+    "remove": {
+        "en": "Remove",
+        "it": "Rimuovi"
+    },
+    "removes": {
+        "en": "Removes",
+        "it": "Rimuove"
+    },
+    "repair": {
+        "en": "Repair",
+        "it": "Riparare"
+    },
+    "replenishLuckAlert": {
+        "en": "Do you really want to replenish luck?",
+        "it": "Vuoi davvero ripristinare la tua fortuna?"
+    },
+    "replenishLuckConfirm": {
+        "en": "Replenish luck to maximum?",
+        "it": "Ripristinare la fortuna al massimo?"
+    },
+    "reroll": {
+        "en": "Reroll",
+        "it": "Rilancia"
+    },
+    "rerollHitLocation": {
+        "en": "Reroll Hit Location",
+        "it": "Ritira Punto d'Impatto"
+    },
+    "reportBug": {
+        "en": "Report a bug",
+        "it": "Segnala un bug"
+    },
+    "resetMemory": {
+        "en": "RESET MEMORY",
+        "it": "RESET MEMORIA"
+    },
+    "right": {
+        "en": "Right",
+        "it": "Dx"
+    },
+    "rightArm": {
+        "en": "Right Arm",
+        "it": "Braccio Destro"
+    },
+    "rightLeg": {
+        "en": "Right Leg",
+        "it": "Gamba Destra"
+    },
+    "robobrain": {
+        "en": "Robobrain",
+        "it": "Robobrain"
+    },
+    "robotPart": {
+        "en": "Robot Parts",
+        "it": "Parti Robot"
+    },
+    "robotPartArm1": {
+        "en": "Arm 1",
+        "it": "Braccio 1"
+    },
+    "robotPartArm2": {
+        "en": "Arm 2",
+        "it": "Braccio 2"
+    },
+    "robotPartArm3": {
+        "en": "Arm 3",
+        "it": "Braccio 3"
+    },
+    "robotPartWheel": {
+        "en": "Wheel",
+        "it": "Ruota"
+    },
+    "roll": {
+        "en": "Roll",
+        "it": "Lancia"
+    },
+    "save": {
+        "en": "Save",
+        "it": "Salva"
+    },
+    "science": {
+        "en": "Science",
+        "it": "Scienza"
+    },
+    "scoutArmor": {
+        "en": "Scout Armor",
+        "it": "Arm. Scout"
+    },
+    "searchItems": {
+        "en": "Search items...",
+        "it": "Cerca oggetti..."
+    },
+    "securitron": {
+        "en": "Securitron",
+        "it": "Securitron"
+    },
+    "selectableTraits": {
+        "en": "Selectable Traits",
+        "it": "Tratti Selezionabili"
+    },
+    "selectDiceAlert": {
+        "en": "Select some dice to (re)roll!",
+        "it": "Seleziona dei dadi da (ri)lanciare!"
+    },
+    "selectPerk": {
+        "en": "Select Perk",
+        "it": "Seleziona Talento"
+    },
+    "selectTrait": {
+        "en": "Select Trait",
+        "it": "Seleziona Tratto"
+    },
+    "selling": {
+        "en": "Selling",
+        "it": "Vendere"
+    },
+    "settings": {
+        "en": "Settings",
+        "it": "Impostazioni"
+    },
+    "region": {
+        "en": "Region",
+        "it": "Regione"
+    },
+    "showDescription": {
+        "en": "Show Description",
+        "it": "Mostra Descrizione"
+    },
+    "showUnavailable": {
+        "en": "Show unavailable perks",
+        "it": "Mostra talenti non disponibili"
+    },
+    "skill": {
+        "en": "Skill",
+        "it": "Abilità"
+    },
+    "skills": {
+        "en": "Skills",
+        "it": "Abilità"
+    },
+    "smallGuns": {
+        "en": "Small Guns",
+        "it": "Armi Leggere"
+    },
+    "sneak": {
+        "en": "Sneak",
+        "it": "Furtività"
+    },
+    "sneakAttack": {
+        "en": "Sneak Attack",
+        "it": "Attacco Furtivo"
+    },
+    "soldForCaps": {
+        "en": "Sold for {{caps}} caps!",
+        "it": "Venduto per {{caps}} tappi!"
+    },
+    "sortByLevel": {
+        "en": "Sort by Level",
+        "it": "Ordina per Livello"
+    },
+    "sortByName": {
+        "en": "Sort by name",
+        "it": "Ordina per nome"
+    },
+    "sortByNumber": {
+        "en": "Sort by damage/DR/HP",
+        "it": "Ordina per danno/RD/HP"
+    },
+    "sortByRarity": {
+        "en": "Sort by rarity",
+        "it": "Ordina per rarità"
+    },
+    "sortByTotal": {
+        "en": "Sort by Total Requirements",
+        "it": "Ordina per Requisiti Totali"
+    },
+    "soundEffects": {
+        "en": "Sound Effects",
+        "it": "Effetti Sonori"
+    },
+    "special": {
+        "en": "S.P.E.C.I.A.L.",
+        "it": "S.P.E.C.I.A.L."
+    },
+    "specialty": {
+        "en": "Specialty",
+        "it": "Specialità"
+    },
+    "speech": {
+        "en": "Speech",
+        "it": "Oratoria"
+    },
+    "stopEditing": {
+        "en": "Stop Editing",
+        "it": "Smetti di Modificare"
+    },
+    "strength": {
+        "en": "Strength",
+        "it": "Forza"
+    },
+    "successes": {
+        "en": "Successes",
+        "it": "Successi"
+    },
+    "summonStranger": {
+        "en": "Summon Stranger (Luck)",
+        "it": "Evoca Alleato (Fortuna)"
+    },
+    "superMutant": {
+        "en": "Super Mutant",
+        "it": "Supermutante"
+    },
+    "survival": {
+        "en": "Survival",
+        "it": "Sopravvivenza"
+    },
+    "survivor": {
+        "en": "Survivor",
+        "it": "Sopravvissuto"
+    },
+    "synth": {
+        "en": "Gen 3 Synth",
+        "it": "Gen 3 Synth"
+    },
+    "syntheticArmor": {
+        "en": "Synthetic Armor",
+        "it": "Armatura Sintetica"
+    },
+    "target": {
+        "en": "Target",
+        "it": "Target"
+    },
+    "theme": {
+        "en": "Theme",
+        "it": "Tema"
+    },
+    "throwing": {
+        "en": "Throwing",
+        "it": "Lanciare"
+    },
+    "torso": {
+        "en": "Torso",
+        "it": "Torso"
+    },
+    "total": {
+        "en": "Total",
+        "it": "Totale"
+    },
+    "threeFamilies": {
+        "en": "Three Families",
+        "it": "Le Tre Famiglie"
+    },
+    "enclaveRemnant": {
+        "en": "Enclave Remnant",
+        "it": "Superstite dell’Enclave"
+    },
+    "courier": {
+        "en": "Courier",
+        "it": "Corriere"
+    },
+    "followerOfTheApocalypse": {
+        "en": "Follower of the Apocalypse",
+        "it": "Seguace dell’Apocalisse"
+    },
+    "totalCost": {
+        "en": "Total Cost",
+        "it": "Costo Totale"
+    },
+    "totalDamage": {
+        "en": "Total Damage",
+        "it": "Danno Totale"
+    },
+    "totalEffects": {
+        "en": "Total Effects",
+        "it": "Effetti Totali"
+    },
+    "traits": {
+        "en": "Traits",
+        "it": "Tratti"
+    },
+    "tribal": {
+        "en": "Tribal",
+        "it": "Tribale"
+    },
+    "type": {
+        "en": "Type",
+        "it": "Tipo"
+    },
+    "unarmed": {
+        "en": "Unarmed",
+        "it": "Senza Armi"
+    },
+    "unarmedDamage": {
+        "en": "Unarmed Damage",
+        "it": "Danno Senz'Armi"
+    },
+    "unlock": {
+        "en": "Unlock",
+        "it": "Sblocca"
+    },
+    "mapLocationCode": {
+        "en": "Location code",
+        "it": "Codice località"
+    },
+    "updateAvailable": {
+        "en": "New version available!",
+        "it": "Nuova versione disponibile!"
+    },
+    "updateNow": {
+        "en": "Update",
+        "it": "Aggiorna"
+    },
+    "useFunctionalityComingSoon": {
+        "en": "Use functionality coming soon!",
+        "it": "Funzionalità di utilizzo in arrivo!"
+    },
+    "vaultDweller": {
+        "en": "Vault Dweller",
+        "it": "Abitante del Vault"
+    },
+    "viperInitiate": {
+        "en": "Viper Initiate",
+        "it": "Iniziato dei Vipers"
+    },
+    "vaultTecSecurity": {
+        "en": "Vault-Tec Security Armor",
+        "it": "Arm. Sicurezza VaultTec"
+    },
+    "warning": {
+        "en": "Warning",
+        "it": "Attenzione"
+    },
+    "weapon": {
+        "en": "Weapons",
+        "it": "Armi"
+    },
+    "weaponId": {
+        "en": "Weapon",
+        "it": "Arma"
+    },
+    "weight": {
+        "en": "Weight",
+        "it": "Peso"
+    },
+    "weightUnit": {
+        "en": "Weight unit",
+        "it": "Unità di peso"
+    },
+    "partyTitle": {
+        "en": "Party",
+        "it": "Gruppo"
+    },
+    "partyCodeLabel": {
+        "en": "Party code",
+        "it": "Codice gruppo"
+    },
+    "partyJoin": {
+        "en": "Join",
+        "it": "Entra"
+    },
+    "partyLeave": {
+        "en": "Leave party",
+        "it": "Esci dal Gruppo"
+    },
+    "partyNotJoined": {
+        "en": "Not in a party. Create one or enter a code shared by your group.",
+        "it": "Non sei in un gruppo. Creane uno o inserisci un codice condiviso dal tuo gruppo."
+    },
+    "partyGroupAP": {
+        "en": "Group AP",
+        "it": "PA di gruppo"
+    },
+    "partyWaiting": {
+        "en": "Waiting for others to join this code...",
+        "it": "In attesa che altri entrino con questo codice..."
+    },
+    "partyPoolShort": {
+        "en": "AP",
+        "it": "PA"
+    },
+    "partyCreate": {
+        "en": "Create party",
+        "it": "Crea gruppo"
+    },
+    "partyCopy": {
+        "en": "Copy",
+        "it": "Copia"
+    },
+    "partyCopied": {
+        "en": "Copied",
+        "it": "Copiato"
+    },
+    "partyShareHint": {
+        "en": "Share this code with your group. Anyone who has it can join.",
+        "it": "Condividi questo codice con il tuo gruppo. Chiunque lo abbia può entrare."
+    },
+    "partyPlayers": {
+        "en": "Players ({{count}})",
+        "it": "Giocatori ({{count}})"
+    },
+    "partyUnnamed": {
+        "en": "Unnamed",
+        "it": "Senza nome"
+    },
+    "partyYou": {
+        "en": "you",
+        "it": "tu"
+    },
+    "partyLevelShort": {
+        "en": "Lv",
+        "it": "Liv"
+    },
+    "partyNoOrigin": {
+        "en": "No origin",
+        "it": "Nessuna origine"
+    },
+    "partyNoLevel": {
+        "en": "No level",
+        "it": "Nessun livello"
+    },
+    "system": {
+        "en": "System",
+        "it": "Sistema"
+    },
+    "party": {
+        "en": "Party",
+        "it": "Gruppo"
+    },
+    "partyNeedGroup": {
+        "en": "You are not in a party. Your AP are only saved on this character. Join a party in Settings → Party to share them.",
+        "it": "Non sei in un gruppo. I tuoi PA restano solo su questo personaggio. Entra in un gruppo da Impostazioni → Gruppo per condividerli."
+    },
+    "partyButton": {
+        "en": "Group AP",
+        "it": "PA di gruppo"
+    },
+    "partySyncSynced": {
+        "en": "Synced",
+        "it": "Sincronizzato"
+    },
+    "partySyncPending": {
+        "en": "Saving on the relays...",
+        "it": "Salvataggio sui relay in corso..."
+    },
+    "partySyncOffline": {
+        "en": "Offline: value saved on this device",
+        "it": "Offline: valore salvato su questo dispositivo"
+    },
+    "partyOnline": {
+        "en": "Online",
+        "it": "Online"
+    },
+    "partyOffline": {
+        "en": "Offline",
+        "it": "Offline"
+    },
+    "partyLastSeen": {
+        "en": "Offline · last seen {{date}}",
+        "it": "Offline · ultimo accesso {{date}}"
+    },
+    "perkRequirement_notRobot": {
+        "en": "Not a robot",
+        "it": "Non robot"
+    },
+    "perkRequirement_notGhoul": {
+        "en": "Not a ghoul",
+        "it": "Non ghoul"
+    },
+    "perkRequirement_notRadiationImmune": {
+        "en": "Not immune to radiation",
+        "it": "Non immune alle radiazioni"
+    },
+    "perkRequirement_noCompanion": {
+        "en": "No companion",
+        "it": "Nessun compagno"
+    },
+    "perkRequirement_rarePerk": {
+        "en": "Rare book",
+        "it": "Libro raro"
+    },
+    "modSlotFrame": {
+        "en": "Frame",
+        "it": "Telaio"
+    },
+    "modSlotContainer": {
+        "en": "Container",
+        "it": "Contenitore"
+    },
+    "modSlotConcentrate": {
+        "en": "Concentrate",
+        "it": "Concentrato"
+    },
+    "unreadableSaves": {
+        "en": "Unreadable saves",
+        "it": "Salvataggi illeggibili"
+    },
+    "unreadableSavesInfo": {
+        "en": "These saved characters could not be loaded. They are kept unchanged: export them to keep a copy, or delete them.",
+        "it": "Questi personaggi salvati non sono stati caricati. Sono conservati senza modifiche: esportali per tenerne una copia, oppure eliminali."
+    },
+    "unreadableSaveSlot": {
+        "en": "Slot {{slot}}",
+        "it": "Slot {{slot}}"
+    },
+    "unreadableSaveAllSlots": {
+        "en": "All slots",
+        "it": "Tutti gli slot"
+    },
+    "confirmDeleteUnreadableSave": {
+        "en": "Delete this unreadable save for good? Export it first if you might need it.",
+        "it": "Eliminare definitivamente questo salvataggio illeggibile? Esportalo prima se potrebbe servirti."
+    },
+    "itemNoLongerAvailable": {
+        "en": "This item is no longer in the inventory: nothing was changed.",
+        "it": "Questo oggetto non è più nell'inventario: non è stato modificato nulla."
+    },
+    "partySend": {
+        "en": "Send",
+        "it": "Invia"
+    },
+    "partySendItemTitle": {
+        "en": "Send item",
+        "it": "Invia oggetto"
+    },
+    "partySendTo": {
+        "en": "Send to",
+        "it": "Invia a"
+    },
+    "partySendOfflineHint": {
+        "en": "{{name}} is offline: they will receive it the next time they open the app.",
+        "it": "{{name}} è offline: lo riceverà la prossima volta che apre l'app."
+    },
+    "partyItemSendFailed": {
+        "en": "Could not reach the party relays: nothing was sent to {{name}} and the item is back in your inventory.",
+        "it": "Impossibile raggiungere i relay del party: a {{name}} non è stato inviato nulla e l'oggetto è tornato nell'inventario."
+    },
+    "partyItemsReceived": {
+        "en": "Received ({{count}})",
+        "it": "Ricevuti ({{count}})"
+    },
+    "partyItemsSent": {
+        "en": "Sent ({{count}})",
+        "it": "Inviati ({{count}})"
+    },
+    "partyFrom": {
+        "en": "From {{name}}",
+        "it": "Da {{name}}"
+    },
+    "partyTo": {
+        "en": "To {{name}}",
+        "it": "A {{name}}"
+    },
+    "craftItem": {
+        "en": "Craft Item",
+        "it": "Crea Oggetto"
+    },
+    "craft": {
+        "en": "Craft",
+        "it": "Crea"
+    },
+    "craftSucceeded": {
+        "en": "Succeeded",
+        "it": "Riuscita"
+    },
+    "craftFailed": {
+        "en": "Failed",
+        "it": "Fallita"
+    },
+    "craftingStation": {
+        "en": "Crafting station",
+        "it": "Banco di lavoro"
+    },
+    "stationChemistry": {
+        "en": "Chemistry Station",
+        "it": "Laboratorio Chimico"
+    },
+    "stationCooking": {
+        "en": "Cooking Station",
+        "it": "Cucina da Campo"
+    },
+    "stationWeapons": {
+        "en": "Weapons Workbench",
+        "it": "Banco da Lavoro per Armi"
+    },
+    "stationArmor": {
+        "en": "Armor Workbench",
+        "it": "Banco da Lavoro per Armature"
+    },
+    "stationRobot": {
+        "en": "Robot Workbench",
+        "it": "Banco da Lavoro per Robot"
+    },
+    "recipes": {
+        "en": "Recipes",
+        "it": "Ricette"
+    },
+    "recipeLocked": {
+        "en": "Recipe not known",
+        "it": "Ricetta non conosciuta"
+    },
+    "difficulty": {
+        "en": "Difficulty",
+        "it": "Difficoltà"
+    },
+    "difficultyShort": {
+        "en": "DIF {{value}}",
+        "it": "DIF {{value}}"
+    },
+    "rollTargetNumber": {
+        "en": "Target: {{value}}",
+        "it": "Bersaglio: {{value}}"
+    },
+    "rollCritical": {
+        "en": "Critical ≤ {{value}}",
+        "it": "Critico ≤ {{value}}"
+    },
+    "rollComplication": {
+        "en": "Complication ≥ {{value}}",
+        "it": "Complicazione ≥ {{value}}"
+    },
+    "rollSucceeded": {
+        "en": "Succeeded",
+        "it": "Riuscito"
+    },
+    "rollFailed": {
+        "en": "Failed",
+        "it": "Fallito"
+    },
+    "ammoShort": {
+        "en": "ammo",
+        "it": "mun."
+    },
+    "rollEffectArc": {
+        "en": "+{{n}} targets",
+        "it": "+{{n}} bersagli"
+    },
+    "rollEffectBreaking": {
+        "en": "−{{n}} cover/DR",
+        "it": "−{{n}} copertura/RD"
+    },
+    "rollEffectBurst": {
+        "en": "+{{n}} targets",
+        "it": "+{{n}} bersagli"
+    },
+    "rollEffectFreeze": {
+        "en": "{{n}} vs ½ END",
+        "it": "{{n}} vs ½ COS"
+    },
+    "rollEffectPersistent": {
+        "en": "{{n}} rounds",
+        "it": "{{n}} round"
+    },
+    "rollEffectPiercing": {
+        "en": "−{{value}} DR",
+        "it": "−{{value}} RD"
+    },
+    "rollEffectRadioactive": {
+        "en": "+{{n}} rads",
+        "it": "+{{n}} rad"
+    },
+    "rollEffectSpread": {
+        "en": "+{{n}} hits",
+        "it": "+{{n}} colpi"
+    },
+    "test": {
+        "en": "Test",
+        "it": "Prova"
+    },
+    "recipeRarity": {
+        "en": "Recipe",
+        "it": "Ricetta"
+    },
+    "recipeRarity_common": {
+        "en": "Common",
+        "it": "Comune"
+    },
+    "recipeRarity_uncommon": {
+        "en": "Uncommon",
+        "it": "Inusuale"
+    },
+    "recipeRarity_rare": {
+        "en": "Rare",
+        "it": "Rara"
+    },
+    "ingredients": {
+        "en": "Ingredients",
+        "it": "Ingredienti"
+    },
+    "recipeRareGm": {
+        "en": "Rare recipe: learned from someone or found written down, at the GM's discretion.",
+        "it": "Ricetta rara: si impara da qualcuno o trovandola scritta, a discrezione del GM."
+    },
+    "recipeNeedsPerks": {
+        "en": "You need the perks in red to know this recipe.",
+        "it": "Ti servono i talenti in rosso per conoscere questa ricetta."
+    },
+    "recipeMissingIngredients": {
+        "en": "You are missing the ingredients in red.",
+        "it": "Ti mancano gli ingredienti in rosso."
+    },
+    "recipeNoRollNeeded": {
+        "en": "Difficulty 0: you succeed without rolling.",
+        "it": "Difficoltà 0: riesci senza tirare."
+    },
+    "recipeRollThenReport": {
+        "en": "Roll the test, then tell whether it succeeded.",
+        "it": "Tira la prova, poi indica se è riuscita."
+    },
+    "recipeFailureLosesIngredients": {
+        "en": "On a failure the ingredients are used up.",
+        "it": "Se fallisce, gli ingredienti vanno persi."
+    },
+    "craftUnavailable": {
+        "en": "The ingredients are no longer available.",
+        "it": "Gli ingredienti non sono più disponibili."
+    },
+    "craftSucceededToast": {
+        "en": "Crafted: {{name}} ×{{quantity}}",
+        "it": "Creato: {{name}} ×{{quantity}}"
+    },
+    "craftFailedIngredientsLostToast": {
+        "en": "Crafting failed: the ingredients are used up.",
+        "it": "Creazione fallita: gli ingredienti sono andati persi."
+    },
+    "craftFailedIngredientsKeptToast": {
+        "en": "Crafting failed: you keep the materials.",
+        "it": "Creazione fallita: tieni i materiali."
+    },
+    "modRecipeItemFilter": {
+        "en": "Filter mods by item",
+        "it": "Filtra le mod per oggetto"
+    },
+    "modRecipeAllItems": {
+        "en": "All items",
+        "it": "Tutti gli oggetti"
+    },
+    "modRecipeOwnedItems": {
+        "en": "In your inventory",
+        "it": "Nel tuo inventario"
+    },
+    "modRecipeOtherItems": {
+        "en": "Other items",
+        "it": "Altri oggetti"
+    },
+    "searchRecipes": {
+        "en": "Search recipes",
+        "it": "Cerca ricette"
+    },
+    "noRecipes": {
+        "en": "No recipes match.",
+        "it": "Nessuna ricetta corrisponde."
+    },
+    "modRecipeSlot": {
+        "en": "Slot",
+        "it": "Slot"
+    },
+    "modRecipeUsedBy": {
+        "en": "Fits",
+        "it": "Compatibile con"
+    },
+    "modRecipeNotCraftable": {
+        "en": "Mods cannot be crafted in the app yet: after crafting one at the table, install it from Modify.",
+        "it": "Le mod non si possono ancora creare nell'app: dopo averla creata al tavolo, installala da Modifica."
+    },
+    "crafting": {
+        "en": "Crafting",
+        "it": "Creazione"
+    },
+    "item": {
+        "en": "Item",
+        "it": "Oggetto"
+    },
+    "value": {
+        "en": "Value",
+        "it": "Valore"
+    },
+    "background": {
+        "en": "Background",
+        "it": "Background"
+    },
+    "implants": {
+        "en": "Implants",
+        "it": "Impianti"
+    },
+    "addImplant": {
+        "en": "Add implant",
+        "it": "Aggiungi impianto"
+    },
+    "homebrew": {
+        "en": "Homebrew",
+        "it": "Homebrew"
+    },
+    "implantBlock_installed": {
+        "en": "Already installed",
+        "it": "Già installato"
+    },
+    "implantBlock_noSlots": {
+        "en": "Implant limit reached (Endurance - 4)",
+        "it": "Limite di impianti raggiunto (Costituzione - 4)"
+    },
+    "implantBlock_specialCap": {
+        "en": "It would raise the S.P.E.C.I.A.L. above 10 or its maximum",
+        "it": "Porterebbe lo S.P.E.C.I.A.L. oltre 10 o oltre il suo massimo"
+    },
+    "unassignedPoints": {
+        "en": "Points to assign",
+        "it": "Punti da assegnare"
+    },
+    "overspentPoints": {
+        "en": "More points used than available",
+        "it": "Usati più punti di quelli disponibili"
+    },
+    "implant": {
+        "en": "Implant",
+        "it": "Impianto"
+    },
+    "chooseImplant": {
+        "en": "Choose implant",
+        "it": "Scegli impianto"
+    },
+    "copyFrom": {
+        "en": "Copy from",
+        "it": "Copia da"
+    },
+    "damageTypes": {
+        "en": "Damage Types",
+        "it": "Tipi di Danno"
+    },
+    "qualities": {
+        "en": "Qualities",
+        "it": "Qualità"
+    },
+    "effects": {
+        "en": "Effects",
+        "it": "Effetti"
+    },
+    "locations": {
+        "en": "Locations",
+        "it": "Parti del Corpo"
+    },
+    "addAddiction": {
+        "en": "Add addiction",
+        "it": "Aggiungi dipendenza"
+    },
+    "removeAddictionConfirm": {
+        "en": "Remove the addiction to {{name}}?",
+        "it": "Rimuovere la dipendenza da {{name}}?"
+    },
+    "substance": {
+        "en": "Substance",
+        "it": "Sostanza"
+    },
+    "activeEffects": {
+        "en": "Active effects",
+        "it": "Effetti attivi"
+    },
+    "equippedArmor": {
+        "en": "Equipped armor",
+        "it": "Armatura equipaggiata"
+    },
+    "addictive": {
+        "en": "Addictive",
+        "it": "Dipendenza"
+    },
+    "radioactive": {
+        "en": "Radioactive",
+        "it": "Radioattivo"
+    },
+    "aidDuration": {
+        "en": "Duration",
+        "it": "Durata"
+    },
+    "effectSpecialMaxWeightTag": {
+        "en": "Carry +{{weight}}",
+        "it": "Carico +{{weight}}"
+    },
+    "effectSpecialMaxWeightFormula": {
+        "en": "Max carry weight +STR × {{perStrength}}\nWith STR {{strength}}: +{{weight}}",
+        "it": "Peso trasportabile massimo +FOR × {{perStrength}}\nCon FOR {{strength}}: +{{weight}}"
+    },
+    "customDefinitionHint": {
+        "en": "Stats are yours: they are not checked against the rulebook.",
+        "it": "Le statistiche le imposti tu: non vengono verificate con il manuale."
+    },
+    "overseer": {
+        "en": "Overseer",
+        "it": "Sovrintendente"
+    },
+    "overseerAP": {
+        "en": "Overseer AP",
+        "it": "PA del Sovrintendente"
+    },
+    "overseerAPShort": {
+        "en": "GM",
+        "it": "GM"
+    },
+    "overseerSlots": {
+        "en": "Overseer (GM)",
+        "it": "Sovrintendente (GM)"
+    },
+    "confirmDeleteGmContext": {
+        "en": "Delete this GM slot? It leaves its party.",
+        "it": "Eliminare questo slot GM? Si esce dal gruppo."
+    },
+    "overseerNoParty": {
+        "en": "Not in a party. Create or join one in the Party tab.",
+        "it": "Non sei in un gruppo. Creane uno o entra nella scheda Gruppo."
+    },
+    "overseerBackToParty": {
+        "en": "Back to the party",
+        "it": "Torna al gruppo"
+    },
+    "overseerPlayer": {
+        "en": "Player",
+        "it": "Giocatore"
+    },
+    "overseerReadOnly": {
+        "en": "Read-only · updated {{date}}",
+        "it": "Sola lettura · aggiornato {{date}}"
+    },
+    "overseerNoSheet": {
+        "en": "no sheet shared yet",
+        "it": "nessuna scheda condivisa"
+    },
+    "overseerNotJoined": {
+        "en": "Create a party and share its code with your players, or enter the code of an existing one.",
+        "it": "Crea un gruppo e condividi il codice con i giocatori, o inserisci il codice di un gruppo esistente."
+    },
+    "overseerInvalidCode": {
+        "en": "Invalid code.",
+        "it": "Codice non valido."
+    },
+    "workInProgress": {
+        "en": "Work in progress",
+        "it": "Lavori in corso"
+    },
+    "workInProgressHint": {
+        "en": "This tab is not ready yet.",
+        "it": "Questa scheda non è ancora pronta."
+    },
+    "overseerColLuck": {
+        "en": "Lck",
+        "it": "Fort"
+    },
+    "overseerColInitiative": {
+        "en": "Init",
+        "it": "Iniz"
+    },
+    "overseerSheetUnreadable": {
+        "en": "sheet not readable",
+        "it": "scheda non leggibile"
+    }
 }

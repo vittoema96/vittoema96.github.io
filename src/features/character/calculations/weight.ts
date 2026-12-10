@@ -84,11 +84,12 @@ export function calculateCurrentWeight(
         const itemData = getModifiedItemData(item, perks) ?? getItemDefinition(item);
         const weight = Number(itemData?.WEIGHT) || 0;
         const multiplier = itemData
-            ? getItemWeightMultiplier(itemData, weightPerks, weightTraits, origin)
+            ? getItemWeightMultiplier(itemData, weightPerks, weightTraits, origin, item.equipped)
             : 1;
         return total + weight * multiplier * item.quantity;
     }, 0);
     total += raw.customItems.reduce((total, item) => {
+        // Custom items cannot be equipped
         const multiplier = getItemWeightMultiplier(item, weightPerks, weightTraits, origin);
         return total + item.WEIGHT * multiplier * item.quantity;
     }, 0);

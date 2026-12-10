@@ -44,7 +44,8 @@ weaponMrHandyBuzzBlade,weapon,meleeWeapons,4,"[""effectVicious""]","[""physical"
 weaponMultiPurposeAxe,weapon,meleeWeapons,5,[],"[""physical""]",0,rangeR,"[""qualityTwoHanded""]",2.0,40,2,na,[],"[""bladed""]",Wanderers DLC
 weaponProtonAxe,weapon,meleeWeapons,5,"[""effectPiercing:1""]","[""energy""]",0,rangeR,"[""qualitySurge""]",4.0,175,5,na,[],"[""bladed""]",Wanderers DLC
 weaponWarDrum,weapon,meleeWeapons,5,"[""effectStun""]","[""physical""]",0,rangeR,"[""qualityTwoHanded"", ""qualitySpecialNoisy""]",10.0,115,3,na,[],[],Wanderers DLC
-weaponThermicLance,weapon,meleeWeapons,9,"[""effectPiercing:2"",""effectVicious""]","[""energy""]",0,rangeR,"[""qualityTwoHanded"",""qualityParry""]",12.5,500,5,na,[],[],New Vegas DLC
+weaponThermicLanceNewVegas,weapon,meleeWeapons,9,"[""effectPiercing:2"",""effectVicious""]","[""energy""]",0,rangeR,"[""qualityTwoHanded"",""qualityParry""]",12.5,500,5,na,[],[],New Vegas DLC
+weaponThermicLanceWanderers,weapon,meleeWeapons,6,"[""effectPiercing:1"",""effectStun""]","[""energy""]",0,rangeR,"[""qualityRecoil:7"",""qualityParry"",""qualityTwoHanded""]",10,150,4,na,[],[],Wanderers DLC
 weaponGolfClub,weapon,meleeWeapons,4,[],"[""physical""]",-,rangeR,"[""qualityTwoHanded""]",1.0,50,1,na,"[""modSpikedPuncturing"",""modBladedSharp"",""modHeavyClub""]",[],RoyalFlush DLC
 weaponWeightedRubberChicken,weapon,meleeWeapons,2,[],"[""physical""]",-,rangeR,[],0.5,10,3,na,"[""modSpikedRubberChicken"", ""modExtraWeighty""]",[],RoyalFlush DLC
 weaponTheSplayer,weapon,meleeWeapons,5,"[""effectVicious"",""effectPersistent""]","[""physical""]",-,rangeR,"[""qualityDebilitating""]",4.5,75,2,na,[],"[""bladed""]",RoyalFlush DLC

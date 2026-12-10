@@ -2320,7 +2320,9 @@ test('A worn backpack adds STR times its value to max weight and is not armor fo
     );
     const bonus = r => ironclad.getLocationDRBonus(r.special, r.items, r.perks);
     assert.deepEqual(bonus(raw(true)), {});
-    assert.deepEqual(bonus(raw(true, [item('armorCasualClothing', { equipped: true })])), {
+    // Clothing is not armor: only worn armor gives the bonus
+    assert.deepEqual(bonus(raw(true, [item('armorCasualClothing', { equipped: true })])), {});
+    assert.deepEqual(bonus(raw(true, [item('armorMetalChestPiece', { equipped: true })])), {
         physical: 1,
         energy: 1,
     });

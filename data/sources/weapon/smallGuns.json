@@ -343,6 +343,14 @@
             "it": "La mitragliatrice leggera è costruita per offrire una grande potenza di fuoco in un corpo non molto più grande di un fucile tipico. Certo è più pesante e ingombrante di un fucile d'assalto, ma mantiene un'alta cadenza di fuoco ed è facilmente modificabile con componenti usati da una varietà di armi simili, permettendo a chi la usa di personalizzare il proprio supporto di fuoco."
         }
     },
+    "weaponBozar": {
+        "en": "Bozar",
+        "it": "Bozar",
+        "_description": {
+            "en": "A custom-modified Light Machine Gun, carried by Hurq. It fires 5.56 ammo from a 30-round magazine and comes with a short scope; it cannot take any other mod.",
+            "it": "Una mitragliatrice leggera modificata su misura, portata da Hurq. Spara munizioni 5.56 da un caricatore da 30 colpi e ha un mirino corto; non accetta altre modifiche."
+        }
+    },
     "weaponSubmachineGun": {
         "en": "Submachine Gun",
         "it": "Mitragliatrice",

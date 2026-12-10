@@ -359,12 +359,20 @@
             "it": "Un colpo con il calcio di un'arma a una mano."
         }
     },
-    "weaponThermicLance": {
-        "en": "Thermic Lance",
-        "it": "Lancia Termica",
+    "weaponThermicLanceNewVegas": {
+        "en": "Thermic Lance (New Vegas)",
+        "it": "Lancia Termica (New Vegas)",
         "_description": {
             "en": "Pull the trigger and watch your worries melt away! Just be careful where you point this thing.",
             "it": "Premi il grilletto e guarda i tuoi problemi sciogliersi! Attento solo a dove punti questa cosa."
+        }
+    },
+    "weaponThermicLanceWanderers": {
+        "en": "Thermic Lance (Wanderers)",
+        "it": "Lancia Termica (Wanderers)",
+        "_description": {
+            "en": "The Wanderers' version of the Thermic Lance: 6 CD, Piercing 1 and Stun, with Recoil (7).",
+            "it": "La versione dei Wanderers della Lancia Termica: 6 DC, Perforante 1 e Stordimento, con Rinculo (7)."
         }
     },
     "weaponGolfClub": {

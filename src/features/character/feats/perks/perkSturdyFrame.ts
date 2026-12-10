@@ -1,10 +1,12 @@
 import type { PerkImplementation } from '@/features/character/feats/types.ts';
 import { perkRank } from '@/features/character/feats/utils.ts';
+import { isWornArmor } from '@/features/item/apparel.ts';
 
 const perkSturdyFrame: PerkImplementation = {
     id: 'perkSturdyFrame',
-    getItemWeightMultiplier: (itemData, perks) => {
-        if (itemData.TYPE !== 'apparel' || itemData.CATEGORY === 'powerArmor') {
+    // "Armor you are wearing, except Power Armor": unworn armor and clothing weigh the full amount
+    getItemWeightMultiplier: (itemData, perks, _traits, equipped) => {
+        if (!isWornArmor(itemData, equipped)) {
             return 1;
         }
 

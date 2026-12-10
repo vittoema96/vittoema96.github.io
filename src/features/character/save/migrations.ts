@@ -625,6 +625,47 @@ function migrateToVersion4(save: RawObject): RawObject {
     };
 }
 
+/**
+ * 2026-12-10 (version 5): the two DLC variants of these items got their own IDs, so each manual's
+ * version is a separate item. The old IDs held the New Vegas Thermic Lance and the Wanderers Tesla
+ * Rifle, so those are what the saves keep.
+ */
+export const ITEM_RENAMES_V5: Readonly<Record<string, string>> = {
+    weaponThermicLance: 'weaponThermicLanceNewVegas',
+    weaponTeslaRifle: 'weaponTeslaRifleWanderers',
+};
+
+const renameItemV5 = (item: unknown): unknown => {
+    if (!isObject(item) || typeof item['id'] !== 'string') {
+        return item;
+    }
+    const renamed = ITEM_RENAMES_V5[item['id']];
+    return renamed === undefined ? item : { ...item, id: renamed };
+};
+
+const renameItemsV5 = (items: unknown) => (Array.isArray(items) ? items.map(renameItemV5) : items);
+
+/** Step to version 5: splits the per-manual item IDs; the character's and companions' items. */
+function migrateToVersion5(save: RawObject): RawObject {
+    const companions = save['companions'];
+    return {
+        ...save,
+        ...(save['items'] === undefined ? {} : { items: renameItemsV5(save['items']) }),
+        ...(isObject(companions)
+            ? {
+                  companions: Object.fromEntries(
+                      Object.entries(companions).map(([id, data]) => [
+                          id,
+                          isObject(data) && data['items'] !== undefined
+                              ? { ...data, items: renameItemsV5(data['items']) }
+                              : data,
+                      ]),
+                  ),
+              }
+            : {}),
+    };
+}
+
 type MigrationStep = { to: number; migrate: (save: RawObject) => RawObject };
 
 /** Ordered steps; each `to` is one above the previous one. */
@@ -632,6 +673,7 @@ const MIGRATION_STEPS: readonly MigrationStep[] = [
     { to: 2, migrate: migrateToVersion2 },
     { to: 3, migrate: migrateToVersion3 },
     { to: 4, migrate: migrateToVersion4 },
+    { to: 5, migrate: migrateToVersion5 },
 ];
 
 /** Version of a raw save: missing, invalid or the retired 0/1 marker all mean "pre-version" (0). */

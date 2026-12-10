@@ -262,10 +262,11 @@ export function getItemWeightMultiplier(
     perks: PerkId[],
     traits: TraitId[],
     origin?: Origin,
+    equipped = false,
 ): number {
     return getActiveFeats({ perks, traits, origin }).reduce(
         (multiplier, feat) =>
-            multiplier * (feat.getItemWeightMultiplier?.(itemData, perks, traits) ?? 1),
+            multiplier * (feat.getItemWeightMultiplier?.(itemData, perks, traits, equipped) ?? 1),
         1,
     );
 }

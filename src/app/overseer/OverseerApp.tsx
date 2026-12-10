@@ -2,9 +2,10 @@ import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import TabButton, { type OverseerTabType } from '@/app/shell/TabButton.tsx';
 import OverseerPartyTab from '@/app/overseer/OverseerPartyTab.tsx';
-import OverseerSettingsTab from '@/app/overseer/OverseerSettingsTab.tsx';
+import OverseerPartySection from '@/app/overseer/OverseerPartySection.tsx';
+import SettingsTab from '@/app/settings/SettingsTab.tsx';
 import WipTab from '@/app/overseer/WipTab.tsx';
-import { useOverseerStore } from '@/app/overseer/useOverseerStore.ts';
+import { useOpenGm, useOverseerStore } from '@/app/overseer/useOverseerStore.ts';
 import { useSheets } from '@/app/overseer/useSheets.ts';
 import { useGroup } from '@/app/party/useGroup.ts';
 import { dequeueLeave } from '@/features/party/groupLeaves.ts';
@@ -20,14 +21,18 @@ import { PopupOutlet } from '@/app/shell/PopupContext.tsx';
 const TABS: OverseerTabType[] = ['party', 'combat', 'loot', 'settings'];
 
 /**
- * The Overseer terminal: the app for the GM, shown instead of the character. The Overseer joins
- * the party as a member of its own (origin `overseer`, no sheet), so it can change the group AP
- * and read every player's published sheet.
+ * The Overseer (GM) console: the app for an open GM slot, shown instead of the character. The
+ * Overseer joins the party as a member of its own (origin `overseer`, no sheet), so it can change
+ * the group AP and read every player's published sheet. Settings is the shared one, with the
+ * character list to switch back.
  */
 function OverseerApp() {
     const { t } = useTranslation();
     const [activeTab, setActiveTab] = useState<OverseerTabType>('party');
-    const profile = useOverseerStore();
+    const profile = useOpenGm();
+    const setPartyCode = useOverseerStore(state => state.setPartyCode);
+    const saveGroupLocal = useOverseerStore(state => state.saveGroupLocal);
+    const adjustOverseerAP = useOverseerStore(state => state.adjustOverseerAP);
     const code = profile.partyCode;
 
     const self = useMemo(
@@ -44,7 +49,7 @@ function OverseerApp() {
         code,
         self,
         local: profile.groupPA,
-        saveLocal: profile.saveGroupLocal,
+        saveLocal: saveGroupLocal,
     });
     const partySheets = useSheets(code);
     const players = useMemo(
@@ -55,13 +60,13 @@ function OverseerApp() {
     const join = useCallback(
         (next: string) => {
             dequeueLeave(next, profile.memberId); // rejoining cancels an unsent leave
-            profile.setPartyCode(next);
+            setPartyCode(next);
         },
-        [profile],
+        [profile.memberId, setPartyCode],
     );
     const leave = () => {
         group.leave();
-        profile.setPartyCode(null);
+        setPartyCode(null);
     };
 
     return (
@@ -104,7 +109,7 @@ function OverseerApp() {
                         players={players}
                         partySheets={partySheets}
                         overseerAP={profile.overseerAP}
-                        onAdjustOverseerAP={profile.adjustOverseerAP}
+                        onAdjustOverseerAP={adjustOverseerAP}
                         onCreate={() => join(generatePartyCode())}
                         onJoin={raw => {
                             if (!isValidPartyCode(raw)) {
@@ -117,7 +122,9 @@ function OverseerApp() {
                 )}
                 {(activeTab === 'combat' || activeTab === 'loot') && <WipTab />}
                 {activeTab === 'settings' && (
-                    <OverseerSettingsTab code={code} onLeave={leave} onExit={profile.exit} />
+                    <SettingsTab
+                        overseerParty={<OverseerPartySection code={code} onLeave={leave} />}
+                    />
                 )}
             </main>
             <PopupOutlet />

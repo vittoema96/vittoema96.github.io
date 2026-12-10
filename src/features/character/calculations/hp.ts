@@ -39,8 +39,8 @@ export function getHpModel(save: HpFields, selection: FeatSelection) {
  * HP policy of an update. Returns the current HP to save.
  * - Max HP up: current HP gains the delta (unless the update set current HP explicitly).
  * - Max HP down: current HP is only clamped.
- * The saved value is clamped to max HP before rads, so removing rads never heals by itself; the
- * display clamps it further to the effective maximum.
+ * The saved value is clamped to the effective maximum (max HP minus rads), so rads lower current
+ * HP when they rise and removing them never heals by itself.
  */
 export function applyHpPolicy(
     prev: HpFields,
@@ -49,18 +49,20 @@ export function applyHpPolicy(
     nextSelection: FeatSelection,
     explicitHp: boolean,
 ): number {
-    const prevMaxHp = getHpModel(prev, prevSelection).maxHp;
-    const nextMaxHp = getHpModel(next, nextSelection).maxHp;
-    const prevCurrentHp = prev.currentHp ?? prevMaxHp;
+    const prevModel = getHpModel(prev, prevSelection);
+    const nextModel = getHpModel(next, nextSelection);
+    const prevCurrentHp = prev.currentHp ?? prevModel.effectiveMaxHp;
     let currentHp: number;
     if (explicitHp) {
-        currentHp = next.currentHp ?? nextMaxHp;
-    } else if (nextMaxHp > prevMaxHp) {
-        currentHp = prevCurrentHp + (nextMaxHp - prevMaxHp);
+        currentHp = next.currentHp ?? nextModel.effectiveMaxHp;
+    } else if (nextModel.maxHp > prevModel.maxHp) {
+        currentHp = prevCurrentHp + (nextModel.maxHp - prevModel.maxHp);
     } else {
         currentHp = next.currentHp ?? prevCurrentHp;
     }
-    return Math.min(currentHp, nextMaxHp);
+    // Clamped to the effective maximum: rads lower the saved value when they rise, and
+    // removing them later leaves it where it was.
+    return Math.min(currentHp, nextModel.effectiveMaxHp);
 }
 
 export const calculateMaxHp = (

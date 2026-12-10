@@ -118,6 +118,31 @@
 .overseer-sheet__hint {
     text-align: center;
 }
+/* Always visible while the player's tabs scroll underneath */
+.overseer-sheet__vitals {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-s);
+    margin: 0;
+    padding: var(--space-s) 0;
+    background-color: var(--secondary-color);
+    text-align: center;
+}
+.overseer-sheet__vitals > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.overseer-sheet__vitals dt {
+    font-size: var(--fs-xs);
+}
+.overseer-sheet__vitals dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
 /* Fields of a read-only sheet do not take input: changes would be ignored anyway */
 .overseer-sheet__body :is(input, select, textarea) {
     pointer-events: none;

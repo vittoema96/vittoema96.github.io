@@ -204,6 +204,7 @@ export interface FeatImplementation {
         itemData: Pick<BaseItem, 'TYPE' | 'CATEGORY'>,
         perks: PerkId[],
         traits: TraitId[],
+        equipped: boolean,
     ) => number;
     getMeleeDamageBonus?: (perks: PerkId[], traits: TraitId[]) => number;
 

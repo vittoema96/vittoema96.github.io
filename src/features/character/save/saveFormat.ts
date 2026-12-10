@@ -36,7 +36,7 @@ export function toStoredSave(save: RawCharacter): RawCharacter {
  * retired `saveVersion: 0 | 1` marker of 2026-10-15, are "pre-version" saves.
  * 3 (2026-12-04): item and mod IDs renamed to match their English names.
  */
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 
 // Fills all missing special with value 4. Validates 4 <= SPECIAL <= 12
 const SpecialMapSchema = z.object(
@@ -92,8 +92,9 @@ export const CustomItemSchema = z.object({
 // Validates exchange rates filling defaults
 const ExchangeRatesSchema = z.object({
     ncrDollars: z.number().min(0.001).default(2.5),
-    legionDenarius: z.number().int().min(0.001).default(4),
-    prewarMoney: z.number().int().min(0.001).default(10),
+    // Rates may be decimal (e.g. 4.5 Legion Denarius per cap); only currency amounts are integers
+    legionDenarius: z.number().min(0.001).default(4),
+    prewarMoney: z.number().min(0.001).default(10),
 });
 
 // Validates companion data TODO to review

@@ -7,22 +7,34 @@ import PartyPanel from '@/app/party/PartyPanel.tsx';
 import SystemSettings from '@/app/settings/SystemSettings.tsx';
 import { announceLeaveFromSlot } from '@/features/party/groupLeaves.ts';
 import { fromImportFile, toExportFile } from '@/features/character/save/characterFile.ts';
+import { downloadJson } from '@/shared/utils/download.ts';
 import type { QuarantinedSave } from '@/features/character/save/slotRepository.ts';
-import Button, { buttonClassName } from '@/shared/ui/Button.tsx';
+import { buttonClassName } from '@/shared/ui/Button.tsx';
+import SectionHeader from '@/shared/ui/SectionHeader.tsx';
 import IconButton from '@/shared/ui/IconButton.tsx';
 import ListRow from '@/shared/ui/ListRow.tsx';
 import { useOverseerStore } from '@/app/overseer/useOverseerStore.ts';
+import { formatPartyCode, OVERSEER_ORIGIN } from '@/features/party/partyPool.ts';
+import type { ReactNode } from 'react';
 
 const SUBTABS = ['characters', 'system', 'party'] as const;
 
 type SettingsSubTab = (typeof SUBTABS)[number];
 
-function SettingsTab() {
+/**
+ * Settings. In the Overseer console the party subtab shows `overseerParty` instead of the
+ * character's party; the character list (with the GM slots) is the same in both.
+ */
+function SettingsTab({ overseerParty }: Readonly<{ overseerParty?: ReactNode }>) {
     const [activeSubTab, selectSubTab] = useSubTab<SettingsSubTab>('characters');
     const { t } = useTranslation();
 
     const { showAlert, showConfirm } = usePopup();
-    const openOverseer = useOverseerStore(state => state.open);
+    const activeGm = useOverseerStore(state => state.activeGm);
+    const gmSlots = useOverseerStore(state => state.slots);
+    const openGm = useOverseerStore(state => state.openGm);
+    const exitGm = useOverseerStore(state => state.exitGm);
+    const deleteGm = useOverseerStore(state => state.deleteGm);
 
     // Read clean store actions and state from Context
     const {
@@ -48,6 +60,29 @@ function SettingsTab() {
                     void announceLeaveFromSlot(slot);
                 }
                 deleteSlot(slotIndex);
+            },
+            { danger: true },
+        );
+    };
+
+    /** Empties a GM slot; a party it belongs to is left first */
+    const handleDeleteGm = (index: number) => {
+        const gm = gmSlots[index];
+        if (!gm) {
+            return;
+        }
+        showConfirm(
+            `${t('confirmDeleteGmContext')}\n${t('overseer')} ${index + 1}`,
+            () => {
+                if (gm.partyCode) {
+                    void announceLeaveFromSlot({
+                        partyCode: gm.partyCode,
+                        memberId: gm.memberId,
+                        origin: OVERSEER_ORIGIN,
+                        groupPA: gm.groupPA,
+                    });
+                }
+                deleteGm(index);
             },
             { danger: true },
         );
@@ -135,15 +170,21 @@ function SettingsTab() {
                         {slots.map((slot, index) => (
                             <ListRow
                                 key={index}
-                                selected={activeSlot === index}
+                                selected={activeGm === null && activeSlot === index}
                                 selectRole="radio"
-                                onSelect={() => setActiveSlot(index)}
+                                onSelect={() => {
+                                    exitGm();
+                                    setActiveSlot(index);
+                                }}
                                 lead={
                                     <input
                                         type="radio"
                                         name="activeCharacter"
-                                        checked={activeSlot === index}
-                                        onChange={() => setActiveSlot(index)}
+                                        checked={activeGm === null && activeSlot === index}
+                                        onChange={() => {
+                                            exitGm();
+                                            setActiveSlot(index);
+                                        }}
                                         tabIndex={-1}
                                         aria-hidden="true"
                                     />
@@ -209,36 +250,51 @@ function SettingsTab() {
                         ))}
                     </div>
 
-                    <hr />
-                    <ListRow
-                        lead={<i className="fas fa-terminal" aria-hidden="true" />}
-                        title={t('overseerTerminal')}
-                        subtitle={t('overseerTerminalHint')}
-                        trailing={
-                            <Button variant="primary" onClick={openOverseer}>
-                                {t('overseerOpen')}
-                            </Button>
-                        }
-                    />
+                    <SectionHeader level="sub" title={t('overseerSlots')} />
+                    <div className="list">
+                        {gmSlots.map((gm, index) => (
+                            <ListRow
+                                key={`gm-${index}`}
+                                selected={activeGm === index}
+                                selectRole="radio"
+                                onSelect={() => openGm(index)}
+                                lead={
+                                    <input
+                                        type="radio"
+                                        name="activeGm"
+                                        checked={activeGm === index}
+                                        onChange={() => openGm(index)}
+                                        tabIndex={-1}
+                                        aria-hidden="true"
+                                    />
+                                }
+                                title={
+                                    gm
+                                        ? `${t('overseer')} ${index + 1}`
+                                        : `--- ${t('emptySlot')} ---`
+                                }
+                                subtitle={gm?.partyCode ? formatPartyCode(gm.partyCode) : undefined}
+                                trailing={
+                                    gm && (
+                                        <IconButton
+                                            variant="danger"
+                                            icon="fas fa-trash"
+                                            label={t('delete')}
+                                            onClick={() => handleDeleteGm(index)}
+                                        />
+                                    )
+                                }
+                            />
+                        ))}
+                    </div>
                 </>
             )}
 
             {activeSubTab === 'system' && <SystemSettings />}
 
-            {activeSubTab === 'party' && <PartyPanel />}
+            {activeSubTab === 'party' && (overseerParty ?? <PartyPanel />)}
         </section>
     );
 }
 
 export default SettingsTab;
-
-function downloadJson(fileName: string, json: string) {
-    const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = fileName;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-}

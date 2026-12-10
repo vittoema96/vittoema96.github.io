@@ -61,12 +61,15 @@ export function normalizeStacks(items: CharacterItem[]): CharacterItem[] {
             result.push(item);
             continue;
         }
-        const key = [
+        // Custom weapons, apparel and aid share one id: their definition tells them apart, so two
+        // custom items with the same name but different stats never merge
+        const key = JSON.stringify([
             item.id,
             item.customName ?? '',
-            item.mods.toSorted().join(','),
+            item.mods.toSorted(),
             item.grantedBy ?? '',
-        ].join('|');
+            item.definition ?? null,
+        ]);
         const existing = unequipped.get(key);
         if (existing) {
             existing.quantity += item.quantity;

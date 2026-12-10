@@ -13,12 +13,12 @@ import UpdateRequestToast from '@/app/shell/UpdateRequestToast.tsx';
  * Root component — orchestrates startup sequence:
  * - Boot screen (production only, timed)
  * - Global context providers (Character, Tooltip, Popup)
- * - The character app, or the Overseer terminal when it is open
+ * - The character app, or the Overseer (GM) console when a GM slot is open
  * - Error boundary
  */
 export function Root() {
     const showBootScreen = useBootScreen();
-    const overseerActive = useOverseerStore(state => state.active);
+    const openGm = useOverseerStore(state => state.activeGm);
 
     return (
         <ErrorBoundary fallbackRender={ErrorFallback}>
@@ -26,7 +26,8 @@ export function Root() {
             <CharacterProvider>
                 <TooltipProvider>
                     <PopupProvider withOutlet>
-                        {overseerActive ? <OverseerApp /> : <App />}
+                        {/* Keyed by slot: another GM slot starts from a fresh console */}
+                        {openGm === null ? <App /> : <OverseerApp key={openGm} />}
                     </PopupProvider>
                 </TooltipProvider>
             </CharacterProvider>
