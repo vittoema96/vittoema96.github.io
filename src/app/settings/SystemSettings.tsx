@@ -1,11 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
     UISettingsManager,
     Theme,
     THEMES,
-    DISPLAY_EFFECTS,
-    type DisplayEffect,
+    DISPLAY_EFFECT_KEYS,
+    EFFECT_LEVELS,
+    type DisplayEffects,
+    type EffectLevel,
     type Language,
     LANGUAGES,
     REGIONS,
@@ -20,17 +22,18 @@ import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import { useMapRegion } from '@/app/map/useMapRegion.ts';
 import Button, { buttonClassName } from '@/shared/ui/Button.tsx';
 import { Field, FormGrid } from '@/shared/ui/Field.tsx';
+import './SystemSettings.css';
 
-const useDisplayEffectsState = () => {
-    const [displayEffects, setDisplayEffects] = useState<DisplayEffect>(() =>
-        UISettingsManager.getCurrentDisplayEffect(),
-    );
-
-    useEffect(() => {
-        UISettingsManager.setDisplayEffect(displayEffects);
-    }, [displayEffects]);
-
-    return [displayEffects, setDisplayEffects] as const;
+/** Label keys of the display effects and of their levels (Settings → System). */
+const DISPLAY_EFFECT_LABEL: Record<keyof DisplayEffects, string> = {
+    scanLines: 'displayScanLines',
+    flicker: 'displayFlicker',
+    glow: 'displayGlow',
+};
+const EFFECT_LEVEL_LABEL: Record<EffectLevel, string> = {
+    off: 'off',
+    medium: 'displayMedium',
+    high: 'displayHigh',
 };
 
 /** Opens a new GitHub issue. No character data is sent: the link carries no parameters. */
@@ -48,7 +51,11 @@ function SystemSettings() {
     );
     const [soundEnabled, setSoundEnabled] = useState(UISettingsManager.getSoundEnabled);
     const currentRegion = useMapRegion();
-    const [displayEffects, setDisplayEffects] = useDisplayEffectsState();
+    const [displayEffects, setDisplayEffects] = useState(UISettingsManager.getDisplayEffects);
+
+    const handleDisplayEffectChange = (key: keyof DisplayEffects, value: EffectLevel) => {
+        setDisplayEffects(UISettingsManager.setDisplayEffects({ [key]: value }));
+    };
 
     /** Fired when user changes Language in selector */
     const handleLanguageChange = async (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -153,18 +160,36 @@ function SystemSettings() {
 
             <fieldset>
                 <legend>{t('crtDisplayEffects')}</legend>
-                <div className="row l-spaceAround">
-                    {DISPLAY_EFFECTS.map(val => (
-                        <div className="row u-width-auto" key={val}>
-                            <input
-                                type="radio"
-                                id={`crtDisplayEffects_${val}`}
-                                name="crtDisplayEffects"
-                                value={val}
-                                checked={displayEffects === val}
-                                onChange={() => setDisplayEffects(val)}
-                            />
-                            <label htmlFor={`crtDisplayEffects_${val}`}>{t(val)}</label>
+                {/* Grid: the levels head the columns, each effect is a row of radios */}
+                <div className="display-effects">
+                    <span />
+                    {EFFECT_LEVELS.map(level => (
+                        <span key={level} className="display-effects__level" aria-hidden="true">
+                            {t(EFFECT_LEVEL_LABEL[level])}
+                        </span>
+                    ))}
+                    {DISPLAY_EFFECT_KEYS.map(key => (
+                        <div
+                            key={key}
+                            className="display-effects__row"
+                            role="radiogroup"
+                            aria-labelledby={`display-${key}-label`}
+                        >
+                            <span id={`display-${key}-label`} className="display-effects__name">
+                                {t(DISPLAY_EFFECT_LABEL[key])}
+                            </span>
+                            {EFFECT_LEVELS.map(level => (
+                                <input
+                                    key={level}
+                                    type="radio"
+                                    id={`display-${key}-${level}`}
+                                    name={`display-${key}`}
+                                    value={level}
+                                    aria-label={t(EFFECT_LEVEL_LABEL[level])}
+                                    checked={displayEffects[key] === level}
+                                    onChange={() => handleDisplayEffectChange(key, level)}
+                                />
+                            ))}
                         </div>
                     ))}
                 </div>

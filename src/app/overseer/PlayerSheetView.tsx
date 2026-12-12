@@ -139,10 +139,6 @@ function PlayerSheetView({
                     ))}
                 </select>
             </div>
-            <p className="party-hint overseer-sheet__hint">
-                <i className="fas fa-lock" aria-hidden="true" />{' '}
-                {t('overseerReadOnly', { date: formatSeen(sheet.updatedAt) })}
-            </p>
             <ReadOnlyCharacterProvider save={sheet.save}>
                 <SheetVitals />
                 <PopupProvider withOutlet readOnly>

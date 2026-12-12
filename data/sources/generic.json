@@ -1199,10 +1199,6 @@
         "en": "No description available",
         "it": "Nessuna descrizione disponibile"
     },
-    "noFlicker": {
-        "en": "No Flicker",
-        "it": "Stabile"
-    },
     "noItems": {
         "en": "No items",
         "it": "Nessun oggetto"
@@ -2343,10 +2339,6 @@
         "en": "Player",
         "it": "Giocatore"
     },
-    "overseerReadOnly": {
-        "en": "Read-only · updated {{date}}",
-        "it": "Sola lettura · aggiornato {{date}}"
-    },
     "overseerNoSheet": {
         "en": "no sheet shared yet",
         "it": "nessuna scheda condivisa"
@@ -2378,5 +2370,477 @@
     "overseerSheetUnreadable": {
         "en": "sheet not readable",
         "it": "scheda non leggibile"
+    },
+    "headShort": {
+        "en": "Head",
+        "it": "Testa"
+    },
+    "torsoShort": {
+        "en": "Torso",
+        "it": "Torso"
+    },
+    "leftArmShort": {
+        "en": "L.Arm",
+        "it": "B.Sx"
+    },
+    "rightArmShort": {
+        "en": "R.Arm",
+        "it": "B.Dx"
+    },
+    "leftLegShort": {
+        "en": "L.Leg",
+        "it": "G.Sx"
+    },
+    "rightLegShort": {
+        "en": "R.Leg",
+        "it": "G.Dx"
+    },
+    "games": {
+        "en": "Games",
+        "it": "Giochi"
+    },
+    "gamesRolls": {
+        "en": "Gambling rolls",
+        "it": "Tiri d'azzardo"
+    },
+    "gamesTable": {
+        "en": "At the table",
+        "it": "Al tavolo"
+    },
+    "gamesHolotapes": {
+        "en": "Holotapes",
+        "it": "Olonastri"
+    },
+    "gamesTtrpg": {
+        "en": "Games of chance",
+        "it": "Giochi d'azzardo"
+    },
+    "gamesTtrpgDescription": {
+        "en": "Gambling as a test, with the Royal Flush/New Vegas rules: bet caps, roll Luck + a skill, spend AP to win more.",
+        "it": "Il gioco d'azzardo come test, con le regole di Royal Flush/New Vegas: punta tappi, tira Fortuna + un'abilità, spendi PA per vincere di più."
+    },
+    "gamesHomebrew": {
+        "en": "Games of chance (Homebrew)",
+        "it": "Giochi d'azzardo (Homebrew)"
+    },
+    "gamesHomebrewDescription": {
+        "en": "Community rules: stake presets for successes, complication range and caps, all editable; a win doubles the bet.",
+        "it": "Regole della community: preset della posta per successi, raggio di complicazione e tappi, tutti modificabili; una vittoria raddoppia la puntata."
+    },
+    "gambleStakeLevel": {
+        "en": "Stakes",
+        "it": "Posta in gioco"
+    },
+    "gambleStakeLow": {
+        "en": "Low",
+        "it": "Bassa"
+    },
+    "gambleStakeRaised": {
+        "en": "Raised",
+        "it": "Alzata"
+    },
+    "gambleStakeRisky": {
+        "en": "Risky",
+        "it": "Rischiosa"
+    },
+    "gambleStakeHigh": {
+        "en": "High",
+        "it": "Alta"
+    },
+    "gambleStakeExtreme": {
+        "en": "Extreme",
+        "it": "Estrema"
+    },
+    "gambleComplicationFrom": {
+        "en": "Complication from",
+        "it": "Complicazione da"
+    },
+    "gambleMultiplier": {
+        "en": "Win ×",
+        "it": "Vincita ×"
+    },
+    "gambleComplications": {
+        "en": "Complications: {{count}}",
+        "it": "Complicazioni: {{count}}"
+    },
+    "gambleHbDice": {
+        "en": "Thrown dice (craps, roulette)",
+        "it": "Dadi lanciati (craps, roulette)"
+    },
+    "gambleHbNumbers": {
+        "en": "Numbers (blackjack, keno)",
+        "it": "Calcolo (blackjack, keno)"
+    },
+    "gambleHbBluff": {
+        "en": "Bluff (poker)",
+        "it": "Bluff (poker)"
+    },
+    "gambleHbMachines": {
+        "en": "Machines (slots, robot dealers)",
+        "it": "Macchine (slot, croupier robot)"
+    },
+    "gambleHbSports": {
+        "en": "Physical (sports, fights)",
+        "it": "Fisici (sport, combattimenti)"
+    },
+    "gamesBlackjack": {
+        "en": "Blackjack Table",
+        "it": "Tavolo da Blackjack"
+    },
+    "gamesBlackjackDescription": {
+        "en": "A real hand against the dealer, for caps. Bet 0 to play for free.",
+        "it": "Una vera mano contro il banco, per tappi. Punta 0 per giocare gratis."
+    },
+    "skySentry": {
+        "en": "Sky Sentry",
+        "it": "Sky Sentry"
+    },
+    "skySentryDescription": {
+        "en": "Warheads rain on four towns. Fire interceptors from three batteries: each bursts in a cloud that takes out every warhead it touches, even in a chain. Ammo is short, and some warheads split.",
+        "it": "Testate in caduta su quattro città. Spara intercettori da tre batterie: ognuno esplode in una nube che distrugge ogni testata che tocca, anche a catena. Le munizioni sono poche e alcune testate si dividono."
+    },
+    "skySentryWave": {
+        "en": "Wave",
+        "it": "Ondata"
+    },
+    "skySentryAmmo": {
+        "en": "Interceptors",
+        "it": "Intercettori"
+    },
+    "skySentryControls": {
+        "en": "Touch the sky ahead of a warhead: the nearest battery with ammo fires there",
+        "it": "Tocca il cielo davanti a una testata: spara la batteria più vicina con munizioni"
+    },
+    "scavDash": {
+        "en": "Scav Dash",
+        "it": "Scav Dash"
+    },
+    "scavDashDescription": {
+        "en": "Run down a three-lane road, dodge radroaches and mines, grab caps. It gets faster the longer you last.",
+        "it": "Corri su una strada a tre corsie, schiva radscarafaggi e mine, prendi i tappi. Più resisti, più va veloce."
+    },
+    "gambleChance": {
+        "en": "Game of chance",
+        "it": "Gioco d'azzardo"
+    },
+    "gambleBlackjack": {
+        "en": "Blackjack",
+        "it": "Blackjack"
+    },
+    "gamblePoker": {
+        "en": "Poker",
+        "it": "Poker"
+    },
+    "gambleCaravan": {
+        "en": "Caravan",
+        "it": "Caravan"
+    },
+    "gambleOpponentSuccesses": {
+        "en": "Opponent's successes",
+        "it": "Successi dell'avversario"
+    },
+    "gambleOpposedWon": {
+        "en": "You win",
+        "it": "Hai vinto"
+    },
+    "gambleOpposedLost": {
+        "en": "You lose",
+        "it": "Hai perso"
+    },
+    "gambleTie": {
+        "en": "Tie: roll again",
+        "it": "Pareggio: ritirate"
+    },
+    "gambleDice": {
+        "en": "Craps / roulette",
+        "it": "Dadi / roulette"
+    },
+    "gambleStake": {
+        "en": "Stake",
+        "it": "Posta"
+    },
+    "gambleAddItem": {
+        "en": "+ Item",
+        "it": "+ Oggetto"
+    },
+    "gambleAddFavor": {
+        "en": "+ Favor",
+        "it": "+ Favore"
+    },
+    "gambleHand": {
+        "en": "Hand",
+        "it": "Mano"
+    },
+    "gambleLoserNote": {
+        "en": "Depending on the game and the stakes, the GM may make you lose more than you bet.",
+        "it": "A seconda del gioco e della posta, il GM può farti perdere più di quanto hai puntato."
+    },
+    "gambleEven": {
+        "en": "Even",
+        "it": "Pari"
+    },
+    "gambleOdd": {
+        "en": "Odd",
+        "it": "Dispari"
+    },
+    "gamesBet": {
+        "en": "Bet",
+        "it": "Puntata"
+    },
+    "gamesInPlay": {
+        "en": "In play",
+        "it": "In gioco"
+    },
+    "blackjackDeal": {
+        "en": "Deal",
+        "it": "Distribuisci"
+    },
+    "blackjackHit": {
+        "en": "Hit",
+        "it": "Carta"
+    },
+    "blackjackStand": {
+        "en": "Stand",
+        "it": "Stai"
+    },
+    "blackjackDouble": {
+        "en": "Double",
+        "it": "Raddoppia"
+    },
+    "blackjackDealer": {
+        "en": "Dealer",
+        "it": "Banco"
+    },
+    "blackjackYou": {
+        "en": "You",
+        "it": "Tu"
+    },
+    "blackjackOutcomeBlackjack": {
+        "en": "Blackjack!",
+        "it": "Blackjack!"
+    },
+    "blackjackOutcomeWin": {
+        "en": "You win",
+        "it": "Hai vinto"
+    },
+    "blackjackOutcomePush": {
+        "en": "Push",
+        "it": "Pareggio"
+    },
+    "blackjackOutcomeLose": {
+        "en": "The dealer wins",
+        "it": "Vince il banco"
+    },
+    "blackjackOutcomeBust": {
+        "en": "Bust",
+        "it": "Sballato"
+    },
+    "blackjackRules": {
+        "en": "Dealer stands on 17 · blackjack pays 3:2 · closing mid-hand returns the bet",
+        "it": "Il banco sta a 17 · il blackjack paga 3:2 · chiudere a mano in corso restituisce la puntata"
+    },
+    "holotapeStart": {
+        "en": "Start",
+        "it": "Inizia"
+    },
+    "holotapeScore": {
+        "en": "Score",
+        "it": "Punti"
+    },
+    "holotapeBest": {
+        "en": "Best",
+        "it": "Record"
+    },
+    "holotapeNewBest": {
+        "en": "New best!",
+        "it": "Nuovo record!"
+    },
+    "scavDashControls": {
+        "en": "Touch the left or right half of the road, or use the arrow keys",
+        "it": "Tocca la metà sinistra o destra della strada, o usa le frecce"
+    },
+    "gambleGame": {
+        "en": "Game",
+        "it": "Gioco"
+    },
+    "gambleBet": {
+        "en": "Guess",
+        "it": "Indovina"
+    },
+    "gambleBetPrize": {
+        "en": "+{{ap}} AP",
+        "it": "+{{ap}} PA"
+    },
+    "gambleDiceHint": {
+        "en": "No stake: roll the d20 and, if you guess right, the group gains the AP.",
+        "it": "Nessuna posta: tira il d20 e, se indovini, il gruppo guadagna i PA."
+    },
+    "gambleExact": {
+        "en": "Exact number",
+        "it": "Numero esatto"
+    },
+    "gambleNumber": {
+        "en": "Number",
+        "it": "Numero"
+    },
+    "gambleNotRolled": {
+        "en": "No hand played yet",
+        "it": "Nessuna mano giocata"
+    },
+    "gamblePlay": {
+        "en": "Play",
+        "it": "Gioca"
+    },
+    "holotapeAgain": {
+        "en": "Again",
+        "it": "Ancora"
+    },
+    "gambleTitle": {
+        "en": "Gambling",
+        "it": "Azzardo"
+    },
+    "gamesTradeRoutes": {
+        "en": "Caravan Table",
+        "it": "Tavolo da Caravan"
+    },
+    "gamesTradeRoutesDescription": {
+        "en": "Build three caravans against the computer: reach 21–26 on at least two tracks to win. Wager caps, or play free with a bet of 0.",
+        "it": "Allestisci tre carovane contro il computer: raggiungi 21–26 su almeno due piste per vincere. Punta tappi, oppure gioca gratis puntando 0."
+    },
+    "tradeRoutesStart": {
+        "en": "New game",
+        "it": "Nuova partita"
+    },
+    "tradeRoutesRules": {
+        "en": "Play numbers in ascending or descending order (same suit overrides direction; no consecutive duplicates) · J removes card · Q reverses direction & sets suit · K doubles value · ★ clears suit (on A) or value · max 3 faces per card · Win pays 2×; closing mid-game returns the bet",
+        "it": "Gioca i numeri in ordine crescente o decrescente (stesso seme ignora l'ordine; mai due valori uguali di fila) · J rimuove la carta · Q inverte l'ordine e cambia seme · K raddoppia · ★ rimuove il seme (su A) o il valore · max 3 figure per carta · Vittoria 2×; chiudere a partita in corso restituisce la puntata"
+    },
+    "tradeRoutesYourTurn": {
+        "en": "Your turn: play, discard, or disband",
+        "it": "Tocca a te: gioca, scarta o sciogli"
+    },
+    "tradeRoutesOpening": {
+        "en": "Setup: place a number card on each caravan ({{n}}/{{total}})",
+        "it": "Apertura: metti un numero su ogni carovana ({{n}}/{{total}})"
+    },
+    "tradeRoutesOpponentTurn": {
+        "en": "Opponent is thinking…",
+        "it": "Turno dell'avversario…"
+    },
+    "tradeRoutesOpponentPlayed": {
+        "en": "Opponent {{move}}",
+        "it": "Avversario: {{move}}"
+    },
+    "tradeRoutesOpponent": {
+        "en": "Opponent",
+        "it": "Avversario"
+    },
+    "tradeRoutesYou": {
+        "en": "You",
+        "it": "Tu"
+    },
+    "tradeRoutesCards": {
+        "en": "Hand: {{hand}} · Deck: {{deck}}",
+        "it": "Mano: {{hand}} · Mazzo: {{deck}}"
+    },
+    "tradeRoutesDeck": {
+        "en": "Deck ({{n}})",
+        "it": "Mazzo ({{n}})"
+    },
+    "tradeRoutesPlayHere": {
+        "en": "Play here",
+        "it": "Gioca qui"
+    },
+    "tradeRoutesDiscard": {
+        "en": "Discard card",
+        "it": "Scarta carta"
+    },
+    "tradeRoutesDisband": {
+        "en": "Disband {{name}}",
+        "it": "Sciogli {{name}}"
+    },
+    "tradeRoutesLogDiscard": {
+        "en": "discarded {{card}}",
+        "it": "ha scartato {{card}}"
+    },
+    "tradeRoutesLogDisband": {
+        "en": "disbanded {{name}}",
+        "it": "ha sciolto {{name}}"
+    },
+    "tradeRoutesOutcomeWin": {
+        "en": "Victory! You outbid the opponent on the tracks",
+        "it": "Vittoria! Hai venduto più carovane dell'avversario"
+    },
+    "tradeRoutesOutcomeLose": {
+        "en": "Defeat! The opponent won the tracks",
+        "it": "Sconfitta! L'avversario ha conquistato le piste"
+    },
+    "tradeRoutesOutcomeDraw": {
+        "en": "Stalemate: no moves left, it's a draw",
+        "it": "Stallo: nessuna mossa possibile, pareggio"
+    },
+    "injuryAdd": {
+        "en": "Add injury",
+        "it": "Aggiungi ferita"
+    },
+    "injuryNone": {
+        "en": "No injuries",
+        "it": "Nessuna ferita"
+    },
+    "injuryOpen": {
+        "en": "Open",
+        "it": "Aperta"
+    },
+    "injuryTreated": {
+        "en": "Treated",
+        "it": "Curata"
+    },
+    "injuryTreat": {
+        "en": "Treat",
+        "it": "Cura"
+    },
+    "injuryReopen": {
+        "en": "Reopen",
+        "it": "Riapri"
+    },
+    "injuryHeal": {
+        "en": "Heal",
+        "it": "Guarisci"
+    },
+    "injuryPenaltyHead": {
+        "en": "Lose your next turn's actions (AP still usable). +2 difficulty to tests relying on sight.",
+        "it": "Perdi le azioni del tuo prossimo turno (puoi comunque spendere PA). +2 difficoltà alle prove che richiedono la vista."
+    },
+    "injuryPenaltyTorso": {
+        "en": "Bleeding: 2 CD physical damage at the end of each of your turns, ignoring DR.",
+        "it": "Emorragia: 2 DC di danni fisici alla fine di ogni tuo turno, ignorando la RD."
+    },
+    "injuryPenaltyArm": {
+        "en": "Drop what that hand holds. No actions using this arm.",
+        "it": "Lasci cadere ciò che tieni in quella mano. Nessuna azione con questo braccio."
+    },
+    "injuryPenaltyLeg": {
+        "en": "Fall prone. No Sprint; Move is a major action.",
+        "it": "Cadi prono. Non puoi Scattare; Muoverti è un'azione maggiore."
+    },
+    "displayScanLines": {
+        "en": "Scan Lines",
+        "it": "Linee di Scansione"
+    },
+    "displayFlicker": {
+        "en": "Flicker",
+        "it": "Sfarfallio"
+    },
+    "displayGlow": {
+        "en": "Glow",
+        "it": "Alone"
+    },
+    "displayMedium": {
+        "en": "Medium",
+        "it": "Medio"
+    },
+    "displayHigh": {
+        "en": "High",
+        "it": "Alto"
     }
 }

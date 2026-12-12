@@ -20,6 +20,7 @@
     position: absolute;
     width: 80px;
     z-index: var(--z-raised);
+    cursor: pointer;
 }
 .apparel-stat > div:first-child {
     background-color: var(--primary-color);
@@ -83,4 +84,24 @@
 }
 .apparel-stat__value {
     font-size: var(--fs-xs);
+}
+
+/* Injury badge on the location's top-right corner: out of the flow, so the box keeps its size.
+   A disc in the failure color (open injury) or warning color (treated), the icon cut out of it. */
+.apparel-stat__injury {
+    position: absolute;
+    top: calc(var(--space-s) * -1);
+    right: calc(var(--space-s) * -1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 50%;
+    background-color: var(--failure-color);
+    color: var(--secondary-color);
+    font-size: var(--fs-2xs);
+}
+.apparel-stat__injury.is-treated {
+    background-color: var(--warning-color);
 }

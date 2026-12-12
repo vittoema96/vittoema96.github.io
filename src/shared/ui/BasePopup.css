@@ -57,6 +57,16 @@ dialog > footer {
     overflow-wrap: anywhere;
     text-wrap: balance;
 }
+/* A title that would wrap steps down a size first (PopupHeader measures it) */
+.popup__title[data-fit='xl'] {
+    font-size: var(--fs-xl);
+}
+.popup__title[data-fit='l'] {
+    font-size: var(--fs-l);
+}
+.popup__title[data-fit='m'] {
+    font-size: var(--fs-m);
+}
 .popup__close {
     grid-column: 3;
 }

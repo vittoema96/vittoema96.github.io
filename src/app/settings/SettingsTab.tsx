@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useSubTab } from '@/shared/hooks/useSubTab.ts';
 import SubTabs from '@/shared/ui/SubTabs.tsx';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
+import { SoundManager } from '@/services/SoundManager.ts';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import PartyPanel from '@/app/party/PartyPanel.tsx';
 import SystemSettings from '@/app/settings/SystemSettings.tsx';
@@ -34,6 +35,13 @@ function SettingsTab({ overseerParty }: Readonly<{ overseerParty?: ReactNode }>)
     const gmSlots = useOverseerStore(state => state.slots);
     const openGm = useOverseerStore(state => state.openGm);
     const exitGm = useOverseerStore(state => state.exitGm);
+
+    // Switching to a character leaves the GM console and plays the selection sound
+    const chooseCharacter = (index: number) => {
+        exitGm();
+        setActiveSlot(index);
+        SoundManager.play('itemSelect');
+    };
     const deleteGm = useOverseerStore(state => state.deleteGm);
 
     // Read clean store actions and state from Context
@@ -172,19 +180,14 @@ function SettingsTab({ overseerParty }: Readonly<{ overseerParty?: ReactNode }>)
                                 key={index}
                                 selected={activeGm === null && activeSlot === index}
                                 selectRole="radio"
-                                onSelect={() => {
-                                    exitGm();
-                                    setActiveSlot(index);
-                                }}
+                                onSelect={() => chooseCharacter(index)}
                                 lead={
                                     <input
                                         type="radio"
                                         name="activeCharacter"
                                         checked={activeGm === null && activeSlot === index}
-                                        onChange={() => {
-                                            exitGm();
-                                            setActiveSlot(index);
-                                        }}
+                                        // The click reaches the row's onSelect (no double sound)
+                                        readOnly
                                         tabIndex={-1}
                                         aria-hidden="true"
                                     />

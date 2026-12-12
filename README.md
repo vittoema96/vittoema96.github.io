@@ -391,7 +391,7 @@ These features are not on the near-term roadmap and may remain outside the app's
 
 ~~The app runs locally, with no backend, shared party, or connection to other players or a Game Master. There is no cloud synchronization.~~
 
-The party now exists in a limited form, but **party mechanics will be one of the last things to be implemented**. The current implementation allows **cross-party PA tracking**: players in the same group can see the shared group PA. Dice rolls and the perk buttons in the damage popup spend and add PA on their own; everything else is changed **manually**, and the app does not connect to a Game Master. See [Party and Action Points](#party-and-action-points-pa).
+The party now exists in a limited form, but **party mechanics will be one of the last things to be implemented**. The current implementation allows **cross-party PA tracking**: players in the same group can see the shared group PA. Dice rolls and the perk buttons in the damage popup spend and add PA on their own; everything else is changed **manually**. A Game Master can follow the party from the [Overseer console](#-features) (beta). See [Party and Action Points](#party-and-action-points-pa).
 
 > **Party PA tracking is experimental (beta).** It may lose data, show stale values, or fail to sync. Do not rely on it as the official record.
 
@@ -420,6 +420,7 @@ Some effects already have **manual activation buttons** that handle part of thei
     - Calculate derived statistics such as Defense, Initiative, Melee Damage, HP, and carrying capacity.
     - Apply supported origin, perk, and trait effects.
     - Save changes automatically to local browser storage.
+    - Track injuries per body location: tap a location on the body diagram to add, treat, reopen or heal its injury. The badge shows open and treated injuries; the penalties are shown, not applied.
 - **Inventory:**
     - Weapons, apparel, supplies, and ammunition in expandable item cards.
     - Weapon and apparel modifications, plus equipment-layer conflict detection.
@@ -438,12 +439,17 @@ Some effects already have **manual activation buttons** that handle part of thei
 - **Interactive map:**
     - Zoomable and pannable **New Vegas and Commonwealth maps** (+ Capital Wasteland but markers are absent at the moment).
     - Unlock markers using the [codes below](#-map-unlock-codes).
+- **Games (DATA → Games):**
+    - **Gambling rolls:** games of chance with the tabletop rules (Royal Flush, New Vegas): a Luck + skill test, or a d20 bet for craps and roulette, which stakes no caps and wins 1–3 AP. A win pays the stake again (×2) and can spend AP on Double Downs (×3, ×3.5, ×3.75) (not in blackjack and Caravan, which win The Pot), Alternative Bets (an item) and Favors, mixed freely; a loss reminds the GM that it may cost more than the stake. Caravan is an opposed test: the GM enters the opponent's successes. Each Play settles the previous hand, a Hand line shows its caps and the total counts every hand until the popup closes (blackjack and Caravan too). A second entry uses homebrew rules: stake presets fill in the successes needed and the complication range and suggest the caps to bet, all still editable; the type of game sets the skill; a win doubles the bet, or pays the multiplier the GM sets. Games between several players are not supported yet.
+    - **At the table:** blackjack against the dealer and a Caravan card game against the computer, for caps. Closing in the middle of a hand returns its bet.
+    - **Holotapes:** two original arcade games, Scav Dash (dodge hazards on a three-lane road) and Sky Sentry (real-time missile defense: interceptors from three batteries, chain bursts, splitting warheads). Best scores are kept on the device.
+- **Overseer (GM) console (beta):** Settings → Characters has 3 GM slots next to the character ones. The console shows the group PA, the GM's own AP and one card per player, sorted by initiative: HP, rads, Luck, Defense and damage resistance by body part. Tap a card for the player's full sheet, read-only. Players' sheets are read from the party, also while they are offline.
 - **Action Points (PA):** dice rolls and the damage popup's perk buttons spend and add them on their own; change them manually with `+` and `-` for everything else. Group PA sharing is **experimental (beta)**. See [Party and Action Points](#party-and-action-points-pa).
 - **Settings:**
     - English and Italian.
     - Weight displayed in kg or lb.
     - Fallout 3 (green), New Vegas (amber), Old World Blues (blue), Dead Money (red), The Institute (white), and The Kings (purple) themes.
-    - CRT effects with normal, no-flicker, and off options.
+    - Display effects: scan lines, flicker and text glow, each off, medium or high. The old CRT setting carries over.
     - Up to **10 character slots**, with per-character JSON import/export. See [backups and transfers](#backups-and-transfers).
 
 ---
@@ -650,12 +656,12 @@ Special thanks to [crindor7](https://github.com/crindor7) for providing the Comm
 
 - **STAT:** edit attributes and skills; select a skill to open the D20 roller.
 - **INV:** use the `+` next to a category to add items; use a weapon's crosshair button to open the D6 damage roller.
-- **DATA:** manage character details, perks, and traits, including supported manual actions.
+- **DATA:** manage character details, perks, and traits, including supported manual actions. The **Games** sub-tab has gambling rolls with the tabletop rules, card games at the table and the holotape games.
 - **MAP:** explore New Vegas and Commonwealth and unlock locations with codes.
 - **Header:** the PA box to the left of the title shows the Action Points value (tap it to edit). HP, caps and weight are on the right; tap them to edit.
 - **Settings (gear icon)** has three sub-tabs:
     - **Characters:** select, export, import or delete character slots.
-    - **System:** language, theme, region, weight unit (kg or lb), CRT effects, and Reset Memory.
+    - **System:** language, theme, region, weight unit (kg or lb), display effects (scan lines, flicker, glow), and Reset Memory.
     - **Party:** create or join a group, and see its members. See [Party and Action Points](#party-and-action-points-pa).
 - **Companion (person icon):** appears only when the active character has companions.
 
@@ -694,7 +700,7 @@ On mobile, one tab is displayed at a time. On desktop-sized screens, STAT stays 
 - Leaving a group or deleting a character is recorded on the relays only if the device is online; otherwise it is retried later.
 - An item sent to a player who does not open the app within **30 days** is lost: the relays drop the transfer.
 - A pool above 6 (Inspirational) is not seen by members on an older version of the app until they update.
-- **Published data:** names, origin, level, the group PA value each member set, a heartbeat and the items sent between members are published to the public relays above, where they can be read by anyone who has the group's code.
+- **Published data:** names, origin, level, the group PA value each member set, a heartbeat, the items sent between members and each member's full character sheet (for the Overseer console, encrypted with a key derived from the group's code) are published to the public relays above, where they can be read by anyone who has the group's code.
 - Party features have not been tested on many devices or networks. Treat the group PA as a helper, not as the official record.
 
 ### Backups and transfers

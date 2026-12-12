@@ -39,6 +39,11 @@
     flex: 0 0 calc((100% - 3 * 0.5rem) / 4);
 }
 
+/* Clickable: the edit-mode selection and the luck replenish button */
+.special.is-editable,
+.sub-special {
+    cursor: pointer;
+}
 .special::before,
 .sub-special::before {
     content: '';

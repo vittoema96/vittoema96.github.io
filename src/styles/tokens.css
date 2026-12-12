@@ -3,9 +3,10 @@
 :root {
     /* Semantic color defaults (themes may override for better palette blending) */
     --success-color: #0088ff;
-    --failure-color: #dc143c;
+    /* Failures, errors, open injuries and destructive (delete) buttons. Light enough for text on
+       every theme background (at least 4.5:1) */
+    --failure-color: #ff5c5c;
     --shadow-color: rgba(0, 0, 0, 0.5);
-    --delete-button-color: #ff4d4d;
     --special-text-color: #ffdb58;
     --warning-color: #f0ad4e;
 

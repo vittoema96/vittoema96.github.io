@@ -291,6 +291,7 @@
 
 /* Card Description Overlay */
 .card-description-overlay {
+    cursor: pointer; /* a click anywhere closes it */
     position: absolute;
     top: 0;
     left: 0;
@@ -442,8 +443,7 @@
     opacity: var(--opacity-soft);
     flex-shrink: 0;
     vertical-align: -0.125em;
-    filter: drop-shadow(0 0 5px var(--animation-glow-color))
-        drop-shadow(0 0 10px var(--animation-glow-color));
+    filter: drop-shadow(0 0 5px var(--glow-color)) drop-shadow(0 0 10px var(--glow-color));
 }
 
 .card-stat-compact__value,

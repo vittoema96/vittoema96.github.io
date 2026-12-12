@@ -43,10 +43,43 @@ export const WEIGHT_UNITS = {
 export type WeightUnit = keyof typeof WEIGHT_UNITS;
 export const DEFAULT_WEIGHT_UNIT: WeightUnit = 'kg';
 
-// ─── Display Effect ───────────────────────────────────────────────────────────
+// ─── Display Effects ──────────────────────────────────────────────────────────
 
-export const DISPLAY_EFFECTS = ['on', 'noFlicker', 'off'] as const;
-export type DisplayEffect = (typeof DISPLAY_EFFECTS)[number];
+/** Every display effect has the same three levels. */
+export const EFFECT_LEVELS = ['off', 'medium', 'high'] as const;
+export type EffectLevel = (typeof EFFECT_LEVELS)[number];
+
+/**
+ * scanLines: CRT scan lines over the whole screen. flicker: brightness pulses, independent of
+ * the scan lines. glow: halo around text, icons and some containers.
+ */
+export interface DisplayEffects {
+    scanLines: EffectLevel;
+    flicker: EffectLevel;
+    glow: EffectLevel;
+}
+export const DISPLAY_EFFECT_KEYS = ['scanLines', 'flicker', 'glow'] as const;
+
+/**
+ * Medium is the closest match to the app's old default look (the retired CRT_effect 'on'): the
+ * glow is the same, lines and flicker are a little stronger. High is stronger still.
+ */
+export const DEFAULT_DISPLAY_EFFECTS: DisplayEffects = {
+    scanLines: 'medium',
+    flicker: 'medium',
+    glow: 'medium',
+};
+
+/**
+ * The retired single setting (CRT_effect) as the closest levels that replace it. The old lines
+ * flickered (about 13% dark on average, 'on') or were static and faint (5%, 'noFlicker'); the
+ * nearest new levels are medium (18% lines, a 13% pulse), a little stronger.
+ */
+const LEGACY_DISPLAY_EFFECTS: Record<string, Pick<DisplayEffects, 'scanLines' | 'flicker'>> = {
+    on: { scanLines: 'medium', flicker: 'medium' },
+    noFlicker: { scanLines: 'medium', flicker: 'off' },
+    off: { scanLines: 'off', flicker: 'off' },
+};
 
 // ─── Sound Effects ────────────────────────────────────────────────────────────
 
@@ -56,7 +89,11 @@ export const DEFAULT_SOUND_ENABLED = true;
 // ─── Storage ──────────────────────────────────────────────────────────────────
 
 type UISettings = {
-    CRT_effect?: DisplayEffect;
+    /** Retired 2026-12-12: replaced by SCAN_LINES and FLICKER (migrateLegacyKeys). */
+    CRT_effect?: string;
+    SCAN_LINES?: EffectLevel;
+    FLICKER?: EffectLevel;
+    GLOW?: EffectLevel;
     THEME?: Theme;
     LANGUAGE?: Language;
     REGION?: MapRegion;
@@ -92,6 +129,17 @@ const migrateLegacyKeys = (settings: UISettings): void => {
             localStorage.removeItem('theme');
             migrated = true;
         }
+    }
+
+    // 2026-12-12: the single CRT_effect (on / noFlicker / off) became scan lines + flicker.
+    if (settings.CRT_effect !== undefined) {
+        const legacy = LEGACY_DISPLAY_EFFECTS[settings.CRT_effect];
+        if (legacy) {
+            settings.SCAN_LINES ??= legacy.scanLines;
+            settings.FLICKER ??= legacy.flicker;
+        }
+        delete settings.CRT_effect;
+        migrated = true;
     }
 
     if (migrated) {
@@ -228,23 +276,39 @@ export class UISettingsManager {
         return unit;
     }
 
-    // ── Display Effect ─────────────────────────────────────────────────────────
+    // ── Display Effects ────────────────────────────────────────────────────────
 
-    static getCurrentDisplayEffect(): DisplayEffect {
-        return loadSettings().CRT_effect ?? 'on';
+    static getDisplayEffects(): DisplayEffects {
+        const saved = loadSettings();
+        const level = (value: unknown, fallback: EffectLevel): EffectLevel =>
+            EFFECT_LEVELS.includes(value as EffectLevel) ? (value as EffectLevel) : fallback;
+        return {
+            scanLines: level(saved.SCAN_LINES, DEFAULT_DISPLAY_EFFECTS.scanLines),
+            flicker: level(saved.FLICKER, DEFAULT_DISPLAY_EFFECTS.flicker),
+            glow: level(saved.GLOW, DEFAULT_DISPLAY_EFFECTS.glow),
+        };
     }
 
-    static applyDisplayEffect(
-        effect: DisplayEffect = UISettingsManager.getCurrentDisplayEffect(),
-    ): DisplayEffect {
-        document.body.dataset['crt'] = effect;
-        return effect;
+    /** Sets body data-scan-lines / data-flicker / data-glow, read by styles.css and base.css. */
+    static applyDisplayEffects(
+        effects: DisplayEffects = UISettingsManager.getDisplayEffects(),
+    ): DisplayEffects {
+        document.body.dataset['scanLines'] = effects.scanLines;
+        document.body.dataset['flicker'] = effects.flicker;
+        document.body.dataset['glow'] = effects.glow;
+        return effects;
     }
 
-    /** Persists and applies a display effect. */
-    static setDisplayEffect(effect: DisplayEffect): DisplayEffect {
-        saveSettings({ ...loadSettings(), CRT_effect: effect });
-        return UISettingsManager.applyDisplayEffect(effect);
+    /** Persists and applies some of the display effects. */
+    static setDisplayEffects(changes: Partial<DisplayEffects>): DisplayEffects {
+        const next = { ...UISettingsManager.getDisplayEffects(), ...changes };
+        saveSettings({
+            ...loadSettings(),
+            SCAN_LINES: next.scanLines,
+            FLICKER: next.flicker,
+            GLOW: next.glow,
+        });
+        return UISettingsManager.applyDisplayEffects(next);
     }
 
     // ── Sound Effects ──────────────────────────────────────────────────────────
@@ -264,6 +328,6 @@ export class UISettingsManager {
     /** Call once at app startup before React renders to avoid visual flicker. */
     static applyAll(): void {
         UISettingsManager.applyTheme();
-        UISettingsManager.applyDisplayEffect();
+        UISettingsManager.applyDisplayEffects();
     }
 }

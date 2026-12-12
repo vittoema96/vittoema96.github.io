@@ -1,5 +1,5 @@
 import { getModifiedItemData } from '@/features/character/calculations/equipment.ts';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { useTranslation } from 'react-i18next';
 import { BodyPart } from '@/features/item/types.ts';
@@ -82,8 +82,19 @@ export interface D20PopupProps {
     usingItem?: CharacterItem | undefined;
     /** Starting difficulty, when the caller knows it. The player can always change it. */
     difficulty?: number | undefined;
+    /** Lowest die that is a complication, when the caller widens the range (20 by default). */
+    complicationFrom?: number | undefined;
+    /** Told the outcome after the roll and after every reroll or difficulty change. */
+    onResult?: ((result: D20RollResult) => void) | undefined;
     onClose: () => void;
 }
+
+export type D20RollResult = {
+    success: boolean;
+    apGained: number;
+    successes: number;
+    complications: number;
+};
 
 const MAX_DIFFICULTY = 10;
 
@@ -93,6 +104,8 @@ function D20Popup({
     usingItem,
     roller,
     difficulty: initialDifficulty,
+    complicationFrom = 20,
+    onResult,
     onClose,
 }: Readonly<D20PopupProps>) {
     const { t } = useTranslation();
@@ -211,7 +224,7 @@ function D20Popup({
     const criticalValue = hasSpecialty ? Math.max(skillValue, 1) : 1;
 
     const extraComplications: number[] = [];
-    let baseComplication = 20;
+    let baseComplication = complicationFrom;
     if (isType(itemData, 'weapon')) {
         if (itemData.QUALITIES.includes('qualityUnreliable')) {
             baseComplication -= 1;
@@ -338,6 +351,22 @@ function D20Popup({
     // Successes above the difficulty become AP for the group, on the player's own tests only
     // (not a companion's or the Mysterious Stranger's)
     const apGained = isSuccess && !roller ? successCount - difficulty! : 0;
+
+    const onResultRef = useRef(onResult);
+    onResultRef.current = onResult;
+    const complicationCount = hasRolled
+        ? diceValues.filter(value => value !== '?' && value >= complicationValue).length
+        : 0;
+    useEffect(() => {
+        if (hasRolled) {
+            onResultRef.current?.({
+                success: isSuccess,
+                apGained,
+                successes: successCount,
+                complications: complicationCount,
+            });
+        }
+    }, [hasRolled, isSuccess, apGained, successCount, complicationCount]);
 
     // AP gained are added when the popup closes or opens the damage roll. Rerolls and difficulty
     // changes after that add or remove only the difference.

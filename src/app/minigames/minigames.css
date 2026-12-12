@@ -1,0 +1,277 @@
+/* DATA → GAMES list */
+.game-row__icon {
+    width: 1.5rem;
+    text-align: center;
+    font-size: var(--fs-l);
+}
+/* The description is short: shown in full, never cut to one line */
+.game-row .list-row__subtitle {
+    white-space: normal;
+    overflow: visible;
+}
+
+/* Caps total with its icon, as in the trade popup */
+.caps-amount {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Gambling: the d20 (craps/roulette), the result and the AP it gave, on one row */
+.gamble-popup__outcome {
+    gap: var(--space-m);
+    min-height: 3rem;
+}
+.gamble-popup__outcome .d20-dice {
+    flex: none;
+}
+
+/* Blackjack: name and total left, cards right */
+.blackjack__hand {
+    gap: var(--space-m);
+    flex-wrap: nowrap;
+}
+.blackjack__side {
+    flex: none;
+    min-width: 4.5rem;
+}
+.blackjack__cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+    min-width: 0;
+}
+.playing-card {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem;
+    height: 3rem;
+    border: var(--border-primary-thin);
+    border-radius: var(--radius-m);
+    font-size: var(--fs-m);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+.playing-card--red {
+    color: var(--warning-color);
+}
+.playing-card--back {
+    background: repeating-linear-gradient(
+        45deg,
+        var(--primary-color-faint) 0 4px,
+        transparent 4px 8px
+    );
+}
+
+/* Scav Dash: the road takes the popup width; touching a half changes lane */
+.scav-dash__road {
+    display: grid;
+    gap: 2px;
+    width: 100%;
+    padding: 2px;
+    border: var(--border-primary-thin);
+    border-radius: var(--radius-m);
+    touch-action: none;
+    user-select: none;
+    cursor: pointer;
+}
+.scav-dash__road.is-over {
+    border-color: var(--failure-color);
+}
+.scav-dash__cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 2;
+    background: var(--primary-color-faint);
+    font-size: var(--fs-l);
+}
+.scav-dash__cell--player {
+    outline: 1px solid var(--primary-color);
+}
+
+/* Sky Sentry: a canvas drawn in the theme's color, sized to fit a phone screen */
+.sky-sentry__sky {
+    display: block;
+    width: min(100%, 48vh);
+    aspect-ratio: 3 / 4;
+    margin: 0 auto;
+    color: var(--primary-color);
+    background: var(--primary-color-faint);
+    border: var(--border-primary-thin);
+    border-radius: var(--radius-m);
+    touch-action: none;
+    user-select: none;
+    cursor: crosshair;
+}
+.sky-sentry__sky.is-over {
+    border-color: var(--failure-color);
+}
+.sky-sentry__stats {
+    align-items: end;
+    white-space: nowrap;
+}
+
+/* Trade routes: three fleet columns per side, the routes between them, the hand below */
+.trade-routes__info {
+    min-height: 1.2rem;
+}
+.trade-routes__fleets,
+.trade-routes__routes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-s);
+}
+.trade-routes__routes {
+    text-align: center;
+}
+.trade-routes__fleet {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding: 2px;
+    border: var(--border-primary-thin);
+    border-radius: var(--radius-m);
+}
+/* The opponent's cards grow toward the middle, with the value next to the routes */
+.trade-routes__fleets--opponent .trade-routes__fleet,
+.trade-routes__fleets--opponent .trade-routes__pile {
+    flex-direction: column-reverse;
+}
+.trade-routes__fleet.is-target {
+    border-color: var(--primary-color);
+    background: var(--primary-color-faint);
+}
+/* The name carved on the table for this caravan */
+.trade-routes__fleet-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0 var(--space-xs);
+    font-size: var(--fs-2xs);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    opacity: var(--opacity-muted);
+}
+.trade-routes__fleet-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    padding: 0 var(--space-xs);
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+}
+.trade-routes__fleet-head:enabled {
+    cursor: pointer;
+}
+.trade-routes__pile {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 1.6rem;
+}
+.trade-routes__card {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+    padding: 0 var(--space-xs);
+    min-height: 1.4rem;
+    background: var(--primary-color-faint);
+    border: 1px solid transparent;
+    border-radius: var(--radius-s, 2px);
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+}
+.trade-routes__card.is-target {
+    border-color: var(--primary-color);
+    cursor: pointer;
+}
+.trade-routes__face {
+    font-size: var(--fs-s);
+    opacity: var(--opacity-muted);
+}
+.trade-routes__disband {
+    /* Only the icon is the button, not the width of the column */
+    align-self: center;
+    padding: 2px var(--space-s);
+    background: none;
+    border: none;
+    color: inherit;
+}
+.trade-routes__disband:enabled {
+    cursor: pointer;
+}
+.trade-routes__disband:disabled {
+    opacity: var(--opacity-muted);
+}
+/* While a card is selected the buttons step aside (keeping their place) */
+.trade-routes__disband.is-hidden {
+    visibility: hidden;
+}
+.trade-routes__ready {
+    color: var(--success-color);
+}
+.trade-routes__hand {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-xs);
+}
+.trade-routes__hand-card {
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: var(--radius-m);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+.trade-routes__hand-card:disabled {
+    opacity: var(--opacity-muted);
+    cursor: default;
+}
+.trade-routes__hand-card.is-selected {
+    transform: translateY(-0.4rem);
+}
+.trade-routes__hand-card.is-selected .playing-card {
+    background: var(--primary-color-faint);
+    outline: 1px solid var(--primary-color);
+}
+
+/* Homebrew stake presets: one row of chips, wrapping on narrow screens */
+.gamble-popup__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    width: 100%;
+}
+
+/* The AP spends of a win: the Double Down multipliers, then items, favors, AP used, reset */
+.gamble-popup__spends {
+    gap: var(--space-xs);
+}
+.gamble-popup__double-downs,
+.gamble-popup__extras {
+    align-items: center;
+    gap: var(--space-xs);
+}
+.gamble-popup__spends-ap {
+    margin-left: auto;
+}
+/* The bet of a game in play: label over the amount, on the right like the result */
+.trade-routes__stake {
+    flex: none;
+    align-items: flex-end;
+    white-space: nowrap;
+}

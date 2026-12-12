@@ -58,7 +58,7 @@ function StatGear({
     return (
         <div
             onClick={isEditing ? onSelect : undefined}
-            className={`special${isEditing && selected ? ' is-selected' : ''}`}
+            className={`special${isEditing ? ' is-editable' : ''}${isEditing && selected ? ' is-selected' : ''}`}
             style={style}
             aria-pressed={isEditing ? selected : undefined}
         >

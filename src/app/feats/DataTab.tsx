@@ -12,12 +12,13 @@ import { useSubTab } from '@/shared/hooks/useSubTab.ts';
 import SubTabs from '@/shared/ui/SubTabs.tsx';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import ActionsList from '@/app/feats/ActionsList.tsx';
+import GamesTab from '@/app/minigames/GamesTab.tsx';
 import './DataTab.css';
 
 export default function DataTab() {
     const { t } = useTranslation();
-    const { character, updateCharacter } = useCharacter();
-    const [activeSubTab, selectSubTab] = useSubTab<'character' | 'actions'>('character');
+    const { character, updateCharacter, readOnly } = useCharacter();
+    const [activeSubTab, selectSubTab] = useSubTab<'character' | 'actions' | 'games'>('character');
     const [levelInput, setLevelInput] = useInputNumberState(character.level);
 
     const [background, setBackground] = useState(character.background ?? '');
@@ -57,14 +58,16 @@ export default function DataTab() {
                 tabs={[
                     { id: 'character', label: t('characterData') },
                     { id: 'actions', label: t('actions') },
+                    // Games change caps: not on the Overseer's read-only view
+                    ...(readOnly ? [] : [{ id: 'games' as const, label: t('games') }]),
                 ]}
                 active={activeSubTab}
                 onSelect={selectSubTab}
             />
 
-            {activeSubTab === 'actions' ? (
-                <ActionsList />
-            ) : (
+            {activeSubTab === 'actions' && <ActionsList />}
+            {activeSubTab === 'games' && !readOnly && <GamesTab />}
+            {activeSubTab === 'character' && (
                 <>
                     <FormGrid>
                         <Field label={t('name')} htmlFor="pg_name">

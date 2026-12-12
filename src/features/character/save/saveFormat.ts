@@ -13,6 +13,7 @@ import { SPECIAL, SpecialType } from '@/features/character/model/special.ts';
 import { COMPANION_SKILLS, CompanionSkillType } from '@/features/character/model/companion.ts';
 import { SKILLS, SkillType } from '@/features/character/model/skills.ts';
 import { IMPLANT_IDS } from '@/features/character/model/implants.ts';
+import { INJURY_LOCATIONS } from '@/features/character/model/injuries.ts';
 import { traits, perks } from '@/data';
 import { COMPANION_SPECIAL, CompanionSpecialType } from '@/features/character/model/companion.ts';
 import { CompanionData } from '@/features/character/model/companion.ts';
@@ -169,6 +170,17 @@ export const RawCharacterSchema = z.object({
     currentLuck: z.number().optional(),
     rads: z.number().default(0),
     maxHpBonus: z.number().int().default(0),
+    injuries: z
+        .array(
+            z.object({ location: z.enum(INJURY_LOCATIONS), treated: z.boolean().default(false) }),
+        )
+        .default([])
+        // One injury per location: a repeated location keeps its first entry.
+        .transform(injuries =>
+            injuries.filter(
+                (injury, i) => injuries.findIndex(o => o.location === injury.location) === i,
+            ),
+        ),
 
     items: z.array(CharacterItemSchema).default([]),
     customItems: z.array(CustomItemSchema).default([]),

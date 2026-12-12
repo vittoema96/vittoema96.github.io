@@ -50,7 +50,8 @@
 .equipped-armor-effects__list .tag {
     border: 1px solid var(--primary-color);
     border-radius: var(--radius-pill);
-    box-shadow: 0 0 0.4rem var(--primary-color-half);
+    box-shadow: 0 0 0.4rem
+        color-mix(in srgb, var(--primary-color-half) var(--glow-strength, 100%), transparent);
     letter-spacing: 0.04em;
     padding: var(--space-s) 0.65rem;
     transition:
@@ -59,6 +60,7 @@
 }
 
 .equipped-armor-effects__list .tag:hover {
-    box-shadow: 0 0 0.7rem var(--primary-color-translucent);
+    box-shadow: 0 0 0.7rem
+        color-mix(in srgb, var(--primary-color-translucent) var(--glow-strength, 100%), transparent);
     transform: translateY(-1px);
 }

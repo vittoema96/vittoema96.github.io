@@ -18,7 +18,7 @@
     border: 1px solid var(--primary-color);
     border-radius: var(--radius-s);
     background: var(--secondary-color);
-    box-shadow: 0 0 12px var(--animation-glow-color);
+    box-shadow: 0 0 12px var(--glow-color);
 
     font-size: var(--fs-s);
     animation: toast-slide-in 0.3s ease-out;

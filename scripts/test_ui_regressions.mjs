@@ -43,6 +43,7 @@ const caseNames = [
     'Map unlocking and deferred deletion preserve the latest location codes',
     'Maps and settings fit responsive panels while preserving map interactions and tab scrolling',
     'Theme metadata follows the selected primary color on changes and startup',
+    'Old display effect setting migrates to scan lines, flicker and glow',
 ];
 
 const mapLayoutFixture = `
@@ -639,7 +640,7 @@ const cases = [
     async () => {
         UISettingsManager.setRegion('mojave');
         UISettingsManager.setTheme('theme-fallout-3');
-        UISettingsManager.setDisplayEffect('off');
+        UISettingsManager.setDisplayEffects({ scanLines: 'off', flicker: 'off' });
         await reset({ mapCodes: ['g00d', commonwealthMarkers[0].code] }, 'map-settings');
         const surface = () => document.querySelector('.map-surface');
         document.querySelectorAll('.sub-tabs .sub-tab')[1]?.click(); // System sub-tab holds the region selector
@@ -658,7 +659,8 @@ const cases = [
         const persisted = JSON.parse(localStorage.getItem('PB3K_settings'));
         check(persisted.REGION === 'commonwealth' &&
             persisted.THEME === initialSettings.THEME &&
-            persisted.CRT_effect === initialSettings.CRT_effect,
+            persisted.SCAN_LINES === initialSettings.SCAN_LINES &&
+            persisted.GLOW === initialSettings.GLOW,
             'Region change did not persist or overwrote other settings');
 
         UISettingsManager.setRegion('capitalWasteland');
@@ -909,6 +911,34 @@ const cases = [
         } finally {
             UISettingsManager.setTheme(originalTheme);
             document.body.classList.remove('theme-regression-sentinel');
+        }
+    },
+    async () => {
+        // The retired single display setting (CRT_effect) becomes scan lines + flicker, once
+        const original = localStorage.getItem('PB3K_settings');
+        try {
+            const cases = [
+                ['on', { scanLines: 'medium', flicker: 'medium', glow: 'medium' }],
+                ['noFlicker', { scanLines: 'medium', flicker: 'off', glow: 'medium' }],
+                ['off', { scanLines: 'off', flicker: 'off', glow: 'medium' }],
+            ];
+            for (const [legacy, expected] of cases) {
+                localStorage.setItem('PB3K_settings', JSON.stringify({ CRT_effect: legacy, THEME: 'theme-dead-money' }));
+                const effects = UISettingsManager.getDisplayEffects();
+                check(JSON.stringify(effects) === JSON.stringify(expected),
+                    'CRT_effect ' + legacy + ' migrated to ' + JSON.stringify(effects));
+                const stored = JSON.parse(localStorage.getItem('PB3K_settings'));
+                check(!('CRT_effect' in stored) && stored.THEME === 'theme-dead-money',
+                    'CRT_effect migration kept the old key or lost other settings');
+            }
+            UISettingsManager.setDisplayEffects({ glow: 'off', flicker: 'off' });
+            check(document.body.dataset.glow === 'off' && document.body.dataset.flicker === 'off' &&
+                document.body.dataset.scanLines === 'off', 'Display effects were not applied to the body');
+            check(getComputedStyle(document.body).textShadow === 'none', 'Glow off left the text glow');
+        } finally {
+            if (original === null) localStorage.removeItem('PB3K_settings');
+            else localStorage.setItem('PB3K_settings', original);
+            UISettingsManager.applyAll();
         }
     },
 ];

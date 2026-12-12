@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { DamageType, GenericBodyPart } from '@/features/item/types.ts';
+import { usePopup } from '@/app/shell/PopupContext.tsx';
+import InjuryPopup from '@/app/character/InjuryPopup.tsx';
 import './DamageReductionDisplay.css';
 
 /**
@@ -11,6 +13,7 @@ import './DamageReductionDisplay.css';
 function DamageReductionDisplay() {
     const { t } = useTranslation();
     const { character } = useCharacter();
+    const { open } = usePopup();
     const characterIcon = character.origin.characterSvg;
 
     const isMrHandy = character.origin.id === 'mrHandy';
@@ -41,8 +44,21 @@ function DamageReductionDisplay() {
             className={`activeApparel row l-spaceAround ${isMrHandy ? 'activeApparel--mrhandy' : ''}`}
         >
             {bodyParts.map(({ key, className }) => (
-                <div key={key} className={`apparel-stat ${className}`}>
+                <div
+                    key={key}
+                    className={`apparel-stat ${className}`}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => open(InjuryPopup, { location: key })}
+                    onKeyDown={e => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            open(InjuryPopup, { location: key });
+                        }
+                    }}
+                >
                     <div>{t(key)}</div>
+                    <InjuryMarker location={key} />
                     <div className="row no-gap">
                         <DREntry locationKey={key} damageType="physical" />
                         <DREntry locationKey={key} damageType="energy" />
@@ -55,6 +71,28 @@ function DamageReductionDisplay() {
                 data-icon={characterIcon}
             ></div>
         </div>
+    );
+}
+
+/** Badge on the location's corner: an open injury in full, a treated one dimmed. */
+function InjuryMarker({ location }: Readonly<{ location: GenericBodyPart }>) {
+    const { t } = useTranslation();
+    const { character } = useCharacter();
+    const injury = character.injuries.find(i => i.location === location);
+    if (!injury) {
+        return null;
+    }
+    return (
+        <span
+            className={`apparel-stat__injury${injury.treated ? ' is-treated' : ''}`}
+            title={t(injury.treated ? 'injuryTreated' : 'injuryOpen')}
+        >
+            {/* Droplet when open, bandage when treated: shapes differ, not only colors */}
+            <i
+                className={`fas ${injury.treated ? 'fa-bandage' : 'fa-droplet'}`}
+                aria-hidden="true"
+            />
+        </span>
     );
 }
 

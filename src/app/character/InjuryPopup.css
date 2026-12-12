@@ -1,0 +1,16 @@
+/* Injury of one body location (see InjuryPopup.tsx) */
+.injury-popup__penalty {
+    font-size: var(--fs-s);
+    opacity: var(--opacity-soft);
+    text-align: center;
+}
+.injury-popup__state {
+    text-align: center;
+}
+/* Same colors as the badge on the body diagram */
+.injury-popup__state.is-open {
+    color: var(--failure-color);
+}
+.injury-popup__state.is-treated {
+    color: var(--warning-color);
+}

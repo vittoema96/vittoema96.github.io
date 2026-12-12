@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { GroupState, RosterMember } from '@/app/party/useGroup.ts';
 import PartyStatusDot from '@/app/party/PartyStatusDot.tsx';
 import PlayerSheetView, { formatSeen } from '@/app/overseer/PlayerSheetView.tsx';
 import { calculateCharacter } from '@/features/character/calculations/characterCalculations.ts';
-import type { SheetSnapshot } from '@/features/party/sheetSnapshot.ts';
+import type { Character } from '@/features/character/model/types.ts';
+import type { DamageType, GenericBodyPart } from '@/features/item/types.ts';
 import type { PartySheets } from '@/app/overseer/useSheets.ts';
 import { MAX_OVERSEER_AP } from '@/features/overseer/overseerStorage.ts';
 import Button from '@/shared/ui/Button.tsx';
@@ -29,13 +30,31 @@ function OverseerPartyTab(props: Readonly<Props>) {
     const { sheets, unreadable } = partySheets;
     const [openId, setOpenId] = useState<string | null>(null);
 
+    // Each sheet calculated once, then highest initiative first; players without a readable sheet
+    // go last. Ties keep roster order.
+    const rows = useMemo(
+        () =>
+            players
+                .map(player => {
+                    const sheet = sheets.get(player.memberId);
+                    return { player, character: sheet ? calculateCharacter(sheet.save) : null };
+                })
+                .sort((a, b) => {
+                    if (!a.character || !b.character) {
+                        return (a.character ? 0 : 1) - (b.character ? 0 : 1);
+                    }
+                    return b.character.initiative - a.character.initiative;
+                }),
+        [players, sheets],
+    );
+
     if (!inParty) {
         return <JoinPanel onCreate={props.onCreate} onJoin={props.onJoin} />;
     }
 
     if (openId && sheets.has(openId)) {
         return (
-            <section className="tabContent">
+            <section className="tabContent overseer-sheet-host">
                 <PlayerSheetView
                     players={players}
                     sheets={sheets}
@@ -79,18 +98,11 @@ function OverseerPartyTab(props: Readonly<Props>) {
             {players.length === 0 && <p className="party-hint">{t('partyWaiting')}</p>}
             {players.length > 0 && (
                 <div className="overseer-roster">
-                    <div className="overseer-roster__row overseer-roster__head" aria-hidden="true">
-                        <span>{t('name')}</span>
-                        <span>{t('hp')}</span>
-                        <span>{t('radiation')}</span>
-                        <span>{t('overseerColLuck')}</span>
-                        <span>{t('overseerColInitiative')}</span>
-                    </div>
-                    {players.map(player => (
+                    {rows.map(({ player, character }) => (
                         <PlayerRow
                             key={player.memberId}
                             player={player}
-                            sheet={sheets.get(player.memberId)}
+                            character={character}
                             unreadable={unreadable.has(player.memberId)}
                             onOpen={() => setOpenId(player.memberId)}
                         />
@@ -102,22 +114,22 @@ function OverseerPartyTab(props: Readonly<Props>) {
 }
 
 /**
- * One player: status, name, HP (with a bar), rads, Luck and initiative from their sheet, then
- * origin, level and online state. Opens the read-only sheet.
+ * One player, as a card that fits a 360px screen: name and HP, the HP bar, origin, level and
+ * online state, then rads, Luck and initiative, then Defense with the damage resistances by
+ * location. Opens the read-only sheet.
  */
 function PlayerRow({
     player,
-    sheet,
+    character,
     unreadable,
     onOpen,
 }: Readonly<{
     player: RosterMember;
-    sheet: SheetSnapshot | undefined;
+    character: Character | null;
     unreadable: boolean;
     onOpen: () => void;
 }>) {
     const { t } = useTranslation();
-    const character = useMemo(() => (sheet ? calculateCharacter(sheet.save) : null), [sheet]);
     const origin = player.origin ? t(player.origin) : t('partyNoOrigin');
     const level = `${t('partyLevelShort')}. ${player.level}`;
     const status = player.online
@@ -135,6 +147,10 @@ function PlayerRow({
           : hpRatio < 0.5
             ? ' is-hurt'
             : '';
+    // Online shows as the dot; offline adds a line with the last access
+    const detail = character
+        ? [`${origin} · ${level}`, player.online ? null : status]
+        : [`${status} · ${t(unreadable ? 'overseerSheetUnreadable' : 'overseerNoSheet')}`];
 
     return (
         <button
@@ -143,29 +159,125 @@ function PlayerRow({
             disabled={!character}
             onClick={onOpen}
         >
-            <span className="overseer-roster__row">
+            <span className="overseer-roster__top">
                 <span className="overseer-roster__name" title={name}>
                     <PartyStatusDot online={player.online} />
                     <span className="overseer-roster__name-text">{name}</span>
                 </span>
-                <span className="overseer-roster__hp">
-                    {character ? `${character.currentHp}/${character.effectiveMaxHp}` : '—'}
-                </span>
-                <span>{character ? character.rads : '—'}</span>
-                <span>{character ? `${character.currentLuck}/${character.maxLuck}` : '—'}</span>
-                <span>{character ? character.initiative : '—'}</span>
+                {character && (
+                    <span className="overseer-roster__hp">
+                        <span className="overseer-roster__label">{t('hp')}</span>
+                        {character.currentHp}/{character.effectiveMaxHp}
+                    </span>
+                )}
             </span>
             {character && (
                 <span className="overseer-roster__bar" aria-hidden="true">
                     <span style={{ width: `${Math.min(100, hpRatio * 100)}%` }} />
                 </span>
             )}
-            <span className="overseer-roster__sub">
-                {character
-                    ? `${origin} · ${level} · ${status}`
-                    : `${status} · ${t(unreadable ? 'overseerSheetUnreadable' : 'overseerNoSheet')}`}
-            </span>
+            {detail.map(
+                line =>
+                    line && (
+                        <span key={line} className="overseer-roster__meta">
+                            {line}
+                        </span>
+                    ),
+            )}
+            {character && (
+                <>
+                    <span className="overseer-roster__stats">
+                        <Stat label={t('radiation')} value={character.rads} />
+                        <Stat
+                            label={t('overseerColLuck')}
+                            value={`${character.currentLuck}/${character.maxLuck}`}
+                        />
+                        <Stat label={t('overseerColInitiative')} value={character.initiative} />
+                    </span>
+                    <DefenseBlock character={character} />
+                </>
+            )}
         </button>
+    );
+}
+
+function Stat({ label, value }: Readonly<{ label: string; value: React.ReactNode }>) {
+    return (
+        <span className="overseer-roster__stat">
+            <span className="overseer-roster__label">{label}</span>
+            {value}
+        </span>
+    );
+}
+
+/** Hit-location order of the d20 table; parts not listed (robots) keep their origin's order. */
+const HIT_LOCATION_ORDER: readonly GenericBodyPart[] = [
+    'head',
+    'torso',
+    'leftArm',
+    'rightArm',
+    'leftLeg',
+    'rightLeg',
+];
+const DAMAGE_TYPES: readonly DamageType[] = ['physical', 'energy', 'radiation'];
+const DAMAGE_TYPE_ICONS: Record<DamageType, string> = {
+    physical: 'fa-shield-halved',
+    energy: 'fa-bolt',
+    radiation: 'fa-radiation',
+};
+
+/**
+ * What an attack has to beat: Defense (the difficulty to hit) on the left, then a table of damage
+ * resistances, one column per body part in hit-location order and one row per damage type, with
+ * the sheet's icons.
+ */
+function DefenseBlock({ character }: Readonly<{ character: Character }>) {
+    const { t } = useTranslation();
+    const rank = (part: GenericBodyPart) => {
+        const index = HIT_LOCATION_ORDER.indexOf(part);
+        return index === -1 ? HIT_LOCATION_ORDER.length : index;
+    };
+    const parts = [...character.origin.bodyParts].sort((a, b) => rank(a) - rank(b));
+    const label = (part: GenericBodyPart) =>
+        HIT_LOCATION_ORDER.includes(part) ? t(`${part}Short`) : t(part);
+
+    return (
+        <span
+            className="overseer-defense"
+            style={{ '--parts': parts.length } as React.CSSProperties}
+        >
+            <span className="overseer-defense__def">
+                <span className="overseer-roster__label">{t('defense')}</span>
+                <span className="overseer-defense__def-value">{character.defense}</span>
+            </span>
+            <span aria-hidden="true" />
+            {parts.map(part => (
+                <span key={part} className="overseer-defense__part" title={t(part)}>
+                    {label(part)}
+                </span>
+            ))}
+            {DAMAGE_TYPES.map(type => (
+                <React.Fragment key={type}>
+                    <i
+                        className={`fas ${DAMAGE_TYPE_ICONS[type]} overseer-defense__type`}
+                        title={t(type)}
+                        aria-label={t(type)}
+                    />
+                    {parts.map(part => {
+                        const value = character.locationsDR[part][type];
+                        return (
+                            <span
+                                key={part}
+                                className={`overseer-defense__value${value === 0 ? ' is-zero' : ''}`}
+                                title={`${t(part)} · ${t(type)}`}
+                            >
+                                {value === Infinity ? '∞' : value}
+                            </span>
+                        );
+                    })}
+                </React.Fragment>
+            ))}
+        </span>
     );
 }
 

@@ -478,54 +478,71 @@
  ***************/
 
 /* Themes moved to src/styles/themes.css */
-/* Scan line pattern, shared by the body overlay and every <dialog>.
-   Dialogs live in the browser's top layer, so the body overlay can never paint over them:
-   each one gets its own copy (see dialog::after and dialog::backdrop below). */
+/* Display effects (Settings → System, UISettingsManager), set on <body>:
+   data-scan-lines, data-flicker and data-glow, each off | medium | high (glow: base.css).
+   Scan lines and flicker are two independent layers: the lines are static, the flicker is a dark
+   veil whose opacity jumps, so it dims the whole screen in pulses without fading the lines.
+   Scan lines are dark stripes, so they always dim the screen a little: each one is 1px of every
+   3px (a third of the screen), dark enough to read as a line while dimming less than wide ones.
+   Dialogs live in the browser's top layer, so the page layers can never paint over them: each
+   dialog gets its own copy (dialog::after lines, dialog::before flicker, static lines on
+   ::backdrop), and the page layers are hidden while a dialog is open. */
 body {
+    --crt-line-darkness: 36%;
     --crt-lines:
-        linear-gradient(rgba(18, 16, 16, 0) 50%, color-mix(in srgb, black 25%, transparent) 50%),
+        linear-gradient(
+            transparent 67%,
+            color-mix(in srgb, black var(--crt-line-darkness), transparent) 67%
+        ),
         linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
     --crt-lines-size: 100% 3px, 4px 100%;
+    --crt-flicker-veil: color-mix(in srgb, black 30%, transparent);
 }
-body[data-crt='noFlicker'] {
-    --crt-lines:
-        linear-gradient(rgba(18, 16, 16, 0) 50%, color-mix(in srgb, black 5%, transparent) 50%),
-        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+body[data-scan-lines='medium'] {
+    --crt-line-darkness: 18%;
+}
+body[data-flicker='medium'] {
+    --crt-flicker-veil: color-mix(in srgb, black 16%, transparent);
 }
 
-/* Applies the scan lines on top of the whole page, toasts and tooltips included */
-body::before {
+/* Page layers: scan lines (::before) and flicker (::after) on top of everything, toasts and
+   tooltips included; clicks go through */
+body::before,
+body::after {
     content: ' ';
-    display: block; /* Necessary to make the ::before exist and behave like a block */
-    position: fixed; /* Use fixed to cover the viewport */
-    inset: 0; /* same as top/left/etc: 0; */
-
-    z-index: var(--z-crt); /* It's the topmost element */
-    pointer-events: none; /* Allows clicks to go through to elements underneath */
-    animation: flicker 0.15s infinite; /* Makes the scan lines flicker */
-
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-crt);
+    pointer-events: none;
+}
+body::before {
     background-image: var(--crt-lines);
     background-size: var(--crt-lines-size);
 }
-
-body[data-crt='noFlicker']::before {
-    animation: none;
+body::after {
+    background-color: var(--crt-flicker-veil);
+    animation: flicker 0.15s infinite;
 }
 
-body[data-crt='off']::before {
-    display: none;
-}
-
-/* Dialogs: scan lines over their content (tooltips are portalled inside them) */
+/* Dialogs: the same two layers over their content (tooltips are portalled inside them) */
 dialog[open]::after {
     content: ' ';
     position: absolute;
     inset: 0;
     z-index: var(--z-crt);
     pointer-events: none;
-    animation: flicker 0.15s infinite;
     background-image: var(--crt-lines);
     background-size: var(--crt-lines-size);
+}
+dialog[open]::before {
+    content: ' ';
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-crt);
+    pointer-events: none;
+    background-color: var(--crt-flicker-veil);
+    animation: flicker 0.15s infinite;
 }
 
 /* Dialogs: static scan lines on the backdrop. No animation here: animating a backdrop
@@ -536,21 +553,19 @@ dialog::backdrop {
     background-size: var(--crt-lines-size);
 }
 
-body[data-crt='noFlicker'] dialog[open]::after {
-    animation: none;
-}
-
-body[data-crt='off'] dialog[open]::after {
+body[data-scan-lines='off']::before,
+body[data-scan-lines='off'] dialog[open]::after,
+body[data-flicker='off']::after,
+body[data-flicker='off'] dialog[open]::before {
     display: none;
 }
-
-body[data-crt='off'] dialog::backdrop {
+body[data-scan-lines='off'] dialog::backdrop {
     background-image: none;
 }
 
-/* While a dialog is open, the dialog carries the scan lines and flicker itself.
-   The page overlay is hidden so the flicker is not stacked behind the dialog. */
-body:has(dialog[open])::before {
+/* While a dialog is open it carries the layers itself: the page ones would stack behind it */
+body:has(dialog[open])::before,
+body:has(dialog[open])::after {
     display: none;
 }
 

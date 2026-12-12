@@ -13,6 +13,7 @@ import type { SkillType } from '@/features/character/model/skills.ts';
 import type { PerkId } from '@/features/character/feats/perks.ts';
 import type { TraitId } from '@/features/character/feats/traits.ts';
 import type { CompanionData } from '@/features/character/model/companion.ts';
+import type { Injury } from '@/features/character/model/injuries.ts';
 
 // **---- Currency related ----**
 export const CURRENCIES = ['caps', 'ncrDollars', 'legionDenarius', 'prewarMoney'] as const;
@@ -120,6 +121,8 @@ export interface RawCharacter {
     currentHp?: number | undefined;
     rads: number;
     maxHpBonus: number;
+    /** Injuries, oldest first */
+    injuries: Injury[];
 
     items: CharacterItem[];
     customItems: CustomItem[];

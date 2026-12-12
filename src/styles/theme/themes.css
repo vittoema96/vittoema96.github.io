@@ -48,7 +48,10 @@ body.theme-dead-money {
     --cancel-btn-background: #3d3434;
     --animation-glow-color: rgba(255, 0, 0, 0.4);
     /* Theme-specific semantic tuning */
-    --failure-color: #c0b020;
+    /* Pure red, the most saturated red: it stands out from the salmon primary */
+    --failure-color: #ff0000;
+    /* Golden, far from both reds (treated vs open injury) */
+    --warning-color: #ffc23d;
 }
 
 body.theme-the-institute {
@@ -61,14 +64,15 @@ body.theme-the-institute {
     --animation-glow-color: rgba(226, 226, 226, 0.3);
 }
 
+/* Muted violet on a violet-tinted black: softer than a saturated purple on pure black */
 body.theme-the-kings {
-    --primary-color: #cc56e6;
-    --secondary-color: #121212;
-    --button-background: #2a0033;
-    --tab-hover: #4d0059;
-    --button-hover: #cf86df;
-    --cancel-btn-background: #333333;
-    --animation-glow-color: rgba(224, 42, 255, 0.45);
+    --primary-color: #b28ad8;
+    --secondary-color: #141118;
+    --button-background: #2b2136;
+    --tab-hover: #3f3050;
+    --button-hover: #c9aae6;
+    --cancel-btn-background: #36323b;
+    --animation-glow-color: rgba(178, 138, 216, 0.35);
 }
 
 /* Derived aliases that depend on the active theme */
@@ -82,6 +86,14 @@ body {
     --primary-color-very-translucent: color-mix(in srgb, var(--primary-color) 25%, transparent);
     --primary-color-faint: color-mix(in srgb, var(--primary-color) 10%, transparent);
     --secondary-color-translucent: color-mix(in srgb, var(--secondary-color) 25%, transparent);
+
+    /* Glow (halo) of text, icons and containers: the theme's glow scaled by the Glow setting
+       (--glow-strength: 100% by default, 0% when off in base.css) */
+    --glow-color: color-mix(
+        in srgb,
+        var(--animation-glow-color) var(--glow-strength, 100%),
+        transparent
+    );
 
     /* Borders using current theme colors */
     --border-primary-thick: 2px solid var(--primary-color);

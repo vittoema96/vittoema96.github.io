@@ -206,3 +206,11 @@ Magazine issues are items (`data/sources/other/magazines.csv`, one per issue, te
 - [ ] **Character progression** - Leveling system, perk selection
 - [ ] **Campaign management** - Multiple campaigns/sessions
 - [ ] **Statistics tracking** - Roll history, character stats
+
+### Games (DATA → Games)
+- [ ] **Multiplayer gambling rolls** - Today every gambling roll is one character against the house or a GM-rolled opponent. Add the group rules (Royal Flush p.50-51 combined with New Vegas DLC p.19): **Us vs the House** (one test led by a character and assisted by the others, +1 difficulty for every two assisting) and **Each for their own** (opposed test between all players; the most successes win The Pot; on a tie the players with fewer successes drop out and the others roll again; extra d20s only by giving AP to the GM, never from the group pool). Poker uses Each for their own by default. Needs the party: each player rolls on their own device.
+- [ ] **Multiplayer table games** - Blackjack, poker and Caravan between party members (and the Overseer as the dealer), not only against the computer.
+- [ ] **More holotape games** - Original Pip-Boy arcade games, in the genres of the Fallout 4 holotapes but not copies of them: a climbing platformer (Red Menace), a side-scroller collecting bobbleheads against a timer (Pipfall), a row shooter defending buildings (Zeta Invaders), a short turn-based or text adventure (Grognak & the Ruby Ruins). Monochrome Pip-Boy look, best score kept on the device like Scav Dash and Sky Sentry (missile defense, done).
+
+### Injuries
+- [ ] **Apply injury penalties** - Injuries are tracked per location (STAT → body diagram) but their penalties (Corebook p.34) are only shown. Apply them to the rolls they affect and add an injury from a critical hit in the damage flow.

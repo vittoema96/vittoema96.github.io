@@ -44,3 +44,12 @@
     width: 100%;
     min-width: 0;
 }
+/* A field that cannot change now (a game with one skill, a bet in play) looks it */
+.field__control > :is(input, select, textarea):disabled {
+    opacity: var(--opacity-muted);
+    cursor: default;
+}
+/* A stepper alone in a field sits in the middle of its column, under the inputs' centered text */
+.field__control > .stepper:only-child {
+    margin-inline: auto;
+}

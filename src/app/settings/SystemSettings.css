@@ -1,0 +1,23 @@
+/* Display effects (SystemSettings): levels head the columns, one row of radios per effect.
+   Fits a 360px screen: only the names column grows. */
+.display-effects {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(3, 3.25rem);
+    align-items: center;
+    gap: var(--space-m) var(--space-s);
+}
+.display-effects__row {
+    display: contents;
+}
+.display-effects__level {
+    text-align: center;
+    font-size: var(--fs-s);
+}
+.display-effects__name {
+    font-size: var(--fs-s);
+    color: var(--primary-color-translucent);
+}
+.display-effects input[type='radio'] {
+    justify-self: center;
+    margin: 0;
+}

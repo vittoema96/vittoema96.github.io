@@ -106,29 +106,49 @@
 .overseer-wip__icon {
     font-size: var(--fs-2xl);
 }
+/* The sheet's section fills the Overseer's <main>, so the tab that scrolls is the player's one */
+.overseer-sheet-host {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+/* Fills that section, so the player's tabs scroll inside it and not the whole sheet */
 .overseer-sheet {
+    flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     gap: var(--space-s);
+}
+/* Mobile: the active tab scrolls under the bar and the tab nav */
+.overseer-sheet__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+/* Desktop: the two panels scroll on their own, each in its own frame, as in the player's app */
+.overseer-sheet .l-desktop-layout {
+    min-height: 0;
 }
 .overseer-sheet__bar select {
     flex: 1;
     min-width: 0;
 }
-.overseer-sheet__hint {
-    text-align: center;
-}
-/* Always visible while the player's tabs scroll underneath */
+/* Always visible while the player's tabs scroll underneath. The sticky edge is the content box of
+   <main>, which is inset by its padding: pull the bar up and out to the frame, as the inventory does. */
 .overseer-sheet__vitals {
     position: sticky;
-    top: 0;
-    z-index: 1;
+    top: calc(-1 * var(--space-xl));
+    /* Above the sticky controls of the tabs (inventory search), below popups */
+    z-index: calc(var(--z-sticky-top) + 1);
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-s);
-    margin: 0;
-    padding: var(--space-s) 0;
+    margin: 0 calc(-1 * var(--space-xl));
+    padding: var(--space-s) var(--space-xl);
     background-color: var(--secondary-color);
+    border-bottom: var(--border-primary-thin);
     text-align: center;
 }
 .overseer-sheet__vitals > div {
@@ -147,29 +167,12 @@
 .overseer-sheet__body :is(input, select, textarea) {
     pointer-events: none;
 }
+/* One card per player; side by side when there is room (desktop) */
 .overseer-roster {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-s);
-}
-.overseer-roster__row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 4rem 2.25rem 2.75rem 2.25rem;
-    gap: var(--space-xs);
-    align-items: center;
-    text-align: center;
-    font-variant-numeric: tabular-nums;
-}
-.overseer-roster__row > :first-child {
-    text-align: start;
-}
-.overseer-roster__head {
-    font-size: var(--fs-2xs);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    opacity: var(--opacity-muted);
-    /* Lines up with the rows: their padding plus their border */
-    padding: 0 calc(var(--space-m) + 1px);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-s);
+    align-items: start;
 }
 .overseer-roster__player {
     display: flex;
@@ -231,12 +234,6 @@
     line-clamp: 2;
     line-height: 1.15;
 }
-.overseer-roster__sub {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
 .overseer-roster__bar {
     display: block;
     height: 0.25rem;
@@ -252,7 +249,94 @@
 .overseer-roster__player:is(.is-hurt, .is-critical) .overseer-roster__bar > span {
     background: var(--hp-color);
 }
-.overseer-roster__sub {
+/* Name left, HP right; the name takes what is left and ends with an ellipsis */
+.overseer-roster__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    min-width: 0;
+}
+.overseer-roster__top .overseer-roster__name {
+    flex: 1 1 auto;
+}
+.overseer-roster__hp {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-s);
+    flex: none;
+    font-size: var(--fs-m);
+    font-variant-numeric: tabular-nums;
+}
+/* Small caps label before or above a value */
+.overseer-roster__label {
+    font-size: var(--fs-2xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: var(--opacity-muted);
+}
+/* Origin · level, and the last access when offline: wrap rather than cut */
+.overseer-roster__meta {
     font-size: var(--fs-xs);
     opacity: var(--opacity-soft);
+    overflow-wrap: anywhere;
+}
+/* Rads, Luck, initiative: three equal cells, label then value */
+.overseer-roster__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-s);
+    font-variant-numeric: tabular-nums;
+}
+.overseer-roster__stat {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-s);
+    min-width: 0;
+}
+/* Defense, then the DR table: part headers, then one row per damage type */
+.overseer-defense {
+    display: grid;
+    grid-template-columns: max-content 1rem repeat(var(--parts), minmax(0, 1fr));
+    column-gap: var(--space-s);
+    row-gap: var(--space-2xs);
+    align-items: center;
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--primary-color-very-translucent);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.overseer-defense__def {
+    grid-row: 1 / span 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: stretch;
+    justify-content: center;
+    padding-inline-end: var(--space-m);
+    border-inline-end: 1px solid var(--primary-color-very-translucent);
+}
+.overseer-defense__def-value {
+    font-size: var(--fs-xl);
+    line-height: 1;
+}
+.overseer-defense__part {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--fs-2xs);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    opacity: var(--opacity-muted);
+}
+.overseer-defense__type {
+    font-size: var(--fs-xs);
+    opacity: var(--opacity-muted);
+}
+.overseer-defense__value {
+    font-size: var(--fs-s);
+    line-height: 1.2;
+}
+.overseer-defense__value.is-zero {
+    opacity: var(--opacity-disabled);
 }

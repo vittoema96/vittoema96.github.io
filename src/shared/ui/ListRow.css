@@ -127,7 +127,7 @@
 }
 .status-dot.is-online {
     background-color: var(--primary-color);
-    box-shadow: 0 0 6px var(--animation-glow-color);
+    box-shadow: 0 0 6px var(--glow-color);
 }
 .list-row.is-selected .status-dot {
     border-color: var(--secondary-color);

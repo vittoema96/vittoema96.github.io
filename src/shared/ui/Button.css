@@ -22,10 +22,11 @@ a.btn {
     background-color: var(--cancel-btn-background);
     color: var(--primary-color);
 }
+/* Destructive actions share the failure color: one "danger" color per theme */
 .btn--danger {
-    background-color: color-mix(in srgb, var(--delete-button-color) 25%, var(--secondary-color));
-    border-color: var(--delete-button-color);
-    color: var(--delete-button-color);
+    background-color: color-mix(in srgb, var(--failure-color) 25%, var(--secondary-color));
+    border-color: var(--failure-color);
+    color: var(--failure-color);
     text-shadow: none;
 }
 .btn--ghost {
