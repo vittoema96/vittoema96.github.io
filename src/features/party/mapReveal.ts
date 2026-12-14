@@ -78,3 +78,73 @@ export function receiveMapReveal(
         ? { receivedTransfers }
         : { mapCodes: [...save.mapCodes, code], receivedTransfers };
 }
+
+/** What a reveal event says, as the Overseer reads it: a reveal, or the claim that replaced it. */
+export type MapRevealStatus =
+    | { id: string; claimed: false; to: string; code: string }
+    | { id: string; claimed: true };
+
+const ClaimSchema = z.object({
+    id: z.string().regex(/^[a-z0-9]{8,32}$/),
+    claimed: z.literal(true),
+});
+
+export function parseMapRevealStatus(content: string): MapRevealStatus | null {
+    const payload = parseMapReveal(content);
+    if (payload) {
+        return { id: payload.id, claimed: false, to: payload.to, code: payload.code };
+    }
+    let raw: unknown;
+    try {
+        raw = JSON.parse(content);
+    } catch {
+        return null;
+    }
+    const parsed = ClaimSchema.safeParse(raw);
+    return parsed.success ? { id: parsed.data.id, claimed: true } : null;
+}
+
+/**
+ * A reveal the Overseer has seen. `to` and `code` come from the reveal itself (a claim alone does
+ * not carry them); `claimedAt` is the claim's relay time, in ms.
+ */
+export type TrackedReveal = { to?: string; code?: string; claimedAt?: number };
+
+/** Records one reveal event. Events arrive in any order: a claim never becomes unclaimed. */
+export function trackReveal(
+    tracked: ReadonlyMap<string, TrackedReveal>,
+    status: MapRevealStatus,
+    createdAtMs: number,
+): Map<string, TrackedReveal> {
+    const known = tracked.get(status.id) ?? {};
+    const next = status.claimed
+        ? { ...known, claimedAt: Math.max(known.claimedAt ?? 0, createdAtMs) }
+        : { ...known, to: status.to, code: status.code };
+    return new Map(tracked).set(status.id, next);
+}
+
+/**
+ * The markers sent to each player that their sheet does not show yet, by member id. A reveal stops
+ * being pending when the sheet has the code, or when it was claimed and a newer sheet still lacks
+ * it (the player deleted the marker).
+ */
+export function pendingReveals(
+    tracked: Iterable<TrackedReveal>,
+    sheets: ReadonlyMap<string, { save: { mapCodes: readonly string[] }; updatedAt: number }>,
+): Map<string, Set<string>> {
+    const pending = new Map<string, Set<string>>();
+    for (const { to, code, claimedAt } of tracked) {
+        if (!to || !code) {
+            continue;
+        }
+        const sheet = sheets.get(to);
+        if (sheet?.save.mapCodes.includes(code)) {
+            continue;
+        }
+        if (claimedAt !== undefined && sheet && sheet.updatedAt >= claimedAt) {
+            continue;
+        }
+        pending.set(to, (pending.get(to) ?? new Set()).add(code));
+    }
+    return pending;
+}

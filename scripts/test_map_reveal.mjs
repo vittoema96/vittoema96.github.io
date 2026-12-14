@@ -73,3 +73,35 @@ test('revealing a marker the character has only records the id', () => {
         receivedTransfers: ['reveal2aaaaaaaaa'],
     });
 });
+
+test('the Overseer reads reveals and claims', () => {
+    assert.deepEqual(reveal.parseMapRevealStatus(reveal.serializeMapReveal(payload())), {
+        id: 'abcdefgh12345678',
+        claimed: false,
+        to: 'me',
+        code: 'g00d',
+    });
+    assert.deepEqual(reveal.parseMapRevealStatus(transfer.serializeClaimed('abcdefgh12345678')), {
+        id: 'abcdefgh12345678',
+        claimed: true,
+    });
+    assert.equal(reveal.parseMapRevealStatus('not json'), null);
+});
+
+test('a reveal is pending until the sheet shows it or a newer sheet lacks it', () => {
+    const sent = { id: 'abcdefgh12345678', claimed: false, to: 'me', code: 'g00d' };
+    const claim = { id: 'abcdefgh12345678', claimed: true };
+    const sheet = (mapCodes, updatedAt) => new Map([['me', { save: { mapCodes }, updatedAt }]]);
+
+    let tracked = reveal.trackReveal(new Map(), sent, 1000);
+    assert.deepEqual([...reveal.pendingReveals(tracked.values(), new Map()).get('me')], ['g00d']);
+    assert.equal(reveal.pendingReveals(tracked.values(), sheet(['g00d'], 500)).size, 0);
+
+    // The claim may arrive first; it keeps the reveal pending until a newer sheet.
+    tracked = reveal.trackReveal(reveal.trackReveal(new Map(), claim, 2000), sent, 1000);
+    assert.equal(reveal.pendingReveals(tracked.values(), sheet([], 1500)).size, 1);
+    assert.equal(reveal.pendingReveals(tracked.values(), sheet([], 2500)).size, 0);
+
+    // A claim alone (the reveal was never seen) carries no marker.
+    assert.equal(reveal.pendingReveals([{ claimedAt: 2000 }], new Map()).size, 0);
+});

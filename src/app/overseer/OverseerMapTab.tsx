@@ -7,13 +7,18 @@ import { REGION_MARKERS } from '@/app/map/regionMarkers.ts';
 import { useMapRegion } from '@/app/map/useMapRegion.ts';
 import type { RosterMember } from '@/app/party/useGroup.ts';
 import type { PartySheets } from '@/app/overseer/useSheets.ts';
+import { useMapRevealStatus } from '@/app/overseer/useMapRevealStatus.ts';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
 import type { MapMarker } from '@/features/map/mapMarkerTypes.ts';
 import { now as clockNow } from '@/features/party/clock.ts';
 import { publishMapReveal } from '@/features/party/groupRelay.ts';
 import { deriveGroupSecret } from '@/features/party/groupSync.ts';
 import { newTransferId } from '@/features/party/itemTransfer.ts';
-import { MAP_REVEAL_TTL_S, serializeMapReveal } from '@/features/party/mapReveal.ts';
+import {
+    MAP_REVEAL_TTL_S,
+    pendingReveals,
+    serializeMapReveal,
+} from '@/features/party/mapReveal.ts';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
 import ListRow from '@/shared/ui/ListRow.tsx';
 
@@ -27,8 +32,9 @@ type Props = Readonly<{
 
 /**
  * Overseer → MAP: every marker of the region, faint when no player has it, with a count when only
- * some do. Tapping a marker reveals it to the chosen players (all of them by default). What each
- * player has comes from their published sheet.
+ * some do or some reveals are still waiting for the player. Tapping a marker reveals it to the
+ * chosen players (all of them by default). What each player has comes from their published sheet;
+ * what is waiting, from the reveals on the relays that the sheet does not show yet.
  */
 function OverseerMapTab({ code, players, partySheets }: Props) {
     const { t } = useTranslation();
@@ -47,12 +53,23 @@ function OverseerMapTab({ code, players, partySheets }: Props) {
         return byPlayer;
     }, [players, partySheets.sheets]);
 
+    const reveals = useMapRevealStatus(code);
+    const pendingFor = useMemo(
+        () => pendingReveals(reveals.values(), partySheets.sheets),
+        [reveals, partySheets.sheets],
+    );
+
     const reachOf = useCallback(
-        (markerCode: string): MarkerReach => ({
-            unlocked: players.filter(p => unlockedBy.get(p.memberId)?.has(markerCode)).length,
-            players: players.length,
-        }),
-        [players, unlockedBy],
+        (markerCode: string): MarkerReach => {
+            const pending = players.filter(p => pendingFor.get(p.memberId)?.has(markerCode));
+            const unlocked = players.filter(p => unlockedBy.get(p.memberId)?.has(markerCode));
+            return {
+                unlocked: unlocked.length + pending.length,
+                pending: pending.length,
+                players: players.length,
+            };
+        },
+        [players, unlockedBy, pendingFor],
     );
 
     const reveal = async (marker: MapMarker, recipients: RosterMember[]) => {
@@ -127,6 +144,7 @@ function OverseerMapTab({ code, players, partySheets }: Props) {
                     marker={openMarker}
                     players={players}
                     unlockedBy={unlockedBy}
+                    pendingFor={pendingFor}
                     onReveal={recipients => void reveal(openMarker, recipients)}
                     onClose={() => setOpenCode(null)}
                 />
@@ -139,17 +157,29 @@ type RevealPopupProps = Readonly<{
     marker: MapMarker;
     players: RosterMember[];
     unlockedBy: ReadonlyMap<string, ReadonlySet<string>>;
+    pendingFor: ReadonlyMap<string, ReadonlySet<string>>;
     onReveal: (recipients: RosterMember[]) => void;
     onClose: () => void;
 }>;
 
 /**
  * The players to reveal a marker to. The dot works as a checkbox: filled for those who already
- * have the marker (they cannot be picked) and for those picked; everyone is picked by default.
+ * have the marker or were sent it (they cannot be picked) and for those picked; everyone else is
+ * picked by default.
  */
-function RevealPopup({ marker, players, unlockedBy, onReveal, onClose }: RevealPopupProps) {
+function RevealPopup({
+    marker,
+    players,
+    unlockedBy,
+    pendingFor,
+    onReveal,
+    onClose,
+}: RevealPopupProps) {
     const { t } = useTranslation();
-    const has = (player: RosterMember) => unlockedBy.get(player.memberId)?.has(marker.code);
+    const waiting = (player: RosterMember) =>
+        pendingFor.get(player.memberId)?.has(marker.code) ?? false;
+    const has = (player: RosterMember) =>
+        (unlockedBy.get(player.memberId)?.has(marker.code) ?? false) || waiting(player);
     const [selected, setSelected] = useState<ReadonlySet<string>>(
         () => new Set(players.filter(player => !has(player)).map(player => player.memberId)),
     );
@@ -175,6 +205,7 @@ function RevealPopup({ marker, players, unlockedBy, onReveal, onClose }: RevealP
             <div className="list">
                 {players.map(player => {
                     const unlocked = has(player);
+                    const pending = waiting(player);
                     const checked = unlocked || selected.has(player.memberId);
                     return (
                         <ListRow
@@ -184,11 +215,16 @@ function RevealPopup({ marker, players, unlockedBy, onReveal, onClose }: RevealP
                                     className={checked ? 'status-dot is-online' : 'status-dot'}
                                     role="img"
                                     aria-label={t(
-                                        unlocked ? 'mapRevealAlreadyUnlocked' : 'mapRevealMissing',
+                                        pending
+                                            ? 'mapRevealPending'
+                                            : unlocked
+                                              ? 'mapRevealAlreadyUnlocked'
+                                              : 'mapRevealMissing',
                                     )}
                                 />
                             }
                             title={player.name || t('partyUnnamed')}
+                            subtitle={pending ? t('mapRevealPending') : undefined}
                             disabled={unlocked}
                             onSelect={() => toggle(player.memberId)}
                         />

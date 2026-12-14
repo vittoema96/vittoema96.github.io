@@ -663,6 +663,10 @@
         "en": "Not unlocked yet",
         "it": "Non ancora sbloccato"
     },
+    "mapRevealPending": {
+        "en": "Waiting…",
+        "it": "In attesa…"
+    },
     "mapRevealAlreadyUnlocked": {
         "en": "Unlocked",
         "it": "Sbloccato"

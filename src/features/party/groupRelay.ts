@@ -22,7 +22,9 @@ import {
     mapRevealDTag,
     mapRevealRecipientTag,
     parseMapReveal,
+    parseMapRevealStatus,
     type MapRevealPayload,
+    type MapRevealStatus,
 } from '@/features/party/mapReveal.ts';
 import { SHEET_TAG, sheetDTag, sheetMemberId } from '@/features/party/sheetSnapshot.ts';
 
@@ -170,7 +172,10 @@ async function publishAddressed(secret: Uint8Array, event: AddressedEvent): Prom
     return results.filter(result => result.status === 'fulfilled').length;
 }
 
-/** Calls `onEvent` for every valid event carrying `recipientTag`: stored ones, then new ones. */
+/**
+ * Calls `onEvent` for every valid event carrying the tag (a recipient's, or a kind tag for the
+ * Overseer): stored ones, then new ones.
+ */
 function subscribeAddressed(
     secret: Uint8Array,
     recipientTag: string,
@@ -270,6 +275,23 @@ export function subscribeMapReveals(
         const d = event.tags.find(tag => tag[0] === 'd')?.[1];
         if (payload && d === mapRevealDTag(payload.id)) {
             onReveal({ payload, createdAt: event.created_at });
+        }
+    });
+}
+
+/**
+ * The Overseer's view: calls `onStatus` for every map reveal of the party and every claim, stored
+ * or new, whoever it is addressed to. `createdAt` is in seconds.
+ */
+export function subscribeMapRevealStatus(
+    secret: Uint8Array,
+    onStatus: (status: MapRevealStatus, createdAt: number) => void,
+): () => void {
+    return subscribeAddressed(secret, MAP_REVEAL_TAG, event => {
+        const status = parseMapRevealStatus(event.content);
+        const d = event.tags.find(tag => tag[0] === 'd')?.[1];
+        if (status && d === mapRevealDTag(status.id)) {
+            onStatus(status, event.created_at);
         }
     });
 }

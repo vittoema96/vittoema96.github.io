@@ -59,3 +59,8 @@
         0 0 3px var(--background-color),
         0 0 3px var(--background-color);
 }
+
+/* Revealed, not yet received: smaller than the received count. */
+.map-marker__pending {
+    font-size: 0.75em;
+}

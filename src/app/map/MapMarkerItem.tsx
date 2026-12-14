@@ -6,8 +6,11 @@ import { MapMarker } from '@/features/map/mapMarkerTypes.ts';
 const MARKER_SIZE_PX = '20px';
 export const MARKER_TEXT_THRESHOLD = 2.5;
 
-/** How many players have a marker, on the Overseer map. */
-export type MarkerReach = { unlocked: number; players: number };
+/**
+ * How many players have a marker, on the Overseer map. `unlocked` includes the `pending` ones:
+ * revealed, but not yet received by the player.
+ */
+export type MarkerReach = { unlocked: number; pending: number; players: number };
 
 export type MapMarkerItemProps = Readonly<{
     marker: MapMarker;
@@ -93,11 +96,17 @@ function MapMarkerItem({
                     {...(marker.iconKey ? { iconKey: marker.iconKey } : {})}
                 />
             </div>
-            {reach && reach.unlocked > 0 && reach.unlocked < reach.players && (
-                <span className="map-marker__reach">
-                    {reach.unlocked}/{reach.players}
-                </span>
-            )}
+            {reach &&
+                reach.unlocked > 0 &&
+                (reach.unlocked < reach.players || reach.pending > 0) && (
+                    <span className="map-marker__reach">
+                        {reach.unlocked > reach.pending && reach.unlocked - reach.pending}
+                        {reach.pending > 0 && (
+                            <span className="map-marker__pending">+{reach.pending}</span>
+                        )}
+                        /{reach.players}
+                    </span>
+                )}
         </div>
     );
 }
