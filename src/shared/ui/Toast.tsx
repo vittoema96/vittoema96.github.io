@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { SoundManager } from '@/services/SoundManager.ts';
 import Button from '@/shared/ui/Button.tsx';
 import CloseButton from '@/shared/ui/CloseButton.tsx';
@@ -19,8 +20,22 @@ interface ToastProps {
 }
 
 /**
- * Generic dismissable toast notification.
- * Sits fixed at the bottom-center of the screen.
+ * The one container every toast renders into, fixed at the bottom-centre of the screen: toasts
+ * shown together (the update prompt and a notification) stack instead of covering each other.
+ */
+function getToastStack(): HTMLElement {
+    let stack = document.getElementById('toast-stack');
+    if (!stack) {
+        stack = document.createElement('div');
+        stack.id = 'toast-stack';
+        stack.className = 'toast-stack';
+        document.body.appendChild(stack);
+    }
+    return stack;
+}
+
+/**
+ * Generic dismissable toast notification, in the shared toast stack at the bottom of the screen.
  *
  * Variants:
  * - `info` (default): primary color border + glow (e.g. update available)
@@ -49,7 +64,11 @@ export default function Toast({
         setDismissing(true);
     }, []);
 
-    return (
+    if (typeof document === 'undefined') {
+        return null;
+    }
+
+    return createPortal(
         <div
             className={`toast toast--${variant}${dismissing ? ' toast--dismissing' : ''}`}
             role="alert"
@@ -69,6 +88,7 @@ export default function Toast({
                 )}
                 <CloseButton onClick={handleDismiss} />
             </div>
-        </div>
+        </div>,
+        getToastStack(),
     );
 }

@@ -14,6 +14,7 @@ import { dequeueLeave, flushPendingLeaves } from '@/features/party/groupLeaves.t
 import { useGroup, type GroupSyncStatus, type RosterMember } from '@/app/party/useGroup.ts';
 import { getGroupApMaxBonus } from '@/features/character/feats/rules.ts';
 import { useItemTransfers, type SendItem } from '@/app/party/useItemTransfers.ts';
+import { useMapReveals } from '@/app/party/useMapReveals.ts';
 import { sendSheet, useSheetPublisher } from '@/app/party/useSheetPublisher.ts';
 import { useSaveStore } from '@/app/character/useSaveStore.ts';
 
@@ -66,6 +67,7 @@ export function PartyProvider({ children }: Readonly<{ children: ReactNode }>) {
     });
     const { adjust: adjustGroup, leave: leaveGroup } = group;
     const { sendItem } = useItemTransfers(code, self.memberId, self.name);
+    useMapReveals(code, self.memberId);
     useSheetPublisher(code, rawCharacter.memberId, rawCharacter);
 
     // Characters of this device in a group but not active (several players on one device, or a

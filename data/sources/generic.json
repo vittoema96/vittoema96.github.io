@@ -643,6 +643,30 @@
         "en": "Do you really want to delete the marker?",
         "it": "Vuoi davvero eliminare l'indicatore?"
     },
+    "mapMarkersReceived": {
+        "en": "New map markers",
+        "it": "Nuovi indicatori sulla mappa"
+    },
+    "mapRevealToParty": {
+        "en": "To the party",
+        "it": "Al party"
+    },
+    "mapMarkersSent": {
+        "en": "Map markers revealed",
+        "it": "Indicatori rivelati"
+    },
+    "mapRevealFailed": {
+        "en": "Could not reach the relays for: {{names}}",
+        "it": "Relay non raggiungibili per: {{names}}"
+    },
+    "mapRevealMissing": {
+        "en": "Not unlocked yet",
+        "it": "Non ancora sbloccato"
+    },
+    "mapRevealAlreadyUnlocked": {
+        "en": "Unlocked",
+        "it": "Sbloccato"
+    },
     "derivedStats": {
         "en": "Derived Stats",
         "it": "Statistiche Derivate"

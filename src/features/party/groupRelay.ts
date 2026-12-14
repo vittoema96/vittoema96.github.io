@@ -17,6 +17,13 @@ import {
     transferDTag,
     type ItemTransferPayload,
 } from '@/features/party/itemTransfer.ts';
+import {
+    MAP_REVEAL_TAG,
+    mapRevealDTag,
+    mapRevealRecipientTag,
+    parseMapReveal,
+    type MapRevealPayload,
+} from '@/features/party/mapReveal.ts';
 import { SHEET_TAG, sheetDTag, sheetMemberId } from '@/features/party/sheetSnapshot.ts';
 
 const READ_TIMEOUT_MS = 4000;
@@ -129,30 +136,28 @@ function parseTransferEvent(event: Event | null | undefined): ReceivedTransfer |
         : null;
 }
 
-/**
- * Writes one transfer event (an offer, or its claimed replacement). `minCreatedAt` makes a claim
- * newer than the offer it replaces, whatever the two devices' clocks say. Resolves to the number
- * of relays that accepted it.
- */
-export async function publishTransfer(
-    secret: Uint8Array,
-    event: {
-        transferId: string;
-        recipientId: string;
-        content: string;
-        ttlSeconds: number;
-        minCreatedAt?: number;
-    },
-): Promise<number> {
+/** An event addressed to one member: an item transfer or a map reveal, or its claim. */
+type AddressedEvent = {
+    /** `d` tag: the transfer or reveal it replaces. */
+    dTag: string;
+    /** Kind tag (`pb3k-transfer`, `pb3k-map`) and the recipient's tag. */
+    tag: string;
+    recipientTag: string;
+    content: string;
+    ttlSeconds: number;
+    minCreatedAt?: number;
+};
+
+async function publishAddressed(secret: Uint8Array, event: AddressedEvent): Promise<number> {
     lastCreatedAt = Math.max(nextCreatedAt(lastCreatedAt), event.minCreatedAt ?? 0);
     const signed = finalizeEvent(
         {
             kind: GROUP_EVENT_KIND,
             created_at: lastCreatedAt,
             tags: [
-                ['d', transferDTag(event.transferId)],
-                ['t', TRANSFER_TAG],
-                ['t', recipientTag(event.recipientId)],
+                ['d', event.dTag],
+                ['t', event.tag],
+                ['t', event.recipientTag],
                 ['expiration', String(lastCreatedAt + event.ttlSeconds)],
             ],
             content: event.content,
@@ -165,12 +170,49 @@ export async function publishTransfer(
     return results.filter(result => result.status === 'fulfilled').length;
 }
 
-function transferFilter(secret: Uint8Array, recipientId: string) {
-    return {
-        kinds: [GROUP_EVENT_KIND],
-        authors: [getPublicKey(secret)],
-        '#t': [recipientTag(recipientId)],
-    };
+/** Calls `onEvent` for every valid event carrying `recipientTag`: stored ones, then new ones. */
+function subscribeAddressed(
+    secret: Uint8Array,
+    recipientTag: string,
+    onEvent: (event: Event) => void,
+): () => void {
+    const closer = getPool().subscribeMany(
+        GROUP_RELAYS,
+        { kinds: [GROUP_EVENT_KIND], authors: [getPublicKey(secret)], '#t': [recipientTag] },
+        {
+            onevent(event) {
+                if (verifyEvent(event)) {
+                    onEvent(event);
+                }
+            },
+        },
+    );
+    return () => closer.close();
+}
+
+/**
+ * Writes one transfer event (an offer, or its claimed replacement). `minCreatedAt` makes a claim
+ * newer than the offer it replaces, whatever the two devices' clocks say. Resolves to the number
+ * of relays that accepted it.
+ */
+export function publishTransfer(
+    secret: Uint8Array,
+    event: {
+        transferId: string;
+        recipientId: string;
+        content: string;
+        ttlSeconds: number;
+        minCreatedAt?: number;
+    },
+): Promise<number> {
+    return publishAddressed(secret, {
+        dTag: transferDTag(event.transferId),
+        tag: TRANSFER_TAG,
+        recipientTag: recipientTag(event.recipientId),
+        content: event.content,
+        ttlSeconds: event.ttlSeconds,
+        ...(event.minCreatedAt === undefined ? {} : { minCreatedAt: event.minCreatedAt }),
+    });
 }
 
 /**
@@ -182,15 +224,54 @@ export function subscribeTransfers(
     recipientId: string,
     onTransfer: (transfer: ReceivedTransfer) => void,
 ): () => void {
-    const closer = getPool().subscribeMany(GROUP_RELAYS, transferFilter(secret, recipientId), {
-        onevent(event) {
-            const parsed = parseTransferEvent(event);
-            if (parsed) {
-                onTransfer(parsed);
-            }
-        },
+    return subscribeAddressed(secret, recipientTag(recipientId), event => {
+        const parsed = parseTransferEvent(event);
+        if (parsed) {
+            onTransfer(parsed);
+        }
     });
-    return () => closer.close();
+}
+
+/** A valid map reveal read from the relays, with its relay time (seconds). */
+export type ReceivedMapReveal = { payload: MapRevealPayload; createdAt: number };
+
+/**
+ * Writes one map reveal event (a reveal, or its claimed replacement). Resolves to the number of
+ * relays that accepted it.
+ */
+export function publishMapReveal(
+    secret: Uint8Array,
+    event: {
+        revealId: string;
+        recipientId: string;
+        content: string;
+        ttlSeconds: number;
+        minCreatedAt?: number;
+    },
+): Promise<number> {
+    return publishAddressed(secret, {
+        dTag: mapRevealDTag(event.revealId),
+        tag: MAP_REVEAL_TAG,
+        recipientTag: mapRevealRecipientTag(event.recipientId),
+        content: event.content,
+        ttlSeconds: event.ttlSeconds,
+        ...(event.minCreatedAt === undefined ? {} : { minCreatedAt: event.minCreatedAt }),
+    });
+}
+
+/** Calls `onReveal` for every map reveal addressed to `recipientId`, stored or new. */
+export function subscribeMapReveals(
+    secret: Uint8Array,
+    recipientId: string,
+    onReveal: (reveal: ReceivedMapReveal) => void,
+): () => void {
+    return subscribeAddressed(secret, mapRevealRecipientTag(recipientId), event => {
+        const payload = parseMapReveal(event.content);
+        const d = event.tags.find(tag => tag[0] === 'd')?.[1];
+        if (payload && d === mapRevealDTag(payload.id)) {
+            onReveal({ payload, createdAt: event.created_at });
+        }
+    });
 }
 
 /**

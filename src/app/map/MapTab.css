@@ -40,3 +40,22 @@
 .map-unlock-form button {
     flex-shrink: 0;
 }
+
+/* Overseer map: markers no player has are faint, markers some players have show how many. */
+.map-marker--none {
+    opacity: 0.35;
+}
+
+.map-marker__reach {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    font-size: 0.7rem;
+    line-height: 1;
+    white-space: nowrap;
+    text-shadow:
+        0 0 3px var(--background-color),
+        0 0 3px var(--background-color);
+}

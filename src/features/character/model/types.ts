@@ -128,7 +128,7 @@ export interface RawCharacter {
     customItems: CustomItem[];
 
     mapCodes: string[];
-    /** Ids of the item transfers already received from party members (newest last, bounded). */
+    /** Ids of the item transfers and map reveals already received (newest last, bounded). */
     receivedTransfers: string[];
     activeCompanionId?: CompanionId | undefined;
     companions: Partial<Record<CompanionId, CompanionData>>; // Optional companion data

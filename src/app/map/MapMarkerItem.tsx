@@ -6,29 +6,46 @@ import { MapMarker } from '@/features/map/mapMarkerTypes.ts';
 const MARKER_SIZE_PX = '20px';
 export const MARKER_TEXT_THRESHOLD = 2.5;
 
+/** How many players have a marker, on the Overseer map. */
+export type MarkerReach = { unlocked: number; players: number };
+
 export type MapMarkerItemProps = Readonly<{
     marker: MapMarker;
     scale: number;
     activeMarkerCode: string | null;
     markerRefs: RefObject<Record<string, HTMLDivElement | null>>;
-    onLongPress: (code: string) => void;
+    onPress?: (code: string) => void;
+    onLongPress?: (code: string) => void;
+    reach?: MarkerReach;
 }>;
+
+function reachClass(reach: MarkerReach | undefined): string {
+    if (!reach) {
+        return '';
+    }
+    if (reach.unlocked === 0) {
+        return ' map-marker--none';
+    }
+    return reach.unlocked < reach.players ? ' map-marker--some' : '';
+}
 
 function MapMarkerItem({
     marker,
     scale,
     activeMarkerCode,
     markerRefs,
+    onPress,
     onLongPress,
+    reach,
 }: MapMarkerItemProps) {
     const longPressHandlers = useLongPress(() => {
-        onLongPress(marker.code);
+        onLongPress?.(marker.code);
     });
 
     return (
         <div
             key={marker.code}
-            className="map-marker"
+            className={`map-marker${reachClass(reach)}`}
             ref={element => {
                 markerRefs.current[marker.code] = element;
             }}
@@ -41,6 +58,7 @@ function MapMarkerItem({
                 zIndex: marker.code === activeMarkerCode ? 10 : 1,
             }}
             {...longPressHandlers}
+            {...(onPress ? { onClick: () => onPress(marker.code) } : {})}
             onContextMenu={e => e.preventDefault()}
         >
             {scale > MARKER_TEXT_THRESHOLD && marker.code === activeMarkerCode && (
@@ -75,6 +93,11 @@ function MapMarkerItem({
                     {...(marker.iconKey ? { iconKey: marker.iconKey } : {})}
                 />
             </div>
+            {reach && reach.unlocked > 0 && reach.unlocked < reach.players && (
+                <span className="map-marker__reach">
+                    {reach.unlocked}/{reach.players}
+                </span>
+            )}
         </div>
     );
 }

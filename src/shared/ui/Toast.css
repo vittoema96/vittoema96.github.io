@@ -1,19 +1,31 @@
 /* ─── Toast ──────────────────────────────────────────────────────────────── */
 
-.toast {
+/* Every toast renders here (Toast.tsx): toasts shown together stack upwards. */
+.toast-stack {
     position: fixed;
     bottom: calc(var(--space-xl) + env(safe-area-inset-bottom, 0px));
     left: 50%;
     transform: translateX(-50%);
     z-index: var(--z-toast);
+    /* Fixed at left 50%, the box would otherwise shrink to half the screen. */
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--space-xl));
 
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: var(--space-m);
+    pointer-events: none;
+}
+
+.toast {
+    pointer-events: auto;
     display: flex;
     align-items: center;
     text-align: center;
     gap: var(--space-l);
 
-    max-width: calc(100vw - 2 * var(--space-xl));
-    width: max-content;
+    max-width: 100%;
     padding: var(--space-m) var(--space-m) var(--space-m) var(--space-xl);
     border: 1px solid var(--primary-color);
     border-radius: var(--radius-s);
@@ -34,22 +46,22 @@
 @keyframes toast-slide-in {
     from {
         opacity: 0;
-        transform: translateX(-50%) translateY(1rem);
+        transform: translateY(1rem);
     }
     to {
         opacity: 1;
-        transform: translateX(-50%) translateY(0);
+        transform: translateY(0);
     }
 }
 
 @keyframes toast-slide-out {
     from {
         opacity: 1;
-        transform: translateX(-50%) translateY(0);
+        transform: translateY(0);
     }
     to {
         opacity: 0;
-        transform: translateX(-50%) translateY(1rem);
+        transform: translateY(1rem);
     }
 }
 

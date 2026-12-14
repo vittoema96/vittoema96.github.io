@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import TabButton, { type OverseerTabType } from '@/app/shell/TabButton.tsx';
+import OverseerMapTab from '@/app/overseer/OverseerMapTab.tsx';
 import OverseerPartyTab from '@/app/overseer/OverseerPartyTab.tsx';
 import OverseerPartySection from '@/app/overseer/OverseerPartySection.tsx';
 import SettingsTab from '@/app/settings/SettingsTab.tsx';
@@ -18,7 +19,7 @@ import {
 import { FitText } from '@/shared/ui/FitText.tsx';
 import { PopupOutlet } from '@/app/shell/PopupContext.tsx';
 
-const TABS: OverseerTabType[] = ['party', 'combat', 'loot', 'settings'];
+const TABS: OverseerTabType[] = ['party', 'combat', 'loot', 'map', 'settings'];
 
 /**
  * The Overseer (GM) console: the app for an open GM slot, shown instead of the character. The
@@ -101,7 +102,7 @@ function OverseerApp() {
                     />
                 ))}
             </nav>
-            <main>
+            <main className={activeTab === 'map' ? 'map-panel' : undefined}>
                 {activeTab === 'party' && (
                     <OverseerPartyTab
                         inParty={code !== null}
@@ -121,6 +122,9 @@ function OverseerApp() {
                     />
                 )}
                 {(activeTab === 'combat' || activeTab === 'loot') && <WipTab />}
+                {activeTab === 'map' && (
+                    <OverseerMapTab code={code} players={players} partySheets={partySheets} />
+                )}
                 {activeTab === 'settings' && (
                     <SettingsTab
                         overseerParty={<OverseerPartySection code={code} onLeave={leave} />}
