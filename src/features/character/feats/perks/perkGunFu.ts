@@ -1,16 +1,15 @@
 import type { PerkImplementation } from '@/features/character/feats/types.ts';
 import { isCloseCombat } from '@/features/item/utils.ts';
-import { perkRank } from '@/features/character/feats/utils.ts';
 
 const perkGunFu: PerkImplementation = {
     id: 'perkGunFu',
     // TODO: Target selection for the extra hits is not implemented: the damage is shared by hand.
-    getRollActions: () => [
+    getRollActions: ({ rank }) => [
         {
             id: 'perkGunFu',
             isApplicable: (_, item) => !isCloseCombat(item.CATEGORY),
             // One extra target per rank, chosen in one or more goes
-            getMaxUses: char => perkRank(char.perks, 'perkGunFu'),
+            getMaxUses: () => rank,
             cost: { ammo: 1, ap: 1 },
             usesLabel: 'extraTargets',
             getContent: (t, totalDamage) =>

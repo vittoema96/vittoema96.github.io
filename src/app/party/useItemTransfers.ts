@@ -1,4 +1,4 @@
-import { createElement, useCallback, useEffect, useRef } from 'react';
+import { createElement, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
@@ -11,22 +11,38 @@ import {
 } from '@/features/character/save/inventoryOps.ts';
 import { deriveGroupSecret } from '@/features/party/groupSync.ts';
 import { now as clockNow } from '@/features/party/clock.ts';
-import {
-    publishTransfer,
-    subscribeTransfers,
-    type ReceivedTransfer,
-} from '@/features/party/groupRelay.ts';
+import { publishTransfer, subscribeTransfers } from '@/features/party/groupRelay.ts';
 import {
     CLAIMED_TTL_S,
     newTransferId,
     serializeClaimed,
     serializeTransferPayload,
     TRANSFER_TTL_S,
+    type ItemTransferPayload,
 } from '@/features/party/itemTransfer.ts';
 import type { RosterMember } from '@/app/party/useGroup.ts';
 import TransferToast, { type TransferLogEntry } from '@/app/party/TransferToast.tsx';
+import { useToastLog } from '@/app/shell/useToastLog.ts';
+import { useAddressedInbox, type AddressedEventKind } from '@/app/party/useAddressedInbox.ts';
 
 const TRANSFER_TOAST_ID = 'party-transfers';
+
+const renderTransferLog = (entries: readonly TransferLogEntry[]) =>
+    createElement(TransferToast, { entries: [...entries] });
+
+const ITEM_TRANSFERS: AddressedEventKind<ItemTransferPayload> = {
+    subscribe: (secret, memberId, onEvent) => subscribeTransfers(secret, memberId, onEvent),
+    apply: (save, payload) => receiveItem(save, payload.id, payload.item),
+    claim: (secret, payload, createdAt) =>
+        publishTransfer(secret, {
+            transferId: payload.id,
+            recipientId: payload.to,
+            content: serializeClaimed(payload.id),
+            ttlSeconds: CLAIMED_TTL_S,
+            minCreatedAt: createdAt + 1,
+        }),
+    claimError: 'Item transfer claim could not be published',
+};
 
 export type SendItem = (
     recipient: Pick<RosterMember, 'memberId' | 'name'>,
@@ -43,76 +59,16 @@ export function useItemTransfers(code: string | null, memberId: string, myName: 
     const { updateCharacter } = useCharacter();
     const { showToast } = usePopup();
 
-    // Everything sent and received while the transfer toast stays open: it lists all of it.
-    // Closing the toast (or another toast replacing it) starts a new list.
-    const logRef = useRef<TransferLogEntry[]>([]);
-    const logTransfer = useCallback(
-        (entry: TransferLogEntry) => {
-            logRef.current = [...logRef.current, entry];
-            showToast(createElement(TransferToast, { entries: logRef.current }), 'info', {
-                id: TRANSFER_TOAST_ID,
-                onDismiss: () => {
-                    logRef.current = [];
-                },
-            });
-        },
-        [showToast],
-    );
+    // Everything sent and received while the transfer toast stays open is listed in it.
+    const logTransfer = useToastLog<TransferLogEntry>(TRANSFER_TOAST_ID, renderTransferLog);
 
     // Receive: offers sent while offline are read on connect, new ones arrive live.
-    useEffect(() => {
-        if (!code || !memberId) {
-            return;
-        }
-        let cancelled = false;
-        let closeSubscription: (() => void) | null = null;
-
-        const onTransfer = (secret: Uint8Array, { payload, createdAt }: ReceivedTransfer) => {
-            if (cancelled || payload.to !== memberId) {
-                return;
-            }
-            let received = false;
-            updateCharacter(prev => {
-                // The active character may have changed since the offer was read.
-                const update =
-                    prev.memberId === payload.to
-                        ? receiveItem(prev, payload.id, payload.item)
-                        : null;
-                received = update !== null;
-                return update ?? {};
-            });
-            if (received) {
-                logTransfer({
-                    direction: 'received',
-                    person: payload.fromName,
-                    item: payload.item,
-                });
-            }
-            // Claim it (also when it was already received), so the relays stop serving it.
-            void publishTransfer(secret, {
-                transferId: payload.id,
-                recipientId: payload.to,
-                content: serializeClaimed(payload.id),
-                ttlSeconds: CLAIMED_TTL_S,
-                minCreatedAt: createdAt + 1,
-            }).catch(error => console.error('Item transfer claim could not be published', error));
-        };
-
-        void (async () => {
-            const secret = await deriveGroupSecret(code);
-            if (cancelled) {
-                return;
-            }
-            closeSubscription = subscribeTransfers(secret, memberId, transfer =>
-                onTransfer(secret, transfer),
-            );
-        })();
-
-        return () => {
-            cancelled = true;
-            closeSubscription?.();
-        };
-    }, [code, memberId, updateCharacter, logTransfer]);
+    const onReceived = useCallback(
+        (payload: ItemTransferPayload) =>
+            logTransfer({ direction: 'received', person: payload.fromName, item: payload.item }),
+        [logTransfer],
+    );
+    useAddressedInbox(code, memberId, ITEM_TRANSFERS, onReceived);
 
     const sendItem: SendItem = useCallback(
         async (recipient, stack, quantity) => {

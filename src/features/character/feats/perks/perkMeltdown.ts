@@ -4,15 +4,20 @@ export const perkMeltdown: PerkImplementation = {
     id: 'perkMeltdown',
     // TODO: Resolve the kill-triggered energy explosion, Combat Dice roll, and
     //       Close-range creature damage once target context and area effects exist.
-    getRollActions: () => [{
-        id: 'perkMeltdown',
-        isApplicable: (_, item) => item.CATEGORY === 'energyWeapons',
-        modalId: 'meltdown',
-
-        // TODO define modal content through the action contract instead of returning an empty string.
-        getContent: () => ''
-    }]
+    getRollActions: () => [
+        {
+            id: 'perkMeltdown',
+            isApplicable: (_, item) => item.CATEGORY === 'energyWeapons',
+            // The explosion rolls half the attack's damage dice; each effect is one enemy hit
+            diceRoll: {
+                getDiceCount: damageDice => Math.floor(damageDice / 2),
+                title: 'meltdownTitle',
+                description: 'meltdownRollDice',
+                result: 'meltdownResult',
+            },
+            getContent: () => '',
+        },
+    ],
 };
-// TODO "modal" actions should be better standardized
 
 export default perkMeltdown;

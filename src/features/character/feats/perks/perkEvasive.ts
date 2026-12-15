@@ -4,7 +4,7 @@ import { isType, getItemDefinition } from '@/features/item/utils.ts';
 // Wanderers DLC "Evasive". The Corebook perk with the same Italian name is perkDodger.
 const perkEvasive: PerkImplementation = {
     id: 'perkEvasive',
-    getLocationDRBonus: (special, items, _perks, _traits, { isEncumbered }) => {
+    getLocationDRBonus: (_, special, items, { isEncumbered }) => {
         const isWearingPowerArmor = items.some(item => {
             if (!item.equipped) {
                 return false;

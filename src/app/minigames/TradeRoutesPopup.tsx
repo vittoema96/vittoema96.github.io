@@ -1,6 +1,5 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import {
     applyMove,
     type Card,
@@ -24,11 +23,9 @@ import {
 } from '@/features/minigames/tradeRoutes.ts';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
 import Button from '@/shared/ui/Button.tsx';
-import { Field, FormGrid } from '@/shared/ui/Field.tsx';
-import useInputNumberState from '@/shared/hooks/useInputNumberState.ts';
-import { SoundManager } from '@/services/SoundManager.ts';
 import CapsAmount from '@/app/minigames/CapsAmount.tsx';
 import PlayingCard, { cardText, isRed } from '@/app/minigames/PlayingCard.tsx';
+import { BetField, useCapsTable } from '@/app/minigames/useCapsTable.tsx';
 
 const OUTCOME_KEYS: Record<TradeRoutesOutcome, string> = {
     win: 'tradeRoutesOutcomeWin',
@@ -52,17 +49,15 @@ const ROUTES = [0, 1, 2] as const;
  */
 function TradeRoutesPopup({ onClose }: Readonly<{ onClose: () => void }>) {
     const { t } = useTranslation();
-    const { character, updateCharacter } = useCharacter();
-    const [bet, setBet] = useInputNumberState(Math.min(5, character.caps));
-    const [game, setGame] = useState<TradeRoutesGame | null>(null);
+    const table = useCapsTable<TradeRoutesGame>({
+        payout: tradeRoutesPayout,
+        isLoss: game => game.outcome === 'lose',
+    });
+    const { game, update } = table;
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const [opponentLog, setOpponentLog] = useState<string | null>(null);
-    /** Caps won or lost in the games before this one, while the popup stays open. */
-    const [earlierGames, setEarlierGames] = useState(0);
 
     const inPlay = !!game && !game.outcome;
-    const betValue = bet === '' ? 0 : bet;
-    const betValid = betValue >= 0 && betValue <= character.caps;
 
     /** Describes an action, for the line that tells what the opponent did. */
     const describe = (before: TradeRoutesGame, side: Side, move: TradeRoutesMove) => {
@@ -81,28 +76,10 @@ function TradeRoutesPopup({ onClose }: Readonly<{ onClose: () => void }>) {
         return `${cardText(card)} → ${cardText(target)} (${route})`;
     };
 
-    /** Shows the new table; when the game ends, pays out. */
-    const update = (next: TradeRoutesGame) => {
-        setGame(next);
-        if (next.outcome) {
-            SoundManager.play(next.outcome === 'lose' ? 'error' : 'confirm');
-            const won = tradeRoutesPayout(next);
-            if (won > 0) {
-                updateCharacter(prev => ({ caps: prev.caps + won }));
-            }
-        }
-    };
-
     const start = () => {
-        if (game) {
-            setEarlierGames(prev => prev + gameResult(game));
-        }
-        if (betValue > 0) {
-            updateCharacter(prev => ({ caps: Math.max(0, prev.caps - betValue) }));
-        }
         setSelectedId(null);
         setOpponentLog(null);
-        update(newGame(betValue));
+        table.start(newGame);
     };
 
     const play = (move: TradeRoutesMove) => {
@@ -129,18 +106,6 @@ function TradeRoutesPopup({ onClose }: Readonly<{ onClose: () => void }>) {
         // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per new table
     }, [game]);
 
-    /** A game left unfinished is called off: its bet comes back. */
-    // Read at close time: the close animation runs after the click, and the game may end meanwhile
-    const latest = useRef(game);
-    latest.current = game;
-    const close = () => {
-        const open = latest.current;
-        if (open && !open.outcome && open.bet > 0) {
-            updateCharacter(prev => ({ caps: prev.caps + open.bet }));
-        }
-        onClose();
-    };
-
     const myTurn = inPlay && game.turn === 'player';
     const moves = myTurn ? legalMoves(game, 'player') : [];
     const selectedMoves = moves.filter(m => m.kind !== 'disband' && m.cardId === selectedId);
@@ -164,14 +129,14 @@ function TradeRoutesPopup({ onClose }: Readonly<{ onClose: () => void }>) {
     return (
         <BasePopup
             title="gamesTradeRoutes"
-            onClose={close}
+            onClose={() => table.close(onClose)}
             footerChildren={
                 inPlay ? (
                     <Button grow disabled={!discard} onClick={() => discard && play(discard)}>
                         {t('tradeRoutesDiscard')}
                     </Button>
                 ) : (
-                    <Button variant="primary" grow disabled={!betValid} onClick={start}>
+                    <Button variant="primary" grow disabled={!table.betValid} onClick={start}>
                         {t('tradeRoutesStart')}
                     </Button>
                 )
@@ -276,20 +241,12 @@ function TradeRoutesPopup({ onClose }: Readonly<{ onClose: () => void }>) {
 
             {!inPlay && (
                 <>
-                    <FormGrid>
-                        <Field label={t('gamesBet')} htmlFor="trade-routes-bet">
-                            <input
-                                id="trade-routes-bet"
-                                type="number"
-                                inputMode="numeric"
-                                min={0}
-                                max={character.caps}
-                                value={bet}
-                                className={betValid ? undefined : 'text-failure'}
-                                onChange={e => setBet(e.target.value)}
-                            />
-                        </Field>
-                    </FormGrid>
+                    <BetField
+                        id="trade-routes-bet"
+                        value={table.bet}
+                        valid={table.betValid}
+                        onChange={table.setBet}
+                    />
                     <span className="h5">{t('tradeRoutesRules')}</span>
                     <hr />
                 </>
@@ -314,21 +271,16 @@ function TradeRoutesPopup({ onClose }: Readonly<{ onClose: () => void }>) {
                             <CapsAmount value={game.bet} small signed={false} />
                         </span>
                     ) : (
-                        <CapsAmount value={gameResult(game)} small />
+                        <CapsAmount value={table.result(game)} small />
                     ))}
             </div>
             <div className="row l-spaceBetween">
                 <span className="h2">{t('total')}</span>
                 {/* Every finished game since the popup opened */}
-                <CapsAmount value={earlierGames + (game ? gameResult(game) : 0)} />
+                <CapsAmount value={table.total} />
             </div>
         </BasePopup>
     );
-}
-
-/** Caps won or lost by a finished game; 0 while it is played (its bet is only at stake). */
-function gameResult(game: TradeRoutesGame): number {
-    return game.outcome ? tradeRoutesPayout(game) - game.bet : 0;
 }
 
 /**

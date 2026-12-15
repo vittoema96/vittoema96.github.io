@@ -6,6 +6,7 @@
 .dice-description {
     text-align: center;
     margin: var(--space-m) 0;
+    white-space: pre-line;
 }
 /* Damage type and tags sit right under the weapon name */
 /* No tags: the subtitle and its divider would only add a gap and a second line */
@@ -322,11 +323,4 @@
     justify-content: center;
     min-height: 2.5rem;
     margin: var(--space-m) 0;
-}
-
-.meltdown-popup__dice {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-m);
 }

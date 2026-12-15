@@ -2,15 +2,17 @@ import type { Character, CharacterItem, CompanionId } from '@/features/character
 import type { PerkId } from './perks.ts';
 import type { TraitId } from './traits.ts';
 import type { WeaponItem } from '@/features/item/schemas/weapon.schemas.ts';
-import type { SkillType } from '@/features/character/model/skills.ts';
+import { BASE_SKILL_MAX, type SkillType } from '@/features/character/model/skills.ts';
 import type { SpecialMap, SpecialType } from '@/features/character/model/special.ts';
 import type { Origin } from '@/features/character/origins/types.ts';
 import type { BaseItem } from '@/features/item/types.ts';
 import type { ApparelCategory } from '@/features/item/types.ts';
-import { getActiveFeats } from './registry.ts';
+import { getActiveFeatContexts } from './registry.ts';
+import type { ActiveFeat } from './registry.ts';
+import { getFixedTraits } from './traits.ts';
 import { mergeWeaponEffects } from './weaponEffectMerge.ts';
 import type {
-    FeatImplementation,
+    FeatContext,
     FeatManualAction,
     FeatSelection,
     LocationDRContext,
@@ -22,26 +24,38 @@ import type {
     Toggleables,
 } from './types.ts';
 
+type FeatHook<T> = (feat: ActiveFeat, ctx: FeatContext) => T;
+
 function sumActiveFeatModifiers(
     selection: FeatSelection,
-    getModifier: (feat: FeatImplementation) => number | undefined,
+    getModifier: FeatHook<number | undefined>,
 ): number {
-    return getActiveFeats(selection).reduce((total, feat) => total + (getModifier(feat) ?? 0), 0);
+    return getActiveFeatContexts(selection).reduce(
+        (total, { feat, ctx }) => total + (getModifier(feat, ctx) ?? 0),
+        0,
+    );
 }
 
 function collectActiveFeatValues<T>(
     selection: FeatSelection,
-    getValues: (feat: FeatImplementation) => T[] | undefined,
+    getValues: FeatHook<T[] | undefined>,
 ): T[] {
-    return getActiveFeats(selection).flatMap(feat => getValues(feat) ?? []);
+    return getActiveFeatContexts(selection).flatMap(({ feat, ctx }) => getValues(feat, ctx) ?? []);
+}
+
+/** The values a hook returns, in feat order, leaving out the feats that return none. */
+function mapActiveFeatValues<T>(selection: FeatSelection, getValue: FeatHook<T | undefined>): T[] {
+    return getActiveFeatContexts(selection)
+        .map(({ feat, ctx }) => getValue(feat, ctx))
+        .filter((value): value is T => value !== undefined);
 }
 
 export function getManualActions(character: Character): Map<string, FeatManualAction> {
     const actions = new Map<string, FeatManualAction>();
-    for (const feat of getActiveFeats(character)) {
+    for (const { feat, ctx } of getActiveFeatContexts(character)) {
         const action =
             typeof feat.manualAction === 'function'
-                ? feat.manualAction(character)
+                ? feat.manualAction(ctx, character)
                 : feat.manualAction;
         if (feat.id && action) {
             actions.set(feat.id, action);
@@ -55,8 +69,8 @@ export function getSpecialtyPointsBonus(
     traits: TraitId[],
     origin?: Origin,
 ): number {
-    return sumActiveFeatModifiers({ perks, traits, origin }, feat =>
-        feat.getSpecialtyPointsBonus?.(perks, traits),
+    return sumActiveFeatModifiers({ perks, traits, origin }, (feat, ctx) =>
+        feat.getSpecialtyPointsBonus?.(ctx),
     );
 }
 
@@ -66,8 +80,8 @@ export function getMaxSpecialValueModifier(
     traits: TraitId[],
     origin?: Origin,
 ): number {
-    return sumActiveFeatModifiers({ perks, traits, origin }, feat =>
-        feat.getMaxSpecialValueModifier?.(special, perks, traits),
+    return sumActiveFeatModifiers({ perks, traits, origin }, (feat, ctx) =>
+        feat.getMaxSpecialValueModifier?.(ctx, special),
     );
 }
 
@@ -77,31 +91,29 @@ export function getMinSpecialValueModifier(
     traits: TraitId[],
     origin?: Origin,
 ): number {
-    return sumActiveFeatModifiers({ perks, traits, origin }, feat =>
-        feat.getMinSpecialValueModifier?.(special, perks, traits),
+    return sumActiveFeatModifiers({ perks, traits, origin }, (feat, ctx) =>
+        feat.getMinSpecialValueModifier?.(ctx, special),
     );
 }
 
 export function getSkillMaxValue(perks: PerkId[], traits: TraitId[], origin: Origin): number {
     return Math.min(
-        origin.skillMaxValue,
-        ...getActiveFeats({ perks, traits, origin })
-            .map(feat => feat.getSkillMaxValue?.())
-            .filter((value): value is number => value !== undefined),
+        BASE_SKILL_MAX,
+        ...mapActiveFeatValues({ perks, traits, origin }, (feat, ctx) =>
+            feat.getSkillMaxValue?.(ctx),
+        ),
     );
 }
 
 export function hasRadiationImmunity(perks: PerkId[], traits: TraitId[], origin?: Origin): boolean {
-    return (
-        origin?.hasRadiationImmunity === true ||
-        getActiveFeats({ perks, traits, origin }).some(feat => feat.isRadiationImmune?.())
+    return getActiveFeatContexts({ perks, traits, origin }).some(
+        ({ feat, ctx }) => feat.isRadiationImmune?.(ctx) === true,
     );
 }
 
 export function hasPoisonImmunity(perks: PerkId[], traits: TraitId[], origin?: Origin): boolean {
-    return (
-        origin?.hasPoisonImmunity === true ||
-        getActiveFeats({ perks, traits, origin }).some(feat => feat.isPoisonImmune?.())
+    return getActiveFeatContexts({ perks, traits, origin }).some(
+        ({ feat, ctx }) => feat.isPoisonImmune?.(ctx) === true,
     );
 }
 
@@ -110,8 +122,8 @@ export function getWhitelistedSpecialties(
     traits: TraitId[],
     origin?: Origin,
 ): SkillType[] {
-    return collectActiveFeatValues({ perks, traits, origin }, feat =>
-        feat.getWhitelistedSpecialties?.(),
+    return collectActiveFeatValues({ perks, traits, origin }, (feat, ctx) =>
+        feat.getWhitelistedSpecialties?.(ctx),
     );
 }
 
@@ -120,9 +132,10 @@ export function getAllowedApparelCategories(
     traits: TraitId[],
     origin?: Origin,
 ): Set<string> | undefined {
-    const restrictions = getActiveFeats({ perks, traits, origin })
-        .map(feat => feat.getAllowedApparelCategories?.())
-        .filter((categories): categories is ApparelCategory[] => categories !== undefined);
+    const restrictions = mapActiveFeatValues<ApparelCategory[]>(
+        { perks, traits, origin },
+        (feat, ctx) => feat.getAllowedApparelCategories?.(ctx),
+    );
 
     if (restrictions.length === 0) {
         return undefined;
@@ -139,8 +152,8 @@ export function getSpecialtySkillBonuses(
     traits: TraitId[],
     origin?: Origin,
 ): SpecialtySkillBonus[] {
-    return collectActiveFeatValues({ perks, traits, origin }, feat =>
-        feat.getSpecialtySkillBonuses?.(perks, traits),
+    return collectActiveFeatValues({ perks, traits, origin }, (feat, ctx) =>
+        feat.getSpecialtySkillBonuses?.(ctx),
     );
 }
 
@@ -151,20 +164,20 @@ export function getSkillMaxModifier(
     traits: TraitId[],
     origin?: Origin,
 ): number {
-    return sumActiveFeatModifiers({ perks, traits, origin }, feat =>
-        feat.getSkillMaxModifier?.(skillId, isSpecialty, perks, traits),
+    return sumActiveFeatModifiers({ perks, traits, origin }, (feat, ctx) =>
+        feat.getSkillMaxModifier?.(ctx, skillId, isSpecialty),
     );
 }
 
 export function getSkillPointsBonus(perks: PerkId[], traits: TraitId[], origin?: Origin): number {
-    return sumActiveFeatModifiers({ perks, traits, origin }, feat =>
-        feat.getSkillPointsBonus?.(perks, traits),
+    return sumActiveFeatModifiers({ perks, traits, origin }, (feat, ctx) =>
+        feat.getSkillPointsBonus?.(ctx),
     );
 }
 
 export function getPerkSlotsBonus(perks: PerkId[], traits: TraitId[], origin?: Origin): number {
-    return sumActiveFeatModifiers({ perks, traits, origin }, feat =>
-        feat.getPerkSlotsBonus?.(perks, traits),
+    return sumActiveFeatModifiers({ perks, traits, origin }, (feat, ctx) =>
+        feat.getPerkSlotsBonus?.(ctx),
     );
 }
 
@@ -182,8 +195,8 @@ export function getBlacklistedSpecialties(
     traits: TraitId[],
     origin?: Origin,
 ): SkillType[] {
-    return collectActiveFeatValues({ perks, traits, origin }, feat =>
-        feat.getBlacklistedSpecialties?.(),
+    return collectActiveFeatValues({ perks, traits, origin }, (feat, ctx) =>
+        feat.getBlacklistedSpecialties?.(ctx),
     );
 }
 
@@ -192,19 +205,21 @@ export function getSpecialAllocationPointsBonus(
     traits: TraitId[],
     origin?: Origin,
 ): number {
-    return sumActiveFeatModifiers({ perks, traits, origin }, feat =>
-        feat.getSpecialAllocationPointsBonus?.(perks, traits),
+    return sumActiveFeatModifiers({ perks, traits, origin }, (feat, ctx) =>
+        feat.getSpecialAllocationPointsBonus?.(ctx),
     );
 }
 
 export function getMaxLuckBonus(perks: PerkId[], traits: TraitId[], origin?: Origin): number {
-    return sumActiveFeatModifiers({ perks, traits, origin }, feat =>
-        feat.getMaxLuckBonus?.(perks, traits),
+    return sumActiveFeatModifiers({ perks, traits, origin }, (feat, ctx) =>
+        feat.getMaxLuckBonus?.(ctx),
     );
 }
 
 export function getGroupApMaxBonus(perks: PerkId[], traits: TraitId[], origin?: Origin): number {
-    return sumActiveFeatModifiers({ perks, traits, origin }, feat => feat.getGroupApMaxBonus?.());
+    return sumActiveFeatModifiers({ perks, traits, origin }, (feat, ctx) =>
+        feat.getGroupApMaxBonus?.(ctx),
+    );
 }
 
 export function getMaxHpBonus(
@@ -213,8 +228,8 @@ export function getMaxHpBonus(
     traits: TraitId[] = [],
     origin?: Origin,
 ): number {
-    return sumActiveFeatModifiers({ perks, traits, origin }, feat =>
-        feat.getMaxHpBonus?.(special, perks, traits),
+    return sumActiveFeatModifiers({ perks, traits, origin }, (feat, ctx) =>
+        feat.getMaxHpBonus?.(ctx, special),
     );
 }
 
@@ -224,8 +239,8 @@ export function getPoisonResistance(
     traits: TraitId[],
     origin?: Origin,
 ): number {
-    return sumActiveFeatModifiers({ perks, traits, origin }, feat =>
-        feat.getPoisonResistance?.(level),
+    return sumActiveFeatModifiers({ perks, traits, origin }, (feat, ctx) =>
+        feat.getPoisonResistance?.(ctx, level),
     );
 }
 
@@ -235,13 +250,29 @@ export function getMaxWeightOverride(
     traits: TraitId[],
     origin?: Origin,
 ): number | undefined {
-    const overrides = getActiveFeats({ perks, traits, origin })
-        .map(feat => feat.getMaxWeightOverride?.(special, perks, traits))
-        .filter((value): value is number => value !== undefined);
+    const overrides = mapActiveFeatValues({ perks, traits, origin }, (feat, ctx) =>
+        feat.getMaxWeightOverride?.(ctx, special),
+    );
     if (overrides.length > 1) {
         throw new Error('Multiple maximum carry weight overrides are active');
     }
     return overrides[0];
+}
+
+/**
+ * Carry weight fixed by the origin's own rules (robots), from the origin and its fixed traits
+ * only: what the player selected never changes it. When set, perks and traits no longer change
+ * the carry weight or what items weigh.
+ */
+export function getFixedMaxWeight(origin: Origin): number | undefined {
+    const fixed = mapActiveFeatValues(
+        { perks: [], traits: getFixedTraits(origin.id), origin },
+        (feat, ctx) => feat.getFixedMaxWeight?.(ctx),
+    );
+    if (fixed.length > 1) {
+        throw new Error('Multiple fixed maximum carry weights are active');
+    }
+    return fixed[0];
 }
 
 export function applyMaxWeightModifiers(
@@ -251,8 +282,8 @@ export function applyMaxWeightModifiers(
     traits: TraitId[],
     origin?: Origin,
 ): number {
-    return getActiveFeats({ perks, traits, origin }).reduce(
-        (weight, feat) => feat.modifyMaxWeight?.(weight, special, perks, traits) ?? weight,
+    return getActiveFeatContexts({ perks, traits, origin }).reduce(
+        (weight, { feat, ctx }) => feat.modifyMaxWeight?.(ctx, weight, special) ?? weight,
         currentMaxWeight,
     );
 }
@@ -264,9 +295,9 @@ export function getItemWeightMultiplier(
     origin?: Origin,
     equipped = false,
 ): number {
-    return getActiveFeats({ perks, traits, origin }).reduce(
-        (multiplier, feat) =>
-            multiplier * (feat.getItemWeightMultiplier?.(itemData, perks, traits, equipped) ?? 1),
+    return getActiveFeatContexts({ perks, traits, origin }).reduce(
+        (multiplier, { feat, ctx }) =>
+            multiplier * (feat.getItemWeightMultiplier?.(ctx, itemData, equipped) ?? 1),
         1,
     );
 }
@@ -276,14 +307,14 @@ export function getWeaponItemEffects(
     perks: PerkId[],
     inventoryItems: CharacterItem[] = [],
 ): string[] {
-    return collectActiveFeatValues({ perks, traits: [] }, feat =>
-        feat.getWeaponItemEffects?.(itemData, perks, inventoryItems),
+    return collectActiveFeatValues({ perks, traits: [] }, (feat, ctx) =>
+        feat.getWeaponItemEffects?.(ctx, itemData, inventoryItems),
     );
 }
 
 export function getMeleeDamageBonus(perks: PerkId[], traits: TraitId[], origin?: Origin): number {
-    return sumActiveFeatModifiers({ perks, traits, origin }, feat =>
-        feat.getMeleeDamageBonus?.(perks, traits),
+    return sumActiveFeatModifiers({ perks, traits, origin }, (feat, ctx) =>
+        feat.getMeleeDamageBonus?.(ctx),
     );
 }
 
@@ -293,13 +324,15 @@ export function getDamageRatingBonus(
     itemData: WeaponItem,
     isSneakAttack?: boolean,
 ): number {
-    return sumActiveFeatModifiers(character, feat =>
-        feat.getDamageRatingBonus?.(character, item, itemData, isSneakAttack),
+    return sumActiveFeatModifiers(character, (feat, ctx) =>
+        feat.getDamageRatingBonus?.(ctx, character, item, itemData, isSneakAttack),
     );
 }
 
 export function getFireRateBonus(character: Character, itemData: WeaponItem): number {
-    return sumActiveFeatModifiers(character, feat => feat.getFireRateBonus?.(character, itemData));
+    return sumActiveFeatModifiers(character, (feat, ctx) =>
+        feat.getFireRateBonus?.(ctx, character, itemData),
+    );
 }
 
 export function getAvailableCompanions(
@@ -307,21 +340,21 @@ export function getAvailableCompanions(
     traits: TraitId[],
     origin?: Origin,
 ): CompanionId[] {
-    return collectActiveFeatValues({ perks, traits, origin }, feat =>
-        feat.getAvailableCompanions?.(),
+    return collectActiveFeatValues({ perks, traits, origin }, (feat, ctx) =>
+        feat.getAvailableCompanions?.(ctx),
     );
 }
 
 export function getGrantedItems(selection: FeatSelection) {
-    return getActiveFeats(selection).flatMap(feat => {
+    return getActiveFeatContexts(selection).flatMap(({ feat, ctx }) => {
         const id = feat.id;
         if (!id) {
             return [];
         }
-        const grants = feat.getGrantedItems?.(selection) ?? [];
+        const grants = feat.getGrantedItems?.(ctx) ?? [];
         // A repeatable trait taken N times grants N copies, each with its own provenance
         // ("trait", "trait#2", ...) so each keeps its own configuration when hidden.
-        const copies = Math.max(1, selection.traits.filter(trait => trait === id).length);
+        const copies = selection.traits.includes(id as TraitId) ? ctx.rank : 1;
         return Array.from({ length: copies }, (_, index) =>
             grants.map(item => ({
                 ...item,
@@ -338,14 +371,14 @@ export function getWeaponEffects(
     isAiming: boolean,
     feats: FeatSelection = character,
 ) {
-    const bonuses = collectActiveFeatValues(feats, feat =>
-        feat.getWeaponEffects?.(character, itemData, isAiming),
+    const bonuses = collectActiveFeatValues(feats, (feat, ctx) =>
+        feat.getWeaponEffects?.(ctx, character, itemData, isAiming),
     );
     return mergeWeaponEffects(itemData.EFFECTS, bonuses);
 }
 
 export function getRollActions(character: Character) {
-    return collectActiveFeatValues(character, feat => feat.getRollActions?.(character));
+    return collectActiveFeatValues(character, (feat, ctx) => feat.getRollActions?.(ctx, character));
 }
 
 export function getFreeRerolls(
@@ -353,8 +386,8 @@ export function getFreeRerolls(
     itemData?: WeaponItem,
     ctx?: RollContext,
 ): number {
-    return sumActiveFeatModifiers(character, feat =>
-        feat.getFreeRerolls?.(character, itemData, ctx),
+    return sumActiveFeatModifiers(character, (feat, featCtx) =>
+        feat.getFreeRerolls?.(featCtx, character, itemData, ctx),
     );
 }
 
@@ -364,8 +397,8 @@ export function getFreeRerollSources(
     itemData?: WeaponItem,
     ctx?: RollContext,
 ): { id: string; count: number }[] {
-    return getActiveFeats(character).flatMap(feat => {
-        const count = feat.getFreeRerolls?.(character, itemData, ctx) ?? 0;
+    return getActiveFeatContexts(character).flatMap(({ feat, ctx: featCtx }) => {
+        const count = feat.getFreeRerolls?.(featCtx, character, itemData, ctx) ?? 0;
         return feat.id && count > 0 ? [{ id: feat.id, count }] : [];
     });
 }
@@ -375,8 +408,8 @@ export function getRollSpecial(
     context: SpecialModifierContext = {},
 ): SpecialMap {
     const effectiveSpecial = { ...character.special };
-    const modifiers = collectActiveFeatValues(character, feat =>
-        feat.getRollSpecialModifiers?.(character, context),
+    const modifiers = collectActiveFeatValues(character, (feat, ctx) =>
+        feat.getRollSpecialModifiers?.(ctx, character, context),
     );
 
     // TODO define precedence between replacement and additive SPECIAL modifiers.
@@ -392,14 +425,14 @@ export function getRollComplicationModifiers(
     character: Character,
     context: RollComplicationContext = {},
 ): Required<RollComplicationModifier> {
-    const activeFeats = getActiveFeats({
+    const activeFeats = getActiveFeatContexts({
         ...character,
         traits: context.traits ?? character.traits,
     });
     // Range changes and explicit complication faces remain separate rule concepts.
     return activeFeats.reduce<Required<RollComplicationModifier>>(
-        (acc, feat) => {
-            const modifier = feat.getRollComplicationModifiers?.(character, context);
+        (acc, { feat, ctx }) => {
+            const modifier = feat.getRollComplicationModifiers?.(ctx, character, context);
             return {
                 thresholdDelta: acc.thresholdDelta + (modifier?.thresholdDelta ?? 0),
                 additionalThresholds: [
@@ -413,8 +446,8 @@ export function getRollComplicationModifiers(
 }
 
 export function getRollToggleables(character: Character, itemData: WeaponItem): Toggleables {
-    return getActiveFeats(character).reduce<Toggleables>((acc, feat) => {
-        const locations = feat.getRollToggleables?.(character, itemData)?.hitLocation;
+    return getActiveFeatContexts(character).reduce<Toggleables>((acc, { feat, ctx }) => {
+        const locations = feat.getRollToggleables?.(ctx, character, itemData)?.hitLocation;
         if (locations) {
             acc.hitLocation = [...(acc.hitLocation ?? []), ...locations];
         }
@@ -423,7 +456,7 @@ export function getRollToggleables(character: Character, itemData: WeaponItem): 
 }
 
 export function getPerkBlacklist(character: Character): PerkId[] {
-    return collectActiveFeatValues(character, feat => feat.getBlacklistedPerks?.());
+    return collectActiveFeatValues(character, (feat, ctx) => feat.getBlacklistedPerks?.(ctx));
 }
 
 export function getLocationDRBonus(
@@ -434,9 +467,9 @@ export function getLocationDRBonus(
     origin?: Origin,
     context: LocationDRContext = { isEncumbered: false },
 ) {
-    return getActiveFeats({ perks, traits, origin }).reduce(
-        (acc, feat) => {
-            const bonus = feat.getLocationDRBonus?.(special, items, perks, traits, context);
+    return getActiveFeatContexts({ perks, traits, origin }).reduce(
+        (acc, { feat, ctx }) => {
+            const bonus = feat.getLocationDRBonus?.(ctx, special, items, context);
             return {
                 physical: acc.physical + (bonus?.physical ?? 0),
                 energy: acc.energy + (bonus?.energy ?? 0),

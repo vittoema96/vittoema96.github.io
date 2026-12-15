@@ -1,4 +1,4 @@
-import { getModifiedItemData } from '@/features/character/calculations/equipment.ts';
+import { getCharacterItemData } from '@/features/character/calculations/equipment.ts';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
@@ -57,20 +57,15 @@ function ModifyItemPopup({ onClose, characterItem, onApply }: Readonly<ModifyIte
     const { character, updateCharacter } = useCharacter();
     const { showAlert } = usePopup();
     const weightUnit = useWeightUnit();
-    // Same data as the cards: perks, inventory and active effects (Junkie's)
-    const itemData = getModifiedItemData(
-        characterItem,
-        character.perks,
-        character.items,
-        character.activeEffects,
-    );
+    // Same data as the cards
+    const itemData = getCharacterItemData(characterItem, character);
 
     const { showTooltip } = useTooltip();
 
     const [slotsData, setSlotsData] = useState(() => {
         const result: Record<string, SlotData> = {};
 
-        if (!itemData) {
+        if (!isType(itemData, 'weapon') && !isType(itemData, 'apparel')) {
             return result;
         }
 
@@ -188,12 +183,7 @@ function ModifyItemPopup({ onClose, characterItem, onApply }: Readonly<ModifyIte
     const getPreviewData = () => {
         const newMods = getSelectedMods();
         const previewItem = { ...characterItem, mods: newMods };
-        return getModifiedItemData(
-            previewItem,
-            character.perks,
-            character.items,
-            character.activeEffects,
-        );
+        return getCharacterItemData(previewItem, character);
     };
 
     const handleConfirm = () => {

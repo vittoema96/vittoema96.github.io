@@ -5,7 +5,7 @@ import perksJson from '@/data/perks.json';
 import type { Origin } from '@/features/character/origins/types.ts';
 import { getOriginById } from '@/features/character/origins/registry.ts';
 import { getFixedTraits } from '@/features/character/feats/traits.ts';
-import { getActiveFeats } from '@/features/character/feats/registry.ts';
+import { hasRadiationImmunity } from '@/features/character/feats/rules.ts';
 import { getEffectiveSpecial } from '@/features/character/implants.ts';
 
 type PerkRequirementKey = SpecialType | 'level';
@@ -41,12 +41,7 @@ export type PerkData = {
 function hasOriginRadiationImmunity(origin: Origin): boolean {
     // TODO Verify that radiation immunity only ever comes from the origin and its fixed traits
     //  (true as of 2026-11-28). If a perk or a selectable trait ever grants it, this check misses it.
-    return (
-        origin.hasRadiationImmunity ||
-        getActiveFeats({ perks: [], traits: getFixedTraits(origin.id), origin }).some(feat =>
-            feat.isRadiationImmune?.(),
-        )
-    );
+    return hasRadiationImmunity([], getFixedTraits(origin.id), origin);
 }
 
 /**
@@ -81,6 +76,36 @@ export function getUnmetPerkFlags(
     });
 }
 
+/** Level and SPECIAL a perk needs at a rank (1 for the first copy, 2 for the second, …). */
+export function getPerkRankRequirements(
+    perk: PerkId,
+    rank: number,
+): { level: number } & SpecialMap {
+    const perkData = perks[perk]!;
+    const requisites = perkData.REQUISITES as PerkRequirements;
+    return {
+        level:
+            (Number(requisites.level) || 0) +
+            (Number(perkData.LEVEL_REQ_INCREASE) || 0) * (rank - 1),
+        ...(Object.fromEntries(
+            SPECIAL.map(stat => [stat, Number(requisites[stat]) || 0]),
+        ) as SpecialMap),
+    };
+}
+
+/** Whether a level and SPECIAL meet a perk's requirements at a rank (flags not included). */
+export function meetsPerkRankRequirements(
+    perk: PerkId,
+    rank: number,
+    level: number,
+    special: SpecialMap,
+): boolean {
+    const requirements = getPerkRankRequirements(perk, rank);
+    return (
+        requirements.level <= level && SPECIAL.every(stat => special[stat] >= requirements[stat])
+    );
+}
+
 function filterPerks(
     perkList: PerkId[],
     level: number,
@@ -93,24 +118,11 @@ function filterPerks(
     const seen: Partial<Record<PerkId, number>> = {};
 
     return perkList.filter(perk => {
-        const perkData = perks[perk]!;
-        const perkRank = (seen[perk] = (seen[perk] ?? 0) + 1);
-        const requisites = perkData.REQUISITES as Partial<
-            Record<SpecialType | 'level', number | string>
-        >;
-        const levelRequisite =
-            (Number(requisites.level) || 0) +
-            (Number(perkData.LEVEL_REQ_INCREASE) || 0) * (perkRank - 1);
-        const meetsLevelRequisites = levelRequisite <= level;
-        const meetsSpecialRequisites = SPECIAL.every(stat => {
-            const specialRequisite = Number(requisites[stat]);
-            return !specialRequisite || special[stat] >= specialRequisite;
-        });
-
-        const meetsFlagRequisites =
-            getUnmetPerkFlags(perk, origin, undefined, unlockedRarePerks).length === 0;
-
-        return meetsLevelRequisites && meetsSpecialRequisites && meetsFlagRequisites;
+        const rank = (seen[perk] = (seen[perk] ?? 0) + 1);
+        return (
+            meetsPerkRankRequirements(perk, rank, level, special) &&
+            getUnmetPerkFlags(perk, origin, undefined, unlockedRarePerks).length === 0
+        );
     });
 }
 

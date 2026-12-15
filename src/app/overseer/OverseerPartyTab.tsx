@@ -2,13 +2,13 @@ import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { GroupState, RosterMember } from '@/app/party/useGroup.ts';
 import PartyStatusDot from '@/app/party/PartyStatusDot.tsx';
-import PlayerSheetView, { formatSeen } from '@/app/overseer/PlayerSheetView.tsx';
+import PlayerSheetView from '@/app/overseer/PlayerSheetView.tsx';
+import { memberStatus, PartyJoinForm } from '@/app/party/PartyBlocks.tsx';
 import { calculateCharacter } from '@/features/character/calculations/characterCalculations.ts';
 import type { Character } from '@/features/character/model/types.ts';
 import type { DamageType, GenericBodyPart } from '@/features/item/types.ts';
 import type { PartySheets } from '@/app/overseer/useSheets.ts';
 import { MAX_OVERSEER_AP } from '@/features/overseer/overseerStorage.ts';
-import Button from '@/shared/ui/Button.tsx';
 import SectionHeader from '@/shared/ui/SectionHeader.tsx';
 import Stepper from '@/shared/ui/Stepper.tsx';
 
@@ -132,11 +132,7 @@ function PlayerRow({
     const { t } = useTranslation();
     const origin = player.origin ? t(player.origin) : t('partyNoOrigin');
     const level = `${t('partyLevelShort')}. ${player.level}`;
-    const status = player.online
-        ? t('partyOnline')
-        : player.lastSeen
-          ? t('partyLastSeen', { date: formatSeen(player.lastSeen) })
-          : t('partyOffline');
+    const status = memberStatus(player, t);
     const name = player.name || t('partyUnnamed');
     const hpRatio = character ? character.currentHp / Math.max(1, character.effectiveMaxHp) : 0;
     // Below half: warning color; below a quarter: failure color (border, HP and bar)
@@ -287,33 +283,15 @@ function JoinPanel({
     onJoin,
 }: Readonly<{ onCreate: () => void; onJoin: (code: string) => boolean }>) {
     const { t } = useTranslation();
-    const [draft, setDraft] = useState('');
-    const [invalid, setInvalid] = useState(false);
     return (
         <section className="tabContent party-body">
-            <p className="party-hint">{t('overseerNotJoined')}</p>
-            <Button variant="primary" onClick={onCreate}>
-                {t('partyCreate')}
-            </Button>
-            <hr />
-            <div className="row party-code-row">
-                <label htmlFor="overseer-code-input">{t('partyCodeLabel')}:</label>
-                <input
-                    id="overseer-code-input"
-                    type="text"
-                    value={draft}
-                    maxLength={20}
-                    autoCapitalize="none"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    onChange={e => {
-                        setDraft(e.target.value);
-                        setInvalid(false);
-                    }}
-                />
-                <Button onClick={() => setInvalid(!onJoin(draft))}>{t('partyJoin')}</Button>
-            </div>
-            {invalid && <p className="text-warning">{t('overseerInvalidCode')}</p>}
+            <PartyJoinForm
+                hint={t('overseerNotJoined')}
+                inputId="overseer-code-input"
+                onCreate={onCreate}
+                onJoin={onJoin}
+                invalidMessage={t('overseerInvalidCode')}
+            />
         </section>
     );
 }

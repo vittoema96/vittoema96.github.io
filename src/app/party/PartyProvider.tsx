@@ -2,11 +2,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, type ReactN
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import {
     adjustPool,
-    formatPartyCode,
     generatePartyCode,
     INITIAL_PARTY_POOL,
-    isValidPartyCode,
     MAX_PARTY_AP,
+    parsePartyCode,
     type PartyPool,
 } from '@/features/party/partyPool.ts';
 import { newMemberId, type GroupLocal } from '@/features/party/groupSync.ts';
@@ -106,10 +105,11 @@ export function PartyProvider({ children }: Readonly<{ children: ReactNode }>) {
 
     const join = useCallback(
         (rawCode: string) => {
-            if (!isValidPartyCode(rawCode)) {
+            const code = parsePartyCode(rawCode);
+            if (!code) {
                 return false;
             }
-            joinGroup(formatPartyCode(rawCode));
+            joinGroup(code);
             return true;
         },
         [joinGroup],

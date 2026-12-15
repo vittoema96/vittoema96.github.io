@@ -7,12 +7,20 @@ import { capitalize } from '@/shared/utils/strings.ts';
 import { isType, getItemDefinition } from '@/features/item/utils.ts';
 import type { BaseItem } from '@/features/item/types.ts';
 
-// Apparel that is not armor: a rule that says "armor you wear" does not cover these
-const NON_ARMOR_CATEGORIES: readonly string[] = ['clothing', 'outfit', 'backpack', 'powerArmor'];
+// Apparel that is not armor: a rule that says "armor you wear" does not cover these. The Corebook
+// lists clothing, outfits, armor pieces and headgear apart; the helmets of an armor set are in
+// that set's category, not in headgear.
+const NON_ARMOR_CATEGORIES: readonly string[] = [
+    'clothing',
+    'outfit',
+    'headgear',
+    'backpack',
+    'powerArmor',
+];
 
 /**
- * True when the item is armor the character wears (Sturdy Frame, Ironclad Revenant).
- * Clothing, outfits, backpacks and Power Armor never count.
+ * True when the item is armor the character wears (Sturdy Frame, Ironclad).
+ * Clothing, outfits, standalone headgear, backpacks and Power Armor never count.
  */
 export function isWornArmor(
     itemData: Pick<BaseItem, 'TYPE' | 'CATEGORY'> | undefined,
@@ -120,6 +128,7 @@ export const getCategoryLayer = (itemCategory: ApparelCategory): ApparelLayer =>
         case 'scoutArmor':
         case 'marineArmor':
         case 'legionaryArmor':
+        case 'woodArmor':
             return 'over';
     }
 };

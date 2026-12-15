@@ -539,25 +539,44 @@ function renameItemV3(item: unknown): unknown {
 
 const renameItemsV3 = (items: unknown) => (Array.isArray(items) ? items.map(renameItemV3) : items);
 
-/** Step to version 3: renames item and mod IDs, in the character's and companions' items. */
-function migrateToVersion3(save: RawObject): RawObject {
+/**
+ * Applies `migrateItems` to the character's item list and to every companion's, where present.
+ * Steps 3, 5 and 6 rename IDs in both alike.
+ */
+function mapItemLists(save: RawObject, migrateItems: (items: unknown) => unknown): RawObject {
     const companions = save['companions'];
     return {
         ...save,
-        ...(save['items'] === undefined ? {} : { items: renameItemsV3(save['items']) }),
+        ...(save['items'] === undefined ? {} : { items: migrateItems(save['items']) }),
         ...(isObject(companions)
             ? {
                   companions: Object.fromEntries(
                       Object.entries(companions).map(([id, data]) => [
                           id,
                           isObject(data) && data['items'] !== undefined
-                              ? { ...data, items: renameItemsV3(data['items']) }
+                              ? { ...data, items: migrateItems(data['items']) }
                               : data,
                       ]),
                   ),
               }
             : {}),
     };
+}
+
+/** Renames an item's `id` through `table`; anything else is left as is. */
+const renameIdWith =
+    (table: Readonly<Record<string, string>>) =>
+    (item: unknown): unknown => {
+        if (!isObject(item) || typeof item['id'] !== 'string') {
+            return item;
+        }
+        const renamed = table[item['id']];
+        return renamed === undefined ? item : { ...item, id: renamed };
+    };
+
+/** Step to version 3: renames item and mod IDs, in the character's and companions' items. */
+function migrateToVersion3(save: RawObject): RawObject {
+    return mapItemLists(save, renameItemsV3);
 }
 
 /**
@@ -570,13 +589,7 @@ export const ITEM_RENAMES_V4: Readonly<Record<string, string>> = {
     miscBackpackSmall: 'apparelBackpackSmall',
 };
 
-function renameBackpackV4(item: unknown): unknown {
-    if (!isObject(item) || typeof item['id'] !== 'string') {
-        return item;
-    }
-    const renamed = ITEM_RENAMES_V4[item['id']];
-    return renamed === undefined ? item : { ...item, id: renamed };
-}
+const renameBackpackV4 = renameIdWith(ITEM_RENAMES_V4);
 
 /**
  * Puts on one backpack of the character: the largest one, since only one can be worn. A stack
@@ -635,31 +648,158 @@ export const ITEM_RENAMES_V5: Readonly<Record<string, string>> = {
     weaponTeslaRifle: 'weaponTeslaRifleWanderers',
 };
 
-const renameItemV5 = (item: unknown): unknown => {
-    if (!isObject(item) || typeof item['id'] !== 'string') {
-        return item;
-    }
-    const renamed = ITEM_RENAMES_V5[item['id']];
-    return renamed === undefined ? item : { ...item, id: renamed };
-};
-
-const renameItemsV5 = (items: unknown) => (Array.isArray(items) ? items.map(renameItemV5) : items);
+const renameItemV5 = renameIdWith(ITEM_RENAMES_V5);
 
 /** Step to version 5: splits the per-manual item IDs; the character's and companions' items. */
 function migrateToVersion5(save: RawObject): RawObject {
-    const companions = save['companions'];
+    return mapItemLists(save, items => (Array.isArray(items) ? items.map(renameItemV5) : items));
+}
+
+/**
+ * 2026-12-15 (version 6): IDs that left the data without a migration. Their items stayed in the
+ * save but were hidden (no data), and saves with the old perk or trait IDs could not be loaded.
+ * A renamed item is dropped when the same list already has an item with the new ID: the player
+ * replaced the hidden item, so renaming it would duplicate it.
+ */
+export const ITEM_RENAMES_V6: Readonly<Record<string, string>> = {
+    weaponNailGun: 'weaponRailwayRifle', // 2026-06-27
+    // 2026-04-27: the Rolling Pin under a wrong ID (Italian "Mattarello", the rolling pin's text
+    // and mods); the same commit replaced the row with an identical weaponRollingPin
+    weaponHammer: 'weaponRollingPin',
+    foodCannedMeat: 'foodPottedMeat', // 2026-07-22
+    foodGummyCandy: 'foodGumDrops',
+    foodMentalFungus: 'foodBrainFungus',
+    medsPsychotat: 'chemPsychotats',
+    medsStimpakDiffuser: 'aidStimpakDiffuser', // 2026-06-26
+};
+
+/** 2026-09-01: the energy weapon copies of sights and grips became the shared mods. */
+export const MOD_RENAMES_V6: Readonly<Record<string, string>> = {
+    modElectrifiedBlade: 'modElectrifiedBladeAssaultronBlade',
+    modLongNightVisionScopeEnergy: 'modLongNightVisionScope',
+    modLongScopeEnergy: 'modLongScope',
+    modMarksmanGripEnergy: 'modSharpshootersGrip',
+    modReconScopeEnergy: 'modReconScope',
+    modReflexSightEnergy: 'modReflexSight',
+    modShortNightVisionScopeEnergy: 'modShortNightVisionScope',
+    modShortScopeEnergy: 'modShortScope',
+};
+
+/**
+ * Mods removed on 2026-04-27: the Corebook (EN and IT), the GM Toolkit and the errata give the Tire
+ * Iron one mod only, Bladed (the old Sharp, renamed in step 2). Spiked and Heavy were invented.
+ */
+export const REMOVED_MODS_V6: ReadonlySet<string> = new Set([
+    'modHeavyTireIron',
+    'modSpikedTireIron',
+]);
+
+/** 2026-06-14: legendary effects got one ID per item kind (`_W`/`_A`, then none, now a suffix). */
+const LEGENDARY_V6 = /^(legendary[A-Za-z]+?)(?:_(W|A))?$/;
+const LEGENDARY_BASES_V6: ReadonlySet<string> = new Set(
+    [
+        'Assassin',
+        'Cavalier',
+        'Duelist',
+        'Lucky',
+        'Poisoner',
+        'Sentinel',
+        'Exterminator',
+        'GhoulSlayer',
+        'Hunter',
+        'Incendiary',
+        'MutantSlayer',
+        'Troubleshooter',
+    ].map(base => `legendary${base}`),
+);
+
+function renameModV6(mod: string, itemId: string): string | undefined {
+    if (REMOVED_MODS_V6.has(mod)) {
+        return undefined;
+    }
+    const legendary = LEGENDARY_V6.exec(mod);
+    if (legendary && LEGENDARY_BASES_V6.has(legendary[1]!)) {
+        const isWeapon = legendary[2] ? legendary[2] === 'W' : itemId.startsWith('weapon');
+        return `${legendary[1]}${isWeapon ? 'Weapon' : 'Armor'}`;
+    }
+    return MOD_RENAMES_V6[mod] ?? mod;
+}
+
+function migrateItemsV6(items: unknown): unknown {
+    if (!Array.isArray(items)) {
+        return items;
+    }
+    const present = new Set(items.map(item => (isObject(item) ? item['id'] : undefined)));
+    return items.flatMap(item => {
+        if (!isObject(item) || typeof item['id'] !== 'string') {
+            return [item];
+        }
+        const renamed = ITEM_RENAMES_V6[item['id']];
+        if (renamed !== undefined && present.has(renamed)) {
+            return [];
+        }
+        const id = renamed ?? item['id'];
+        const mods = item['mods'];
+        return [
+            {
+                ...item,
+                id,
+                ...(Array.isArray(mods)
+                    ? {
+                          mods: [
+                              ...new Set(
+                                  mods.flatMap(mod =>
+                                      typeof mod === 'string'
+                                          ? (renameModV6(mod, id) ?? [])
+                                          : [mod],
+                                  ),
+                              ),
+                          ],
+                      }
+                    : {}),
+            },
+        ];
+    });
+}
+
+/** 2026-07-18: Daring and Prudent became Daring Nature and Cautious Nature. */
+export const PERK_RENAMES_V6: Readonly<Record<string, string>> = {
+    perkDaring: 'perkDaringNature',
+    perkPrudent: 'perkCautiousNature',
+};
+
+/** 2026-11-01: fixed origin traits, now part of their origin (never chosen, never saved). */
+export const REMOVED_TRAITS_V6: ReadonlySet<string> = new Set([
+    'traitBrotherhoodChain',
+    'traitForcedEvolution',
+    'traitGhoulAgeless',
+    'traitGhoulDiscrimination',
+    'traitGhoulRadiationHealing',
+    'traitGhoulRadiationRest',
+    'traitMrHandy',
+    'traitVaultKid',
+]);
+
+/** Step to version 6: the renames and removals the data had without a migration. */
+function migrateToVersion6(save: RawObject): RawObject {
+    const { perks, traits } = save;
     return {
-        ...save,
-        ...(save['items'] === undefined ? {} : { items: renameItemsV5(save['items']) }),
-        ...(isObject(companions)
+        ...mapItemLists(save, migrateItemsV6),
+        ...(Array.isArray(perks)
             ? {
-                  companions: Object.fromEntries(
-                      Object.entries(companions).map(([id, data]) => [
-                          id,
-                          isObject(data) && data['items'] !== undefined
-                              ? { ...data, items: renameItemsV5(data['items']) }
-                              : data,
-                      ]),
+                  perks: perks.flatMap(perk => {
+                      const renamed = typeof perk === 'string' ? PERK_RENAMES_V6[perk] : undefined;
+                      if (renamed === undefined) {
+                          return [perk];
+                      }
+                      return perks.includes(renamed) ? [] : [renamed];
+                  }),
+              }
+            : {}),
+        ...(Array.isArray(traits)
+            ? {
+                  traits: traits.filter(
+                      trait => typeof trait !== 'string' || !REMOVED_TRAITS_V6.has(trait),
                   ),
               }
             : {}),
@@ -674,6 +814,7 @@ const MIGRATION_STEPS: readonly MigrationStep[] = [
     { to: 3, migrate: migrateToVersion3 },
     { to: 4, migrate: migrateToVersion4 },
     { to: 5, migrate: migrateToVersion5 },
+    { to: 6, migrate: migrateToVersion6 },
 ];
 
 /** Version of a raw save: missing, invalid or the retired 0/1 marker all mean "pre-version" (0). */

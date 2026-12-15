@@ -4,9 +4,9 @@ import type { TraitImplementation } from '@/features/character/feats/types.ts';
 const traitStealthBoyAddict_special: TraitImplementation = {
     id: 'traitStealthBoyAddict_special',
     getSpecialAllocationPointsBonus: () => 4,
-    getMinSpecialValueModifier: special =>
+    getMinSpecialValueModifier: (_, special) =>
         special === 'strength' || special === 'endurance' ? 2 : 0,
-    getMaxSpecialValueModifier: (special: SpecialType) => {
+    getMaxSpecialValueModifier: (_, special: SpecialType) => {
         if (special === 'strength' || special === 'endurance') {
             return 2;
         }

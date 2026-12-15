@@ -9,8 +9,7 @@ import TraitPerkSelector from '@/app/feats/TraitPerkSelector.tsx';
 import { TraitSelectionPopup } from '@/app/feats/FeatSelectionPopup.tsx';
 import { useFeatManualActions } from '@/app/character/useFeatManualActions.ts';
 
-import { traits } from '@/data';
-import { TraitId } from '@/features/character/feats/traits.ts';
+import { getFixedTraits, TraitId } from '@/features/character/feats/traits.ts';
 import { hasTraitImplementation } from '@/features/character/feats/registry';
 
 function TraitList() {
@@ -19,14 +18,7 @@ function TraitList() {
     const getActionButton = useFeatManualActions();
     const traitSlotsCount = character.origin.numberOfTraits;
 
-    // Calculate fixed traits from database where FIXED === true AND ORIGINS includes current origin
-    const fixedTraits = useMemo(
-        () =>
-            Object.values(traits)
-                .filter(trait => trait.FIXED && trait.ORIGINS.includes(character.origin.id))
-                .map(trait => trait.ID),
-        [character.origin.id],
-    );
+    const fixedTraits = useMemo(() => getFixedTraits(character.origin.id), [character.origin.id]);
 
     // Fixed traits named "Group: Part" (IDs trait<Group>_<part>) are listed under their group
     const fixedGroups = useMemo(() => {

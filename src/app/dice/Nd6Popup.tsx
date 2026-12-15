@@ -10,6 +10,10 @@ export interface Nd6PopupProps extends GenericPopupProps {
     title: string;
     description?: string | undefined;
     resultDisplay?: ResultDisplay;
+    /** Replaces the damage and effect totals with a text of its own. */
+    resultText?: ((result: { totalDamage: number; totalEffects: number }) => string) | undefined;
+    /** Called when the dice are rolled, before any confirmation. */
+    onRoll?: (() => void) | undefined;
     onResult?: (result: { totalDamage: number; totalEffects: number; rolls: number[] }) => void;
 }
 
@@ -24,6 +28,8 @@ function Nd6Popup({
     title,
     description,
     resultDisplay = 'both',
+    resultText,
+    onRoll,
     onResult = _ => {},
 }: Readonly<Nd6PopupProps>) {
     const { t } = useTranslation();
@@ -50,6 +56,13 @@ function Nd6Popup({
     };
 
     const renderSection = (diceValues: number[], hasRolled: boolean) => {
+        if (hasRolled && resultText) {
+            const totals = {
+                totalDamage: getTotalDamage(diceValues),
+                totalEffects: getTotalEffects(diceValues),
+            };
+            return <p className="text-bold dice-description">{resultText(totals)}</p>;
+        }
         return (
             hasRolled && (
                 <div className="dice-summary">
@@ -75,6 +88,7 @@ function Nd6Popup({
             title={title}
             description={description}
             renderSection={renderSection}
+            onRoll={onRoll && (() => onRoll())}
             onConfirm={onConfirm}
             onClose={onClose}
         />

@@ -7,6 +7,7 @@ import { GenericPopupProps } from '@/shared/ui/types.ts';
 import useInputNumberState from '@/shared/hooks/useInputNumberState.ts';
 import { useItemManagement } from '@/app/inventory/useItemManagement.ts';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
+import { getDisplayName } from '@/features/item/display.ts';
 
 export interface DeleteItemPopupProps extends GenericPopupProps {
     characterItem: CharacterItem | CustomItem;
@@ -19,7 +20,7 @@ function DeleteItemPopup({ onClose, characterItem }: Readonly<DeleteItemPopupPro
     const [quantity, setQuantity] = useInputNumberState(characterItem.quantity);
     const [hasInvalidQuantity, setHasInvalidQuantity] = useState(false);
 
-    const itemName = characterItem.customName ?? ('id' in characterItem ? t(characterItem.id) : '');
+    const itemName = getDisplayName(characterItem, t);
     const isQuantityValid = quantity !== '' && quantity >= 1 && quantity <= characterItem.quantity;
 
     const handleQuantityChange = (value: string) => {

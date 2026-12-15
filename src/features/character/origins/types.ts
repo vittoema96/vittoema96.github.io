@@ -1,5 +1,4 @@
 import type { GenericBodyPart } from '@/features/item/types.ts';
-import type { SpecialMap } from '@/features/character/model/special.ts';
 import type { FeatImplementation, SpecialtySkillBonus } from '@/features/character/feats/types.ts';
 
 export const ORIGIN_IDS = [
@@ -32,18 +31,15 @@ export type DefinedOriginId = (typeof ORIGIN_IDS)[number];
 
 export type OriginSpecialtySkillBonus = SpecialtySkillBonus;
 
+/**
+ * What the origin is: body, trait slots, equipment needs, picture. Its rules (immunities, limits,
+ * carry weight, …) are hooks: on its fixed traits (`FIXED` in traits.csv) or on the origin itself.
+ */
 export interface Origin extends FeatImplementation {
     id: OriginId;
-    getMaxWeightBase: (strengthVal: number) => number;
-    allowsPerkAndTraitWeightModifiers: boolean;
-    hasRadiationImmunity: boolean;
-    hasPoisonImmunity: boolean;
     bodyParts: ReadonlySet<GenericBodyPart>;
     numberOfTraits: number;
     isRobot: boolean;
-    specialMinValues: SpecialMap;
-    specialMaxValues: SpecialMap;
-    skillMaxValue: number;
     needsSpecializedArmor: boolean;
     needsSpecializedWeapons: boolean;
     characterSvg: string;

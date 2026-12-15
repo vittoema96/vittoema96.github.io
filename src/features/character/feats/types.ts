@@ -38,7 +38,18 @@ export interface FeatRollAction {
     /** While used, the weapon's Fire Rate (extra dice bought with ammo) is multiplied by this. */
     fireRateMultiplier?: number;
     getContent: (t: TFunction, totalDamage: string) => string;
-    modalId?: string;
+    /**
+     * Opens a Combat Dice roll instead of the confirmation (Meltdown's explosion). Rolling uses
+     * the action. Texts are translation keys: `description` gets `diceCount`, `result` gets
+     * `effectCount`.
+     */
+    diceRoll?: {
+        /** Dice to roll, from the damage dice of the attack. */
+        getDiceCount: (damageDice: number) => number;
+        title: string;
+        description: string;
+        result: string;
+    };
 }
 
 /** One way to spend AP: its cost and what it does (a translation key with its values). */
@@ -148,102 +159,111 @@ export interface FeatSelection {
 
 export type GrantedItem = CharacterItem;
 
+/**
+ * What every hook receives first: the selection the feat is active in and how many times the
+ * feat appears in it (a perk's rank, the copies of a repeatable trait; 1 for the origin).
+ */
+export interface FeatContext extends FeatSelection {
+    rank: number;
+}
+
 /** Common behavior implemented by origins, perks and traits. */
 export interface FeatImplementation {
     /** Button in the perk/trait list; a function when it depends on the character (rank). */
-    manualAction?: FeatManualAction | ((character: Character) => FeatManualAction | undefined);
+    manualAction?:
+        | FeatManualAction
+        | ((ctx: FeatContext, character: Character) => FeatManualAction | undefined);
 
-    getGrantedItems?: (selection: FeatSelection) => GrantedItem[];
+    getGrantedItems?: (ctx: FeatContext) => GrantedItem[];
 
-    getAvailableCompanions?: () => CompanionId[];
+    getAvailableCompanions?: (ctx: FeatContext) => CompanionId[];
 
-    getWhitelistedSpecialties?: () => SkillType[];
-    getBlacklistedSpecialties?: () => SkillType[];
+    getWhitelistedSpecialties?: (ctx: FeatContext) => SkillType[];
+    getBlacklistedSpecialties?: (ctx: FeatContext) => SkillType[];
 
-    getSpecialtyPointsBonus?: (perks: PerkId[], traits: TraitId[]) => number;
-    getSpecialtySkillBonuses?: (perks: PerkId[], traits: TraitId[]) => SpecialtySkillBonus[];
-    getSkillMaxModifier?: (
-        skillId: SkillType,
-        isSpecialty: boolean,
-        perks: PerkId[],
-        traits: TraitId[],
-    ) => number;
-    getSkillPointsBonus?: (perks: PerkId[], traits: TraitId[]) => number;
-    getPerkSlotsBonus?: (perks: PerkId[], traits: TraitId[]) => number;
-    getSpecialAllocationPointsBonus?: (perks: PerkId[], traits: TraitId[]) => number;
-    getMaxSpecialValueModifier?: (
-        special: SpecialType,
-        perks: PerkId[],
-        traits: TraitId[],
-    ) => number;
-    getMinSpecialValueModifier?: (
-        special: SpecialType,
-        perks: PerkId[],
-        traits: TraitId[],
-    ) => number;
-    getSkillMaxValue?: () => number;
-    isRadiationImmune?: () => boolean;
-    isPoisonImmune?: () => boolean;
-    getMaxLuckBonus?: (perks: PerkId[], traits: TraitId[]) => number;
+    getSpecialtyPointsBonus?: (ctx: FeatContext) => number;
+    getSpecialtySkillBonuses?: (ctx: FeatContext) => SpecialtySkillBonus[];
+    getSkillMaxModifier?: (ctx: FeatContext, skillId: SkillType, isSpecialty: boolean) => number;
+    getSkillPointsBonus?: (ctx: FeatContext) => number;
+    getPerkSlotsBonus?: (ctx: FeatContext) => number;
+    getSpecialAllocationPointsBonus?: (ctx: FeatContext) => number;
+    /** Added to the maximum of a SPECIAL (BASE_SPECIAL_MAX). */
+    getMaxSpecialValueModifier?: (ctx: FeatContext, special: SpecialType) => number;
+    /** Added to the minimum of a SPECIAL (BASE_SPECIAL_MIN). */
+    getMinSpecialValueModifier?: (ctx: FeatContext, special: SpecialType) => number;
+    /** Lowers the skill maximum (BASE_SKILL_MAX): the lowest value wins. */
+    getSkillMaxValue?: (ctx: FeatContext) => number;
+    isRadiationImmune?: (ctx: FeatContext) => boolean;
+    isPoisonImmune?: (ctx: FeatContext) => boolean;
+    getMaxLuckBonus?: (ctx: FeatContext) => number;
     /** Raises the maximum AP the group pool can hold, for the whole party. */
-    getGroupApMaxBonus?: () => number;
-    getMaxHpBonus?: (special: SpecialMap, perks: PerkId[], traits: TraitId[]) => number;
-    getPoisonResistance?: (level: number) => number;
-    getMaxWeightOverride?: (
-        special: SpecialMap,
-        perks: PerkId[],
-        traits: TraitId[],
-    ) => number | undefined;
-    modifyMaxWeight?: (
-        currentMaxWeight: number,
-        special: SpecialMap,
-        perks: PerkId[],
-        traits: TraitId[],
-    ) => number;
+    getGroupApMaxBonus?: (ctx: FeatContext) => number;
+    getMaxHpBonus?: (ctx: FeatContext, special: SpecialMap) => number;
+    getPoisonResistance?: (ctx: FeatContext, level: number) => number;
+    /**
+     * Carry weight set by the origin's own rules (robots): when a fixed trait of the origin (or
+     * the origin) returns one, it replaces the base and perks and traits no longer change the
+     * carry weight or what items weigh. Only equipment bonuses still add to it.
+     */
+    getFixedMaxWeight?: (ctx: FeatContext) => number | undefined;
+    /** Replaces the base carry weight (`getBaseMaxWeight`); at most one may be active. */
+    getMaxWeightOverride?: (ctx: FeatContext, special: SpecialMap) => number | undefined;
+    modifyMaxWeight?: (ctx: FeatContext, currentMaxWeight: number, special: SpecialMap) => number;
     getItemWeightMultiplier?: (
+        ctx: FeatContext,
         itemData: Pick<BaseItem, 'TYPE' | 'CATEGORY'>,
-        perks: PerkId[],
-        traits: TraitId[],
         equipped: boolean,
     ) => number;
-    getMeleeDamageBonus?: (perks: PerkId[], traits: TraitId[]) => number;
+    getMeleeDamageBonus?: (ctx: FeatContext) => number;
 
     getWeaponItemEffects?: (
+        ctx: FeatContext,
         itemData: WeaponItem,
-        perks: PerkId[],
-        inventoryItems?: CharacterItem[],
+        inventoryItems: CharacterItem[],
     ) => string[];
     getDamageRatingBonus?: (
+        ctx: FeatContext,
         character: Character,
         item: CharacterItem,
         itemData: WeaponItem,
         isSneakAttack?: boolean,
     ) => number;
-    getFireRateBonus?: (character: Character, itemData: WeaponItem) => number;
+    getFireRateBonus?: (ctx: FeatContext, character: Character, itemData: WeaponItem) => number;
     getWeaponEffects?: (
+        ctx: FeatContext,
         character: Character,
         itemData: WeaponItem,
         isAiming: boolean,
     ) => `${string}:${number}`[];
 
-    getRollActions?: (character: Character) => FeatRollAction[];
-    getFreeRerolls?: (character: Character, itemData?: WeaponItem, context?: RollContext) => number;
-    getBlacklistedPerks?: () => PerkId[];
-    getAllowedApparelCategories?: () => ApparelCategory[];
+    getRollActions?: (ctx: FeatContext, character: Character) => FeatRollAction[];
+    getFreeRerolls?: (
+        ctx: FeatContext,
+        character: Character,
+        itemData?: WeaponItem,
+        roll?: RollContext,
+    ) => number;
+    getBlacklistedPerks?: (ctx: FeatContext) => PerkId[];
+    getAllowedApparelCategories?: (ctx: FeatContext) => ApparelCategory[];
     getRollSpecialModifiers?: (
+        ctx: FeatContext,
         character: Character,
         context: SpecialModifierContext,
     ) => SpecialModifier[];
     getRollComplicationModifiers?: (
+        ctx: FeatContext,
         character: Character,
         context: RollComplicationContext,
     ) => RollComplicationModifier;
-    getRollToggleables?: (character: Character, itemData: WeaponItem) => Toggleables;
+    getRollToggleables?: (
+        ctx: FeatContext,
+        character: Character,
+        itemData: WeaponItem,
+    ) => Toggleables;
     getLocationDRBonus?: (
+        ctx: FeatContext,
         special: SpecialMap,
         items: CharacterItem[],
-        perks: PerkId[],
-        traits: TraitId[],
         context: LocationDRContext,
     ) => Partial<Record<'physical' | 'energy' | 'radiation', number>>;
 }

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from collections import Counter
 
-from data_pipeline_common import DATASET_FILES, collect_dataset, format_issue, recipe_issues
+from data_pipeline_common import DATASET_FILES, collect_dataset, format_issue, recipe_issues, saved_id_issues
 
 
 def main() -> None:
@@ -16,6 +16,7 @@ def main() -> None:
         compiled[dataset_key] = rows
         all_issues.extend(issues)
     all_issues.extend(recipe_issues(compiled))
+    all_issues.extend(saved_id_issues(compiled))
 
     error_count = sum(1 for issue in all_issues if issue.severity == "error")
     warning_count = sum(1 for issue in all_issues if issue.severity == "warning")

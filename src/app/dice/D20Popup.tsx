@@ -1,4 +1,4 @@
-import { getModifiedItemData } from '@/features/character/calculations/equipment.ts';
+import { getCharacterItemData } from '@/features/character/calculations/equipment.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { useTranslation } from 'react-i18next';
@@ -113,10 +113,8 @@ function D20Popup({
     const { character, updateCharacter } = useCharacter();
     const groupAp = useGroupAp();
 
-    const activePerks = character.perks;
-
     // Get weapon data with mods applied
-    const itemData = getModifiedItemData(usingItem, activePerks);
+    const itemData = usingItem ? getCharacterItemData(usingItem, character) : undefined;
 
     // Centralized feat pipeline for SPECIAL modifiers (perks/traits/context-aware)
     // TODO when fixing companions review this part (check not sufficient for humanoid companions)
@@ -275,7 +273,7 @@ function D20Popup({
         }
         return [
             ...sources,
-            ...getFreeRerollSources(character, itemData ?? undefined, {
+            ...getFreeRerollSources(character, isType(itemData, 'weapon') ? itemData : undefined, {
                 bought: diceValues.filter(v => v !== '?').length - 2,
                 apFromPool: initialApCost - initialApToGm,
                 apToGm: initialApToGm,

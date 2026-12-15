@@ -2,7 +2,7 @@ import type { TraitImplementation } from '@/features/character/feats/types.ts';
 
 export const traitGrunt: TraitImplementation = {
     id: 'traitGrunt',
-    getDamageRatingBonus: (_, __, itemData) => {
+    getDamageRatingBonus: (_ctx, _character, _item, itemData) => {
         const gruntTags = [
             'submachineGun',
             'combatRifle',
@@ -13,7 +13,7 @@ export const traitGrunt: TraitImplementation = {
 
         return gruntTags.some(tag => itemData.TAGS.includes(tag)) ? 1 : 0;
     },
-    getRollComplicationModifiers: (_, context) => {
+    getRollComplicationModifiers: (_ctx, _character, context) => {
         if (['energyWeapons', 'bigGuns'].includes(context.itemData?.CATEGORY ?? '')) {
             return { thresholdDelta: -2 };
         }

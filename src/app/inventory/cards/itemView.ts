@@ -5,11 +5,11 @@ import { Character, CharacterItem, CustomItem } from '@/features/character/model
 import type { AidItem, BaseItem } from '@/features/item/types.ts';
 import type { ApparelItem } from '@/features/item/schemas/apparel.schemas.ts';
 import type { PerkId } from '@/features/character/feats/perks.ts';
-import { getModifiedItemData } from '@/features/character/calculations/equipment.ts';
+import { getCharacterItemData } from '@/features/character/calculations/equipment.ts';
 import { getRareBookPerk } from '@/features/character/save/inventoryOps.ts';
 import { getCanonicalDisplayName } from '@/features/item/display.ts';
 import { isApparelStatOperation } from '@/features/item/effects.ts';
-import { isType, getItemDefinition } from '@/features/item/utils.ts';
+import { isType } from '@/features/item/utils.ts';
 import { weapon } from '@/data';
 import { getWeaponStats, WeaponStats } from '@/app/dice/useWeaponStats.ts';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
@@ -167,8 +167,7 @@ export function buildItemView(
     const item = characterItem;
     const stats = getWeaponStats(character, item);
     // Weapons take their data from the stats, so header and body read the same values
-    const data =
-        stats?.itemData ?? getModifiedItemData(item, character.perks) ?? getItemDefinition(item);
+    const data = stats?.itemData ?? getCharacterItemData(item, character);
     if (!data) {
         return null;
     }

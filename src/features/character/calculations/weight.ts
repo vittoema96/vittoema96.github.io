@@ -1,7 +1,7 @@
 import { getModifiedItemData } from '@/features/character/calculations/equipment.ts';
 import { isType, getItemDefinition } from '@/features/item/utils.ts';
 import { RawCharacter, Encumbrance } from '@/features/character/model/types.ts';
-import { traits as traitData } from '@/data';
+import { mod as modData } from '@/data';
 import type { Origin } from '@/features/character/origins/types';
 import { getEffectiveSpecial } from '@/features/character/implants.ts';
 
@@ -9,9 +9,15 @@ import { PerkId } from '@/features/character/feats/perks.ts';
 import { TraitId } from '@/features/character/feats/traits.ts';
 import {
     applyMaxWeightModifiers,
+    getFixedMaxWeight,
     getItemWeightMultiplier,
     getMaxWeightOverride,
 } from '@/features/character/feats/rules';
+
+/** Carry weight before origin, perk and trait rules. */
+export function getBaseMaxWeight(strength: number): number {
+    return 75 + strength * 5;
+}
 
 export function calculateEncumbrance(currentWeight: number, maxWeight: number): Encumbrance | null {
     if (currentWeight <= maxWeight) {
@@ -45,23 +51,35 @@ export function calculateMaxWeight(
 ) {
     // SPECIAL with implants
     const special = getEffectiveSpecial(raw.special, raw.implants);
-    const weightPerks = origin.allowsPerkAndTraitWeightModifiers ? perks : [];
-    const weightTraits = origin.allowsPerkAndTraitWeightModifiers ? traits : [];
-    const fixedTraits = Object.values(traitData)
-        .filter(trait => trait.FIXED && trait.ORIGINS.includes(origin.id))
-        .map(trait => trait.ID);
-    const overrideTraits = origin.allowsPerkAndTraitWeightModifiers ? traits : fixedTraits;
-    const baseWeight =
-        getMaxWeightOverride(special, weightPerks, overrideTraits, origin) ??
-        origin.getMaxWeightBase(special.strength);
-    let maxWeight = applyMaxWeightModifiers(baseWeight, special, weightPerks, weightTraits, origin);
+    // A carry weight fixed by the origin (robots) ignores every perk and trait weight rule
+    const fixedWeight = getFixedMaxWeight(origin);
+    let maxWeight =
+        fixedWeight ??
+        applyMaxWeightModifiers(
+            getMaxWeightOverride(special, perks, traits, origin) ??
+                getBaseMaxWeight(special.strength),
+            special,
+            perks,
+            traits,
+            origin,
+        );
 
-    // Add carry weight bonuses from equipped items with mods
+    // Add carry weight bonuses from equipped items with mods. Robot body parts share one plating
+    // (each part holds a copy, see setRobotPlating): its carry weight counts once, not per part.
+    const countedPlatings = new Set<string>();
     raw.items.forEach(item => {
         if (!item.equipped) {
             return;
         }
-        const itemData = getModifiedItemData(item, perks);
+        const mods = item.mods.filter(modId => {
+            if (modData[modId]?.CATEGORY !== 'modSlotRobotPlating') {
+                return true;
+            }
+            const first = !countedPlatings.has(modId);
+            countedPlatings.add(modId);
+            return first;
+        });
+        const itemData = getModifiedItemData({ ...item, mods }, perks);
         if (isType(itemData, 'apparel')) {
             maxWeight += itemData.CARRY_WEIGHT_BONUS ?? 0;
             maxWeight += (itemData.CARRY_WEIGHT_STRENGTH_BONUS ?? 0) * special.strength;
@@ -76,8 +94,10 @@ export function calculateCurrentWeight(
     perks: PerkId[],
     traits: TraitId[],
 ) {
-    const weightPerks = origin.allowsPerkAndTraitWeightModifiers ? perks : [];
-    const weightTraits = origin.allowsPerkAndTraitWeightModifiers ? traits : [];
+    // A carry weight fixed by the origin (robots) also ignores perk and trait weight multipliers
+    const isWeightFixed = getFixedMaxWeight(origin) !== undefined;
+    const weightPerks = isWeightFixed ? [] : perks;
+    const weightTraits = isWeightFixed ? [] : traits;
     let total = 0;
     total += raw.items.reduce((total, item) => {
         // Aid, ammo and other items have no modded data: they weigh what their definition says

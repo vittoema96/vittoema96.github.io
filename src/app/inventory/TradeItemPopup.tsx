@@ -1,4 +1,4 @@
-import { getModifiedItemData } from '@/features/character/calculations/equipment.ts';
+import { getCharacterItemData } from '@/features/character/calculations/equipment.ts';
 import { useTranslation } from 'react-i18next';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
 import Button from '@/shared/ui/Button.tsx';
@@ -15,7 +15,7 @@ import { getCurrencyUpdate, getTradeTotal } from '@/features/character/save/curr
 import { getImplantDefinition } from '@/features/character/implants.ts';
 import type { ImplantId } from '@/features/character/model/implants.ts';
 import './TradeItemPopup.css';
-import { getItemDefinition } from '@/features/item/utils.ts';
+import { getDisplayName } from '@/features/item/display.ts';
 
 type TradeMode = 'sell' | 'buy';
 
@@ -48,9 +48,7 @@ function TradeItemPopup({
     if (implant) {
         itemData = { ID: implant, COST: getImplantDefinition(implant).cost };
     } else if ('id' in characterItem) {
-        itemData =
-            getModifiedItemData(characterItem, character.perks) ??
-            getItemDefinition(characterItem)!;
+        itemData = getCharacterItemData(characterItem, character)!;
     } else {
         itemData = characterItem;
     }
@@ -167,7 +165,7 @@ function TradeItemPopup({
     const canAfford = !isBuying || character.caps >= total;
     const isFormValid = isQuantityValid && isPriceValid && canAfford;
 
-    const side = characterItem && 'side' in characterItem ? characterItem.side : undefined;
+    const itemName = characterItem ? getDisplayName(characterItem, t) : t(implant);
 
     return (
         <BasePopup
@@ -178,9 +176,7 @@ function TradeItemPopup({
             confirmDisabled={!isFormValid}
         >
             <p className="no-margin">
-                {characterItem && 'id' in characterItem && characterItem.definition
-                    ? characterItem.customName
-                    : t(itemData.ID ?? '', { variation: t(side!) })}
+                {itemName}
                 <br />
                 <span className="h5">{t(isBuying ? 'buying' : 'selling')}</span>
             </p>

@@ -13,10 +13,9 @@ import {
     WORLD_H,
     WORLD_W,
 } from '@/features/minigames/skySentry.ts';
-import { getBestScore, recordScore } from '@/features/minigames/scores.ts';
+import { useBestScore } from '@/app/minigames/useBestScore.ts';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
 import Button from '@/shared/ui/Button.tsx';
-import { SoundManager } from '@/services/SoundManager.ts';
 
 const GAME_ID = 'skySentry';
 /** Longest step of the simulation, so a hidden tab does not jump ahead. */
@@ -40,11 +39,10 @@ function SkySentryPopup({ onClose }: Readonly<{ onClose: () => void }>) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const stateRef = useRef<SentryState>(newSentry());
     const [hud, setHud] = useState<Hud | null>(null);
-    const [best, setBest] = useState(() => getBestScore(GAME_ID));
-    const [newBest, setNewBest] = useState(false);
 
     const running = !!hud?.alive;
     const over = !!hud && !hud.alive;
+    const { best, newBest, reset } = useBestScore(GAME_ID, over, hud?.score ?? 0);
     const waveLabel = t('skySentryWave');
 
     const draw = useCallback(() => {
@@ -90,19 +88,8 @@ function SkySentryPopup({ onClose }: Readonly<{ onClose: () => void }>) {
         return () => cancelAnimationFrame(frame);
     }, [running, draw]);
 
-    // A run that just ended: keep the score if it is the best
-    useEffect(() => {
-        if (over && hud) {
-            SoundManager.play('error');
-            if (recordScore(GAME_ID, hud.score)) {
-                setBest(hud.score);
-                setNewBest(true);
-            }
-        }
-    }, [over]); // eslint-disable-line react-hooks/exhaustive-deps -- once per run end
-
     const start = () => {
-        setNewBest(false);
+        reset();
         stateRef.current = newSentry();
         setHud(hudOf(stateRef.current));
     };

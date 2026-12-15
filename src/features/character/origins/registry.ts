@@ -6,15 +6,10 @@ function freezeOrigin(origin: Origin): Origin {
     return Object.freeze({
         ...origin,
         bodyParts: Object.freeze(new Set(origin.bodyParts)),
-        specialMinValues: Object.freeze({ ...origin.specialMinValues }),
-        specialMaxValues: Object.freeze({ ...origin.specialMaxValues }),
     });
 }
 
-const originModules = import.meta.glob<{ default: Origin }>(
-    './origin*.ts',
-    { eager: true },
-);
+const originModules = import.meta.glob<{ default: Origin }>('./origin*.ts', { eager: true });
 
 const discoveredOrigins = Object.entries(originModules).map(([path, module]) => {
     const origin = module.default;
@@ -42,19 +37,23 @@ const missingIds = ORIGIN_IDS.filter(id => !discoveredIds.has(id));
 const unexpectedIds = [...discoveredIds].filter(id => !declaredIds.has(id));
 
 if (missingIds.length > 0 || unexpectedIds.length > 0) {
-    throw new Error([
-        missingIds.length > 0 ? `Missing origin modules: ${missingIds.join(', ')}` : '',
-        unexpectedIds.length > 0 ? `Unexpected origin modules: ${unexpectedIds.join(', ')}` : '',
-    ].filter(Boolean).join('; '));
+    throw new Error(
+        [
+            missingIds.length > 0 ? `Missing origin modules: ${missingIds.join(', ')}` : '',
+            unexpectedIds.length > 0
+                ? `Unexpected origin modules: ${unexpectedIds.join(', ')}`
+                : '',
+        ]
+            .filter(Boolean)
+            .join('; '),
+    );
 }
 
 export const originDefinitions = discoveredOrigins;
 export const originIds = [...ORIGIN_IDS];
 
-const originById = new Map(
-    originDefinitions.map(origin => [origin.id, origin]),
-);
+const originById = new Map(originDefinitions.map(origin => [origin.id, origin]));
 
 export function getOriginById(id: OriginId): Origin {
-    return id ? originById.get(id) ?? DEFAULT_ORIGIN : DEFAULT_ORIGIN;
+    return id ? (originById.get(id) ?? DEFAULT_ORIGIN) : DEFAULT_ORIGIN;
 }

@@ -10,12 +10,7 @@ import { useOpenGm, useOverseerStore } from '@/app/overseer/useOverseerStore.ts'
 import { useSheets } from '@/app/overseer/useSheets.ts';
 import { useGroup } from '@/app/party/useGroup.ts';
 import { dequeueLeave } from '@/features/party/groupLeaves.ts';
-import {
-    formatPartyCode,
-    generatePartyCode,
-    isValidPartyCode,
-    OVERSEER_ORIGIN,
-} from '@/features/party/partyPool.ts';
+import { generatePartyCode, OVERSEER_ORIGIN, parsePartyCode } from '@/features/party/partyPool.ts';
 import { FitText } from '@/shared/ui/FitText.tsx';
 import { PopupOutlet } from '@/app/shell/PopupContext.tsx';
 
@@ -113,10 +108,11 @@ function OverseerApp() {
                         onAdjustOverseerAP={adjustOverseerAP}
                         onCreate={() => join(generatePartyCode())}
                         onJoin={raw => {
-                            if (!isValidPartyCode(raw)) {
+                            const next = parsePartyCode(raw);
+                            if (!next) {
                                 return false;
                             }
-                            join(formatPartyCode(raw));
+                            join(next);
                             return true;
                         }}
                     />

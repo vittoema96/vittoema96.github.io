@@ -36,8 +36,10 @@ export function toStoredSave(save: RawCharacter): RawCharacter {
  * History: 2 is the first versioned format (2026-11-28). Saves without a version, or with the
  * retired `saveVersion: 0 | 1` marker of 2026-10-15, are "pre-version" saves.
  * 3 (2026-12-04): item and mod IDs renamed to match their English names.
+ * 4 (2026-12-07): backpacks became apparel. 5 (2026-12-10): per-manual weapon IDs split.
+ * 6 (2026-12-15): IDs renamed or removed in the data without a migration caught up.
  */
-export const SAVE_VERSION = 5;
+export const SAVE_VERSION = 6;
 
 // Fills all missing special with value 4. Validates 4 <= SPECIAL <= 12
 const SpecialMapSchema = z.object(
@@ -185,7 +187,11 @@ export const RawCharacterSchema = z.object({
     items: z.array(CharacterItemSchema).default([]),
     customItems: z.array(CustomItemSchema).default([]),
 
-    mapCodes: z.array(z.string()).default([]),
+    // A set: older versions could add the same code more than once.
+    mapCodes: z
+        .array(z.string())
+        .default([])
+        .transform(codes => [...new Set(codes)]),
 
     // Ids of the item transfers already received from party members (newest last, bounded), so
     // a transfer still on the relays is never added twice.

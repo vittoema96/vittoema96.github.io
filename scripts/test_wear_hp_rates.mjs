@@ -11,6 +11,10 @@ let update;
 let normalizing;
 let calculations;
 let feats;
+let apparel;
+let itemTypes;
+let data;
+let en;
 
 before(async () => {
     server = await createServer({
@@ -27,6 +31,10 @@ before(async () => {
     normalizing = await load('features/character/save/normalize.ts');
     calculations = await load('features/character/calculations/characterCalculations.ts');
     feats = await load('features/character/feats/rules.ts');
+    apparel = await load('features/item/apparel.ts');
+    itemTypes = await load('features/item/types.ts');
+    data = await load('data/index.ts');
+    en = (await import('../src/locales/en.json', { with: { type: 'json' } })).default;
 });
 
 after(async () => {
@@ -73,10 +81,7 @@ test('custom items with the same name but different definitions are not merged',
         customWeapon('Pipe Rifle', 5),
     ]);
     assert.equal(merged.length, 2);
-    assert.deepEqual(
-        merged.map(item => item.definition.DAMAGE_RATING).sort(),
-        [3, 5],
-    );
+    assert.deepEqual(merged.map(item => item.definition.DAMAGE_RATING).sort(), [3, 5]);
 });
 
 test('identical custom definitions still merge into one stack', () => {
@@ -118,6 +123,7 @@ test('Sturdy Frame only lightens armor that is worn, not Power Armor or clothing
     assert.equal(multiplier(armor, false), 1);
     assert.equal(multiplier(armor, true), 0.75);
     assert.equal(multiplier({ TYPE: 'apparel', CATEGORY: 'clothing' }, true), 1);
+    assert.equal(multiplier({ TYPE: 'apparel', CATEGORY: 'headgear' }, true), 1);
     assert.equal(multiplier({ TYPE: 'apparel', CATEGORY: 'powerArmor' }, true), 1);
 });
 
@@ -129,8 +135,53 @@ test('Ironclad Revenant counts only worn armor, not clothing or backpacks', () =
             isEncumbered: false,
         });
 
-    assert.deepEqual(drWith([customApparel('clothing', true)]), { physical: 0, energy: 0, radiation: 0 });
-    assert.deepEqual(drWith([customApparel('backpack', true)]), { physical: 0, energy: 0, radiation: 0 });
-    assert.deepEqual(drWith([customApparel('metalArmor', true)]), { physical: 1, energy: 1, radiation: 0 });
-    assert.deepEqual(drWith([customApparel('metalArmor', false)]), { physical: 0, energy: 0, radiation: 0 });
+    assert.deepEqual(drWith([customApparel('clothing', true)]), {
+        physical: 0,
+        energy: 0,
+        radiation: 0,
+    });
+    assert.deepEqual(drWith([customApparel('backpack', true)]), {
+        physical: 0,
+        energy: 0,
+        radiation: 0,
+    });
+    // Outfits and standalone headgear are not armor (Corebook: clothing, outfits, armor, headgear)
+    assert.deepEqual(drWith([customApparel('outfit', true)]), {
+        physical: 0,
+        energy: 0,
+        radiation: 0,
+    });
+    assert.deepEqual(drWith([customApparel('headgear', true)]), {
+        physical: 0,
+        energy: 0,
+        radiation: 0,
+    });
+    assert.deepEqual(drWith([customApparel('metalArmor', true)]), {
+        physical: 1,
+        energy: 1,
+        radiation: 0,
+    });
+    assert.deepEqual(drWith([customApparel('metalArmor', false)]), {
+        physical: 0,
+        energy: 0,
+        radiation: 0,
+    });
+});
+
+test('every apparel category is known, has a layer and a label', () => {
+    for (const item of Object.values(data.apparel)) {
+        assert.ok(
+            itemTypes.APPAREL_CATEGORIES.includes(item.CATEGORY),
+            `${item.ID}: ${item.CATEGORY}`,
+        );
+        assert.ok(apparel.getCategoryLayer(item.CATEGORY), `${item.ID}: no layer`);
+        assert.ok(en[item.CATEGORY], `${item.CATEGORY}: no label`);
+    }
+});
+
+test('armor pieces of different sets on the same location conflict', () => {
+    const wood = data.apparel.armorWoodArmorChestPiece;
+    const metal = data.apparel.armorMetalChestPiece;
+    const worn = id => ({ id, quantity: 1, equipped: true, mods: [] });
+    assert.equal(apparel.hasApparelConflict(worn(wood.ID), worn(metal.ID)), true);
 });

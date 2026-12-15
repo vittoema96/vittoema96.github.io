@@ -2,7 +2,7 @@ import type { TraitImplementation } from '@/features/character/feats/types.ts';
 
 const traitSmallFrame: TraitImplementation = {
     id: 'traitSmallFrame',
-    getMaxWeightOverride: (special) => 75 + special.strength * 2.5,
+    getMaxWeightOverride: (_, special) => 75 + special.strength * 2.5,
 };
 
 // TODO could add a checkable "isContorsionOrBalance"

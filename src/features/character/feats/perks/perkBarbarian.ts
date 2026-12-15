@@ -3,7 +3,7 @@ import { isType, getItemDefinition } from '@/features/item/utils.ts';
 
 const perkBarbarian: PerkImplementation = {
     id: 'perkBarbarian',
-    getLocationDRBonus: (special, items) => {
+    getLocationDRBonus: (_, special, items) => {
         const isWearingPowerArmor = items.some(item => {
             if (!item.equipped) {
                 return false;

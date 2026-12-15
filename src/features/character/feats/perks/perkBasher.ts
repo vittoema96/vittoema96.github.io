@@ -5,7 +5,7 @@ const GUN_BASH_IDS = ['weaponGunBashOneHanded', 'weaponGunBash'];
 
 const perkBasher: PerkImplementation = {
     id: 'perkBasher',
-    getWeaponItemEffects: itemData =>
+    getWeaponItemEffects: (_, itemData) =>
         GUN_BASH_IDS.includes(itemData.ID) ? ['effectAdd:effectVicious'] : [],
 };
 

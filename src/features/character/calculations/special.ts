@@ -6,22 +6,24 @@ import {
     getMinSpecialValueModifier,
     getSpecialAllocationPointsBonus,
 } from '@/features/character/feats/rules';
-import { SPECIAL, type SpecialMap, type SpecialType } from '@/features/character/model/special.ts';
+import {
+    BASE_SPECIAL_MAX,
+    BASE_SPECIAL_MIN,
+    SPECIAL,
+    type SpecialMap,
+    type SpecialType,
+} from '@/features/character/model/special.ts';
 
 export function getMaxSpecialValues(
     origin: Origin,
     perks: PerkId[] = [],
     traits: TraitId[] = [],
 ): SpecialMap {
-    return SPECIAL.reduce(
-        (values, special) => {
-            values[special] =
-                origin.specialMaxValues[special] +
-                getMaxSpecialValueModifier(special, perks, traits, origin);
-            return values;
-        },
-        { ...origin.specialMaxValues },
-    );
+    return SPECIAL.reduce((values, special) => {
+        values[special] =
+            BASE_SPECIAL_MAX + getMaxSpecialValueModifier(special, perks, traits, origin);
+        return values;
+    }, {} as SpecialMap);
 }
 
 export function getMinSpecialValue(
@@ -30,10 +32,7 @@ export function getMinSpecialValue(
     perks: PerkId[] = [],
     traits: TraitId[] = [],
 ): number {
-    return (
-        origin.specialMinValues[special] +
-        getMinSpecialValueModifier(special, perks, traits, origin)
-    );
+    return BASE_SPECIAL_MIN + getMinSpecialValueModifier(special, perks, traits, origin);
 }
 
 export function calculateSpecialPoints(

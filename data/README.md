@@ -37,6 +37,15 @@ Weights use the halved scale (the manual's 2 lb is 1 unit). Game values were imp
 
 Read by `npm run build:data` (`scripts/build_data_from_csv.py`). It maps each dataset name to the CSV files that make it up, for example `"weapon"` to the eight weapon CSVs. The build validates these files and writes the runtime JSON to `src/data/`.
 
+## `manifests/saved-ids.json`
+
+Every ID a saved character may hold: items, mods, legendary effects, perks, companion perks and traits.
+
+- `known`: every such ID the data has ever had. `npm run build:data` adds new ones by itself.
+- `retired`: known IDs that left the data, each with what a save migration turns it into.
+
+Validation fails when a known ID is no longer in the data and is not retired: old saves would keep a hidden item, or fail to load (perks, traits). A test (`scripts/test_item_ids_v6.mjs`) checks that every retired ID really is migrated.
+
 ## `manifests/i18n.json`
 
 Read by `npm run build:locales` (`scripts/build_locales_from_source.py`). It has two lists:
@@ -54,6 +63,11 @@ Translation key rules and the metadata suffixes (`_description`, `_benefit`, `_p
 1. Edit the row in its CSV under `sources/`.
 2. Add or edit the names and descriptions in the matching JSON, with the same ID.
 3. Run `npm run build:data`, and `npm run build:locales` if you changed text.
+
+**Rename or remove an ID**
+1. Add a step to `src/features/character/save/migrations.ts` (and bump `SAVE_VERSION`) that renames or drops it in saves.
+2. Add the old ID to `retired` in `manifests/saved-ids.json`, with what it becomes.
+3. An ID that never reached a release can simply be deleted from `known` instead.
 
 **Add or change a perk or trait**
 1. Add the row to `character-features/perks.csv` or `traits.csv`, and the text to the matching JSON.

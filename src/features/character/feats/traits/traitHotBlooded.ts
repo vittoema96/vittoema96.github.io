@@ -1,13 +1,10 @@
-import type {
-    SpecialModifier,
-    TraitImplementation,
-} from '@/features/character/feats/types.ts';
+import type { SpecialModifier, TraitImplementation } from '@/features/character/feats/types.ts';
 
 const traitHotBlooded: TraitImplementation = {
     id: 'traitHotBlooded',
-    getDamageRatingBonus: character =>
+    getDamageRatingBonus: (_, character) =>
         character.currentHp < Math.ceil(character.maxHp / 2) ? 1 : 0,
-    getRollSpecialModifiers: character => {
+    getRollSpecialModifiers: (_, character) => {
         const modifiers: SpecialModifier[] = [];
         if (character.currentHp < Math.ceil(character.maxHp / 2)) {
             modifiers.push(

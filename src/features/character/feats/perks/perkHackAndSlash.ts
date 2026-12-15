@@ -1,11 +1,9 @@
 import type { PerkImplementation } from '@/features/character/feats/types.ts';
-import { perkRank } from '@/features/character/feats/utils.ts';
 import { isCloseCombat } from '@/features/item/utils.ts';
 
 const perkHackAndSlash: PerkImplementation = {
     id: 'perkHackAndSlash',
-    getRollActions: character => {
-        const rank = perkRank(character.perks, 'perkHackAndSlash');
+    getRollActions: ({ rank }) => {
         return [
             {
                 id: 'perkHackAndSlash',

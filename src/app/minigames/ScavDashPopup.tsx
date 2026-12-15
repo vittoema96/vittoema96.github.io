@@ -11,10 +11,9 @@ import {
     stepDash,
     stepDelay,
 } from '@/features/minigames/scavDash.ts';
-import { getBestScore, recordScore } from '@/features/minigames/scores.ts';
+import { useBestScore } from '@/app/minigames/useBestScore.ts';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
 import Button from '@/shared/ui/Button.tsx';
-import { SoundManager } from '@/services/SoundManager.ts';
 
 const GAME_ID = 'scavDash';
 /** Hazards use Font Awesome; caps use the app's caps icon, as in the header */
@@ -31,14 +30,13 @@ const HAZARD_ICONS: Record<Exclude<DashEntityKind, 'caps'>, string> = {
 function ScavDashPopup({ onClose }: Readonly<{ onClose: () => void }>) {
     const { t } = useTranslation();
     const [state, setState] = useState<DashState | null>(null);
-    const [best, setBest] = useState(() => getBestScore(GAME_ID));
-    const [newBest, setNewBest] = useState(false);
 
     const running = !!state?.alive;
     const over = !!state && !state.alive;
+    const { best, newBest, reset } = useBestScore(GAME_ID, over, state?.score ?? 0);
 
     const start = () => {
-        setNewBest(false);
+        reset();
         setState(newDash());
     };
 
@@ -57,17 +55,6 @@ function ScavDashPopup({ onClose }: Readonly<{ onClose: () => void }>) {
         );
         return () => clearTimeout(timer);
     }, [state]);
-
-    // A run that just ended: keep the score if it is the best
-    useEffect(() => {
-        if (state && !state.alive) {
-            SoundManager.play('error');
-            if (recordScore(GAME_ID, state.score)) {
-                setBest(state.score);
-                setNewBest(true);
-            }
-        }
-    }, [state?.alive]); // eslint-disable-line react-hooks/exhaustive-deps -- once per run end
 
     useEffect(() => {
         if (!running) {

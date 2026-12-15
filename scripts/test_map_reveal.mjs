@@ -105,3 +105,8 @@ test('a reveal is pending until the sheet shows it or a newer sheet lacks it', (
     // A claim alone (the reveal was never seen) carries no marker.
     assert.equal(reveal.pendingReveals([{ claimedAt: 2000 }], new Map()).size, 0);
 });
+
+test('saved map codes are a set: repeats from older versions are dropped on load', () => {
+    const save = character({ mapCodes: ['g00d', 'ncrc', 'g00d', 'pr1m', 'ncrc'] });
+    assert.deepEqual(save.mapCodes, ['g00d', 'ncrc', 'pr1m']);
+});

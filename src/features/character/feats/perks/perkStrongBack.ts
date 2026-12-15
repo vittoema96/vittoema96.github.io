@@ -1,10 +1,8 @@
 import type { PerkImplementation } from '@/features/character/feats/types.ts';
-import { perkRank } from '@/features/character/feats/utils.ts';
 
 const perkStrongBack: PerkImplementation = {
     id: 'perkStrongBack',
-    modifyMaxWeight: (currentMaxWeight, _, perks) =>
-        currentMaxWeight + 12.5 * perkRank(perks, 'perkStrongBack'),
+    modifyMaxWeight: ({ rank }, currentMaxWeight) => currentMaxWeight + 12.5 * rank,
 };
 
 export default perkStrongBack;

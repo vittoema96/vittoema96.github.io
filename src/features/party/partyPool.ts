@@ -38,6 +38,11 @@ export function isValidPartyCode(raw: string): boolean {
     return compact.length === CODE_LENGTH && [...compact].every(c => CODE_ALPHABET.includes(c));
 }
 
+/** The code as typed, formatted (`abcd-efgh-ijkl`), or null when it is not a valid party code. */
+export function parsePartyCode(raw: string): string | null {
+    return isValidPartyCode(raw) ? formatPartyCode(raw) : null;
+}
+
 /** Generates a fresh random party code using the Web Crypto API (rejection sampling avoids modulo bias). */
 export function generatePartyCode(
     random: (n: number) => Uint8Array = n => crypto.getRandomValues(new Uint8Array(n)),

@@ -22,6 +22,9 @@ export const SKILLS = [
 ] as const;
 export type SkillType = (typeof SKILLS)[number];
 
+/** Skill rank maximum before origin, perk and trait limits. */
+export const BASE_SKILL_MAX = 6;
+
 export const isCharacterSkill = (val: any): val is SkillType => {
     return SKILLS.includes(val);
 };

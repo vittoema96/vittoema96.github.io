@@ -10,7 +10,6 @@ import BasePopup from '@/shared/ui/BasePopup.tsx';
 import Button from '@/shared/ui/Button.tsx';
 import IconButton from '@/shared/ui/IconButton.tsx';
 import Stepper from '@/shared/ui/Stepper.tsx';
-import MeltdownPopup from '@/app/dice/MeltdownPopup.tsx';
 import useDice from '@/app/dice/useDice.ts';
 import { D6Dice } from '@/app/dice/dice.tsx';
 
@@ -64,7 +63,7 @@ function D6Popup({
 }: Readonly<D6PopupProps>) {
     const { t } = useTranslation();
     const { character, updateCharacter } = useCharacter();
-    const { open, showAlert } = usePopup();
+    const { open, showAlert, showNd6Popup } = usePopup();
     const groupAp = useGroupAp();
 
     // Get weapon data with mods applied
@@ -206,10 +205,6 @@ function D6Popup({
 
     // States relative to PERKS
     const [burstEffectsUsed, setBurstEffectsUsed] = useState(0); // Number of burst effects activated
-
-    // Meltdown: half the damage dice, rolled in their own popup
-    const getMeltdownDiceCount = () => Math.floor(diceCount / 2);
-    const closeMeltdownPopup = () => setActiveModalId(null);
 
     // Count functions
     const getActiveDiceCount = () => diceActive.filter(Boolean).length;
@@ -434,13 +429,20 @@ function D6Popup({
         return true;
     };
 
-    const [activeModalId, setActiveModalId] = useState<string | null>(null);
-
     // 2. Action execution handler
     const handleActionClick = (action: FeatRollAction) => {
-        // If action opens a modal (like Meltdown)
-        if (action.modalId) {
-            setActiveModalId(action.modalId);
+        // An action that rolls its own dice (Meltdown): rolling them uses it, even if not confirmed
+        if (action.diceRoll) {
+            const { getDiceCount, title, description, result } = action.diceRoll;
+            const count = getDiceCount(diceCount);
+            showNd6Popup({
+                diceCount: count,
+                title: t(title),
+                description: t(description, { diceCount: count }),
+                resultText: ({ totalDamage, totalEffects }) =>
+                    t(result, { effectCount: totalEffects, totalDamage }),
+                onRoll: () => setActionUsages(prev => ({ ...prev, [action.id]: 1 })),
+            });
             return;
         }
 
@@ -530,350 +532,331 @@ function D6Popup({
     })();
 
     return (
-        <>
-            <BasePopup
-                title={itemData.ID}
-                onClose={onClose}
-                beforeClose={payBurstAmmo}
-                footerChildren={
-                    <>
-                        {(!hasRolled ||
-                            !(diceRerolled.every(Boolean) && extraDiceRerolled.every(Boolean))) && (
+        <BasePopup
+            title={itemData.ID}
+            onClose={onClose}
+            beforeClose={payBurstAmmo}
+            footerChildren={
+                <>
+                    {(!hasRolled ||
+                        !(diceRerolled.every(Boolean) && extraDiceRerolled.every(Boolean))) && (
+                        <Button
+                            variant="primary"
+                            grow
+                            onClick={handleRoll}
+                            disabled={
+                                !isCloseCombat(itemData.CATEGORY) &&
+                                ammoCount < ammoCost + burstEffectsUsed
+                            }
+                        >
+                            {hasRolled ? t('reroll') : t('roll')}
+                        </Button>
+                    )}
+
+                    {rollActions.map(action => {
+                        const maxUses = action.getMaxUses?.(character) ?? 1;
+                        const usedCount = actionUsages[action.id] ?? 0;
+
+                        const isMaxedOut = usedCount >= maxUses;
+                        const lacksLuck = (action.cost?.luck ?? 0) > character.currentLuck;
+                        const lacksAmmo = (action.cost?.ammo ?? 0) + burstEffectsUsed > ammoCount;
+                        const lacksAp = !groupAp.canPay(minApPerUse(action));
+                        // Most actions follow a roll; a few (Quick Hands) come before it
+                        const wrongTime = action.beforeRoll ? hasRolled : !hasRolled;
+                        const isDisabled =
+                            wrongTime || isMaxedOut || lacksLuck || lacksAmmo || lacksAp;
+
+                        // Shows uses spent so far, e.g. 0/2 -> 1/2 -> 2/2 (disabled)
+                        const rankSuffix = maxUses > 1 ? ` (${usedCount}/${maxUses})` : '';
+
+                        return (
                             <Button
+                                key={action.id}
                                 variant="primary"
                                 grow
-                                onClick={handleRoll}
-                                disabled={
-                                    !isCloseCombat(itemData.CATEGORY) &&
-                                    ammoCount < ammoCost + burstEffectsUsed
-                                }
+                                onClick={() => handleActionClick(action)}
+                                disabled={isDisabled}
+                                title={t(`${action.id}Description`)}
                             >
-                                {hasRolled ? t('reroll') : t('roll')}
+                                {t(action.id)}
+                                {rankSuffix}
                             </Button>
-                        )}
-
-                        {rollActions.map(action => {
-                            const maxUses = action.getMaxUses?.(character) ?? 1;
-                            const usedCount = actionUsages[action.id] ?? 0;
-
-                            const isMaxedOut = usedCount >= maxUses;
-                            const lacksLuck = (action.cost?.luck ?? 0) > character.currentLuck;
-                            const lacksAmmo =
-                                (action.cost?.ammo ?? 0) + burstEffectsUsed > ammoCount;
-                            const lacksAp = !groupAp.canPay(minApPerUse(action));
-                            // Most actions follow a roll; a few (Quick Hands) come before it
-                            const wrongTime = action.beforeRoll ? hasRolled : !hasRolled;
-                            const isDisabled =
-                                wrongTime || isMaxedOut || lacksLuck || lacksAmmo || lacksAp;
-
-                            // Shows uses spent so far, e.g. 0/2 -> 1/2 -> 2/2 (disabled)
-                            const rankSuffix = maxUses > 1 ? ` (${usedCount}/${maxUses})` : '';
-
+                        );
+                    })}
+                </>
+            }
+        >
+            <div className="stack no-gap dice-popup__subtitle">
+                {/* Effects and Qualities Tags */}
+                {(weaponEffects.length > 0 ||
+                    itemData.QUALITIES.length > 0 ||
+                    legendaryMods.length > 0 ||
+                    hasSneakAttack) && (
+                    <div className="row l-centered dice-popup__tags">
+                        {weaponEffects.map(e => {
+                            const values = [];
+                            let other = {};
+                            if (e.level) {
+                                values.push(e.level);
+                            }
+                            if (e.bonus) {
+                                values.push(e.bonus);
+                                other = {
+                                    color: 'var(--warning-color)',
+                                };
+                            }
+                            const label = [t(e.effect), values.join('+')].filter(Boolean).join(' ');
                             return (
-                                <Button
-                                    key={action.id}
-                                    variant="primary"
-                                    grow
-                                    onClick={() => handleActionClick(action)}
-                                    disabled={isDisabled}
-                                    title={t(`${action.id}Description`)}
-                                >
-                                    {t(action.id)}
-                                    {rankSuffix}
-                                </Button>
+                                <Tag key={e.effect} tooltipId={`${e.effect}Description`} {...other}>
+                                    {label}
+                                </Tag>
                             );
                         })}
-                    </>
-                }
-            >
-                <div className="stack no-gap dice-popup__subtitle">
-                    {/* Effects and Qualities Tags */}
-                    {(weaponEffects.length > 0 ||
-                        itemData.QUALITIES.length > 0 ||
-                        legendaryMods.length > 0 ||
-                        hasSneakAttack) && (
-                        <div className="row l-centered dice-popup__tags">
-                            {weaponEffects.map(e => {
-                                const values = [];
-                                let other = {};
-                                if (e.level) {
-                                    values.push(e.level);
-                                }
-                                if (e.bonus) {
-                                    values.push(e.bonus);
-                                    other = {
-                                        color: 'var(--warning-color)',
-                                    };
-                                }
-                                const label = [t(e.effect), values.join('+')]
-                                    .filter(Boolean)
-                                    .join(' ');
-                                return (
-                                    <Tag
-                                        key={e.effect}
-                                        tooltipId={`${e.effect}Description`}
-                                        {...other}
-                                    >
-                                        {label}
-                                    </Tag>
-                                );
-                            })}
 
-                            {hasSneakAttack && !hasWeaponVicious && (
+                        {hasSneakAttack && !hasWeaponVicious && (
+                            <Tag
+                                key="sneakAttackVicious"
+                                tooltipId="effectViciousDescription"
+                                color={'var(--warning-color)'}
+                            >
+                                {t('effectVicious')}
+                            </Tag>
+                        )}
+
+                        {itemData.QUALITIES.map(effect => {
+                            const [qualityType, qualityOpt] = effect.split(':');
+                            let displayValue = t(qualityOpt!);
+                            if (displayValue) {
+                                displayValue = ` ${displayValue}`;
+                            }
+                            const displayText = `${t(qualityType!)}${displayValue}`;
+                            return (
                                 <Tag
-                                    key="sneakAttackVicious"
-                                    tooltipId="effectViciousDescription"
+                                    key={effect}
+                                    isEmpty={true}
+                                    tooltipId={`${qualityType}Description`}
+                                >
+                                    {displayText}
+                                </Tag>
+                            );
+                        })}
+
+                        {legendaryMods.map(effect => {
+                            return (
+                                <Tag
+                                    key={effect}
+                                    tooltipId={`${effect}Description`}
                                     color={'var(--warning-color)'}
                                 >
-                                    {t('effectVicious')}
+                                    {t(effect)}
                                 </Tag>
-                            )}
+                            );
+                        })}
+                    </div>
+                )}
+            </div>
 
-                            {itemData.QUALITIES.map(effect => {
-                                const [qualityType, qualityOpt] = effect.split(':');
-                                let displayValue = t(qualityOpt!);
-                                if (displayValue) {
-                                    displayValue = ` ${displayValue}`;
-                                }
-                                const displayText = `${t(qualityType!)}${displayValue}`;
-                                return (
-                                    <Tag
-                                        key={effect}
-                                        isEmpty={true}
-                                        tooltipId={`${qualityType}Description`}
-                                    >
-                                        {displayText}
-                                    </Tag>
-                                );
-                            })}
+            <hr className="dice-popup__divider" />
 
-                            {legendaryMods.map(effect => {
-                                return (
-                                    <Tag
-                                        key={effect}
-                                        tooltipId={`${effect}Description`}
-                                        color={'var(--warning-color)'}
-                                    >
-                                        {t(effect)}
-                                    </Tag>
-                                );
-                            })}
-                        </div>
-                    )}
-                </div>
-
-                <hr className="dice-popup__divider" />
-
-                <span className="u-font-s u-flex-shrink-0">{t('hitLocation')}:</span>
-                {/* Hit Location - compact single row */}
-                <div className="row dice-popup__hit-location">
-                    <select
-                        value={targetCreatureType}
-                        onChange={e => setTargetCreatureType(e.target.value as CreatureType)}
-                        className="dice-popup__select dice-popup__select--fill"
-                    >
-                        {sortByLocalizedLabel(
-                            ['humanoid', 'mrHandy', 'securitron'] as const,
-                            t,
-                        ).map(creatureType => (
+            <span className="u-font-s u-flex-shrink-0">{t('hitLocation')}:</span>
+            {/* Hit Location - compact single row */}
+            <div className="row dice-popup__hit-location">
+                <select
+                    value={targetCreatureType}
+                    onChange={e => setTargetCreatureType(e.target.value as CreatureType)}
+                    className="dice-popup__select dice-popup__select--fill"
+                >
+                    {sortByLocalizedLabel(['humanoid', 'mrHandy', 'securitron'] as const, t).map(
+                        creatureType => (
                             <option key={creatureType} value={creatureType}>
                                 {t(creatureType)}
                             </option>
-                        ))}
-                    </select>
-                    <span className="dice-popup__hit-location-value">{t(hitLocation)}</span>
-                    {canRerollHitLocation && (
-                        <IconButton
-                            icon="fas fa-dice"
-                            label={t('rerollHitLocation')}
-                            onClick={() => {
-                                SoundManager.playDiceRoll(1);
-                                setHitLocationRoll(rollD20());
-                            }}
-                        />
+                        ),
                     )}
-                </div>
+                </select>
+                <span className="dice-popup__hit-location-value">{t(hitLocation)}</span>
+                {canRerollHitLocation && (
+                    <IconButton
+                        icon="fas fa-dice"
+                        label={t('rerollHitLocation')}
+                        onClick={() => {
+                            SoundManager.playDiceRoll(1);
+                            setHitLocationRoll(rollD20());
+                        }}
+                    />
+                )}
+            </div>
 
-                <hr className="dice-popup__divider" />
+            <hr className="dice-popup__divider" />
 
-                {/* Dice Section */}
-                <div className="dice-popup__dice-section">
-                    {/* Damage Dice */}
-                    <div className="dice-popup__dice-grid">
-                        {diceValues.map((value, index) => (
-                            <div key={index} className="d6-popup__die">
-                                <D6Dice
-                                    value={value}
-                                    isActive={diceActive[index]!}
-                                    isRerolled={diceRerolled[index]!}
-                                    onClick={() => handleDiceClick(index)}
-                                />
-                                {hasRolled && diceActive[index] && (
-                                    <span className="d6-popup__reroll-mark">↻</span>
-                                )}
-                            </div>
-                        ))}
-                    </div>
-
-                    {/* Extra Hits: '+' and their price before the roll, hidden after it if not bought */}
-                    {showExtraDice && (
-                        <>
-                            {canChooseExtraHitsType && !hasRolled && (
-                                <div className="row dice-popup__inline-row">
-                                    <span>{t('extraHits')}</span>
-                                    <select
-                                        value={extraHitsType || 'ap'}
-                                        onChange={e =>
-                                            setExtraHitTypeChoice(e.target.value as 'ap' | 'ammo')
-                                        }
-                                        className="dice-popup__select dice-popup__select--compact"
-                                    >
-                                        {sortByLocalizedLabel(['ap', 'ammo'] as const, t).map(
-                                            effectType => (
-                                                <option key={effectType} value={effectType}>
-                                                    {t(effectType)}
-                                                </option>
-                                            ),
-                                        )}
-                                    </select>
-                                </div>
+            {/* Dice Section */}
+            <div className="dice-popup__dice-section">
+                {/* Damage Dice */}
+                <div className="dice-popup__dice-grid">
+                    {diceValues.map((value, index) => (
+                        <div key={index} className="d6-popup__die">
+                            <D6Dice
+                                value={value}
+                                isActive={diceActive[index]!}
+                                isRerolled={diceRerolled[index]!}
+                                onClick={() => handleDiceClick(index)}
+                            />
+                            {hasRolled && diceActive[index] && (
+                                <span className="d6-popup__reroll-mark">↻</span>
                             )}
-                            <div className="dice-popup__dice-grid dice-popup__dice-grid--priced">
-                                {extraDiceValues.map((value, index) =>
-                                    hasRolled && value === '?' ? null : (
-                                        <div key={index} className="d6-popup__die">
-                                            <D6Dice
-                                                value={value}
-                                                displayValue={
-                                                    !hasRolled && !extraDiceActive[index]
-                                                        ? '+'
-                                                        : undefined
-                                                }
-                                                isActive={extraDiceActive[index]!}
-                                                isRerolled={extraDiceRerolled[index]!}
-                                                onClick={() => handleExtraDiceClick(index)}
-                                            />
-                                            {hasRolled ? (
-                                                extraDiceActive[index] && (
-                                                    <span className="d6-popup__reroll-mark">↻</span>
-                                                )
-                                            ) : (
-                                                <span className="d6-popup__die-label">
-                                                    {getExtraDiceLabel(index)}
-                                                </span>
-                                            )}
-                                        </div>
-                                    ),
-                                )}
-                            </div>
-                        </>
-                    )}
+                        </div>
+                    ))}
                 </div>
 
-                <hr className="dice-popup__divider" />
-
-                {/* Result: damage and effects side by side, each with its details */}
-                <div className="d6-popup__result">
-                    <div className="d6-popup__result-column">
-                        <span className="d6-popup__result-label">
-                            {t('damage')}{' '}
-                            <i
-                                className={`d6-popup__damage-types${itemData.DAMAGE_TYPES.length > 1 ? ' d6-popup__damage-types--many' : ''}`}
-                            >
-                                {itemData.DAMAGE_TYPES.map(dt => t(dt)).join(' / ')}
-                            </i>
-                        </span>
-                        <span className="h2 d6-popup__result-value">
-                            {getTotalDamage()}
-                            {radiationDetail && (
-                                <span className="d6-popup__result-extra"> {radiationDetail}</span>
-                            )}
-                        </span>
-                        {viciousDetail && (
-                            <span className="d6-popup__result-detail">{viciousDetail}</span>
-                        )}
-                    </div>
-                    <div className="d6-popup__result-column">
-                        <span className="d6-popup__result-label">{t('effects')}</span>
-                        <span className="h2 d6-popup__result-value">{getTotalEffects()}</span>
-                        {effectDetails.map(detail => (
-                            <span key={detail} className="d6-popup__result-detail">
-                                {detail}
-                            </span>
-                        ))}
-                    </div>
-                </div>
-
-                <hr className="dice-popup__divider" />
-
-                {!roller && (
+                {/* Extra Hits: '+' and their price before the roll, hidden after it if not bought */}
+                {showExtraDice && (
                     <>
-                        {/* Costs - compact: ammo and AP in the first column, Luck in the second */}
-                        <div
-                            className={`dice-popup__costs ${
-                                isCloseCombat(itemData.CATEGORY) && extraHitsType !== 'ap'
-                                    ? 'dice-popup__costs--close'
-                                    : 'dice-popup__costs--ranged'
-                            }`}
-                        >
-                            <div className="dice-popup__cost-column">
-                                {!isCloseCombat(itemData.CATEGORY) && (
-                                    <div className="row dice-popup__cost-row">
-                                        <span>{t('ammo')}:</span>
-                                        <span className="dice-popup__inline-value">
-                                            {!hasRolled ? (
-                                                <span>
-                                                    {ammoCost} / {ammoCount}
-                                                </span>
-                                            ) : hasBurst ? (
-                                                <>
-                                                    <Stepper
-                                                        label={t('ammo')}
-                                                        value={burstEffectsUsed}
-                                                        min={0}
-                                                        max={Math.max(
-                                                            burstEffectsUsed,
-                                                            Math.min(getEffectCount(), ammoCount),
-                                                        )}
-                                                        suffix={`/ ${ammoCount}`}
-                                                        onChange={setBurstEffectsUsed}
-                                                    />
-                                                </>
-                                            ) : (
-                                                <span>0 / {ammoCount}</span>
-                                            )}
-                                        </span>
+                        {canChooseExtraHitsType && !hasRolled && (
+                            <div className="row dice-popup__inline-row">
+                                <span>{t('extraHits')}</span>
+                                <select
+                                    value={extraHitsType || 'ap'}
+                                    onChange={e =>
+                                        setExtraHitTypeChoice(e.target.value as 'ap' | 'ammo')
+                                    }
+                                    className="dice-popup__select dice-popup__select--compact"
+                                >
+                                    {sortByLocalizedLabel(['ap', 'ammo'] as const, t).map(
+                                        effectType => (
+                                            <option key={effectType} value={effectType}>
+                                                {t(effectType)}
+                                            </option>
+                                        ),
+                                    )}
+                                </select>
+                            </div>
+                        )}
+                        <div className="dice-popup__dice-grid dice-popup__dice-grid--priced">
+                            {extraDiceValues.map((value, index) =>
+                                hasRolled && value === '?' ? null : (
+                                    <div key={index} className="d6-popup__die">
+                                        <D6Dice
+                                            value={value}
+                                            displayValue={
+                                                !hasRolled && !extraDiceActive[index]
+                                                    ? '+'
+                                                    : undefined
+                                            }
+                                            isActive={extraDiceActive[index]!}
+                                            isRerolled={extraDiceRerolled[index]!}
+                                            onClick={() => handleExtraDiceClick(index)}
+                                        />
+                                        {hasRolled ? (
+                                            extraDiceActive[index] && (
+                                                <span className="d6-popup__reroll-mark">↻</span>
+                                            )
+                                        ) : (
+                                            <span className="d6-popup__die-label">
+                                                {getExtraDiceLabel(index)}
+                                            </span>
+                                        )}
                                     </div>
-                                )}
-
-                                {extraHitsType === 'ap' && (
-                                    <ApCostRow
-                                        ap={hasRolled ? apSpent : getActiveExtraDiceCount()}
-                                        warn={!hasRolled}
-                                    />
-                                )}
-                            </div>
-
-                            <div className="row dice-popup__cost-row">
-                                <span>{t('luck')}:</span>
-                                <span>
-                                    {getLuckCost()} / {character.currentLuck}
-                                </span>
-                            </div>
+                                ),
+                            )}
                         </div>
                     </>
                 )}
-            </BasePopup>
+            </div>
 
-            {activeModalId === 'meltdown' && (
-                <MeltdownPopup
-                    diceCount={getMeltdownDiceCount()}
-                    // Rolling the explosion uses Meltdown for this weapon, even if not confirmed
-                    onRoll={() => setActionUsages(prev => ({ ...prev, perkMeltdown: 1 }))}
-                    onClose={closeMeltdownPopup}
-                />
+            <hr className="dice-popup__divider" />
+
+            {/* Result: damage and effects side by side, each with its details */}
+            <div className="d6-popup__result">
+                <div className="d6-popup__result-column">
+                    <span className="d6-popup__result-label">
+                        {t('damage')}{' '}
+                        <i
+                            className={`d6-popup__damage-types${itemData.DAMAGE_TYPES.length > 1 ? ' d6-popup__damage-types--many' : ''}`}
+                        >
+                            {itemData.DAMAGE_TYPES.map(dt => t(dt)).join(' / ')}
+                        </i>
+                    </span>
+                    <span className="h2 d6-popup__result-value">
+                        {getTotalDamage()}
+                        {radiationDetail && (
+                            <span className="d6-popup__result-extra"> {radiationDetail}</span>
+                        )}
+                    </span>
+                    {viciousDetail && (
+                        <span className="d6-popup__result-detail">{viciousDetail}</span>
+                    )}
+                </div>
+                <div className="d6-popup__result-column">
+                    <span className="d6-popup__result-label">{t('effects')}</span>
+                    <span className="h2 d6-popup__result-value">{getTotalEffects()}</span>
+                    {effectDetails.map(detail => (
+                        <span key={detail} className="d6-popup__result-detail">
+                            {detail}
+                        </span>
+                    ))}
+                </div>
+            </div>
+
+            <hr className="dice-popup__divider" />
+
+            {!roller && (
+                <>
+                    {/* Costs - compact: ammo and AP in the first column, Luck in the second */}
+                    <div
+                        className={`dice-popup__costs ${
+                            isCloseCombat(itemData.CATEGORY) && extraHitsType !== 'ap'
+                                ? 'dice-popup__costs--close'
+                                : 'dice-popup__costs--ranged'
+                        }`}
+                    >
+                        <div className="dice-popup__cost-column">
+                            {!isCloseCombat(itemData.CATEGORY) && (
+                                <div className="row dice-popup__cost-row">
+                                    <span>{t('ammo')}:</span>
+                                    <span className="dice-popup__inline-value">
+                                        {!hasRolled ? (
+                                            <span>
+                                                {ammoCost} / {ammoCount}
+                                            </span>
+                                        ) : hasBurst ? (
+                                            <>
+                                                <Stepper
+                                                    label={t('ammo')}
+                                                    value={burstEffectsUsed}
+                                                    min={0}
+                                                    max={Math.max(
+                                                        burstEffectsUsed,
+                                                        Math.min(getEffectCount(), ammoCount),
+                                                    )}
+                                                    suffix={`/ ${ammoCount}`}
+                                                    onChange={setBurstEffectsUsed}
+                                                />
+                                            </>
+                                        ) : (
+                                            <span>0 / {ammoCount}</span>
+                                        )}
+                                    </span>
+                                </div>
+                            )}
+
+                            {extraHitsType === 'ap' && (
+                                <ApCostRow
+                                    ap={hasRolled ? apSpent : getActiveExtraDiceCount()}
+                                    warn={!hasRolled}
+                                />
+                            )}
+                        </div>
+
+                        <div className="row dice-popup__cost-row">
+                            <span>{t('luck')}:</span>
+                            <span>
+                                {getLuckCost()} / {character.currentLuck}
+                            </span>
+                        </div>
+                    </div>
+                </>
             )}
-        </>
+        </BasePopup>
     );
 }
 

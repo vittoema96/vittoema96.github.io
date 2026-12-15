@@ -2,7 +2,7 @@ import type { PerkImplementation } from '@/features/character/feats/types.ts';
 
 const perkShotgunSurgeon: PerkImplementation = {
     id: 'perkShotgunSurgeon',
-    getWeaponItemEffects: itemData =>
+    getWeaponItemEffects: (_, itemData) =>
         itemData.TAGS.includes('shotgun') ? ['effectAdd:effectPiercing:1'] : [],
 };
 

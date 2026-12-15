@@ -4,7 +4,7 @@ import { isCloseCombat } from '@/features/item/utils.ts';
 
 const perkNinja: PerkImplementation = {
     id: 'perkNinja',
-    getDamageRatingBonus: (character, _item, itemData, isSneakAttack) => {
+    getDamageRatingBonus: (_, character, _item, itemData, isSneakAttack) => {
         const wearingPowerArmor = character.items.some(
             equippedItem =>
                 equippedItem.equipped && apparel[equippedItem.id]?.CATEGORY === 'powerArmor',

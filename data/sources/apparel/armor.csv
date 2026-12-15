@@ -84,7 +84,7 @@ armorWoodArmorArm,apparel,woodArmor,1,0,0,"[""arm""]",1,10,0,"[""modShroudedWood
 armorWoodArmorLeg,apparel,woodArmor,1,0,0,"[""leg""]",1,10,0,"[""modShroudedWoodArmor""]",[],Wanderers DLC
 armorWoodArmorHelmet,apparel,woodArmor,1,0,0,"[""head""]",1,10,0,"[""modShroudedWoodArmor""]",[],Wanderers DLC
 armorNcrRangerCombatArmor,apparel,combatArmor,4,4,0,"[""arms"", ""legs"", ""torso""]",15.0,750,5,[],[],RoyalFlush DLC
-armorNcrRangerHelmet,apparel,headgear,4,4,0,"[""head""]",1.5,250,5,[],"[""effectGasMask""]",RoyalFlush DLC
+armorNcrRangerHelmet,apparel,combatArmor,4,4,0,"[""head""]",1.5,250,5,[],"[""effectGasMask""]",RoyalFlush DLC
 armorNcrHelmet,apparel,combatArmor,3,2,0,"[""head""]",2,70,4,"[""modFiberglass"", ""modShadowed"", ""modPolymer"", ""modReinforced""]",[],New Vegas DLC
 armorNcrChestPiece,apparel,combatArmor,3,4,0,"[""torso""]",5,125,4,"[""modFiberglass"", ""modShadowed"", ""modPolymer"", ""modReinforced"", ""modLighterBuild"", ""modPocketed"", ""modDeepPocketed"", ""modLeadLined"", ""modUltraLightBuild"", ""modDense"", ""modBioCommMesh"", ""modPadded"", ""modPneumatic"", ""modAsbestosLining""]",[],New Vegas DLC
 armorNcrLegs,apparel,combatArmor,2,2,0,"[""legs""]",1,40,4,"[""modFiberglass"", ""modShadowed"", ""modPolymer"", ""modReinforced"", ""modLighterBuild"", ""modPocketed"", ""modDeepPocketed"", ""modLeadLined"", ""modUltraLightBuild"", ""modCushioned"", ""modMuffled""]",[],New Vegas DLC

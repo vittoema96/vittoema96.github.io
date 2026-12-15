@@ -2318,7 +2318,12 @@ test('A worn backpack adds STR times its value to max weight and is not armor fo
     const { default: ironclad } = await server.ssrLoadModule(
         '/src/features/character/feats/perks/perkIronclad.ts',
     );
-    const bonus = r => ironclad.getLocationDRBonus(r.special, r.items, r.perks);
+    const bonus = r =>
+        ironclad.getLocationDRBonus(
+            { perks: r.perks, traits: [], rank: r.perks.length },
+            r.special,
+            r.items,
+        );
     assert.deepEqual(bonus(raw(true)), {});
     // Clothing is not armor: only worn armor gives the bonus
     assert.deepEqual(bonus(raw(true, [item('armorCasualClothing', { equipped: true })])), {});
@@ -2520,4 +2525,23 @@ test('Saved implants default to none and drop duplicates', () => {
     assert.deepEqual(character({ implants: ['implantLuck', 'implantLuck'] }).implants, [
         'implantLuck',
     ]);
+});
+
+test('a robot plating shared by every body part changes carry weight once', () => {
+    const part = id => item(id, { equipped: true, mods: ['modRobotMisterGutsyPlating'] });
+    const robot = calculate(
+        parse.loadSave(
+            character({
+                items: [
+                    part('robotPartOptics'),
+                    part('robotPartBody'),
+                    part('robotPartArms'),
+                    part('robotPartThrusters'),
+                ],
+            }),
+        ),
+    );
+    // Mister Handy carries 75 (150 lbs halved); Mister Gutsy plating: -10 lbs, halved
+    assert.equal(robot.maxWeight, 70);
+    assert.equal(robot.locationsDR.robotPartBody.physical, 2);
 });

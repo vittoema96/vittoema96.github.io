@@ -6,7 +6,6 @@ const originSecuritron: Origin = {
     ...DEFAULT_ORIGIN,
     id: 'securitron' as const,
     // TODO model Securitron's specialized weapons.
-    allowsPerkAndTraitWeightModifiers: false,
     bodyParts: BODY_PARTS,
     // TODO replace the two legs with the single wheel body part.
     isRobot: true,

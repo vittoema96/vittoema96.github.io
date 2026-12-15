@@ -1,11 +1,11 @@
-import type { CharacterItem } from '@/features/character/model/types.ts';
+import type { Character, CharacterItem } from '@/features/character/model/types.ts';
 import type { Item, WeaponCategory } from '@/features/item/types.ts';
 import {
     applyEffect,
     getModdedItemData,
     normalizeWeaponQualities,
 } from '@/features/item/effects.ts';
-import { isType } from '@/features/item/utils.ts';
+import { getItemDefinition, isType } from '@/features/item/utils.ts';
 import { getDynamicLegendaryEffects } from '@/features/item/dynamicLegendaryEffects.ts';
 import type { PerkId } from '@/features/character/feats/perks.ts';
 import type { FeatSelection } from '@/features/character/feats/types.ts';
@@ -51,6 +51,21 @@ export function getModifiedItemData(
         data,
     );
     return normalizeWeaponQualities(modified);
+}
+
+/**
+ * What a character's item shows and rolls with: its mods, the character's perks and active
+ * effects (Junkie's), falling back to the plain definition. Cards, rows, sorting, trade and rolls
+ * read items through this, so they never disagree.
+ */
+export function getCharacterItemData(
+    item: CharacterItem,
+    character: Pick<Character, 'perks' | 'items' | 'activeEffects'>,
+) {
+    return (
+        getModifiedItemData(item, character.perks, character.items, character.activeEffects) ??
+        getItemDefinition(item)
+    );
 }
 
 /**

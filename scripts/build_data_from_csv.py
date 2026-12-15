@@ -13,6 +13,8 @@ from data_pipeline_common import (
     collect_dataset,
     format_issue,
     recipe_issues,
+    record_saved_ids,
+    saved_id_issues,
 )
 
 ITEM_DATASET_KEYS = {"weapon", "apparel", "aid", "ammo", "other", "mod"}
@@ -53,6 +55,7 @@ def main() -> None:
         all_issues.extend(issues)
 
     all_issues.extend(recipe_issues(compiled))
+    all_issues.extend(saved_id_issues(compiled))
 
     error_count = sum(1 for issue in all_issues if issue.severity == "error")
     warning_count = sum(1 for issue in all_issues if issue.severity == "warning")
@@ -73,6 +76,9 @@ def main() -> None:
 
     cleanup_legacy_item_json_files()
     print(f"Wrote runtime data artifacts to {OUT_ROOT}")
+    added = record_saved_ids(compiled)
+    if added:
+        print(f"Recorded {added} new saved IDs in data/manifests/saved-ids.json")
 
 
 if __name__ == "__main__":

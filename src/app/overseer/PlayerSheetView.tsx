@@ -65,15 +65,6 @@ function SheetVitals() {
     );
 }
 
-/** "dd/mm hh:mm" in the user's locale. */
-export const formatSeen = (ms: number) =>
-    new Date(ms).toLocaleString(undefined, {
-        day: '2-digit',
-        month: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-    });
-
 /**
  * A party member's sheet as last published, with the player's own tabs. Read-only: the tabs run
  * on a context that ignores every change, and their popups open inside it.

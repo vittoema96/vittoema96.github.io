@@ -1032,12 +1032,12 @@
         "it": "Armi da Mischia"
     },
     "meltdownResult": {
-        "en": "{{effectCount}} enemies hit for {{effectCount}} Energy damage each!",
-        "it": "{{effectCount}} nemici colpiti per {{effectCount}} danni da Energia ciascuno!"
+        "en": "Creatures hit: {{effectCount}}\nEnergy damage to each: {{totalDamage}}",
+        "it": "Creature colpite: {{effectCount}}\nDanni da Energia a ciascuna: {{totalDamage}}"
     },
     "meltdownRollDice": {
-        "en": "Roll {{diceCount}} Combat Dice",
-        "it": "Lancia {{diceCount}} Dadi Combattimento"
+        "en": "Only if this attack killed the target: it explodes. Each Effect hits one creature at Close range from it, nearest first, for Energy damage equal to the total rolled.\n\nRoll {{diceCount}} Combat Dice",
+        "it": "Solo se questo attacco ha ucciso il bersaglio: esplode. Ogni Effetto colpisce una creatura a distanza Ravvicinata da lui, partendo dalla più vicina, con danni da Energia pari al totale tirato.\n\nLancia {{diceCount}} Dadi Combattimento"
     },
     "meltdownTitle": {
         "en": "Meltdown - Enemy Explosion",
@@ -1506,6 +1506,10 @@
     "robotPart": {
         "en": "Robot Parts",
         "it": "Parti Robot"
+    },
+    "powerArmor": {
+        "en": "Power Armor",
+        "it": "Arm. Atomica"
     },
     "robotPartArm1": {
         "en": "Arm 1",
@@ -2378,6 +2382,10 @@
     "overseerInvalidCode": {
         "en": "Invalid code.",
         "it": "Codice non valido."
+    },
+    "woodArmor": {
+        "en": "Wood Armor",
+        "it": "Arm. in Legno"
     },
     "workInProgress": {
         "en": "Work in progress",

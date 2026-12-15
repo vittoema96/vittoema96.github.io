@@ -2,7 +2,7 @@ import type { PerkImplementation } from '@/features/character/feats/types.ts';
 
 const perkPiercingStrike: PerkImplementation = {
     id: 'perkPiercingStrike',
-    getWeaponItemEffects: itemData => {
+    getWeaponItemEffects: (_, itemData) => {
         const isUnarmedOrBladed =
             itemData.CATEGORY === 'unarmed' ||
             (itemData.CATEGORY === 'meleeWeapons' && itemData.TAGS.includes('bladed'));

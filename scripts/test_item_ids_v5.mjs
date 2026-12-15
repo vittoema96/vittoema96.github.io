@@ -26,7 +26,7 @@ after(async () => {
 });
 
 test('version 5 splits the Thermic Lance and Tesla Rifle IDs, in the character and companions', () => {
-    assert.equal(saveFormat.SAVE_VERSION, 5);
+    assert.ok(saveFormat.SAVE_VERSION >= 5);
     const save = {
         saveVersion: 4,
         items: [
@@ -42,7 +42,7 @@ test('version 5 splits the Thermic Lance and Tesla Rifle IDs, in the character a
         ['weaponThermicLanceNewVegas', 'weaponTeslaRifleWanderers', 'weapon10mmPistol'],
     );
     assert.equal(migrated.companions.dog.items[0].id, 'weaponTeslaRifleWanderers');
-    assert.equal(migrated.saveVersion, 5);
+    assert.equal(migrated.saveVersion, saveFormat.SAVE_VERSION);
 });
 
 test('a version 5 save is not touched again', () => {

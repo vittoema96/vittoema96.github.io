@@ -1,4 +1,4 @@
-import { getModifiedItemData } from '@/features/character/calculations/equipment.ts';
+import { getCharacterItemData } from '@/features/character/calculations/equipment.ts';
 import React, { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useOverlay } from '@/app/inventory/useOverlay.ts';
@@ -7,8 +7,8 @@ import ListRow from '@/shared/ui/ListRow.tsx';
 import IconButton from '@/shared/ui/IconButton.tsx';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { getDisplayName } from '@/features/item/display.ts';
-import { isCloseCombat, isType, isUnacquirable, getItemDefinition } from '@/features/item/utils.ts';
-import { getDamageRatingBonus } from '@/features/character/feats/rules';
+import { isType, isUnacquirable } from '@/features/item/utils.ts';
+import { getWeaponStats } from '@/app/dice/useWeaponStats.ts';
 import { useItemManagement } from '@/app/inventory/useItemManagement.ts';
 import { ITEM_ICON_URLS } from '@/app/inventory/itemIconData.ts';
 import type { CSSProperties } from 'react';
@@ -40,13 +40,7 @@ function InventoryRow({
     const { character, readOnly } = useCharacter();
     let itemData;
     if ('id' in characterItem) {
-        itemData =
-            getModifiedItemData(
-                characterItem,
-                character.perks,
-                character.items,
-                character.activeEffects,
-            ) ?? getItemDefinition(characterItem)!;
+        itemData = getCharacterItemData(characterItem, character)!;
     } else {
         itemData = characterItem;
     }
@@ -127,15 +121,12 @@ function InventoryRow({
         // Weapon - show damage and type
         if (itemData.ID) {
             if (isType(itemData, 'weapon')) {
-                const meleeDamageBonus = isCloseCombat(itemData.CATEGORY)
-                    ? character.meleeDamage
-                    : 0;
-                const damageRatingBonus =
+                // Same damage as the weapon card and the attack roll
+                const damageBonus =
                     'id' in characterItem
-                        ? getDamageRatingBonus(character, characterItem, itemData) +
-                          meleeDamageBonus
-                        : meleeDamageBonus;
-                const totalDamage = itemData.DAMAGE_RATING + damageRatingBonus;
+                        ? (getWeaponStats(character, characterItem)?.damageBonus ?? 0)
+                        : 0;
+                const totalDamage = itemData.DAMAGE_RATING + damageBonus;
                 return `${t(itemData.CATEGORY)} • ${totalDamage} ${itemData.DAMAGE_TYPES.map(dt => t(dt)).join(', ')}`;
             }
 

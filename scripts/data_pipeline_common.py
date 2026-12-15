@@ -272,3 +272,62 @@ def recipe_issues(compiled: dict[str, dict[str, dict]]) -> list[DataIssue]:
             seen.add(ingredient_id)
 
     return issues
+
+
+# Datasets whose IDs end up in saved characters (recipes never do).
+SAVED_DATASETS = (*ITEM_DATASETS, "legendaryEffects", "perks", "companionPerks", "traits")
+SAVED_IDS_PATH = ROOT / "data" / "manifests" / "saved-ids.json"
+
+
+def _load_saved_ids() -> dict:
+    return json.loads(SAVED_IDS_PATH.read_text(encoding="utf-8"))
+
+
+def saved_id_issues(compiled: dict[str, dict[str, dict]]) -> list[DataIssue]:
+    """
+    A saved character may hold any ID in `known`. One that leaves the data needs a save migration
+    (src/features/character/save/migrations.ts) and an entry in `retired`; otherwise old saves keep
+    a hidden item, or cannot be loaded (perks, traits).
+    """
+    manifest = _load_saved_ids()
+    current = {key for dataset in SAVED_DATASETS for key in compiled.get(dataset, {})}
+    retired = manifest.get("retired", {})
+    issues: list[DataIssue] = []
+
+    def issue(key: str, kind: str, detail: str) -> None:
+        issues.append(
+            DataIssue(
+                severity="error",
+                kind=kind,
+                dataset="saved-ids",
+                file="manifests/saved-ids.json",
+                line=0,
+                key=key,
+                detail=detail,
+            )
+        )
+
+    for key in manifest.get("known", []):
+        if key not in current and key not in retired:
+            issue(
+                key,
+                "SAVED_ID_REMOVED",
+                "saves may hold this ID: add a save migration and list it under 'retired' "
+                "(an ID that never reached a release can be deleted from 'known' instead)",
+            )
+    for key in retired:
+        if key in current:
+            issue(key, "SAVED_ID_RETIRED_IN_DATA", "listed as retired but still in the data")
+    return issues
+
+
+def record_saved_ids(compiled: dict[str, dict[str, dict]]) -> int:
+    """Adds the data's new IDs to `known`. Returns how many were added."""
+    manifest = _load_saved_ids()
+    known = set(manifest.get("known", []))
+    current = {key for dataset in SAVED_DATASETS for key in compiled.get(dataset, {})}
+    added = current - known
+    if added:
+        manifest["known"] = sorted(known | added)
+        SAVED_IDS_PATH.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return len(added)

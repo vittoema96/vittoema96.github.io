@@ -156,7 +156,7 @@ The source catalog has been audited in stages. A checked category means names, v
 ## 🎯 Medium Priority
 
 ### Armor System
-- [ ] **Armor dataset** - Complete armor data implementation (names for synthetic pieces + power armor)
+- [ ] **Armor dataset** - Complete armor data implementation (names for synthetic pieces + power armor). Power armor stats are in `data/sources/apparel/powerArmor.csv` (Corebook p.131), not yet in `manifests/data.json`: when power armor is modeled, add it to the manifest with a paired `powerArmor.json` (EN/IT names) and to `i18n.json`, and decide frame and piece HP rules.
 - [ ] **Robot apparel rules audit** - Verify remaining origin-specific anatomy and armor restrictions against the manuals, particularly for robot origins other than Mr. Handy. Intrinsic parts are already non-removable, hidden without clearing their saved configuration after an origin change, and normalized to equipped when active.
 
 ### Map System

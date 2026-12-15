@@ -11,7 +11,9 @@ import EmptyState from '@/shared/ui/EmptyState.tsx';
 import { SPECIAL, SpecialType } from '@/features/character/model/special.ts';
 import { perks, traits } from '@/data';
 import {
+    getPerkRankRequirements,
     getUnmetPerkFlags,
+    meetsPerkRankRequirements,
     PERK_FLAG_REQUIREMENTS,
     type PerkFlagRequirement,
     type PerkId,
@@ -181,31 +183,11 @@ export function PerkSelectionPopup({
             const tier = perkRank(character.perks, perkData.ID) + 1 - (id === prev ? 1 : 0);
             const reqs = perkData.REQUISITES as PerkRequirements;
             const flags = PERK_FLAG_REQUIREMENTS.filter(flag => reqs[flag]);
-            const level = (reqs.level || 0) + (tier - 1) * (perkData.LEVEL_REQ_INCREASE ?? 0);
-            const strength = reqs.strength || 0;
-            const perception = reqs.perception || 0;
-            const endurance = reqs.endurance || 0;
-            const charisma = reqs.charisma || 0;
-            const intelligence = reqs.intelligence || 0;
-            const agility = reqs.agility || 0;
-            const luck = reqs.luck || 0;
-            const total =
-                strength + perception + endurance + charisma + intelligence + agility + luck;
+            const required = getPerkRankRequirements(id, tier);
+            const total = SPECIAL.reduce((sum, stat) => sum + required[stat], 0);
             const tierString = perkData.TIER > 1 ? `${tier}/${perkData.TIER}` : undefined;
 
-            return {
-                level,
-                strength,
-                perception,
-                endurance,
-                charisma,
-                intelligence,
-                agility,
-                luck,
-                total,
-                tier: tierString,
-                flags,
-            };
+            return { ...required, total, tier: tierString, rank: tier, flags };
         },
         [character, prev],
     );
@@ -220,16 +202,10 @@ export function PerkSelectionPopup({
             if (blacklist.includes(id)) {
                 return false;
             }
-            const reqs = getRequirements(id);
-
-            // Check level
-            if (reqs.level > 0 && character.level < reqs.level) {
+            const { rank } = getRequirements(id);
+            if (!meetsPerkRankRequirements(id, rank, character.level, character.special)) {
                 return false;
             }
-
-            const failsSpecialReq = SPECIAL.some(
-                key => reqs[key] > 0 && character.special[key] < reqs[key],
-            );
             // TODO Should we check for a companion rather than a perk that gives a companion?
             const hasCompanion =
                 getAvailableCompanions(activePerks, character.traits, character.origin).length > 0;
@@ -239,7 +215,7 @@ export function PerkSelectionPopup({
                 hasCompanion,
                 character.unlockedRarePerks,
             );
-            return !failsSpecialReq && unmetFlags.length === 0;
+            return unmetFlags.length === 0;
         },
         [character, getRequirements, prev],
     );

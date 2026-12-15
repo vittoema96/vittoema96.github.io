@@ -1,0 +1,38 @@
+ID,TYPE,CATEGORY,PHYSICAL_RES,ENERGY_RES,RADIATION_RES,HP,LOCATIONS_COVERED,WEIGHT,COST,RARITY,AVAILABLE_MODS,EFFECTS,ARMOR_SET,SOURCE
+armorPowerArmorFrame,apparel,powerArmor,0,0,0,0,[],75,4500,4,[],[],frame,Corebook
+armorRaiderPowerHelm,apparel,powerArmor,6,4,7,7,"[""head""]",7,50,2,[],[],raider,Corebook
+armorRaiderPowerChestPiece,apparel,powerArmor,8,6,9,10,"[""torso""]",11,100,2,[],[],raider,Corebook
+armorRaiderPowerArm,apparel,powerArmor,4,3,7,7,"[""arm""]",8,75,2,[],[],raider,Corebook
+armorRaiderPowerLeg,apparel,powerArmor,4,3,7,7,"[""leg""]",8.5,75,2,[],[],raider,Corebook
+armorT45Helm,apparel,powerArmor,6,4,7,7,"[""head""]",6,60,2,[],[],t45,Corebook
+armorT45ChestPiece,apparel,powerArmor,8,7,9,14,"[""torso""]",10,140,2,[],[],t45,Corebook
+armorT45Arm,apparel,powerArmor,4,3,7,7,"[""arm""]",7.5,100,2,[],[],t45,Corebook
+armorT45Leg,apparel,powerArmor,4,3,7,7,"[""leg""]",7.5,100,2,[],[],t45,Corebook
+armorT51Helm,apparel,powerArmor,6,5,7,9,"[""head""]",6,80,3,[],[],t51,Corebook
+armorT51ChestPiece,apparel,powerArmor,8,7,9,18,"[""torso""]",10,180,3,[],[],t51,Corebook
+armorT51Arm,apparel,powerArmor,5,4,7,9,"[""arm""]",7.5,130,3,[],[],t51,Corebook
+armorT51Leg,apparel,powerArmor,5,4,7,9,"[""leg""]",7.5,130,3,[],[],t51,Corebook
+armorT60Helm,apparel,powerArmor,7,6,7,10,"[""head""]",6,130,4,[],[],t60,Corebook
+armorT60ChestPiece,apparel,powerArmor,9,8,9,21,"[""torso""]",10,250,4,[],[],t60,Corebook
+armorT60Arm,apparel,powerArmor,6,5,7,10,"[""arm""]",7.5,170,4,[],[],t60,Corebook
+armorT60Leg,apparel,powerArmor,6,5,7,10,"[""leg""]",7.5,170,4,[],[],t60,Corebook
+armorX01Helm,apparel,powerArmor,8,7,7,12,"[""head""]",6,140,5,[],[],x01,Corebook
+armorX01ChestPiece,apparel,powerArmor,10,8,9,24,"[""torso""]",10,280,5,[],[],x01,Corebook
+armorX01Arm,apparel,powerArmor,7,6,7,12,"[""arm""]",7.5,200,5,[],[],x01,Corebook
+armorX01Leg,apparel,powerArmor,7,6,7,12,"[""leg""]",7.5,200,5,[],[],x01,Corebook
+armorExcavatorHelmet,apparel,powerArmor,5,3,8,7,"[""head""]",5,49,3,[],[],excavator,Wanderers DLC
+armorExcavatorChestPiece,apparel,powerArmor,6,5,11,14,"[""torso""]",7.5,113,3,[],[],excavator,Wanderers DLC
+armorExcavatorArm,apparel,powerArmor,3,2,8,7,"[""arm""]",6,61,3,[],[],excavator,Wanderers DLC
+armorExcavatorLeg,apparel,powerArmor,3,2,8,7,"[""leg""]",6,81,3,[],[],excavator,Wanderers DLC
+armorHellcatHelmet,apparel,powerArmor,6,4,8,9,"[""head""]",4,65,3,[],[],hellcat,Wanderers DLC
+armorHellcatChestPiece,apparel,powerArmor,9,4,9,15,"[""torso""]",6,146,3,[],[],hellcat,Wanderers DLC
+armorHellcatArm,apparel,powerArmor,5,3,8,9,"[""arm""]",4,105,3,[],[],hellcat,Wanderers DLC
+armorHellcatLeg,apparel,powerArmor,5,3,8,9,"[""leg""]",5,105,3,[],[],hellcat,Wanderers DLC
+armorT65Helmet,apparel,powerArmor,9,7,8,12,"[""head""]",5.5,100,5,[],[],t65,Wanderers DLC
+armorT65ChestPiece,apparel,powerArmor,10,9,9,22,"[""torso""]",7.5,230,5,[],[],t65,Wanderers DLC
+armorT65Arm,apparel,powerArmor,7,6,8,10,"[""arm""]",6,160,5,[],[],t65,Wanderers DLC
+armorT65Leg,apparel,powerArmor,7,6,8,10,"[""leg""]",7,160,5,[],[],t65,Wanderers DLC
+armorNcrSalvagedPowerArmorHelm,apparel,powerArmor,6,4,5,6,"[""head""]",6.5,70,3,[],[],ncrSalvaged,New Vegas DLC
+armorNcrSalvagedPowerArmorChestPiece,apparel,powerArmor,6,5,6,10,"[""torso""]",10.5,150,3,[],[],ncrSalvaged,New Vegas DLC
+armorNcrSalvagedPowerArmorArm,apparel,powerArmor,4,3,6,6,"[""arm""]",8,110,3,[],[],ncrSalvaged,New Vegas DLC
+armorNcrSalvagedPowerArmorLeg,apparel,powerArmor,4,3,6,6,"[""leg""]",8,110,3,[],[],ncrSalvaged,New Vegas DLC

@@ -1,4 +1,4 @@
-import { createElement, useCallback, useMemo, useRef, useState } from 'react';
+import { createElement, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import MapView from '@/app/map/MapView.tsx';
 import MapRevealToast, { type MapRevealLogEntry } from '@/app/map/MapRevealToast.tsx';
@@ -9,6 +9,7 @@ import type { RosterMember } from '@/app/party/useGroup.ts';
 import type { PartySheets } from '@/app/overseer/useSheets.ts';
 import { useMapRevealStatus } from '@/app/overseer/useMapRevealStatus.ts';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
+import { useToastLog } from '@/app/shell/useToastLog.ts';
 import type { MapMarker } from '@/features/map/mapMarkerTypes.ts';
 import { now as clockNow } from '@/features/party/clock.ts';
 import { publishMapReveal } from '@/features/party/groupRelay.ts';
@@ -41,7 +42,16 @@ function OverseerMapTab({ code, players, partySheets }: Props) {
     const region = useMapRegion();
     const { showToast } = usePopup();
     const [openCode, setOpenCode] = useState<string | null>(null);
-    const logRef = useRef<MapRevealLogEntry[]>([]);
+    const renderLog = useCallback(
+        (entries: readonly MapRevealLogEntry[]) =>
+            createElement(MapRevealToast, {
+                entries: [...entries],
+                direction: 'sent',
+                partyIds: players.map(player => player.memberId),
+            }),
+        [players],
+    );
+    const logReveals = useToastLog<MapRevealLogEntry>(MAP_REVEAL_TOAST_ID, renderLog);
     const markers = REGION_MARKERS[region];
 
     const unlockedBy = useMemo(() => {
@@ -105,26 +115,11 @@ function OverseerMapTab({ code, players, partySheets }: Props) {
             return;
         }
         // Every reveal sent while the toast stays open is listed in it, as for item transfers.
-        logRef.current = [
-            ...logRef.current,
+        logReveals(
             ...recipients.map(player => ({
                 marker: marker.id,
                 to: { memberId: player.memberId, name: player.name },
             })),
-        ];
-        showToast(
-            createElement(MapRevealToast, {
-                entries: logRef.current,
-                direction: 'sent',
-                partyIds: players.map(player => player.memberId),
-            }),
-            'info',
-            {
-                id: MAP_REVEAL_TOAST_ID,
-                onDismiss: () => {
-                    logRef.current = [];
-                },
-            },
         );
     };
 

@@ -18,6 +18,8 @@ interface NdXPopupProps extends GenericPopupProps {
 
     renderSection?: (diceValues: number[], hasRolled: boolean) => React.ReactNode;
 
+    /** Called when the dice are rolled, before any confirmation. */
+    onRoll?: ((diceValues: number[]) => void) | undefined;
     onConfirm: (diceValues: number[]) => void;
 }
 
@@ -33,6 +35,7 @@ function NdXPopup({
     description,
     renderSection,
     onClose,
+    onRoll,
     onConfirm,
 }: Readonly<NdXPopupProps>) {
     const { t } = useTranslation();
@@ -49,6 +52,7 @@ function NdXPopup({
         });
         setDiceValues(rolls);
         setHasRolled(true);
+        onRoll?.(rolls);
     };
 
     // Handle confirm (call onResult callback if provided)

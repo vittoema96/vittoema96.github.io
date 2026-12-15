@@ -36,6 +36,7 @@ export const APPAREL_CATEGORIES = [
     'scoutArmor',
     'marineArmor',
     'legionaryArmor',
+    'woodArmor',
 
     'powerArmor', // TODO check, unsure how to handle it
 ] as const;

@@ -1,4 +1,4 @@
-import { getModifiedItemData } from '@/features/character/calculations/equipment.ts';
+import { getCharacterItemData } from '@/features/character/calculations/equipment.ts';
 import { useState, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
@@ -80,14 +80,8 @@ function InventoryList({
 
         // Apply sorting
         filtered.sort((a, b) => {
-            // Same data as the cards: perks, inventory and active effects (Junkie's)
-            const getData = (item: typeof a) =>
-                getModifiedItemData(
-                    item,
-                    character.perks,
-                    character.items,
-                    character.activeEffects,
-                ) ?? getItemDefinition(item);
+            // Same data as the cards
+            const getData = (item: typeof a) => getCharacterItemData(item, character);
             const aData = getData(a);
             const bData = getData(b);
 
@@ -158,17 +152,7 @@ function InventoryList({
         });
 
         return filtered;
-    }, [
-        items,
-        typeFilter,
-        categoryFilter,
-        sortBy,
-        isAscendingDirection,
-        character.perks,
-        character.items,
-        character.activeEffects,
-        t,
-    ]);
+    }, [items, typeFilter, categoryFilter, sortBy, isAscendingDirection, character, t]);
 
     const selectedItem = selectedItemId
         ? [...processedItems, ...character.customItems].find(item => item.uid === selectedItemId)

@@ -1,9 +1,7 @@
 import { Character, RawCharacter } from '@/features/character/model/types.ts';
-import { getOriginById } from '@/features/character/origins/registry';
 import { SkillType } from '@/features/character/model/skills.ts';
 import { calculateSkills, calculateSkillPoints } from '@/features/character/calculations/skills.ts';
-import { TraitId, calculateTraits } from '@/features/character/feats/traits.ts';
-import { PerkId, calculatePerks } from '@/features/character/feats/perks.ts';
+import { getFeatSelection } from '@/features/character/feats/featSelection.ts';
 import { calculateSpecialties, calculateSpecialtyPoints } from './specialties.ts';
 import { calculateCurrentWeight, calculateEncumbrance, calculateMaxWeight } from './weight.ts';
 import { calculateDamageResistances } from './damageResistance.ts';
@@ -21,9 +19,7 @@ export function calculateCharacter(raw: RawCharacter): Character {
     const level = raw.level;
     const exchangeRates = raw.exchangeRates;
 
-    const origin = getOriginById(raw.origin);
-    const traits: TraitId[] = calculateTraits(raw, origin);
-    const perks: PerkId[] = calculatePerks(raw);
+    const { origin, perks, traits } = getFeatSelection(raw);
 
     const specialties: SkillType[] = calculateSpecialties(raw, origin, traits);
 

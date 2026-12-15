@@ -81,6 +81,28 @@ export async function deriveGroupSecret(code: string): Promise<Uint8Array> {
     return new Uint8Array(await crypto.subtle.digest('SHA-256', data));
 }
 
+/**
+ * Derives the group secret of `code`, then calls `subscribe` with it. Returns the function that
+ * closes the subscription, also when it is called before the secret is ready; `isActive` turns
+ * false once it was called, for events still on their way.
+ */
+export function subscribeWithGroupSecret(
+    code: string,
+    subscribe: (secret: Uint8Array, isActive: () => boolean) => () => void,
+): () => void {
+    let active = true;
+    let close: (() => void) | null = null;
+    void deriveGroupSecret(code).then(secret => {
+        if (active) {
+            close = subscribe(secret, () => active);
+        }
+    });
+    return () => {
+        active = false;
+        close?.();
+    };
+}
+
 export function memberDTag(memberId: string): string {
     return `${MEMBER_TAG}:${memberId}`;
 }
