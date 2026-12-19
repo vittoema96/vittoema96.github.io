@@ -293,10 +293,10 @@ const granted = (raw, id) => raw.items.find(i => i.id === id && i.grantedBy);
 
 test('Wanderers underarmor linings preserve recipe data and apply only to the Underarmor Suit', () => {
     const recipes = [
-        ['modTreatedUnderarmorLining', 1, 2, 1, 9, 2, 'Common', []],
-        ['modResistantUnderarmorLining', 2, 2, 1, 15, 3, 'Uncommon', ['perkArmorer:1']],
-        ['modProtectiveUnderarmorLining', 2, 2, 1, 24, 3, 'Uncommon', ['perkArmorer:1']],
-        ['modShieldedUnderarmorLining', 3, 3, 1, 36, 4, 'Uncommon', ['perkArmorer:2']],
+        ['modTreatedUnderarmorLining', 1, 2, 1, 9, 2, 1, []],
+        ['modResistantUnderarmorLining', 2, 2, 1, 15, 3, 2, ['perkArmorer:1']],
+        ['modProtectiveUnderarmorLining', 2, 2, 1, 24, 3, 2, ['perkArmorer:1']],
+        ['modShieldedUnderarmorLining', 3, 3, 1, 36, 4, 2, ['perkArmorer:2']],
     ];
     for (const id of ['armorUnderarmorSuit']) {
         const base = data.allItems[id];
@@ -317,8 +317,8 @@ test('Wanderers underarmor linings preserve recipe data and apply only to the Un
             const mod = data.allItems[modId];
             assert.equal(mod.CATEGORY, 'modSlotUnderarmorLining');
             assert.equal(mod.SKILL, 'repair');
-            assert.equal(mod.RARITY, complexity);
-            assert.equal(mod.RARITY_TO_FIND, rarity);
+            assert.equal(mod.COMPLEXITY, complexity);
+            assert.equal(mod.RARITY, rarity);
             assert.deepEqual(mod.PERKS, perks);
             const modified = utils.getModdedItemData(item(id, { mods: [modId] }));
             assert.equal(modified.PHYSICAL_RES, base.PHYSICAL_RES + physical);
@@ -358,10 +358,10 @@ test('Underarmor protective linings replace one shared reroll use with two, with
 
 test('Marine materials apply to helmet and limbs and only double torso weight and cost', () => {
     const recipes = [
-        ['modWeldedMarineArmor', 1, 0.5, 10, 2, 'Common', []],
-        ['modTemperedMarineArmor', 2, 1, 30, 3, 'Uncommon', ['perkArmorer:1']],
-        ['modHardenedMarineArmor', 3, 1, 50, 4, 'Uncommon', ['perkArmorer:1']],
-        ['modButtressedMarineArmor', 4, 1.5, 75, 5, 'Uncommon', ['perkArmorer:2']],
+        ['modWeldedMarineArmor', 1, 0.5, 10, 2, 1, []],
+        ['modTemperedMarineArmor', 2, 1, 30, 3, 2, ['perkArmorer:1']],
+        ['modHardenedMarineArmor', 3, 1, 50, 4, 2, ['perkArmorer:1']],
+        ['modButtressedMarineArmor', 4, 1.5, 75, 5, 2, ['perkArmorer:2']],
     ];
     for (const id of [
         'armorMarineChestPiece',
@@ -379,8 +379,8 @@ test('Marine materials apply to helmet and limbs and only double torso weight an
             const mod = data.allItems[modId];
             assert.equal(mod.CATEGORY, 'modSlotMaterial');
             assert.equal(mod.SKILL, 'repair');
-            assert.equal(mod.RARITY, complexity);
-            assert.equal(mod.RARITY_TO_FIND, rarity);
+            assert.equal(mod.COMPLEXITY, complexity);
+            assert.equal(mod.RARITY, rarity);
             assert.deepEqual(mod.PERKS, perks);
             const modified = utils.getModdedItemData(item(id, { mods: [modId] }));
             assert.equal(modified.PHYSICAL_RES, base.PHYSICAL_RES + resistance);
@@ -394,10 +394,10 @@ test('Marine materials apply to helmet and limbs and only double torso weight an
 
 test('Legion materials apply to every Legion piece with the standard torso multiplier', () => {
     const recipes = [
-        ['modReinforcedLegionArmor', 1, 0, 6, 3, 'Common', []],
-        ['modShadowedLegionArmor', 2, 0.5, 48, 5, 'Uncommon', ['perkArmorer:1']],
-        ['modTreatedLegionArmor', 3, 0.5, 15, 4, 'Uncommon', ['perkArmorer:1']],
-        ['modStuddedLegionArmor', 4, 1, 30, 6, 'Uncommon', ['perkArmorer:1']],
+        ['modReinforcedLegionArmor', 1, 0, 6, 3, 1, []],
+        ['modShadowedLegionArmor', 2, 0.5, 48, 5, 2, ['perkArmorer:1']],
+        ['modTreatedLegionArmor', 3, 0.5, 15, 4, 2, ['perkArmorer:1']],
+        ['modStuddedLegionArmor', 4, 1, 30, 6, 2, ['perkArmorer:1']],
     ];
     const ids = [
         'armorLegionaryRecruitChestPiece',
@@ -425,8 +425,8 @@ test('Legion materials apply to every Legion piece with the standard torso multi
             const mod = data.allItems[modId];
             assert.equal(mod.CATEGORY, 'modSlotMaterial');
             assert.equal(mod.SKILL, 'repair');
-            assert.equal(mod.RARITY, complexity);
-            assert.equal(mod.RARITY_TO_FIND, rarity);
+            assert.equal(mod.COMPLEXITY, complexity);
+            assert.equal(mod.RARITY, rarity);
             assert.deepEqual(mod.PERKS, perks);
             const modified = utils.getModdedItemData(item(id, { mods: [modId] }));
             assert.equal(modified.PHYSICAL_RES, base.PHYSICAL_RES + resistance);
@@ -448,8 +448,8 @@ test('Wood armor accepts Shrouded with torso weight and cost multiplier', () => 
     const mod = data.allItems.modShroudedWoodArmor;
     assert.equal(mod.SKILL, 'survival');
     assert.deepEqual(mod.PERKS, ['perkArmorer:1']);
+    assert.equal(mod.COMPLEXITY, 3);
     assert.equal(mod.RARITY, 3);
-    assert.equal(mod.RARITY_TO_FIND, 'Rare');
     for (const [id, baseWeight, baseCost, multiplier] of recipes) {
         const base = data.allItems[id];
         assert.deepEqual(base.AVAILABLE_MODS, ['modShroudedWoodArmor']);
@@ -2028,8 +2028,8 @@ test('Armor mods follow the EN corebook names; only the non-circular old IDs mig
     raider.forEach((id, index) =>
         assert.ok(data.mod[id].EFFECTS.includes(`physicalResAdd:${index + 1}`), id),
     );
-    assert.ok(data.mod.modPadded.EFFECTS.includes('explosiveResAdd:2'));
-    assert.ok(data.mod.modCushioned.EFFECTS.includes('fallDamageResAdd:2'));
+    assert.ok(data.mod.modPadded.EFFECTS.includes('effectAdd:effectBlastResistance:2'));
+    assert.ok(data.mod.modCushioned.EFFECTS.includes('effectAdd:effectFallResistance:2'));
     const migrated = transitions.loadCharacter(
         legacyCharacter({
             origin: 'survivor',
@@ -2290,7 +2290,10 @@ test('Characters are a list: a new one goes last, deleting one closes the gap, u
     saves.getState().deleteSlot(0);
     assert.deepEqual(names(), ['B', 'C']);
     assert.equal(saves.getState().slots[saves.getState().activeSlot].name, 'C');
-    assert.deepEqual(stored().slots.map(slot => slot.name), ['B', 'C']);
+    assert.deepEqual(
+        stored().slots.map(slot => slot.name),
+        ['B', 'C'],
+    );
     assert.equal(stored().activeSlot, 1);
 
     // Deleting the open one opens the one above; deleting the last one leaves a new character
@@ -2465,7 +2468,9 @@ test('Super mutants and nightkin can wear a backpack, robots cannot', () => {
 
 test('Aid and other items count toward carried weight, junk halved by Pack Rat', () => {
     const [aidId] = Object.entries(data.aid).find(([, d]) => d.WEIGHT > 0);
-    const [junkId] = Object.entries(data.other).find(([, d]) => d.CATEGORY === 'junk' && d.WEIGHT > 0);
+    const [junkId] = Object.entries(data.other).find(
+        ([, d]) => d.CATEGORY === 'junk' && d.WEIGHT > 0,
+    );
     const items = [item(aidId, { quantity: 2 }), item(junkId, { quantity: 4 })];
     const expected = data.aid[aidId].WEIGHT * 2 + data.other[junkId].WEIGHT * 4;
     assert.equal(calculate(character({ origin: 'survivor', items })).currentWeight, expected);
@@ -2528,7 +2533,9 @@ test('Unreadable legacy slots keep their key and an unusable save does not stop 
 });
 
 test('Every rare book unlocks an existing perk flagged rarePerk', () => {
-    const rareBooks = Object.values(data.other).filter(itemData => itemData.CATEGORY === 'rareBook');
+    const rareBooks = Object.values(data.other).filter(
+        itemData => itemData.CATEGORY === 'rareBook',
+    );
     assert.equal(rareBooks.length, 20);
     for (const book of rareBooks) {
         const perk = data.perks[book.RARE_PERK];
@@ -2539,7 +2546,10 @@ test('Every rare book unlocks an existing perk flagged rarePerk', () => {
 
 test('Reading a rare book uses up one copy and unlocks its perk without taking it', () => {
     const save = parse.loadSave(
-        character({ origin: 'survivor', items: [item('rareBookPugilismIllustrated', { quantity: 2 })] }),
+        character({
+            origin: 'survivor',
+            items: [item('rareBookPugilismIllustrated', { quantity: 2 })],
+        }),
     );
     assert.deepEqual(save.unlockedRarePerks, []);
     const uid = save.items[0].uid;
@@ -2570,7 +2580,9 @@ test('A rare perk is only active once a rare book has unlocked it', () => {
 });
 
 test('Unlocked rare perks are saved, exported and loaded back', () => {
-    const save = parse.loadSave(character({ origin: 'survivor', unlockedRarePerks: ['perkWhatRads'] }));
+    const save = parse.loadSave(
+        character({ origin: 'survivor', unlockedRarePerks: ['perkWhatRads'] }),
+    );
     const stored = schema.toStoredSave(save);
     assert.deepEqual(parse.loadSave(stored).unlockedRarePerks, ['perkWhatRads']);
 });

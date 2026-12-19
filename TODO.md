@@ -4,12 +4,13 @@ Open work only. Remove an item when it is done; keep it only if it records a dec
 
 ## Next step
 
-- [ ] **Crafting UI** - Recipes are compiled into `src/data/recipes.json` but nothing reads them yet. The UI (CraftingPanel, CraftItemPopup, `features/crafting/`) is in `git stash@{0}` ("crafting UI"): restore it and finish it (design in `docs/improvement-ideas.md` §2). Also unlocks Demolition Expert's recipes (`perkDemolitionExpert.ts`) and lets us check whether the Cooking Station recipe (`recipeMiscCookingStation`) really needs a cooking station.
-- [ ] **Unsupported mod effects** - `meleeResAdd`, `explosiveResAdd`, `fallDamageResAdd`, `unarmedDamageAdd` and `allowMuzzleMod` are written by `features/item/effects.ts` to fields the item types do not declare (the 9 type-check errors). Declare the fields and give them a consumer (character DR, unarmed damage).
+- [ ] **Crafting UI** - Recipes are compiled into `src/data/recipes.json` but nothing reads them yet. The UI (CraftingPanel, CraftItemPopup, `features/crafting/`) is in `git stash@{0}` ("crafting UI"): restore it and finish it (design in `docs/improvement-ideas.md` §2). Also unlocks Demolition Expert's recipes (`perkDemolitionExpert.ts`) and lets us check whether the Cooking Station recipe (`recipeMiscCookingStation`) really needs a cooking station. The stashed `features/crafting/` still reads mod complexity from `RARITY` and recipe rarity from `RARITY_TO_FIND`: switch it to `COMPLEXITY` and the numeric `RARITY`.
+- [ ] **Mod effects shown as text only** - Dense and Padded (`effectBlastResistance`), Braced (`effectMeleeResistance`), Cushioned (`effectFallResistance`) and Brawling (`effectUnarmedDamage`) are tags with a tooltip: give them a consumer (DR vs Blast/melee/falls, unarmed damage). `qualitySpecialMuzzleMount` (Bracketed barrels) is not enforced: muzzle mods are always offered.
 - [ ] **Poison DR** - `legendaryPoisonerArmor` uses `drPoisonAdd:4`, which no code handles. Add the operation and add it to `poisonResistance`; then show poison resistance/immunity in the character UI.
 - [ ] **`effectTurbo`** (`modTurbo`) - +2 CD per AP instead of +1: has a tooltip, not applied to damage.
 - [ ] **Shredder damage** - `weaponShredder` has a fixed 5 CD; it should equal the host minigun's modified Fire Rate.
-- [ ] **Chainsaw melee bonus** - It must not get the wielder's melee damage bonus, but `useWeaponStats` adds it to every close-combat weapon.- [ ] **Explosives data** - Detonator, Flash Bang and Smoke Grenade have DC 0 instead of "Special"; check Flash Bang's effect, Detonator's range and ammo type (Wanderers).
+- [ ] **Chainsaw melee bonus** - It must not get the wielder's melee damage bonus, but `useWeaponStats` adds it to every close-combat weapon.
+- [ ] **Explosives data** - Detonator, Flash Bang and Smoke Grenade have DC 0 instead of "Special"; check Flash Bang's effect, Detonator's range and ammo type (Wanderers).
 
 ## Decisions needed
 
@@ -25,11 +26,14 @@ Open work only. Remove an item when it is done; keep it only if it records a dec
 
 Audited against every manual and the errata (2026-12-01/03): all weapon categories in Corebook, Wanderers and Settlers; every mod and crafting table; food, drinks, chems; ammo and Corebook gear. Official errata win over the manuals (`docs/errata-applied.md`).
 
-- [ ] **New Vegas small guns** - Placeholder descriptions, rarity, `RARITY_TO_FIND` and ammo type unverified for the 16 New Vegas guns and `.22 Ammo`; all have empty `AVAILABLE_MODS`.
+- [ ] **New Vegas small guns** - Placeholder descriptions, rarity and ammo type unverified for the 16 New Vegas guns and `.22 Ammo`; all have empty `AVAILABLE_MODS`.
 - [ ] **Mod data the manuals do not give** (data left as is):
-  - No recipe (complexity/rarity): Shielded Barrel, Full Capacitors, Capacitor Boosting Coil, M79 Long Barrel and Full Stock, every Settlers weapon mod, Royal Flush mods, robot Behavioral Analysis / Diagnosis / Hazard Detection / Integral Boiler. Existing `RARITY` values have no source; new rows use `-`.
+  - No recipe (complexity/rarity): Shielded Barrel, Full Capacitors, Capacitor Boosting Coil, M79 Long Barrel and Full Stock, every Settlers weapon mod, Royal Flush mods, robot Behavioral Analysis / Diagnosis / Hazard Detection / Integral Boiler. Existing `COMPLEXITY` values have no source; their `RARITY` is `-`.
   - Laser RCW Recycler: the recipe (3, Uncommon) is printed only under the Recharger Pistol; the other copies use `-`.
   - Legion torso materials use the general Corebook weight/cost multiplier; Wanderers p. 88 does not repeat the rule. The Survival SPECIAL pairing is unresolved.
+- [ ] **Install skill vs recipe skill** - Mods have one `SKILL`, the recipe's, used for the install test in `ModifyItemPopup`. Two cases differ: every Energy Weapons mod is installed with Science (Corebook), but the recipe table crafts grips, stocks and sights with Repair (and energy weapons share the small-gun sights and grip, `repair`); Shrouded (`modShroudedWoodArmor`) is installed with Repair but crafted with Survival (Wanderers). Keep `SKILL` for installing and add the recipe skill, or pick the install skill from the weapon.
+- [ ] **Persistent damage type on mods** - Electrified Serrated Blade (Physical), Poisoned (Poison) and Ignition Module (Energy) give Persistent of a given type; the data has a plain `effectPersistent`.
+- [ ] **Stealth Blade** (`modStealthBladeCombatKnife`) - +2 CD on Sneak Attacks is only in its description, not in `EFFECTS`.
 - [ ] **Italian mod descriptors vs Corebook ITA** - Mostly gender agreement ("Lunga" vs "Lungo"), plus Baton Electrified ("Fulminante"), Junk Jet Electrification Module ("Elettrificato"), Bull Barrel, Comfort Grip.
 - [ ] **Aluminum Baseball Bat** - Its mods should need Blacksmith 1 (today they share the Baseball Bat mods). Mod perk requirements are only shown in `ModifyItemPopup`, never enforced.
 - [ ] **Robot origins other than Mr Handy** - Assaultron, Protectron, Robobrain and Securitron use the human body parts and have no specialized weapons (TODOs in `origins/origin*.ts`): Securitron's wheel instead of two legs, Protectron's traits and disease immunity, Robobrain's Mesmetron, dedicated SVGs.
@@ -46,7 +50,7 @@ Perk and trait coverage is tracked in `README.md`.
 - [ ] **Syringer rounds** - The 9 rounds are inventory only: the Syringer fires generic "Syringer Ammo" and no round effect is applied.
 - [ ] **Magazines** - Items only. Missing: a "read" action, saved state per issue (read / used / learned, needs a `SAVE_VERSION` bump), learned perks as feats, Comprehension and Scrounger re-rolls.
 - [ ] **Rare perks** - Reading a rare book unlocks its perk. Arms Breaking, Exploding Palm, Hack and Slash and Retribution have buttons; the other 17 have no mechanics. Master Infiltrator has no rare book.
-- [ ] **Special qualities with no code** - Text only in the tag tooltip: New Vegas `qualitySpecialFigaro`, `Maria`, `GoldenGloves`, `GreasedLightning`, `RiotGearHelmet`, `BoomerJumpsuit`, `GreatKhanArmor`, `PowderGangerOutfit`, plus `Pulse`, `FusionCoreSlot`, `Targeting`, `RobotResistanceField`, `RobotStealthField`, `RobotTeslaCoils`. (Noisy, Disarm, RerollHitLocation and Adds are handled.) The All-American's Special (Aim: +2 Physical DR until your next turn) is only in its description: give it a `qualitySpecialAllAmerican` like Maria and Figaro.
+- [ ] **Special qualities with no code** - Text only in the tag tooltip: New Vegas `qualitySpecialFigaro`, `Maria`, `GoldenGloves`, `GreasedLightning`, `RiotGearHelmet`, `BoomerJumpsuit`, `GreatKhanArmor`, `PowderGangerOutfit`, plus `Pulse`, `FusionCoreSlot`, `Targeting`, `RobotResistanceField`, `RobotStealthField`, `RobotTeslaCoils`, the robot modules (`RobotRadiationCoils`, `RobotIntegralBoiler`, `RobotRegenerationField`, `RobotBehavioralAnalysis`, `RobotDiagnosis`, `RobotHazardDetection`, `RobotHacking`, `RobotLockpick`, `RobotReconSensors`). (Noisy, Disarm, RerollHitLocation and Adds are handled.) The All-American's Special (Aim: +2 Physical DR until your next turn) is only in its description: give it a `qualitySpecialAllAmerican` like Maria and Figaro.
 - [ ] **"Special:" rules only in descriptions** - No tag and no code: Alien Blaster, Junk Jet, Bottlecap Mine, Powder Charge, Dynamite, Smoke Grenade, Detonator, Chinese Stealth Armor, Diving Suit, NCR Ranger armor, Utility Coveralls (+carry weight), Hunter's Pelt, the clothing and hat re-rolls (casual, formal, lab coat, heavy coat, fatigues, underarmor, King's and Ranger outfits, Nuka Girl), Gas Mask, Potted Meat. Plasma weapons have both damage types; taking the lower resistance is left to the table.
 - [ ] **Lightweight Mini-Nuke** - Decay (6 h, 12/24 h with Nuclear Proliferator 2/3) only in the description.
 - [ ] **Power armor** - Frames, pieces, piece HP and the critical-hit damaged state work (`features/item/powerArmor.ts`). Missing: fusion core charges (a worn frame counts as powered), the sealed environment, falling-damage immunity and power armor mods (no STR 13 from Motion-Assist Servos). Plan: `docs/power-armor-plan.md`. Also missing items that carry mods: wearable Robot Armor (Wanderers) and the Settlers robot Claw (Shock, Stun mods).
@@ -63,11 +67,13 @@ Perk and trait coverage is tracked in `README.md`.
 
 ## Code
 
+- [ ] **Format check** - `npm run format:check` flags 18 files under `src/` (feats, map markers, locale processors, shared hooks and UI): run `npm run format` on them.
 - [ ] `FIRE_RATE` is `number | '-'` (`features/item/schemas/weapon.schemas.ts`): use `number | undefined`.
 - [ ] `ModItem.PERKS` should be typed with perk IDs (`features/item/types.ts`).
 
 ## UI and PWA polish
 
+- [ ] **Mod descriptions** - The `_description` of regular mods is never shown (only legendary ones are), yet many hold the rule (e.g. Stealth Blade). Show it in the mod tooltip of `ModifyItemPopup`, with the recipe rarity.
 - [ ] **Dice not bought** vanish abruptly once the d20 roll is made (`D20Popup`): animate it.
 - [ ] **Manifest screenshots** (`vite.config.ts`) declare 1080x1920, but the files are 577x1281, and `boot_screen.png` is declared `image/jpeg`: browsers may drop them. Add `form_factor: narrow` and the existing `docs/desktop_mode.jpg` (1280x800) as `wide`.
 - [ ] **Icons** - Only two `purpose: 'any'` PNGs: add maskable versions (https://maskable.app/).

@@ -5,7 +5,7 @@ import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { useTooltip } from '@/shared/ui/TooltipContext.tsx';
 import { CharacterItem } from '@/features/character/model/types.ts';
-import { ModItem } from '@/features/item/types.ts';
+import { MOD_RARITIES, MOD_RARITY_NAMES, ModItem, ModRarity } from '@/features/item/types.ts';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
 import IconButton from '@/shared/ui/IconButton.tsx';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
@@ -39,9 +39,27 @@ interface SlotOption {
     id: string;
     effects: string[];
     cost: number;
-    rarity: number | '-';
+    complexity: number | '-';
+    rarity: ModRarity | '-';
     skill: string;
     perks: string[];
+}
+
+/**
+ * Options grouped by recipe rarity, most common first, then those without a value.
+ * Every group has its header, even when it is the only one; options with no rarity at all
+ * (legendary effects) get none.
+ */
+function groupByRarity(mods: SlotOption[]): [string | undefined, SlotOption[]][] {
+    const groups: [string, SlotOption[]][] = [
+        ...MOD_RARITIES.map((rarity): [string, SlotOption[]] => [
+            MOD_RARITY_NAMES[rarity],
+            mods.filter(mod => mod.rarity === rarity),
+        ]),
+        ['unknown', mods.filter(mod => mod.rarity === '-')],
+    ];
+    const used = groups.filter(([, group]) => group.length > 0);
+    return used.length === 1 && used[0]![0] === 'unknown' ? [[undefined, mods]] : used;
 }
 
 interface SlotData {
@@ -76,6 +94,7 @@ function ModifyItemPopup({ onClose, characterItem, onApply }: Readonly<ModifyIte
                     id: modData.ID,
                     effects: modData.EFFECTS,
                     cost: Number(modData.COST) || 0,
+                    complexity: modData.COMPLEXITY,
                     rarity: modData.RARITY,
                     skill: modData.SKILL ?? '',
                     perks: modData.PERKS ?? [],
@@ -139,6 +158,7 @@ function ModifyItemPopup({ onClose, characterItem, onApply }: Readonly<ModifyIte
                     id: effect.ID,
                     effects: effect.EFFECTS,
                     cost: 0,
+                    complexity: '-',
                     rarity: '-',
                     skill: '',
                     perks: [],
@@ -228,7 +248,7 @@ function ModifyItemPopup({ onClose, characterItem, onApply }: Readonly<ModifyIte
             <ModTooltipContent
                 modId={modData.id}
                 effects={modData.effects}
-                complexity={modData.rarity}
+                complexity={modData.complexity}
                 skill={modData.skill}
                 perks={modData.perks}
             />,
@@ -503,6 +523,9 @@ function ModifyItemPopup({ onClose, characterItem, onApply }: Readonly<ModifyIte
                                             id: newMod.ID,
                                             effects: { EFFECTS: [], ...newMod }.EFFECTS,
                                             cost: Number({ COST: 0, ...newMod }.COST) || 0,
+                                            complexity: isMod
+                                                ? (newMod as ModItem).COMPLEXITY
+                                                : '-',
                                             rarity: isMod ? (newMod as ModItem).RARITY : '-',
                                             skill: isMod ? ((newMod as ModItem).SKILL ?? '') : '',
                                             perks: isMod ? (newMod as ModItem).PERKS : [],
@@ -529,11 +552,20 @@ function ModifyItemPopup({ onClose, characterItem, onApply }: Readonly<ModifyIte
                                 {slot !== 'modSlotRobotPlating' && (
                                     <option value="">{t('none')}</option>
                                 )}
-                                {availableMods.map(mod => (
-                                    <option key={mod.id} value={mod.id}>
-                                        {t(mod.id)}
-                                    </option>
-                                ))}
+                                {groupByRarity(availableMods).map(([rarity, mods]) => {
+                                    const options = mods.map(mod => (
+                                        <option key={mod.id} value={mod.id}>
+                                            {t(mod.id)}
+                                        </option>
+                                    ));
+                                    return rarity ? (
+                                        <optgroup key={rarity} label={t(`modRarity_${rarity}`)}>
+                                            {options}
+                                        </optgroup>
+                                    ) : (
+                                        options
+                                    );
+                                })}
                             </select>
                         </div>
                     );

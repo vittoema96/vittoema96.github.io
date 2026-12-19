@@ -1,69 +1,69 @@
-ID,TYPE,CATEGORY,EFFECTS,WEIGHT,COST,SKILL,PERKS,RARITY_TO_FIND,RARITY,SOURCE
-modSpikedBoard,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",0.5,6,repair,[],Common,1,Corebook
-modPuncturingBoard,mod,modSlotMelee,"[""damageAdd:2""]",0.5,9,repair,"[""perkBlacksmith:1""]",Uncommon,2,Corebook
-modBladedBoard,mod,modSlotMelee,"[""damageAdd:2"",""effectAdd:effectPersistent""]",1,12,repair,"[""perkBlacksmith:1""]",Uncommon,2,Corebook
-modSpikedWalkingCane,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",0,3,repair,[],Common,1,Corebook
-modBarbedWalkingCane,mod,modSlotMelee,"[""effectAdd:effectPiercing:1""]",0,1,repair,[],Common,1,Corebook
-modExtraHeavyPipeWrench,mod,modSlotMelee,"[""damageAdd:3""]",1,22,repair,"[""perkBlacksmith:2""]",Uncommon,3,Corebook
-modHeavyPipeWrench,mod,modSlotMelee,"[""damageAdd:2""]",0.5,12,repair,"[""perkBlacksmith:1""]",Uncommon,2,Corebook
-modPuncturingPipeWrench,mod,modSlotMelee,"[""damageAdd:2"",""effectAdd:effectPiercing:1""]",0.5,13,repair,"[""perkBlacksmith:1""]",Uncommon,2,Corebook
-modHookedPipeWrench,mod,modSlotMelee,"[""damageAdd:1"", ""qualityAdd:qualitySpecialDisarm""]",0,9,repair,[],Common,1,Corebook
-modSerratedBladeSwitchblade,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0,10,repair,"[""perkBlacksmith:1""]",Uncommon,3,Corebook
-modSerratedBladeCombatKnife,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0,12,repair,"[""perkBlacksmith:1""]",Uncommon,3,Corebook
-modStealthBladeCombatKnife,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0,18,repair,"[""perkBlacksmith:2""]",Uncommon,4,Corebook
-modExtraClawDeathclawGauntlet,mod,modSlotMelee,"[""damageAdd:1"", ""qualityAdd:qualitySpecialDisarm""]",1,22,repair,[],Common,1,Corebook
-modSpikedBoxingGlove,mod,modSlotMelee,"[""effectAdd:effectPiercing:1""]",0,3,repair,[],Common,1,Corebook
-modPuncturingBoxingGlove,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",0,4,repair,"[""perkBlacksmith:1""]",Uncommon,2,Corebook
-modLeadLiningBoxingGlove,mod,modSlotMelee,"[""damageAdd:2""]",0.5,7,repair,"[""perkBlacksmith:1""]",Uncommon,2,Corebook
-modBladedTireIron,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0.5,12,repair,"[""perkBlacksmith:2""]",Uncommon,3,Corebook
-modSerratedBladeMachete,mod,modSlotMelee,"[""damageAdd:2"",""effectAdd:effectPersistent""]",0,12,repair,"[""perkBlacksmith:1""]",Uncommon,3,Corebook
-modElectrifiedBaton,mod,modSlotMelee,"[""damageAdd:2"",""damageTypeSet:energy""]",0,15,repair,"[""perkBlacksmith:2"",""perkScience:1""]",Uncommon,4,Corebook
-modStunPackBaton,mod,modSlotMelee,"[""damageAdd:3"",""damageTypeSet:energy"",""effectAdd:effectStun""]",0,30,repair,"[""perkBlacksmith:2"",""perkScience:1""]",Uncommon,4,Corebook
-modHeavySledgehammer,mod,modSlotMelee,"[""damageAdd:2""]",4.5,30,repair,"[""perkBlacksmith:2""]",Uncommon,3,Corebook
-modPuncturingSledgehammer,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",2.5,18,repair,"[""perkBlacksmith:2""]",Uncommon,3,Corebook
-modSharpRollingPin,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0,3,repair,[],Common,1,Corebook
-modSpikedRollingPin,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",0,3,repair,[],Common,1,Corebook
-modSharpBaseballBat,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0.5,7,repair,[],Common,2,Corebook
-modChainWrappedBaseballBat,mod,modSlotMelee,"[""damageAdd:2""]",0.5,10,repair,"[""perkBlacksmith:1""]",Uncommon,3,Corebook
-modSpikedBaseballBat,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",0.5,7,repair,[],Common,2,Corebook
-modBarbedBaseballBat,mod,modSlotMelee,"[""effectAdd:effectPiercing:1""]",0,5,repair,[],Common,1,Corebook
-modBladedBaseballBat,mod,modSlotMelee,"[""damageAdd:2"",""effectAdd:effectPersistent""]",1,12,repair,"[""perkBlacksmith:2""]",Uncommon,4,Corebook
-modPuncturingPowerFist,mod,modSlotMelee,"[""damageAdd:2"",""effectAdd:effectPiercing:1""]",0.5,45,repair,"[""perkBlacksmith:2""]",Uncommon,3,Corebook
-modHeatingCoilPowerFist,mod,modSlotMelee,"[""damageAdd:2"",""damageTypeSet:energy""]",0,100,repair,"[""perkBlacksmith:3""]",Uncommon,4,Corebook
-modCurvedBladeRipper,mod,modSlotMelee,"[""damageAdd:1"", ""qualityAdd:qualitySpecialDisarm""]",0.5,15,repair,[],Common,2,Corebook
-modExtendedBladeRipper,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",1.5,25,repair,"[""perkBlacksmith:3""]",Uncommon,5,Corebook
-modExtraFlameJetsShishkebab,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent"",""tagAdd:fire""]",0.5,100,repair,"[""perkBlacksmith:3""]",Uncommon,5,Corebook
-modStunPackSword,mod,modSlotMelee,"[""damageAdd:2"",""damageTypeSet:energy"",""effectAdd:effectStun""]",0,100,repair,"[""perkBlacksmith:3"",""perkScience:1""]",Uncommon,5,Corebook
-modElectrifiedBladeSword,mod,modSlotMelee,"[""damageAdd:1"",""damageTypeSet:energy""]",0,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",Uncommon,4,Corebook
-modSerratedBladeSword,mod,modSlotMelee,"[""effectAdd:effectPersistent""]",0,25,repair,"[""perkBlacksmith:2""]",Uncommon,3,Corebook
-modElectrifiedSerratedBladeSword,mod,modSlotMelee,"[""damageAdd:1"",""damageTypeSet:energy"",""effectAdd:effectPersistent""]",0,75,repair,"[""perkBlacksmith:3"",""perkScience:1""]",Uncommon,5,Corebook
-modSharpPoolCue,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0,3,repair,[],Common,1,Corebook
-modBarbedPoolCue,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",0,2,repair,[],Common,1,Corebook
-modHeatingCoilSuperSledge,mod,modSlotMelee,"[""damageAdd:1"",""damageTypeSet:energy""]",0,180,repair,"[""perkBlacksmith:2""]",Uncommon,3,Corebook
-modStunPackSuperSledge,mod,modSlotMelee,"[""damageAdd:2"",""damageTypeSet:energy"",""effectAdd:effectStun""]",0,360,repair,"[""perkBlacksmith:3"",""perkScience:1""]",Uncommon,5,Corebook
-modSharpKnuckles,mod,modSlotMelee,"[""effectAdd:effectPersistent""]",0,3,repair,[],Common,1,Corebook
-modSpikedKnuckles,mod,modSlotMelee,"[""effectAdd:effectPiercing:1""]",0,3,repair,[],Common,1,Corebook
-modPuncturingKnuckles,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",0,4,repair,"[""perkBlacksmith:1""]",Uncommon,2,Corebook
-modBladedKnuckles,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0,5,repair,"[""perkBlacksmith:1""]",Uncommon,2,Corebook
-modSpikedLeadPipe,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",0.5,4,repair,[],Common,1,Corebook
-modHeavyLeadPipe,mod,modSlotMelee,"[""damageAdd:2""]",1,11,repair,"[""perkBlacksmith:2""]",Uncommon,3,Corebook
-modElectrified,mod,modSlotMelee,"[""damageAdd:1"",""damageTypeSet:energy""]",0,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",Uncommon,4,
-modBurning,mod,modSlotMelee,"[""damageTypeSet:energy"",""effectAdd:effectPersistent"",""tagAdd:fire""]",0,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",Uncommon,3,Wanderers DLC
-modPoisoned,mod,modSlotMelee,"[""effectAdd:effectPersistent""]",0,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",Uncommon,3,Wanderers DLC
-modTurbo,mod,modSlotMelee,"[""effectAdd:effectTurbo""]",1,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",Uncommon,4,Wanderers DLC
-modDualBar,mod,modSlotMelee,"[""damageAdd:2""]",0.5,30,repair,"[""perkBlacksmith:2""]",Uncommon,3,Wanderers DLC
-modBowBar,mod,modSlotMelee,"[""effectAdd:effectPiercing:1""]",1,45,repair,"[""perkBlacksmith:3""]",Uncommon,3,Wanderers DLC
-modLongBowBar,mod,modSlotMelee,"[""effectAdd:effectPersistent""]",1.5,60,repair,"[""perkBlacksmith:3""]",Uncommon,4,Wanderers DLC
-modFlamer,mod,modSlotMelee,"[""damageAdd:1"",""damageTypeSet:energy"",""tagAdd:fire""]",1,90,repair,"[""perkBlacksmith:3"",""perkGunNut:1""]",Uncommon,4,
-modSpikedPuncturing,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectVicious""]",0.5,7,repair,"[""perkBlacksmith:3""]",,-,Royal Flush DLC
-modBladedSharp,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0.5,6,repair,"[""perkBlacksmith:2""]",,-,Royal Flush DLC
-modHeavyClub,mod,modSlotMelee,"[""damageAdd:1""]",0.5,4,repair,"[""perkBlacksmith:1""]",,-,Royal Flush DLC
-modExtraWeighty,mod,modSlotMelee,"[""damageAdd:1""]",1.5,4,repair,"[""perkBlacksmith:2""]",,-,Royal Flush DLC
-modPartyFavor,mod,modSlotMelee,"[""categorySet:explosives"",""damageAdd:3"",""qualityAdd:qualityBlast"",""qualityAdd:qualityThrown""]",0.5,4,repair,"[""perkDemolitionExpert:1"",""perkBlacksmith:1""]",,-,Royal Flush DLC
-modElectrifiedBladeAssaultronBlade,mod,modSlotMelee,"[""damageAdd:1"",""damageTypeSet:energy""]",0,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",Uncommon,4,
-modSpikedRubberChicken,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectVicious""]",0.5,7,repair,"[""perkBlacksmith:3""]",,-,Royal Flush DLC
-modBladedJugglingPin,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0.5,6,repair,"[""perkBlacksmith:2""]",,-,Royal Flush DLC
-modSerratedBladeBladedGauntlet,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0,25,repair,"[""perkBlacksmith:2""]",Uncommon,3,New Vegas DLC
-modBalancedHandleHatchet,mod,modSlotMelee,"[""damageAdd:1"",""qualityAdd:qualityThrown""]",0,10,repair,"[""perkBlacksmith:1""]",Uncommon,1,New Vegas DLC
-modOverchargeZapGlove,mod,modSlotMelee,"[""damageAdd:1""]",0,25,science,"[""perkBlacksmith:1"",""perkScience:1""]",Uncommon,3,New Vegas DLC
-modUnstableEnergyCellZapGlove,mod,modSlotMelee,"[""effectAdd:effectArc""]",0,40,science,"[""perkBlacksmith:1"",""perkScience:2""]",Uncommon,4,New Vegas DLC
+ID,TYPE,CATEGORY,EFFECTS,WEIGHT,COST,SKILL,PERKS,RARITY,COMPLEXITY,SOURCE
+modSpikedBoard,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",0.5,6,repair,[],1,1,Corebook
+modPuncturingBoard,mod,modSlotMelee,"[""damageAdd:2""]",0.5,9,repair,"[""perkBlacksmith:1""]",2,2,Corebook
+modBladedBoard,mod,modSlotMelee,"[""damageAdd:2"",""effectAdd:effectPersistent""]",1,12,repair,"[""perkBlacksmith:1""]",2,2,Corebook
+modSpikedWalkingCane,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",0,3,repair,[],1,1,Corebook
+modBarbedWalkingCane,mod,modSlotMelee,"[""effectAdd:effectPiercing:1""]",0,1,repair,[],1,1,Corebook
+modExtraHeavyPipeWrench,mod,modSlotMelee,"[""damageAdd:3""]",1,22,repair,"[""perkBlacksmith:2""]",2,3,Corebook
+modHeavyPipeWrench,mod,modSlotMelee,"[""damageAdd:2""]",0.5,12,repair,"[""perkBlacksmith:1""]",2,2,Corebook
+modPuncturingPipeWrench,mod,modSlotMelee,"[""damageAdd:2"",""effectAdd:effectPiercing:1""]",0.5,13,repair,"[""perkBlacksmith:1""]",2,2,Corebook
+modHookedPipeWrench,mod,modSlotMelee,"[""damageAdd:1"", ""qualityAdd:qualitySpecialDisarm""]",0,9,repair,[],1,1,Corebook
+modSerratedBladeSwitchblade,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0,10,repair,"[""perkBlacksmith:1""]",2,3,Corebook
+modSerratedBladeCombatKnife,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0,12,repair,"[""perkBlacksmith:1""]",2,3,Corebook
+modStealthBladeCombatKnife,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0,18,repair,"[""perkBlacksmith:2""]",2,4,Corebook
+modExtraClawDeathclawGauntlet,mod,modSlotMelee,"[""damageAdd:1"", ""qualityAdd:qualitySpecialDisarm""]",1,22,repair,[],1,1,Corebook
+modSpikedBoxingGlove,mod,modSlotMelee,"[""effectAdd:effectPiercing:1""]",0,3,repair,[],1,1,Corebook
+modPuncturingBoxingGlove,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",0,4,repair,"[""perkBlacksmith:1""]",2,2,Corebook
+modLeadLiningBoxingGlove,mod,modSlotMelee,"[""damageAdd:2""]",0.5,7,repair,"[""perkBlacksmith:1""]",2,2,Corebook
+modBladedTireIron,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0.5,12,repair,"[""perkBlacksmith:2""]",2,3,Corebook
+modSerratedBladeMachete,mod,modSlotMelee,"[""damageAdd:2"",""effectAdd:effectPersistent""]",0,12,repair,"[""perkBlacksmith:1""]",2,3,Corebook
+modElectrifiedBaton,mod,modSlotMelee,"[""damageAdd:2"",""damageTypeSet:energy""]",0,15,repair,"[""perkBlacksmith:2"",""perkScience:1""]",2,4,Corebook
+modStunPackBaton,mod,modSlotMelee,"[""damageAdd:3"",""damageTypeSet:energy"",""effectAdd:effectStun""]",0,30,repair,"[""perkBlacksmith:2"",""perkScience:1""]",2,4,Corebook
+modHeavySledgehammer,mod,modSlotMelee,"[""damageAdd:2""]",4.5,30,repair,"[""perkBlacksmith:2""]",2,3,Corebook
+modPuncturingSledgehammer,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",2.5,18,repair,"[""perkBlacksmith:2""]",2,3,Corebook
+modSharpRollingPin,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0,3,repair,[],1,1,Corebook
+modSpikedRollingPin,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",0,3,repair,[],1,1,Corebook
+modSharpBaseballBat,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0.5,7,repair,[],1,2,Corebook
+modChainWrappedBaseballBat,mod,modSlotMelee,"[""damageAdd:2""]",0.5,10,repair,"[""perkBlacksmith:1""]",2,3,Corebook
+modSpikedBaseballBat,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",0.5,7,repair,[],1,2,Corebook
+modBarbedBaseballBat,mod,modSlotMelee,"[""effectAdd:effectPiercing:1""]",0,5,repair,[],1,1,Corebook
+modBladedBaseballBat,mod,modSlotMelee,"[""damageAdd:2"",""effectAdd:effectPersistent""]",1,12,repair,"[""perkBlacksmith:2""]",2,4,Corebook
+modPuncturingPowerFist,mod,modSlotMelee,"[""damageAdd:2"",""effectAdd:effectPiercing:1""]",0.5,45,repair,"[""perkBlacksmith:2""]",2,3,Corebook
+modHeatingCoilPowerFist,mod,modSlotMelee,"[""damageAdd:2"",""damageTypeSet:energy""]",0,100,repair,"[""perkBlacksmith:3""]",2,4,Corebook
+modCurvedBladeRipper,mod,modSlotMelee,"[""damageAdd:1"", ""qualityAdd:qualitySpecialDisarm""]",0.5,15,repair,[],1,2,Corebook
+modExtendedBladeRipper,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",1.5,25,repair,"[""perkBlacksmith:3""]",2,5,Corebook
+modExtraFlameJetsShishkebab,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent"",""tagAdd:fire""]",0.5,100,repair,"[""perkBlacksmith:3""]",2,5,Corebook
+modStunPackSword,mod,modSlotMelee,"[""damageAdd:2"",""damageTypeSet:energy"",""effectAdd:effectStun""]",0,100,repair,"[""perkBlacksmith:3"",""perkScience:1""]",2,5,Corebook
+modElectrifiedBladeSword,mod,modSlotMelee,"[""damageAdd:1"",""damageTypeSet:energy""]",0,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",2,4,Corebook
+modSerratedBladeSword,mod,modSlotMelee,"[""effectAdd:effectPersistent""]",0,25,repair,"[""perkBlacksmith:2""]",2,3,Corebook
+modElectrifiedSerratedBladeSword,mod,modSlotMelee,"[""damageAdd:1"",""damageTypeSet:energy"",""effectAdd:effectPersistent""]",0,75,repair,"[""perkBlacksmith:3"",""perkScience:1""]",2,5,Corebook
+modSharpPoolCue,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0,3,repair,[],1,1,Corebook
+modBarbedPoolCue,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",0,2,repair,[],1,1,Corebook
+modHeatingCoilSuperSledge,mod,modSlotMelee,"[""damageAdd:1"",""damageTypeSet:energy""]",0,180,repair,"[""perkBlacksmith:2""]",2,3,Corebook
+modStunPackSuperSledge,mod,modSlotMelee,"[""damageAdd:2"",""damageTypeSet:energy"",""effectAdd:effectStun""]",0,360,repair,"[""perkBlacksmith:3"",""perkScience:1""]",2,5,Corebook
+modSharpKnuckles,mod,modSlotMelee,"[""effectAdd:effectPersistent""]",0,3,repair,[],1,1,Corebook
+modSpikedKnuckles,mod,modSlotMelee,"[""effectAdd:effectPiercing:1""]",0,3,repair,[],1,1,Corebook
+modPuncturingKnuckles,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",0,4,repair,"[""perkBlacksmith:1""]",2,2,Corebook
+modBladedKnuckles,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0,5,repair,"[""perkBlacksmith:1""]",2,2,Corebook
+modSpikedLeadPipe,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPiercing:1""]",0.5,4,repair,[],1,1,Corebook
+modHeavyLeadPipe,mod,modSlotMelee,"[""damageAdd:2""]",1,11,repair,"[""perkBlacksmith:2""]",2,3,Corebook
+modElectrified,mod,modSlotMelee,"[""damageAdd:1"",""damageTypeSet:energy""]",0,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",2,4,
+modBurning,mod,modSlotMelee,"[""damageTypeSet:energy"",""effectAdd:effectPersistent"",""tagAdd:fire""]",0,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",2,3,Wanderers DLC
+modPoisoned,mod,modSlotMelee,"[""effectAdd:effectPersistent""]",0,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",2,3,Wanderers DLC
+modTurbo,mod,modSlotMelee,"[""effectAdd:effectTurbo""]",1,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",2,4,Wanderers DLC
+modDualBar,mod,modSlotMelee,"[""damageAdd:2""]",0.5,30,repair,"[""perkBlacksmith:2""]",2,3,Wanderers DLC
+modBowBar,mod,modSlotMelee,"[""effectAdd:effectPiercing:1""]",1,45,repair,"[""perkBlacksmith:3""]",2,3,Wanderers DLC
+modLongBowBar,mod,modSlotMelee,"[""effectAdd:effectPersistent""]",1.5,60,repair,"[""perkBlacksmith:3""]",2,4,Wanderers DLC
+modFlamer,mod,modSlotMelee,"[""damageAdd:1"",""damageTypeSet:energy"",""tagAdd:fire""]",1,90,repair,"[""perkBlacksmith:3"",""perkGunNut:1""]",2,4,
+modSpikedPuncturing,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectVicious""]",0.5,7,repair,"[""perkBlacksmith:3""]",-,-,Royal Flush DLC
+modBladedSharp,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0.5,6,repair,"[""perkBlacksmith:2""]",-,-,Royal Flush DLC
+modHeavyClub,mod,modSlotMelee,"[""damageAdd:1""]",0.5,4,repair,"[""perkBlacksmith:1""]",-,-,Royal Flush DLC
+modExtraWeighty,mod,modSlotMelee,"[""damageAdd:1""]",1.5,4,repair,"[""perkBlacksmith:2""]",-,-,Royal Flush DLC
+modPartyFavor,mod,modSlotMelee,"[""categorySet:explosives"",""damageAdd:3"",""qualityAdd:qualityBlast"",""qualityAdd:qualityThrown""]",0.5,4,repair,"[""perkDemolitionExpert:1"",""perkBlacksmith:1""]",-,-,Royal Flush DLC
+modElectrifiedBladeAssaultronBlade,mod,modSlotMelee,"[""damageAdd:1"",""damageTypeSet:energy""]",0,50,repair,"[""perkBlacksmith:2"",""perkScience:1""]",2,4,
+modSpikedRubberChicken,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectVicious""]",0.5,7,repair,"[""perkBlacksmith:3""]",-,-,Royal Flush DLC
+modBladedJugglingPin,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0.5,6,repair,"[""perkBlacksmith:2""]",-,-,Royal Flush DLC
+modSerratedBladeBladedGauntlet,mod,modSlotMelee,"[""damageAdd:1"",""effectAdd:effectPersistent""]",0,25,repair,"[""perkBlacksmith:2""]",2,3,New Vegas DLC
+modBalancedHandleHatchet,mod,modSlotMelee,"[""damageAdd:1"",""qualityAdd:qualityThrown""]",0,10,repair,"[""perkBlacksmith:1""]",2,1,New Vegas DLC
+modOverchargeZapGlove,mod,modSlotMelee,"[""damageAdd:1""]",0,25,science,"[""perkBlacksmith:1"",""perkScience:1""]",2,3,New Vegas DLC
+modUnstableEnergyCellZapGlove,mod,modSlotMelee,"[""effectAdd:effectArc""]",0,40,science,"[""perkBlacksmith:1"",""perkScience:2""]",2,4,New Vegas DLC

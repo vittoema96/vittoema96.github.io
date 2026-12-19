@@ -258,5 +258,37 @@
             "en": "Each AP spent for extra damage adds +2 CD instead of +1 CD.",
             "it": "Ogni PA speso per aumentare il danno aggiunge +2 DC invece di +1 DC."
         }
+    },
+    "effectBlastResistance": {
+        "en": "Blast DR",
+        "it": "Res. Esplosioni",
+        "_description": {
+            "en": "+N to all damage resistances against Blast weapons (N is the number on the tag).",
+            "it": "+N a tutte le Resistenze ai Danni contro le armi Esplosive (N è il numero sull'etichetta)."
+        }
+    },
+    "effectMeleeResistance": {
+        "en": "Melee DR",
+        "it": "Res. Mischia",
+        "_description": {
+            "en": "+N to all damage resistances against melee attacks (N is the number on the tag).",
+            "it": "+N a tutte le Resistenze ai Danni contro gli attacchi in mischia (N è il numero sull'etichetta)."
+        }
+    },
+    "effectFallResistance": {
+        "en": "Fall DR",
+        "it": "Res. Cadute",
+        "_description": {
+            "en": "+N to Physical damage resistance against falling damage (N is the number on the tag).",
+            "it": "+N alla Resistenza ai Danni Fisici contro i danni da caduta (N è il numero sull'etichetta)."
+        }
+    },
+    "effectUnarmedDamage": {
+        "en": "Unarmed Damage",
+        "it": "Danno Senza Armi",
+        "_description": {
+            "en": "Unarmed attacks inflict +N CD damage (N is the number on the tag).",
+            "it": "Gli attacchi senza armi infliggono +N DC di danno (N è il numero sull'etichetta)."
+        }
     }
 }

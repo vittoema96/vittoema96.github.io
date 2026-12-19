@@ -9,7 +9,7 @@ interface ModTooltipProps {
     modId: string;
     /** Raw effect strings from the mod data (e.g. ["qualityAdd:qualitySpecialAdds:weaponBayonet"]) */
     effects: string[];
-    /** Complexity / rarity level (determines crafting materials) */
+    /** Recipe complexity (determines crafting materials) */
     complexity: number | '-';
     /** Skill ID used for the crafting roll (e.g. "repair", "science") */
     skill: string;

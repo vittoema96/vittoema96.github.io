@@ -56,8 +56,8 @@ not repeat this rule; this apparent source omission is tracked in TODO.md. Wood 
 Shrouded (page 91) use the same source weight scale; Shrouded's torso weight and cost
 are doubled. Its recipe uses Survival and Armorer 1; the manuals do not resolve whether
 the crafting check pairs Survival with END or the workbench's usual INT.
-For these mod CSVs, the legacy `RARITY` column carries crafting complexity, as used
-by the modification tooltip; `RARITY_TO_FIND` separately records Common/Uncommon.
+In every mod CSV, `COMPLEXITY` is the recipe complexity shown in the modification tooltip
+and `RARITY` the recipe rarity (1/2/3 = Common/Uncommon/Rare, `-` when there is no recipe).
 
 ## Commands
 

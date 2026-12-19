@@ -346,5 +346,85 @@
             "en": "Attacks with Figaro deal a critical hit when dealing four or more damage in one hit, rather than five.",
             "it": "Gli attacchi con Figaro ottengono un colpo critico quando infliggono quattro o più danni con un solo colpo, invece che cinque."
         }
+    },
+    "qualitySpecialRobotRadiationCoils": {
+        "en": "Radiation Coils",
+        "it": "Bobine Radioattive",
+        "_description": {
+            "en": "Can be turned on or off at the start of a turn. While on, all creatures within Reach suffer 3 CD Radiation damage at the end of the robot’s turn.",
+            "it": "Si possono attivare o disattivare all'inizio di un turno. Mentre sono attive, tutte le creature entro Portata subiscono 3 DC di danni da Radiazioni alla fine del turno del robot."
+        }
+    },
+    "qualitySpecialRobotIntegralBoiler": {
+        "en": "Integral Boiler",
+        "it": "Bollitore Integrato",
+        "_description": {
+            "en": "Once per scene, out of combat, turn 2 dirty waters into 1 purified water in ten minutes.",
+            "it": "Una volta per scena, fuori dal combattimento, trasforma 2 acque sporche in 1 acqua purificata in dieci minuti."
+        }
+    },
+    "qualitySpecialRobotRegenerationField": {
+        "en": "Regeneration Field",
+        "it": "Campo di Rigenerazione",
+        "_description": {
+            "en": "Outside of combat, allies regain 2 HP at the start of each scene you are present in.",
+            "it": "Fuori dal combattimento, gli alleati recuperano 2 PS all'inizio di ogni scena in cui sei presente."
+        }
+    },
+    "qualitySpecialRobotBehavioralAnalysis": {
+        "en": "Behavioral Analysis",
+        "it": "Analisi Comportamentale",
+        "_description": {
+            "en": "Reduce the difficulty of Speech tests by 1 (min. 0).",
+            "it": "Riduce di 1 la difficoltà delle prove di Oratoria (fino a un minimo di 0)."
+        }
+    },
+    "qualitySpecialRobotDiagnosis": {
+        "en": "Diagnosis",
+        "it": "Diagnostica",
+        "_description": {
+            "en": "Reduce the difficulty of Medicine tests by 1 (min. 0).",
+            "it": "Riduce di 1 la difficoltà delle prove di Medicina (fino a un minimo di 0)."
+        }
+    },
+    "qualitySpecialRobotHazardDetection": {
+        "en": "Hazard Detection",
+        "it": "Rilevamento Pericoli",
+        "_description": {
+            "en": "Reduce the difficulty of Survival tests to detect and disable traps and similar hazards by 1 (min. 0).",
+            "it": "Riduce di 1 la difficoltà delle prove di Sopravvivenza per individuare e disinnescare trappole e pericoli simili (fino a un minimo di 0)."
+        }
+    },
+    "qualitySpecialRobotHacking": {
+        "en": "Hacking",
+        "it": "Hackeraggio",
+        "_description": {
+            "en": "Reduce the difficulty of Science tests to hack into locked computer systems by 1 (min. 0).",
+            "it": "Riduce di 1 la difficoltà delle prove di Scienza per entrare in un sistema informatico (fino a un minimo di 0)."
+        }
+    },
+    "qualitySpecialRobotLockpick": {
+        "en": "Lockpick",
+        "it": "Scassinatore",
+        "_description": {
+            "en": "Reduce the difficulty of Lockpick tests by 1 (min. 0). Does not need bobby pins or other lockpicking tools.",
+            "it": "Riduce di 1 la difficoltà delle prove di Scassinare (fino a un minimo di 0). Non servono forcine o altri attrezzi da scassinatore."
+        }
+    },
+    "qualitySpecialRobotReconSensors": {
+        "en": "Recon Sensors",
+        "it": "Sensori di Ricognizione",
+        "_description": {
+            "en": "Reduce the difficulty of tests to detect hidden opponents by 1 (min. 0). Visible enemies who try to hide add +1 to the difficulty of their Sneak tests.",
+            "it": "Riduce di 1 la difficoltà delle prove per individuare avversari nascosti (fino a un minimo di 0). I nemici visibili che provano a nascondersi aumentano di 1 la difficoltà delle loro prove di Furtività."
+        }
+    },
+    "qualitySpecialMuzzleMount": {
+        "en": "Muzzle Mount",
+        "it": "Supporto Bocca",
+        "_description": {
+            "en": "The weapon can take a Muzzle mod.",
+            "it": "L'arma può montare una mod alla Bocca."
+        }
     }
 }

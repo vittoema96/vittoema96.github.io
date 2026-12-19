@@ -183,7 +183,23 @@ export interface ModItem extends ItemWithEffects {
     CATEGORY: ModCategory;
     SKILL: SkillType | null; // null for robot platings, which are not installed with a skill
     PERKS: PerkWithRank[]; // JSON array // TODO should be perk type
+    /** Recipe complexity: crafting difficulty and materials; '-' when not craftable. */
+    COMPLEXITY: number | '-';
+    /** Recipe rarity, how the recipe is learned; '-' when the manuals give no recipe. */
+    RARITY: ModRarity | '-';
 }
+
+/**
+ * Recipe rarity (Corebook p.210): common recipes are known to everyone, uncommon ones come with
+ * the perks the recipe lists, rare ones only from the GM. Saved as 1/2/3, shown by name.
+ */
+export const MOD_RARITIES = [1, 2, 3] as const;
+export type ModRarity = (typeof MOD_RARITIES)[number];
+export const MOD_RARITY_NAMES: Record<ModRarity, string> = {
+    1: 'common',
+    2: 'uncommon',
+    3: 'rare',
+};
 
 export interface AmmoItem extends BaseItem {
     TYPE: 'ammo';

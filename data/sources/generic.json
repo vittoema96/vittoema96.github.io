@@ -1927,6 +1927,22 @@
         "en": "Recipe",
         "it": "Ricetta"
     },
+    "modRarity_common": {
+        "en": "Common",
+        "it": "Comuni"
+    },
+    "modRarity_uncommon": {
+        "en": "Uncommon",
+        "it": "Inusuali"
+    },
+    "modRarity_rare": {
+        "en": "Rare",
+        "it": "Rare"
+    },
+    "modRarity_unknown": {
+        "en": "Unknown",
+        "it": "Sconosciute"
+    },
     "recipeRarity_common": {
         "en": "Common",
         "it": "Comune"

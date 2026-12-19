@@ -116,9 +116,6 @@ function applyWeaponEffect(modifiedData: WeaponItem, effectType: string, value: 
         case 'tagRemove':
             modifiedData.TAGS = modifiedData.TAGS.filter(tag => tag !== value);
             break;
-        case 'allowMuzzleMod': // TODO This column doesn't exist
-            modifiedData.ALLOW_MUZZLE_MOD = value === 'true';
-            break;
         case 'rerollHitLocation':
             modifiedData.REROLL_HIT_LOCATION = value === 'true';
             if (
@@ -139,12 +136,8 @@ const APPAREL_STAT_OPERATIONS = new Set([
     'physicalResAdd',
     'energyResAdd',
     'radiationResAdd',
-    'meleeResAdd',
-    'explosiveResAdd',
-    'fallDamageResAdd',
     'carryWeightAdd',
     'carryWeightStrengthAdd',
-    'unarmedDamageAdd',
 ]);
 
 /** True for apparel EFFECTS entries that change stats rather than naming a described effect. */
@@ -165,15 +158,6 @@ function applyApparelEffect(modifiedData: ApparelItem, effectType: string, value
         case 'radiationResAdd':
             modifiedData.RADIATION_RES = addValues(modifiedData.RADIATION_RES, value);
             break;
-        case 'meleeResAdd': // TODO This column doesn't exist
-            modifiedData.MELEE_RES = addValues(modifiedData.MELEE_RES, value);
-            break;
-        case 'explosiveResAdd': // TODO This column doesn't exist
-            modifiedData.EXPLOSIVE_RES = addValues(modifiedData.EXPLOSIVE_RES, value);
-            break;
-        case 'fallDamageResAdd': // TODO This column doesn't exist
-            modifiedData.FALL_DAMAGE_RES = addValues(modifiedData.FALL_DAMAGE_RES, value);
-            break;
 
         // Other effects
         case 'carryWeightAdd':
@@ -187,9 +171,6 @@ function applyApparelEffect(modifiedData: ApparelItem, effectType: string, value
                 modifiedData.CARRY_WEIGHT_STRENGTH_BONUS ?? 0,
                 value,
             );
-            break;
-        case 'unarmedDamageAdd': // TODO This column doesn't exist
-            modifiedData.UNARMED_DAMAGE = addValues(modifiedData.UNARMED_DAMAGE, value);
             break;
     }
     return modifiedData;
