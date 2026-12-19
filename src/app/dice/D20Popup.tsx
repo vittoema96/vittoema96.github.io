@@ -652,7 +652,7 @@ function D20Popup({
                 isType(itemData, 'weapon') && ( // Show attack options only when rolling for a weapon
                     <>
                         <div className="row l-distributed l-lastSmall">
-                            <span>{t('aim')}?</span>
+                            <span>{t('actionAim')}?</span>
                             <div>
                                 <input
                                     type="checkbox"
@@ -661,7 +661,7 @@ function D20Popup({
                                     checked={isAiming}
                                     disabled={hasRolled}
                                     onChange={e => toggleAiming(e.target.checked)}
-                                    aria-label={t('aim')}
+                                    aria-label={t('actionAim')}
                                 />
                             </div>
                         </div>

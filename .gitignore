@@ -13,6 +13,8 @@ __pycache__/
 *.md
 !*/README.md
 !*/TODO.md
+!/GUIDE.md
+!/FAQ.md
 
 # Build outputs
 dist/

@@ -14,8 +14,16 @@ import type { PerkId } from '@/features/character/feats/perks.ts';
 import { allItems, mod } from '@/data';
 import { isType, isUnacquirable, getItemDefinition } from '@/features/item/utils.ts';
 import { hasApparelConflict } from '@/features/item/apparel.ts';
+import { getModdedItemData } from '@/features/item/effects.ts';
 import { getFeatSelection } from '@/features/character/feats/featSelection.ts';
 import { canEquipApparel } from '@/features/character/calculations/equipment.ts';
+import {
+    canMountPowerArmorPiece,
+    isFrameWorn,
+    isPowerArmorFrame,
+    isPowerArmorPiece,
+} from '@/features/item/powerArmor.ts';
+import { getEffectiveSpecial } from '@/features/character/implants.ts';
 import { newItemUid, withoutUid } from '@/features/character/save/itemUid.ts';
 import { getActiveInventory, isWeaponAmmo } from '@/features/character/calculations/inventory.ts';
 import type { WeaponItem } from '@/features/item/schemas/weapon.schemas.ts';
@@ -226,11 +234,16 @@ export function setItemMods(
 /**
  * Equips one item of the stack, unequipping apparel that covers the same locations. Does nothing
  * for apparel the character cannot wear and for intrinsic robot parts.
+ *
+ * Power Armor: a piece goes on the worn frame, or on a carried one put on with it. `asArmor`
+ * wears a frameless piece (NCR Salvaged) as plain armor instead. Armor that takes the frame off
+ * takes the pieces mounted on it off too.
  */
 export function equipItem(
     save: RawCharacter,
     uid: string,
     side?: Side,
+    { asArmor = false }: { asArmor?: boolean } = {},
 ): Pick<RawCharacter, 'items'> {
     const selection = getFeatSelection(save);
     const target = save.items.find(item => item.uid === uid);
@@ -242,7 +255,33 @@ export function equipItem(
     ) {
         return { items: save.items };
     }
+    // A Power Armor piece goes on a frame: one the character carries is put on with it
+    const frameUid = asArmor ? undefined : findFrameToWear(save, target);
+    if (frameUid) {
+        const withFrame = { ...save, ...equipItem(save, frameUid) };
+        if (isFrameWorn(withFrame.items)) {
+            return equipItem(withFrame, uid, side);
+        }
+    }
+    if (
+        !canMountPowerArmorPiece(
+            getItemDefinition(target),
+            isFrameWorn(save.items),
+            getEffectiveSpecial(save.special, save.implants).strength,
+        )
+    ) {
+        return { items: save.items };
+    }
     const equipped = { ...target, side };
+    // Armor in the frame's way takes the whole Power Armor off; another frame only replaces it
+    const removesFrame =
+        !isPowerArmorFrame(getItemDefinition(target)) &&
+        save.items.some(
+            item =>
+                item.equipped &&
+                isPowerArmorFrame(getItemDefinition(item)) &&
+                hasApparelConflict(equipped, item),
+        );
     return {
         items: save.items.flatMap(item => {
             if (item.uid === uid) {
@@ -255,7 +294,11 @@ export function equipItem(
                       ]
                     : [{ ...item, equipped: true, side }];
             }
-            if (item.equipped && hasApparelConflict(equipped, item)) {
+            if (
+                item.equipped &&
+                (hasApparelConflict(equipped, item) ||
+                    (removesFrame && isPowerArmorPiece(getItemDefinition(item))))
+            ) {
                 return [{ ...item, equipped: false, side: undefined }];
             }
             return [item];
@@ -263,14 +306,83 @@ export function equipItem(
     };
 }
 
-/** Unequips the stack. Intrinsic robot parts cannot be unequipped. */
+/**
+ * The uid of a carried frame to put on before mounting `target`, when it is a Power Armor piece
+ * and no frame is worn. Undefined otherwise (or when the character has no frame).
+ */
+function findFrameToWear(save: RawCharacter, target: CharacterItem): string | undefined {
+    if (!isPowerArmorPiece(getItemDefinition(target)) || isFrameWorn(save.items)) {
+        return undefined;
+    }
+    return save.items.find(item => isPowerArmorFrame(getItemDefinition(item)))?.uid;
+}
+
+/**
+ * Unequips the stack. Intrinsic robot parts cannot be unequipped. Taking a Power Armor frame off
+ * takes the pieces mounted on it off too.
+ */
 export function unequipItem(save: RawCharacter, uid: string): Pick<RawCharacter, 'items'> {
+    const target = save.items.find(item => item.uid === uid);
+    const removesFrame = target?.equipped === true && isPowerArmorFrame(getItemDefinition(target));
     return {
         items: save.items.map(item =>
-            item.uid === uid && !isIntrinsicRobotPart(item, save)
+            (item.uid === uid && !isIntrinsicRobotPart(item, save)) ||
+            (removesFrame && item.equipped && isPowerArmorPiece(getItemDefinition(item)))
                 ? { ...item, equipped: false, side: undefined }
                 : item,
         ),
+    };
+}
+
+/**
+ * Changes the health points of the Power Armor piece `uid` by `delta` (negative: damage taken,
+ * positive: repairs), between 0 and its max HP. Damage is saved as HP lost, so a piece back to
+ * full HP has none. The damaged state is set apart (setArmorPieceBroken).
+ */
+export function changeArmorPieceHp(
+    save: RawCharacter,
+    uid: string,
+    delta: number,
+): Pick<RawCharacter, 'items'> {
+    return changeOneArmorPiece(save, uid, item => {
+        const data = getModdedItemData(item);
+        const maxHp = isPowerArmorPiece(data) ? (data.HP ?? 0) : 0;
+        const damage = Math.min(maxHp, Math.max(0, (item.armorDamage ?? 0) - delta));
+        return { ...item, armorDamage: damage > 0 ? damage : undefined };
+    });
+}
+
+/** Marks the Power Armor piece `uid` damaged (it no longer protects its location) or repaired. */
+export function setArmorPieceBroken(
+    save: RawCharacter,
+    uid: string,
+    broken: boolean,
+): Pick<RawCharacter, 'items'> {
+    return changeOneArmorPiece(save, uid, item => ({ ...item, armorBroken: broken || undefined }));
+}
+
+/**
+ * Applies `change` to one piece of the Power Armor stack `uid`: a stack of several identical
+ * pieces gives up one, which becomes its own stack (it merges back once identical again).
+ */
+function changeOneArmorPiece(
+    save: RawCharacter,
+    uid: string,
+    change: (item: CharacterItem) => CharacterItem,
+): Pick<RawCharacter, 'items'> {
+    return {
+        items: save.items.flatMap(item => {
+            if (item.uid !== uid || !isPowerArmorPiece(getItemDefinition(item))) {
+                return [item];
+            }
+            if (item.quantity <= 1) {
+                return [change(item)];
+            }
+            return [
+                { ...item, quantity: item.quantity - 1 },
+                change({ ...item, uid: newItemUid(), quantity: 1 }),
+            ];
+        }),
     };
 }
 

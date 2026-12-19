@@ -210,7 +210,7 @@ function TradeRoutesPopup({ onClose }: Readonly<{ onClose: () => void }>) {
             </div>
 
             <div className="row l-spaceBetween trade-routes__info">
-                <span className="h5">{t('tradeRoutesYou')}</span>
+                <span className="h5">{t('you')}</span>
                 <span className="h5">
                     {game ? t('tradeRoutesDeck', { n: game.player.deck.length }) : ''}
                 </span>

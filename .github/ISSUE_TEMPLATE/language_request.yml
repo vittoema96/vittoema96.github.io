@@ -1,0 +1,31 @@
+name: Language request
+description: Ask for the app in a new language.
+title: '[Language] '
+labels: ['enhancement']
+body:
+    - type: markdown
+      attributes:
+          value: |
+              The app is in English and Italian. Every text has to be written in each supported language, so a new language is much faster with a native speaker's help.
+    - type: input
+      id: language
+      attributes:
+          label: Language
+          description: The language you would like.
+      validations:
+          required: true
+    - type: dropdown
+      id: help
+      attributes:
+          label: Can you help translate?
+          options:
+              - Yes, I can translate
+              - I can review someone else's translation
+              - No, I can only ask for it
+      validations:
+          required: true
+    - type: textarea
+      id: notes
+      attributes:
+          label: Notes
+          description: Anything else...

@@ -125,7 +125,7 @@ function StatTab() {
                     </span>
                 </div>
                 <div className="derived-stat">
-                    <span>{t('melee-damage')}</span>
+                    <span>{t('meleeDamage')}</span>
                     <span>
                         {character.meleeDamage.toLocaleString(undefined, {
                             signDisplay: 'exceptZero',

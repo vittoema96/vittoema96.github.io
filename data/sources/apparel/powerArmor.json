@@ -1,0 +1,298 @@
+{
+    "armorPowerArmorFrame": {
+        "en": "Power Armor Frame",
+        "it": "Intelaiatura Armatura Atomica",
+        "_description": {
+            "en": "The West Tek powered exoskeleton that every suit of power armor is built on. It gives no damage resistance by itself and cannot be modded; it is found without a fusion core. Entering or leaving it is a major action, and it uses 1 fusion core charge at the end of each scene. While powered: STR 11 for every purpose, the frame and its pieces do not count toward carry weight, and with intact pieces on every location the suit is sealed. Always: no falling damage. Pieces take damage instead of the wearer until they break.",
+            "it": "L'esoscheletro atomico West Tek su cui è costruita ogni armatura atomica. Da sola non dà resistenza ai danni e non si può modificare; si trova senza nucleo di fusione. Entrare o uscire è un'azione maggiore, e consuma 1 carica del nucleo alla fine di ogni scena. Se alimentata: FOR 11 per ogni scopo, intelaiatura e pezzi non contano nel carico, e con pezzi integri su ogni parte del corpo la tuta è sigillata. Sempre: nessun danno da caduta. I pezzi subiscono i danni al posto di chi la indossa finché non si danneggiano."
+        }
+    },
+    "armorRaiderPowerHelm": {
+        "en": "Raider Power Helm",
+        "it": "Casco Atomico da Predone",
+        "_description": {
+            "en": "Crude power armor pieces hammered together from scrap metal and wrecked suits that were beyond proper repair. Weaker than real power armor. Each piece takes an upgrade mod and a system mod, but no plating.",
+            "it": "Pezzi di armatura atomica rabberciati con rottami e resti di armature troppo danneggiate per essere riparate a dovere. Più deboli di una vera armatura atomica. Ogni pezzo accetta una mod miglioramento e una mod sistema, ma nessuna placcatura."
+        }
+    },
+    "armorRaiderPowerChestPiece": {
+        "en": "Raider Power Chest Piece",
+        "it": "Torace Atomico da Predone",
+        "_description": {
+            "en": "Crude power armor pieces hammered together from scrap metal and wrecked suits that were beyond proper repair. Weaker than real power armor. Each piece takes an upgrade mod and a system mod, but no plating.",
+            "it": "Pezzi di armatura atomica rabberciati con rottami e resti di armature troppo danneggiate per essere riparate a dovere. Più deboli di una vera armatura atomica. Ogni pezzo accetta una mod miglioramento e una mod sistema, ma nessuna placcatura."
+        }
+    },
+    "armorRaiderPowerArm": {
+        "en": "Raider Power Arm",
+        "it": "Braccio Atomico da Predone",
+        "_description": {
+            "en": "Crude power armor pieces hammered together from scrap metal and wrecked suits that were beyond proper repair. Weaker than real power armor. Each piece takes an upgrade mod and a system mod, but no plating.",
+            "it": "Pezzi di armatura atomica rabberciati con rottami e resti di armature troppo danneggiate per essere riparate a dovere. Più deboli di una vera armatura atomica. Ogni pezzo accetta una mod miglioramento e una mod sistema, ma nessuna placcatura."
+        }
+    },
+    "armorRaiderPowerLeg": {
+        "en": "Raider Power Leg",
+        "it": "Gambale Atomico da Predone",
+        "_description": {
+            "en": "Crude power armor pieces hammered together from scrap metal and wrecked suits that were beyond proper repair. Weaker than real power armor. Each piece takes an upgrade mod and a system mod, but no plating.",
+            "it": "Pezzi di armatura atomica rabberciati con rottami e resti di armature troppo danneggiate per essere riparate a dovere. Più deboli di una vera armatura atomica. Ogni pezzo accetta una mod miglioramento e una mod sistema, ma nessuna placcatura."
+        }
+    },
+    "armorT45Helm": {
+        "en": "T-45 Helm",
+        "it": "Casco T-45",
+        "_description": {
+            "en": "West Tek's first power armor to see real combat, built for the pre-War U.S. Army. So many were made that it is still fairly common today. Each piece takes an upgrade, a plating and a system mod.",
+            "it": "La prima armatura atomica West Tek usata davvero in battaglia, costruita per l'esercito americano prima della Guerra. Ne furono prodotte così tante che è ancora piuttosto comune. Ogni pezzo accetta una mod miglioramento, una placcatura e una mod sistema."
+        }
+    },
+    "armorT45ChestPiece": {
+        "en": "T-45 Chest Piece",
+        "it": "Torace T-45",
+        "_description": {
+            "en": "West Tek's first power armor to see real combat, built for the pre-War U.S. Army. So many were made that it is still fairly common today. Each piece takes an upgrade, a plating and a system mod.",
+            "it": "La prima armatura atomica West Tek usata davvero in battaglia, costruita per l'esercito americano prima della Guerra. Ne furono prodotte così tante che è ancora piuttosto comune. Ogni pezzo accetta una mod miglioramento, una placcatura e una mod sistema."
+        }
+    },
+    "armorT45Arm": {
+        "en": "T-45 Arm",
+        "it": "Braccio T-45",
+        "_description": {
+            "en": "West Tek's first power armor to see real combat, built for the pre-War U.S. Army. So many were made that it is still fairly common today. Each piece takes an upgrade, a plating and a system mod.",
+            "it": "La prima armatura atomica West Tek usata davvero in battaglia, costruita per l'esercito americano prima della Guerra. Ne furono prodotte così tante che è ancora piuttosto comune. Ogni pezzo accetta una mod miglioramento, una placcatura e una mod sistema."
+        }
+    },
+    "armorT45Leg": {
+        "en": "T-45 Leg",
+        "it": "Gambale T-45",
+        "_description": {
+            "en": "West Tek's first power armor to see real combat, built for the pre-War U.S. Army. So many were made that it is still fairly common today. Each piece takes an upgrade, a plating and a system mod.",
+            "it": "La prima armatura atomica West Tek usata davvero in battaglia, costruita per l'esercito americano prima della Guerra. Ne furono prodotte così tante che è ancora piuttosto comune. Ogni pezzo accetta una mod miglioramento, una placcatura e una mod sistema."
+        }
+    },
+    "armorT51Helm": {
+        "en": "T-51 Helm",
+        "it": "Casco T-51",
+        "_description": {
+            "en": "The standard power armor of the pre-War armored infantry after the Anchorage campaign. Its light composite shell has a silver coating that disperses laser fire. Each piece takes an upgrade, a plating and a system mod.",
+            "it": "L'armatura atomica standard della fanteria corazzata prebellica dopo la campagna di Anchorage. Il guscio in composito leggero ha un rivestimento argentato che disperde i colpi laser. Ogni pezzo accetta una mod miglioramento, una placcatura e una mod sistema."
+        }
+    },
+    "armorT51ChestPiece": {
+        "en": "T-51 Chest Piece",
+        "it": "Torace T-51",
+        "_description": {
+            "en": "The standard power armor of the pre-War armored infantry after the Anchorage campaign. Its light composite shell has a silver coating that disperses laser fire. Each piece takes an upgrade, a plating and a system mod.",
+            "it": "L'armatura atomica standard della fanteria corazzata prebellica dopo la campagna di Anchorage. Il guscio in composito leggero ha un rivestimento argentato che disperde i colpi laser. Ogni pezzo accetta una mod miglioramento, una placcatura e una mod sistema."
+        }
+    },
+    "armorT51Arm": {
+        "en": "T-51 Arm",
+        "it": "Braccio T-51",
+        "_description": {
+            "en": "The standard power armor of the pre-War armored infantry after the Anchorage campaign. Its light composite shell has a silver coating that disperses laser fire. Each piece takes an upgrade, a plating and a system mod.",
+            "it": "L'armatura atomica standard della fanteria corazzata prebellica dopo la campagna di Anchorage. Il guscio in composito leggero ha un rivestimento argentato che disperde i colpi laser. Ogni pezzo accetta una mod miglioramento, una placcatura e una mod sistema."
+        }
+    },
+    "armorT51Leg": {
+        "en": "T-51 Leg",
+        "it": "Gambale T-51",
+        "_description": {
+            "en": "The standard power armor of the pre-War armored infantry after the Anchorage campaign. Its light composite shell has a silver coating that disperses laser fire. Each piece takes an upgrade, a plating and a system mod.",
+            "it": "L'armatura atomica standard della fanteria corazzata prebellica dopo la campagna di Anchorage. Il guscio in composito leggero ha un rivestimento argentato che disperde i colpi laser. Ogni pezzo accetta una mod miglioramento, una placcatura e una mod sistema."
+        }
+    },
+    "armorT60Helm": {
+        "en": "T-60 Helm",
+        "it": "Casco T-60",
+        "_description": {
+            "en": "The successor of the T-51, still in storage awaiting deployment when the bombs fell. The Brotherhood of Steel claimed much of the stockpile and made it their signature armor. Each piece takes an upgrade, a plating and a system mod.",
+            "it": "L'erede della T-51, ancora nei magazzini in attesa di distribuzione quando caddero le bombe. La Confraternita d'Acciaio ne ha recuperato gran parte e ne ha fatto il proprio simbolo. Ogni pezzo accetta una mod miglioramento, una placcatura e una mod sistema."
+        }
+    },
+    "armorT60ChestPiece": {
+        "en": "T-60 Chest Piece",
+        "it": "Torace T-60",
+        "_description": {
+            "en": "The successor of the T-51, still in storage awaiting deployment when the bombs fell. The Brotherhood of Steel claimed much of the stockpile and made it their signature armor. Each piece takes an upgrade, a plating and a system mod.",
+            "it": "L'erede della T-51, ancora nei magazzini in attesa di distribuzione quando caddero le bombe. La Confraternita d'Acciaio ne ha recuperato gran parte e ne ha fatto il proprio simbolo. Ogni pezzo accetta una mod miglioramento, una placcatura e una mod sistema."
+        }
+    },
+    "armorT60Arm": {
+        "en": "T-60 Arm",
+        "it": "Braccio T-60",
+        "_description": {
+            "en": "The successor of the T-51, still in storage awaiting deployment when the bombs fell. The Brotherhood of Steel claimed much of the stockpile and made it their signature armor. Each piece takes an upgrade, a plating and a system mod.",
+            "it": "L'erede della T-51, ancora nei magazzini in attesa di distribuzione quando caddero le bombe. La Confraternita d'Acciaio ne ha recuperato gran parte e ne ha fatto il proprio simbolo. Ogni pezzo accetta una mod miglioramento, una placcatura e una mod sistema."
+        }
+    },
+    "armorT60Leg": {
+        "en": "T-60 Leg",
+        "it": "Gambale T-60",
+        "_description": {
+            "en": "The successor of the T-51, still in storage awaiting deployment when the bombs fell. The Brotherhood of Steel claimed much of the stockpile and made it their signature armor. Each piece takes an upgrade, a plating and a system mod.",
+            "it": "L'erede della T-51, ancora nei magazzini in attesa di distribuzione quando caddero le bombe. La Confraternita d'Acciaio ne ha recuperato gran parte e ne ha fatto il proprio simbolo. Ogni pezzo accetta una mod miglioramento, una placcatura e una mod sistema."
+        }
+    },
+    "armorX01Helm": {
+        "en": "X-01 Helm",
+        "it": "Casco X-01",
+        "_description": {
+            "en": "A prototype that was still in testing at the end of the war, completed afterwards by what was left of the U.S. military. Better than any earlier model but never mass-produced, so very rare. Each piece takes an upgrade, a plating and a system mod; Winterized Coating is not allowed.",
+            "it": "Un prototipo ancora in fase di test alla fine della Guerra, completato in seguito da ciò che restava dell'esercito americano. Migliore di ogni modello precedente ma mai prodotta in serie, quindi rarissima. Ogni pezzo accetta una mod miglioramento, una placcatura e una mod sistema; non accetta il Rivestimento Invernale."
+        }
+    },
+    "armorX01ChestPiece": {
+        "en": "X-01 Chest Piece",
+        "it": "Torace X-01",
+        "_description": {
+            "en": "A prototype that was still in testing at the end of the war, completed afterwards by what was left of the U.S. military. Better than any earlier model but never mass-produced, so very rare. Each piece takes an upgrade, a plating and a system mod; Winterized Coating is not allowed.",
+            "it": "Un prototipo ancora in fase di test alla fine della Guerra, completato in seguito da ciò che restava dell'esercito americano. Migliore di ogni modello precedente ma mai prodotta in serie, quindi rarissima. Ogni pezzo accetta una mod miglioramento, una placcatura e una mod sistema; non accetta il Rivestimento Invernale."
+        }
+    },
+    "armorX01Arm": {
+        "en": "X-01 Arm",
+        "it": "Braccio X-01",
+        "_description": {
+            "en": "A prototype that was still in testing at the end of the war, completed afterwards by what was left of the U.S. military. Better than any earlier model but never mass-produced, so very rare. Each piece takes an upgrade, a plating and a system mod; Winterized Coating is not allowed.",
+            "it": "Un prototipo ancora in fase di test alla fine della Guerra, completato in seguito da ciò che restava dell'esercito americano. Migliore di ogni modello precedente ma mai prodotta in serie, quindi rarissima. Ogni pezzo accetta una mod miglioramento, una placcatura e una mod sistema; non accetta il Rivestimento Invernale."
+        }
+    },
+    "armorX01Leg": {
+        "en": "X-01 Leg",
+        "it": "Gambale X-01",
+        "_description": {
+            "en": "A prototype that was still in testing at the end of the war, completed afterwards by what was left of the U.S. military. Better than any earlier model but never mass-produced, so very rare. Each piece takes an upgrade, a plating and a system mod; Winterized Coating is not allowed.",
+            "it": "Un prototipo ancora in fase di test alla fine della Guerra, completato in seguito da ciò che restava dell'esercito americano. Migliore di ogni modello precedente ma mai prodotta in serie, quindi rarissima. Ogni pezzo accetta una mod miglioramento, una placcatura e una mod sistema; non accetta il Rivestimento Invernale."
+        }
+    },
+    "armorExcavatorHelmet": {
+        "en": "Excavator Helmet",
+        "it": "Casco Excavator",
+        "_description": {
+            "en": "A Garrahan Mining Co. suit meant to protect miners from rockfalls and dust while speeding up their work. It never reached full production. Special: a full suit (helmet, chest, both arms, both legs) adds +100 to carry weight, and each arm piece increases the ore found when mining. Takes the normal system mods.",
+            "it": "Una tuta della Garrahan Mining Co. pensata per proteggere i minatori da crolli e polveri e farli lavorare più in fretta. Non arrivò mai alla produzione di massa. Speciale: la tuta completa (casco, torace, entrambe le braccia, entrambe le gambe) aumenta la capacità di carico di 100, e ogni braccio aumenta il minerale trovato estraendo. Accetta le normali mod sistema."
+        }
+    },
+    "armorExcavatorChestPiece": {
+        "en": "Excavator Chest Piece",
+        "it": "Torace Excavator",
+        "_description": {
+            "en": "A Garrahan Mining Co. suit meant to protect miners from rockfalls and dust while speeding up their work. It never reached full production. Special: a full suit (helmet, chest, both arms, both legs) adds +100 to carry weight, and each arm piece increases the ore found when mining. Takes the normal system mods.",
+            "it": "Una tuta della Garrahan Mining Co. pensata per proteggere i minatori da crolli e polveri e farli lavorare più in fretta. Non arrivò mai alla produzione di massa. Speciale: la tuta completa (casco, torace, entrambe le braccia, entrambe le gambe) aumenta la capacità di carico di 100, e ogni braccio aumenta il minerale trovato estraendo. Accetta le normali mod sistema."
+        }
+    },
+    "armorExcavatorArm": {
+        "en": "Excavator Arm",
+        "it": "Braccio Excavator",
+        "_description": {
+            "en": "A Garrahan Mining Co. suit meant to protect miners from rockfalls and dust while speeding up their work. It never reached full production. Special: a full suit (helmet, chest, both arms, both legs) adds +100 to carry weight, and each arm piece increases the ore found when mining. Takes the normal system mods.",
+            "it": "Una tuta della Garrahan Mining Co. pensata per proteggere i minatori da crolli e polveri e farli lavorare più in fretta. Non arrivò mai alla produzione di massa. Speciale: la tuta completa (casco, torace, entrambe le braccia, entrambe le gambe) aumenta la capacità di carico di 100, e ogni braccio aumenta il minerale trovato estraendo. Accetta le normali mod sistema."
+        }
+    },
+    "armorExcavatorLeg": {
+        "en": "Excavator Leg",
+        "it": "Gambale Excavator",
+        "_description": {
+            "en": "A Garrahan Mining Co. suit meant to protect miners from rockfalls and dust while speeding up their work. It never reached full production. Special: a full suit (helmet, chest, both arms, both legs) adds +100 to carry weight, and each arm piece increases the ore found when mining. Takes the normal system mods.",
+            "it": "Una tuta della Garrahan Mining Co. pensata per proteggere i minatori da crolli e polveri e farli lavorare più in fretta. Non arrivò mai alla produzione di massa. Speciale: la tuta completa (casco, torace, entrambe le braccia, entrambe le gambe) aumenta la capacità di carico di 100, e ogni braccio aumenta il minerale trovato estraendo. Accetta le normali mod sistema."
+        }
+    },
+    "armorHellcatHelmet": {
+        "en": "Hellcat Helmet",
+        "it": "Casco Hellcat",
+        "_description": {
+            "en": "Power armor reshaped and reinforced by the Hellcat Company, mercenaries from The Pitt, to deflect bullets and shrapnel. Special: +1 Physical damage resistance against ranged attacks. Takes the normal system mods.",
+            "it": "Armatura atomica rimodellata e rinforzata dalla Hellcat Company, mercenari di The Pitt, per deviare proiettili e schegge. Speciale: +1 alla resistenza ai danni Fisici contro gli attacchi a distanza. Accetta le normali mod sistema."
+        }
+    },
+    "armorHellcatChestPiece": {
+        "en": "Hellcat Chest Piece",
+        "it": "Torace Hellcat",
+        "_description": {
+            "en": "Power armor reshaped and reinforced by the Hellcat Company, mercenaries from The Pitt, to deflect bullets and shrapnel. Special: +1 Physical damage resistance against ranged attacks. Takes the normal system mods.",
+            "it": "Armatura atomica rimodellata e rinforzata dalla Hellcat Company, mercenari di The Pitt, per deviare proiettili e schegge. Speciale: +1 alla resistenza ai danni Fisici contro gli attacchi a distanza. Accetta le normali mod sistema."
+        }
+    },
+    "armorHellcatArm": {
+        "en": "Hellcat Arm",
+        "it": "Braccio Hellcat",
+        "_description": {
+            "en": "Power armor reshaped and reinforced by the Hellcat Company, mercenaries from The Pitt, to deflect bullets and shrapnel. Special: +1 Physical damage resistance against ranged attacks. Takes the normal system mods.",
+            "it": "Armatura atomica rimodellata e rinforzata dalla Hellcat Company, mercenari di The Pitt, per deviare proiettili e schegge. Speciale: +1 alla resistenza ai danni Fisici contro gli attacchi a distanza. Accetta le normali mod sistema."
+        }
+    },
+    "armorHellcatLeg": {
+        "en": "Hellcat Leg",
+        "it": "Gambale Hellcat",
+        "_description": {
+            "en": "Power armor reshaped and reinforced by the Hellcat Company, mercenaries from The Pitt, to deflect bullets and shrapnel. Special: +1 Physical damage resistance against ranged attacks. Takes the normal system mods.",
+            "it": "Armatura atomica rimodellata e rinforzata dalla Hellcat Company, mercenari di The Pitt, per deviare proiettili e schegge. Speciale: +1 alla resistenza ai danni Fisici contro gli attacchi a distanza. Accetta le normali mod sistema."
+        }
+    },
+    "armorT65Helmet": {
+        "en": "T-65 Helmet",
+        "it": "Casco T-65",
+        "_description": {
+            "en": "A highly advanced power armor worn by what remains of the U.S. Secret Service, operating out of a few strategic Vaults. Takes the normal system mods.",
+            "it": "Un'armatura atomica molto avanzata, usata da ciò che resta dei Servizi Segreti americani, che operano da alcuni Vault strategici. Accetta le normali mod sistema."
+        }
+    },
+    "armorT65ChestPiece": {
+        "en": "T-65 Chest Piece",
+        "it": "Torace T-65",
+        "_description": {
+            "en": "A highly advanced power armor worn by what remains of the U.S. Secret Service, operating out of a few strategic Vaults. Takes the normal system mods.",
+            "it": "Un'armatura atomica molto avanzata, usata da ciò che resta dei Servizi Segreti americani, che operano da alcuni Vault strategici. Accetta le normali mod sistema."
+        }
+    },
+    "armorT65Arm": {
+        "en": "T-65 Arm",
+        "it": "Braccio T-65",
+        "_description": {
+            "en": "A highly advanced power armor worn by what remains of the U.S. Secret Service, operating out of a few strategic Vaults. Takes the normal system mods.",
+            "it": "Un'armatura atomica molto avanzata, usata da ciò che resta dei Servizi Segreti americani, che operano da alcuni Vault strategici. Accetta le normali mod sistema."
+        }
+    },
+    "armorT65Leg": {
+        "en": "T-65 Leg",
+        "it": "Gambale T-65",
+        "_description": {
+            "en": "A highly advanced power armor worn by what remains of the U.S. Secret Service, operating out of a few strategic Vaults. Takes the normal system mods.",
+            "it": "Un'armatura atomica molto avanzata, usata da ciò che resta dei Servizi Segreti americani, che operano da alcuni Vault strategici. Accetta le normali mod sistema."
+        }
+    },
+    "armorNcrSalvagedPowerArmorHelm": {
+        "en": "NCR Salvaged Power Armor Helm",
+        "it": "Casco Atomico di Recupero NCR",
+        "_description": {
+            "en": "Power armor pieces the NCR adapted to be worn without a frame. Special: a character with STR 9 or more can wear it without a frame, but then gets none of the frame benefits. Takes no system mods, but takes the same upgrade and plating mods as T-45 armor.",
+            "it": "Pezzi di armatura atomica adattati dalla NCR per essere indossati senza intelaiatura. Speciale: un personaggio con FOR 9 o più può indossarla senza intelaiatura, ma in quel caso non ottiene nessun beneficio dell'intelaiatura. Non accetta mod sistema, ma accetta le stesse mod miglioramento e placcature dell'armatura T-45."
+        }
+    },
+    "armorNcrSalvagedPowerArmorChestPiece": {
+        "en": "NCR Salvaged Power Armor Chest Piece",
+        "it": "Torace Atomico di Recupero NCR",
+        "_description": {
+            "en": "Power armor pieces the NCR adapted to be worn without a frame. Special: a character with STR 9 or more can wear it without a frame, but then gets none of the frame benefits. Takes no system mods, but takes the same upgrade and plating mods as T-45 armor.",
+            "it": "Pezzi di armatura atomica adattati dalla NCR per essere indossati senza intelaiatura. Speciale: un personaggio con FOR 9 o più può indossarla senza intelaiatura, ma in quel caso non ottiene nessun beneficio dell'intelaiatura. Non accetta mod sistema, ma accetta le stesse mod miglioramento e placcature dell'armatura T-45."
+        }
+    },
+    "armorNcrSalvagedPowerArmorArm": {
+        "en": "NCR Salvaged Power Armor Arm",
+        "it": "Braccio Atomico di Recupero NCR",
+        "_description": {
+            "en": "Power armor pieces the NCR adapted to be worn without a frame. Special: a character with STR 9 or more can wear it without a frame, but then gets none of the frame benefits. Takes no system mods, but takes the same upgrade and plating mods as T-45 armor.",
+            "it": "Pezzi di armatura atomica adattati dalla NCR per essere indossati senza intelaiatura. Speciale: un personaggio con FOR 9 o più può indossarla senza intelaiatura, ma in quel caso non ottiene nessun beneficio dell'intelaiatura. Non accetta mod sistema, ma accetta le stesse mod miglioramento e placcature dell'armatura T-45."
+        }
+    },
+    "armorNcrSalvagedPowerArmorLeg": {
+        "en": "NCR Salvaged Power Armor Leg",
+        "it": "Gambale Atomico di Recupero NCR",
+        "_description": {
+            "en": "Power armor pieces the NCR adapted to be worn without a frame. Special: a character with STR 9 or more can wear it without a frame, but then gets none of the frame benefits. Takes no system mods, but takes the same upgrade and plating mods as T-45 armor.",
+            "it": "Pezzi di armatura atomica adattati dalla NCR per essere indossati senza intelaiatura. Speciale: un personaggio con FOR 9 o più può indossarla senza intelaiatura, ma in quel caso non ottiene nessun beneficio dell'intelaiatura. Non accetta mod sistema, ma accetta le stesse mod miglioramento e placcature dell'armatura T-45."
+        }
+    }
+}

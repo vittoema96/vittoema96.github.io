@@ -14,10 +14,10 @@ function PartyHeaderSection() {
             <button
                 type="button"
                 className="app-header__party"
-                title={t('partyButton')}
+                title={t('partyGroupAP')}
                 onClick={() => setIsOpen(true)}
             >
-                <span className="app-header__label">{t('partyPoolShort')}</span>
+                <span className="app-header__label">{t('ap')}</span>
                 <span className="app-header__value">{pool.groupAP}</span>
             </button>
             {isOpen && <PartyPopup onClose={() => setIsOpen(false)} />}

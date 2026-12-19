@@ -14,7 +14,8 @@
     "apparel/armor.csv",
     "apparel/backpacks.csv",
     "apparel/clothing.csv",
-    "apparel/robotParts.csv"
+    "apparel/robotParts.csv",
+    "apparel/powerArmor.csv"
   ],
   "aid": [
     "aid/food.csv",

@@ -24,14 +24,17 @@ const clamp = (value: number, min: number, max: number) => Math.min(Math.max(val
  * the allocated (saved) one does not. step() writes from the latest save, never a snapshot.
  */
 export function useSpecialEdit(statType: SpecialType | CompanionSpecialType) {
-    const { character, updateCharacter } = useCharacter();
+    const { character, rawCharacter, updateCharacter } = useCharacter();
 
     let value: number;
+    let allocated: number;
     let maxValue: number;
     let minValue: number;
     let implantBonus = 0;
     if (isCharacterSpecial(statType)) {
+        // Shown value: with implants and Power Armor. Editing works on the saved value.
         value = character.special[statType];
+        allocated = rawCharacter.special[statType];
         implantBonus = getImplantSpecialBonus(character.implants)[statType];
         maxValue = getMaxSpecialValues(character.origin, character.perks, character.traits)[
             statType
@@ -45,6 +48,7 @@ export function useSpecialEdit(statType: SpecialType | CompanionSpecialType) {
     } else {
         const companion = character.companion!;
         value = companion.special[statType];
+        allocated = value;
         maxValue = 10;
         minValue = COMPANION_TYPES[companion.type].special[statType];
     }
@@ -84,7 +88,7 @@ export function useSpecialEdit(statType: SpecialType | CompanionSpecialType) {
 
     return {
         value,
-        allocated: value - implantBonus,
+        allocated,
         implantBonus,
         minAllocated: minValue,
         maxAllocated: maxValue - implantBonus,

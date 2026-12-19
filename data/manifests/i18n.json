@@ -46,6 +46,10 @@
       "json": "apparel/robotParts.json"
     },
     {
+      "csv": "apparel/powerArmor.csv",
+      "json": "apparel/powerArmor.json"
+    },
+    {
       "csv": "aid/food.csv",
       "json": "aid/food.json"
     },

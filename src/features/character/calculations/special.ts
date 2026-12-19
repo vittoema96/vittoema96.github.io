@@ -1,4 +1,7 @@
 import type { Origin } from '@/features/character/origins/types';
+import type { RawCharacter } from '@/features/character/model/types.ts';
+import { getEffectiveSpecial } from '@/features/character/implants.ts';
+import { getStrengthInPowerArmor } from '@/features/item/powerArmor.ts';
 import type { TraitId } from '@/features/character/feats/traits.ts';
 import type { PerkId } from '@/features/character/feats/perks.ts';
 import {
@@ -47,4 +50,13 @@ export function calculateSpecialPoints(
     const specialSum = Object.values(special).reduce((total, value) => total + value, 0);
     const usedPoints = specialSum - baseSpecialSum;
     return 12 + getSpecialAllocationPointsBonus(perks, traits, origin) - usedPoints;
+}
+
+/**
+ * The SPECIAL the character uses (skill tests, melee damage, carry weight): the allocated values
+ * with implants, and the worn Power Armor's STR.
+ */
+export function getSpecialInUse(raw: RawCharacter): SpecialMap {
+    const special = getEffectiveSpecial(raw.special, raw.implants);
+    return { ...special, strength: getStrengthInPowerArmor(raw.items, special.strength) };
 }

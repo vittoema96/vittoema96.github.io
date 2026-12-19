@@ -52,7 +52,9 @@ function StatGear({
     let valueText = `${value}`;
     if (isEditing) {
         valueText =
-            implantBonus > 0 ? `${allocated}+${implantBonus}/${maxValue}` : `${value}/${maxValue}`;
+            implantBonus > 0
+                ? `${allocated}+${implantBonus}/${maxValue}`
+                : `${allocated}/${maxValue}`;
     }
 
     return (

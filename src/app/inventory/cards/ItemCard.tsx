@@ -21,6 +21,8 @@ import WeaponContent from '@/app/inventory/cards/WeaponContent.tsx';
 import ApparelContent from '@/app/inventory/cards/ApparelContent.tsx';
 import AidContent from '@/app/inventory/cards/AidContent.tsx';
 import OtherContent from '@/app/inventory/cards/OtherContent.tsx';
+import ArmorPieceControls from '@/app/character/ArmorPieceControls.tsx';
+import { getArmorPieceStatus } from '@/features/item/powerArmor.ts';
 
 /** The large button of a card: attack, equip, read. */
 interface PrimaryAction {
@@ -163,6 +165,9 @@ function ItemCard({
     const hasActions =
         !!previewModify || (showActions && (shownAction || hasInfo || modifyItem || editCustom));
     const toggleDescription = () => setShowDescription(shown => !shown);
+    // HP of an owned Power Armor piece, worn or not (previews have no state)
+    const armorPiece =
+        showActions && view.kind === 'apparel' ? getArmorPieceStatus(view.item) : undefined;
 
     return (
         <div className={`card card--compact item-card item-card--${view.kind} ${className}`}>
@@ -262,6 +267,13 @@ function ItemCard({
                         </div>
                     )}
                 </div>
+
+                {armorPiece && (
+                    <>
+                        <hr />
+                        <ArmorPieceControls piece={armorPiece} compact />
+                    </>
+                )}
 
                 {view.tags.length > 0 && (
                     <>

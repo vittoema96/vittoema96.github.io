@@ -1,7 +1,63 @@
 {
+  "perkArmsBreakingPartial": {
+    "en": "The button in the damage popup spends the AP; the broken weapon is tracked by the GM.",
+    "it": "Il pulsante nel popup dei danni spende i PA; l'arma rotta la gestisce il GM."
+  },
   "perkAwarenessPartial": {
     "en": "Piercing Effect after aiming at a Close-range target is not applied: apply it yourself.",
     "it": "L'Effetto Perforante dopo aver mirato a un bersaglio a corta distanza non è applicato: applicalo tu."
+  },
+  "perkDeadManSprintingPartial": {
+    "en": "The ▶ button spends the AP; move the extra zone yourself.",
+    "it": "Il pulsante ▶ spende i PA; la zona in più la percorri tu."
+  },
+  "perkExplodingPalmPartial": {
+    "en": "The button in the damage popup spends the AP and shows the CD of the explosion; roll them and apply them to the nearby enemies yourself.",
+    "it": "Il pulsante nel popup dei danni spende i PA e mostra i CD dell'esplosione; tirali e applicali tu ai nemici vicini."
+  },
+  "perkFieldSurgeonPartial": {
+    "en": "The ▶ button spends the AP you choose and shows the extra HP or Radiation; apply them to the patient yourself.",
+    "it": "Il pulsante ▶ spende i PA che scegli e mostra i PS o le Radiazioni in più; applicali tu al paziente."
+  },
+  "perkGreenThumbPartial": {
+    "en": "The ▶ button spends the AP you choose and shows how many items you gather; roll on the Foraging table yourself.",
+    "it": "Il pulsante ▶ spende i PA che scegli e mostra quanti oggetti raccogli; tira tu sulla tabella del Foraggiamento."
+  },
+  "perkGunRunnerPartial": {
+    "en": "The ▶ button spends the AP; move the extra zone yourself.",
+    "it": "Il pulsante ▶ spende i PA; la zona in più la percorri tu."
+  },
+  "perkHackAndSlashPartial": {
+    "en": "The button in the damage popup spends the AP for each extra target; the damage to the extra targets is applied by the GM.",
+    "it": "Il pulsante nel popup dei danni spende i PA per ogni bersaglio aggiuntivo; i danni ai bersagli aggiuntivi li applica il GM."
+  },
+  "perkLightStepPartial": {
+    "en": "The ▶ button spends the AP for the complications you ignore; the re-roll against pressure-plate traps is not applied: apply it yourself.",
+    "it": "Il pulsante ▶ spende i PA per le complicazioni che ignori; il rilancio contro le trappole a pressione non è applicato: applicalo tu."
+  },
+  "perkMissFortunePartial": {
+    "en": "The ▶ button spends the Luck and AP and rolls her table; once per combat is not tracked, and the results are applied to the enemy by you.",
+    "it": "Il pulsante ▶ spende Fortuna e PA e tira sulla sua tabella; il limite di una volta per combattimento non è controllato e i risultati sul nemico li applichi tu."
+  },
+  "perkQuackSurgeonPartial": {
+    "en": "The ▶ button spends the AP you choose and shows the extra HP; apply the HP and the drink to the patient yourself.",
+    "it": "Il pulsante ▶ spende i PA che scegli e mostra i PS in più; applica tu al paziente i PS e la bevanda."
+  },
+  "perkSquadManeuversPartial": {
+    "en": "The ▶ button spends the AP (2 for an extra hour, 1 to bring an ally at rank 2); the CHA + Survival test and the movement are up to you.",
+    "it": "Il pulsante ▶ spende i PA (2 per un'ora in più, 1 per portare un alleato al grado 2); la prova di CAR + Sopravvivenza e lo spostamento sono a carico tuo."
+  },
+  "perkSuppressorPartial": {
+    "en": "The button in the damage popup spends the AP; the suppressed enemy's lower damage is applied by the GM.",
+    "it": "Il pulsante nel popup dei danni spende i PA; il danno ridotto del nemico soppresso lo applica il GM."
+  },
+  "perkTakingOneForTheTeamPartial": {
+    "en": "From rank 2 the ▶ button adds the AP; the rank 1 CD roll and the rank 3 re-rolls are not applied: apply them yourself.",
+    "it": "Dal grado 2 il pulsante ▶ aggiunge i PA; il tiro di CD del grado 1 e i rilanci del grado 3 non sono applicati: applicali tu."
+  },
+  "perkTenderizerPartial": {
+    "en": "The button in the damage popup spends the AP; the extra CD against the vulnerable enemy are added yourself.",
+    "it": "Il pulsante nel popup dei danni spende i PA; i CD in più contro il nemico vulnerabile li aggiungi tu."
   },
   "traitBuiltToDestroyPartial": {
     "en": "The lower damage threshold for critical hits (to cause an injury) is not applied: apply it yourself.",

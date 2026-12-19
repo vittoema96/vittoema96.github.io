@@ -1,18 +1,11 @@
 import type { PerkImplementation } from '@/features/character/feats/types.ts';
-import { isType, getItemDefinition } from '@/features/item/utils.ts';
+import { isWearingPowerArmor } from '@/features/item/powerArmor.ts';
 
 // Wanderers DLC "Evasive". The Corebook perk with the same Italian name is perkDodger.
 const perkEvasive: PerkImplementation = {
     id: 'perkEvasive',
     getLocationDRBonus: (_, special, items, { isEncumbered }) => {
-        const isWearingPowerArmor = items.some(item => {
-            if (!item.equipped) {
-                return false;
-            }
-            const data = getItemDefinition(item);
-            return isType(data, 'apparel') && data.CATEGORY === 'powerArmor'; // TODO fix it when powerArmor is implemented
-        });
-        if (isWearingPowerArmor || isEncumbered || special.agility < 7) {
+        if (isWearingPowerArmor(items) || isEncumbered || special.agility < 7) {
             return {};
         }
         const bonus = special.agility >= 11 ? 3 : special.agility >= 9 ? 2 : 1;

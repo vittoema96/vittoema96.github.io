@@ -64,6 +64,7 @@ function DamageReductionDisplay() {
                         <DREntry locationKey={key} damageType="energy" />
                         <DREntry locationKey={key} damageType="radiation" />
                     </div>
+                    <ArmorPieceHp location={key} />
                 </div>
             ))}
             <div
@@ -93,6 +94,31 @@ function InjuryMarker({ location }: Readonly<{ location: GenericBodyPart }>) {
                 aria-hidden="true"
             />
         </span>
+    );
+}
+
+/** Health points of the Power Armor piece on the location; nothing without one. */
+function ArmorPieceHp({ location }: Readonly<{ location: GenericBodyPart }>) {
+    const { t } = useTranslation();
+    const { character } = useCharacter();
+    const piece = character.powerArmor.pieces[location];
+    if (!piece) {
+        return null;
+    }
+    const title = `${t(piece.id)}: ${t('hp')} ${piece.hp}/${piece.maxHp}${
+        piece.broken ? ` (${t('armorPieceBroken')})` : ''
+    }`;
+    return (
+        <div className={`apparel-stat__armor${piece.broken ? ' is-broken' : ''}`} title={title}>
+            <span className="apparel-stat__armor-value">
+                {/* Shield-heart: the piece's own HP. Broken: a wrench, not only a color */}
+                <i
+                    className={`fas ${piece.broken ? 'fa-wrench' : 'fa-shield-heart'}`}
+                    aria-hidden="true"
+                />
+                {piece.hp}/{piece.maxHp}
+            </span>
+        </div>
     );
 }
 

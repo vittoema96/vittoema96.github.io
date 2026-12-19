@@ -235,7 +235,8 @@ function DefenseBlock({ character }: Readonly<{ character: Character }>) {
     };
     const parts = [...character.origin.bodyParts].sort((a, b) => rank(a) - rank(b));
     const label = (part: GenericBodyPart) =>
-        HIT_LOCATION_ORDER.includes(part) ? t(`${part}Short`) : t(part);
+        // Head and Torso have no short form: they fall back to the full name
+        HIT_LOCATION_ORDER.includes(part) ? t(`${part}Short`, { defaultValue: t(part) }) : t(part);
 
     return (
         <span

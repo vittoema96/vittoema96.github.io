@@ -1,0 +1,29 @@
+/* Health points and damaged state of a Power Armor piece (see ArmorPieceControls.tsx) */
+.armor-piece-controls {
+    align-items: center;
+    padding-bottom: var(--space-m);
+    border-bottom: var(--border-primary-thin);
+}
+.armor-piece-controls__name {
+    text-align: center;
+}
+.armor-piece-controls__state,
+.armor-piece-controls.is-broken .armor-piece-controls__name,
+.armor-piece-controls.is-broken > i {
+    color: var(--failure-color);
+}
+/* The section's actions, as wide as the popup (like the injury's) */
+.armor-piece-controls__actions {
+    display: flex;
+    align-self: stretch;
+}
+
+/* One row under the item card body */
+.armor-piece-controls--compact {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-m);
+    padding: var(--space-s) 0 var(--space-m);
+    border-bottom: none;
+}

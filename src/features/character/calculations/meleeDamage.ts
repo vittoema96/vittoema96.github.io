@@ -4,10 +4,12 @@ import { PerkId } from '@/features/character/feats/perks.ts';
 import { getMeleeDamageBonus } from '@/features/character/feats/rules';
 import type { Origin } from '@/features/character/origins/types.ts';
 
-
 export function calculateMeleeDamage(
-    special: SpecialMap, traits: TraitId[], perks: PerkId[] = [], origin?: Origin,
-){
+    special: SpecialMap,
+    traits: TraitId[],
+    perks: PerkId[] = [],
+    origin?: Origin,
+) {
     let base = 0;
     if (special.strength >= 7) {
         base = 1;

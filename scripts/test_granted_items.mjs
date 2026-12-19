@@ -40,6 +40,7 @@ let server,
     ops,
     characterFile,
     repository,
+    strings,
     featSelection;
 before(async () => {
     server = await createServer({
@@ -77,6 +78,7 @@ before(async () => {
     characterFile = await load('features/character/save/characterFile.ts');
     featSelection = await load('features/character/feats/featSelection.ts');
     repository = await load('features/character/save/slotRepository.ts');
+    strings = await load('shared/utils/strings.ts');
     const { updateCompanion } = await load('features/character/save/companion.ts');
     // Item uids are session handles: most tests compare saved content without them.
     transitions = {
@@ -263,6 +265,14 @@ test('Nightkin can equip only super mutant armor', () => {
     assert.equal(inventory.canEquipApparel(data.apparel.armorLeatherChestPiece, selection), false);
 });
 /** A pre-version save (no saveVersion): loading it runs the migrations. */
+/** Adds `input` at the end of the character list and returns its position. */
+const addSlot = input => {
+    const saves = store.useSaveStore;
+    const index = saves.getState().slots.length;
+    saves.getState().importSlot(index, input);
+    return index;
+};
+
 const legacyCharacter = extra => {
     const { saveVersion: _version, ...save } = character(extra);
     return save;
@@ -807,8 +817,8 @@ test('Saves preserve manual copies next to grants, including on import', () => {
         loaded.items.find(i => i.id === manual.id && !i.grantedBy),
         manual,
     );
-    store.useSaveStore.getState().importSlot(6, exported);
-    assert.deepEqual(stripUids(store.useSaveStore.getState().slots[6]), updated);
+    const index = addSlot(exported);
+    assert.deepEqual(stripUids(store.useSaveStore.getState().slots[index]), updated);
     const off = transitions.applyUpdate(loaded, { traits: [] });
     assert.deepEqual(
         active(off).filter(i => i.id === manual.id),
@@ -816,7 +826,7 @@ test('Saves preserve manual copies next to grants, including on import', () => {
     );
 });
 
-test('Imports, all persisted slots and legacy storage keys migrate without transition healing', async () => {
+test('Imports, all persisted characters and legacy storage keys migrate without transition healing', async () => {
     const saves = store.useSaveStore;
     const robot = legacyCharacter({
         traits: ['traitMrHandyLaserEmitter'],
@@ -829,30 +839,34 @@ test('Imports, all persisted slots and legacy storage keys migrate without trans
         perks: ['perkIronFist'],
         items: [item('weaponIronFist', { mods: ['modCalibratedReceiver'] })],
     });
-    saves.getState().importSlot(1, robot);
-    assert.equal(saves.getState().slots[1].currentHp, 2);
+    const robotIndex = addSlot(robot);
+    assert.equal(saves.getState().slots[robotIndex].currentHp, 2);
+    // The ten numbered slots of earlier builds become a list without empty entries
     const slots = Array.from({ length: 10 }, (_, i) => (i === 1 ? robot : i === 8 ? human : null));
     storage.set(
         'PB3K_character_saves',
-        JSON.stringify({ state: { activeSlot: 1, slots }, version: 0 }),
+        JSON.stringify({ state: { activeSlot: 8, slots }, version: 0 }),
     );
     saves.getState().reload();
-    assert.deepEqual(stripUids(saves.getState().slots[1]), transitions.loadCharacter(robot));
-    assert.deepEqual(stripUids(saves.getState().slots[8]), transitions.loadCharacter(human));
-    saves.getState().setActiveSlot(8);
+    assert.equal(saves.getState().slots.length, 2);
+    assert.equal(saves.getState().activeSlot, 1, 'the open character follows its entry');
+    assert.deepEqual(stripUids(saves.getState().slots[0]), transitions.loadCharacter(robot));
+    assert.deepEqual(stripUids(saves.getState().slots[1]), transitions.loadCharacter(human));
+    saves.getState().setActiveSlot(0);
     const persisted = JSON.parse(storage.get('PB3K_character_saves'));
     assert.equal(persisted.version, 0);
-    assert.equal(persisted.state.slots[8].currentHp, 1);
-    assert.equal(persisted.state.slots[8].saveVersion, schema.SAVE_VERSION);
+    assert.equal(persisted.state.slots.length, 2);
+    assert.equal(persisted.state.slots[1].currentHp, 1);
+    assert.equal(persisted.state.slots[1].saveVersion, schema.SAVE_VERSION);
 
     storage.delete('PB3K_character_saves');
     storage.set('character_slot_2', JSON.stringify(robot));
     storage.set('character_slot_7', JSON.stringify(human));
     storage.set('character_active_slot', '2');
     saves.getState().reload();
-    assert.equal(saves.getState().activeSlot, 2);
-    assert.deepEqual(stripUids(saves.getState().slots[2]), transitions.loadCharacter(robot));
-    assert.deepEqual(stripUids(saves.getState().slots[7]), transitions.loadCharacter(human));
+    assert.equal(saves.getState().activeSlot, 0);
+    assert.deepEqual(stripUids(saves.getState().slots[0]), transitions.loadCharacter(robot));
+    assert.deepEqual(stripUids(saves.getState().slots[1]), transitions.loadCharacter(human));
     assert.equal(storage.has('character_slot_2'), false);
     assert.equal(storage.has('character_slot_7'), false);
     assert.equal(storage.has('character_active_slot'), false);
@@ -1006,15 +1020,15 @@ test('Loading, importing, switching and rehydrating never grant transition heali
     assert.equal(loaded.currentHp, 2);
     assert.deepEqual(raw, snapshot);
     const saves = store.useSaveStore;
-    saves.getState().importSlot(4, raw);
-    saves.getState().setActiveSlot(4);
-    assert.equal(saves.getState().slots[4].currentHp, 2);
-    saves.getState().setActiveSlot(5);
-    saves.getState().setActiveSlot(4);
+    const index = addSlot(raw);
+    saves.getState().setActiveSlot(index);
+    assert.equal(saves.getState().slots[index].currentHp, 2);
+    saves.getState().setActiveSlot(saves.getState().slots.length);
+    saves.getState().setActiveSlot(index);
     saves.getState().reload();
-    assert.equal(saves.getState().slots[4].currentHp, 2);
+    assert.equal(saves.getState().slots[index].currentHp, 2);
     saves.getState().updateActiveCharacter({ level: raw.level + 1 });
-    assert.equal(saves.getState().slots[4].currentHp, 3);
+    assert.equal(saves.getState().slots[index].currentHp, 3);
 });
 
 test('Companion map edits preserve other companions and the legacy import format', async () => {
@@ -1495,8 +1509,8 @@ test('No-ammo, self-ammo and zero-cost attacks preserve the correct raw inventor
 
 test('Consecutive ammo and luck updates use latest raw state and never persist virtual attacks', () => {
     const saves = store.useSaveStore;
-    saves.getState().importSlot(6, ammoFixture());
-    saves.getState().setActiveSlot(6);
+    const index = addSlot(ammoFixture());
+    saves.getState().setActiveSlot(index);
     const usingItem = item('weapon10mmPistol');
     const weapon = inventory.getModifiedItemData(usingItem);
     for (const amount of [1, 2, 3]) {
@@ -1505,7 +1519,7 @@ test('Consecutive ammo and luck updates use latest raw state and never persist v
             currentLuck: calculate(prev).currentLuck - 1,
         }));
     }
-    const raw = saves.getState().slots[6];
+    const raw = saves.getState().slots[index];
     assert.equal(
         raw.items
             .filter(i => i.id === 'ammo10mmRound' && !i.grantedBy)
@@ -1521,7 +1535,7 @@ test('Consecutive ammo and luck updates use latest raw state and never persist v
         !raw.items.some(i => ['weaponUnarmedStrike', 'weaponGunBashOneHanded'].includes(i.id)),
     );
     // Storage holds the same items, without the session uids.
-    const persisted = JSON.parse(storage.get('PB3K_character_saves')).state.slots[6];
+    const persisted = JSON.parse(storage.get('PB3K_character_saves')).state.slots[index];
     assert.deepEqual(persisted.items, plain(raw.items));
     assert.ok(persisted.items.every(i => !('uid' in i)));
 });
@@ -2060,7 +2074,7 @@ test('Saves carry a format version: pre-version saves migrate once, current ones
     assert.throws(() => parse.loadSave({ saveVersion: schema.SAVE_VERSION, level: 0 }));
 });
 
-test('Unreadable stored slots are quarantined once, never overwritten, and can be removed', () => {
+test('Unreadable stored characters are quarantined once, never overwritten, and can be removed', () => {
     const saves = store.useSaveStore;
     const broken = { saveVersion: schema.SAVE_VERSION, level: 0, name: 'Broken' };
     const good = legacyCharacter({ origin: 'survivor', name: 'Good' });
@@ -2073,8 +2087,11 @@ test('Unreadable stored slots are quarantined once, never overwritten, and can b
     );
     saves.getState().reload();
     let state = saves.getState();
-    assert.equal(state.slots[2], null);
-    assert.equal(state.slots[3].name, 'Good');
+    assert.deepEqual(
+        state.slots.map(slot => slot.name),
+        ['Good'],
+    );
+    assert.equal(state.activeSlot, 0);
     assert.equal(state.quarantined.length, 1);
     assert.equal(state.quarantined[0].slot, 2);
     assert.deepEqual(JSON.parse(state.quarantined[0].raw), broken);
@@ -2213,7 +2230,7 @@ test('HP policy and display share one formula with the manual bonus and rads', (
     assert.equal(cured.currentHp, view.maxHp - 3);
 });
 
-test('A quarantined slot keeps its stored data until the user reuses the slot or deletes the entry', () => {
+test('An unreadable character is written back until the user deletes its quarantine entry', () => {
     const saves = store.useSaveStore;
     const clearQuarantine = () => {
         for (const key of [...storage.keys()].filter(k =>
@@ -2231,22 +2248,124 @@ test('A quarantined slot keeps its stored data until the user reuses the slot or
         JSON.stringify({ state: { activeSlot: 0, slots: [newer, good] }, version: 0 }),
     );
     saves.getState().reload();
-    // The first free slot becomes active, so slot 0 is not replaced by a default character.
-    assert.equal(saves.getState().activeSlot, 2);
-    assert.equal(saves.getState().slots[0], null);
+    // The open one is unreadable: the first readable character opens instead
+    assert.equal(saves.getState().activeSlot, 0);
+    assert.deepEqual(
+        saves.getState().slots.map(slot => slot.name),
+        ['Good'],
+    );
     saves.getState().updateActiveCharacter({ name: 'Edited' });
     const stored = () => JSON.parse(storage.get(repository.SAVES_KEY)).state.slots;
-    assert.deepEqual(stored()[0], newer, 'a write kept the unreadable slot in place');
-    assert.equal(stored()[1].name, 'Good');
+    assert.equal(stored()[0].name, 'Edited');
+    assert.deepEqual(stored()[1], newer, 'a write kept the unreadable data, after the characters');
 
     // Deleting the quarantine entry discards it at once: no edit is needed, and a restart does
     // not bring it back.
     saves.getState().removeQuarantined(saves.getState().quarantined[0].key);
-    assert.equal(stored()[0], null);
+    assert.equal(stored().length, 1);
     saves.getState().reload();
     assert.deepEqual(saves.getState().quarantined, []);
-    assert.equal(stored()[1].name, 'Good');
+    assert.equal(stored()[0].name, 'Edited');
     clearQuarantine();
+});
+
+test('Characters are a list: a new one goes last, deleting one closes the gap, up to the cap', () => {
+    const saves = store.useSaveStore;
+    const named = name => legacyCharacter({ origin: 'survivor', name });
+    storage.set(
+        repository.SAVES_KEY,
+        JSON.stringify({
+            state: { activeSlot: 2, slots: [named('A'), named('B'), named('C')] },
+            version: 0,
+        }),
+    );
+    saves.getState().reload();
+    const names = () => saves.getState().slots.map(slot => slot.name);
+    const stored = () => JSON.parse(storage.get(repository.SAVES_KEY)).state;
+    assert.equal(repository.getNewSlot(saves.getState().slots), 3);
+    assert.throws(() => saves.getState().importSlot(7, named('Gap')), /no room/);
+    assert.deepEqual(names(), ['A', 'B', 'C'], 'no character past the end of the list');
+
+    // Deleting one above the open character keeps it open
+    saves.getState().deleteSlot(0);
+    assert.deepEqual(names(), ['B', 'C']);
+    assert.equal(saves.getState().slots[saves.getState().activeSlot].name, 'C');
+    assert.deepEqual(stored().slots.map(slot => slot.name), ['B', 'C']);
+    assert.equal(stored().activeSlot, 1);
+
+    // Deleting the open one opens the one above; deleting the last one leaves a new character
+    saves.getState().deleteSlot(1);
+    assert.equal(saves.getState().slots[saves.getState().activeSlot].name, 'B');
+    saves.getState().deleteSlot(0);
+    assert.equal(saves.getState().slots.length, 1);
+    assert.equal(saves.getState().slots[0].name, undefined);
+
+    const full = Array.from({ length: repository.MAX_SLOTS }, () => named('X'));
+    assert.equal(repository.getNewSlot(full), -1);
+});
+
+test('A new character is opened at once, numbered when another one is unnamed', () => {
+    const saves = store.useSaveStore;
+    const { nextNumberedName } = strings;
+    assert.equal(nextNumberedName(['Ada', 'Bob'], 'Unnamed'), undefined);
+    assert.equal(nextNumberedName(['Ada', undefined], 'Unnamed'), 'Unnamed (2)');
+    assert.equal(nextNumberedName(['', 'Unnamed (2)'], 'Unnamed'), 'Unnamed (3)');
+    assert.equal(nextNumberedName(['Unnamed', 'Unnamed (3)'], 'Unnamed'), 'Unnamed (2)');
+    assert.equal(nextNumberedName(['Unnamed (2)'], 'Unnamed'), undefined);
+
+    storage.set(
+        repository.SAVES_KEY,
+        JSON.stringify({ state: { activeSlot: 0, slots: [legacyCharacter({})] }, version: 0 }),
+    );
+    saves.getState().reload();
+    saves.getState().setActiveSlot(1, 'Unnamed (2)');
+    assert.equal(saves.getState().activeSlot, 1);
+    assert.equal(saves.getState().slots[1].name, 'Unnamed (2)');
+    // Opening an existing character never renames it
+    saves.getState().setActiveSlot(0, 'Other');
+    assert.equal(saves.getState().slots[0].name, undefined);
+});
+
+test('Another tab saving the characters is taken in, keeping this tab open on its character', () => {
+    const saves = store.useSaveStore;
+    const named = name => legacyCharacter({ origin: 'survivor', name });
+    const write = (activeSlot, slots) =>
+        storage.set(
+            repository.SAVES_KEY,
+            JSON.stringify({ state: { activeSlot, slots }, version: 0 }),
+        );
+    write(1, [named('A'), named('B'), named('C')]);
+    saves.getState().reload();
+    const names = () => saves.getState().slots.map(slot => slot.name);
+    const open = () => saves.getState().slots[saves.getState().activeSlot].name;
+    assert.equal(open(), 'B');
+
+    // The other tab deleted A, added D and opened D: this tab stays on B and writes nothing back
+    const stored = JSON.parse(storage.get(repository.SAVES_KEY)).state;
+    write(2, [stored.slots[1], stored.slots[2], named('D')]);
+    const written = storage.get(repository.SAVES_KEY);
+    store.syncSavesFromStorage();
+    assert.deepEqual(names(), ['B', 'C', 'D']);
+    assert.equal(open(), 'B');
+    assert.equal(storage.get(repository.SAVES_KEY), written, 'a sync writes nothing');
+
+    // The other tab edited B itself: same position
+    const edited = JSON.parse(written).state.slots;
+    edited[0] = { ...edited[0], caps: 999 };
+    write(2, edited);
+    store.syncSavesFromStorage();
+    assert.equal(open(), 'B');
+    assert.equal(saves.getState().slots[saves.getState().activeSlot].caps, 999);
+
+    // This tab's next change starts from the other tab's data
+    saves.getState().updateActiveCharacter(prev => ({ caps: prev.caps + 1 }));
+    const after = JSON.parse(storage.get(repository.SAVES_KEY)).state;
+    assert.deepEqual(
+        after.slots.map(slot => slot.name),
+        ['B', 'C', 'D'],
+    );
+    assert.equal(after.slots[0].caps, 1000);
+    assert.equal(after.activeSlot, 0);
 });
 
 test('Startup survives storage refusing the quarantine copy', () => {
@@ -2273,10 +2392,10 @@ test('Startup survives storage refusing the quarantine copy', () => {
         globalThis.localStorage.setItem = setItem;
         console.error = error;
     }
-    assert.ok(saves.getState().slots[1]);
-    // Without a quarantine copy the data still survives in its slot.
+    assert.ok(saves.getState().slots[saves.getState().activeSlot]);
+    // Without a quarantine copy the data still survives, after the characters.
     saves.getState().updateActiveCharacter({ name: 'Still here' });
-    assert.deepEqual(JSON.parse(storage.get(repository.SAVES_KEY)).state.slots[0], {
+    assert.deepEqual(JSON.parse(storage.get(repository.SAVES_KEY)).state.slots[1], {
         saveVersion: 99,
     });
 });

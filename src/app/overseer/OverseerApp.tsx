@@ -72,7 +72,7 @@ function OverseerApp() {
                     className="app-header__party app-header__party--static"
                     title={t('partyGroupAP')}
                 >
-                    <span className="app-header__label">{t('partyPoolShort')}</span>
+                    <span className="app-header__label">{t('ap')}</span>
                     <span className="app-header__value">{code ? group.playerAP : '—'}</span>
                 </div>
                 <div className="app-header__title">

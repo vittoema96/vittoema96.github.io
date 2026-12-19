@@ -6,6 +6,11 @@ import { useTranslation } from 'react-i18next';
 import { isType, isUnacquirable, getItemDefinition } from '@/features/item/utils.ts';
 import { canEquipApparel } from '@/features/character/calculations/equipment.ts';
 import {
+    canMountPowerArmorPiece,
+    getFramelessStrength,
+    isPowerArmorFrame,
+} from '@/features/item/powerArmor.ts';
+import {
     equipItem as equipStack,
     getRareBookPerk,
     readRareBook as readRareBookStack,
@@ -68,16 +73,46 @@ export const useInventoryActions = () => {
         ) {
             return;
         }
-        const equip = (side?: Side) => updateCharacter(prev => equipStack(prev, uid, side));
+        // A carried frame is put on together with the piece: warn only when there is none
+        const hasFrame = character.items.some(item => isPowerArmorFrame(getItemDefinition(item)));
+        if (!canMountPowerArmorPiece(itemData, hasFrame, character.special.strength)) {
+            const strength = getFramelessStrength(itemData);
+            showAlert(
+                strength === undefined
+                    ? t('powerArmorNeedsFrame')
+                    : t('powerArmorNeedsFrameOrStrength', { n: strength }),
+            );
+            return;
+        }
+        const equipOnSide = (asArmor: boolean) => {
+            const equip = (side?: Side) =>
+                updateCharacter(prev => equipStack(prev, uid, side, { asArmor }));
+            if (
+                isType(itemData, 'apparel') &&
+                (itemData.LOCATIONS_COVERED.includes('arm') ||
+                    itemData.LOCATIONS_COVERED.includes('leg'))
+            ) {
+                showChoice(t('equipSide'), ['left', 'right'], side => equip(side));
+            } else {
+                equip();
+            }
+        };
 
+        // A frameless piece (NCR Salvaged) with no frame worn: plain armor, or on a carried frame
+        const framelessStrength = getFramelessStrength(itemData);
         if (
-            isType(itemData, 'apparel') &&
-            (itemData.LOCATIONS_COVERED.includes('arm') ||
-                itemData.LOCATIONS_COVERED.includes('leg'))
+            hasFrame &&
+            !character.powerArmor.worn &&
+            framelessStrength !== undefined &&
+            character.special.strength >= framelessStrength
         ) {
-            showChoice(t('equipSide'), ['left', 'right'], side => equip(side));
+            showChoice(
+                t('powerArmorHowToWear'),
+                ['powerArmorAsArmor', 'powerArmorOnFrame'],
+                choice => equipOnSide(choice === 'powerArmorAsArmor'),
+            );
         } else {
-            equip();
+            equipOnSide(false);
         }
     };
 

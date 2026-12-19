@@ -105,3 +105,24 @@
 .apparel-stat__injury.is-treated {
     background-color: var(--warning-color);
 }
+
+/* Health points of the Power Armor piece on the location: icon and value under the resistances,
+   sized like them. A broken piece shows a wrench and the failure color. */
+.apparel-stat .apparel-stat__armor {
+    border: var(--border-primary-thin);
+    border-top: none;
+}
+.apparel-stat__armor-value {
+    display: flex;
+    gap: var(--space-xs);
+    align-items: center;
+    justify-content: center;
+    padding: 3px 0;
+    font-size: var(--fs-xs);
+}
+.apparel-stat__armor-value i {
+    font-size: var(--fs-xs);
+}
+.apparel-stat__armor.is-broken .apparel-stat__armor-value {
+    color: var(--failure-color);
+}

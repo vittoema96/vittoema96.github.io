@@ -10,9 +10,13 @@ import { calculateMaxLuck } from './luck.ts';
 import { calculateMeleeDamage } from './meleeDamage.ts';
 import { getAvailableCompanions, getPoisonResistance } from '@/features/character/feats/rules';
 import { createDefaultCompanion } from '@/features/character/companions.ts';
-import { calculateSpecialPoints } from '@/features/character/calculations/special.ts';
-import { getEffectiveSpecial, getMaxImplants } from '@/features/character/implants.ts';
+import {
+    calculateSpecialPoints,
+    getSpecialInUse,
+} from '@/features/character/calculations/special.ts';
+import { getMaxImplants } from '@/features/character/implants.ts';
 import { getInventory } from '@/features/character/calculations/inventory.ts';
+import { getPowerArmorState } from '@/features/item/powerArmor.ts';
 
 export function calculateCharacter(raw: RawCharacter): Character {
     // TODO init exchange rates
@@ -23,8 +27,9 @@ export function calculateCharacter(raw: RawCharacter): Character {
 
     const specialties: SkillType[] = calculateSpecialties(raw, origin, traits);
 
-    // SPECIAL with implants; the allocation points count the saved (allocated) values
-    const special = getEffectiveSpecial(raw.special, raw.implants);
+    // SPECIAL with implants and the worn Power Armor's STR; the allocation points count the saved
+    // (allocated) values
+    const special = getSpecialInUse(raw);
     const skills = calculateSkills(raw, specialties, origin, perks, traits);
     const skillPoints = calculateSkillPoints(
         special,
@@ -134,5 +139,6 @@ export function calculateCharacter(raw: RawCharacter): Character {
         initiative,
         meleeDamage,
         locationsDR,
+        powerArmor: getPowerArmorState(items),
     };
 }

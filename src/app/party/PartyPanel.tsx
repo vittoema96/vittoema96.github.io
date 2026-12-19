@@ -66,7 +66,7 @@ function PartyMemberRow({ member }: Readonly<{ member: RosterMember }>) {
         <ListRow
             selected={member.self}
             lead={<PartyStatusDot online={member.online} />}
-            title={member.self ? `${name} (${t('partyYou')})` : name}
+            title={member.self ? `${name} (${t('you').toLowerCase()})` : name}
             subtitle={
                 // The Overseer has no origin or level: its name says what it is
                 member.origin === OVERSEER_ORIGIN ? (

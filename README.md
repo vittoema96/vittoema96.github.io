@@ -12,8 +12,7 @@
 >
 > - **This is an alpha project.** Many features and rules are incomplete, and calculations may be wrong. A selectable option is not necessarily fully supported.
 > - **Please double-check calculations and data against your rulebooks and GM's decisions.** If something looks wrong, [open an issue on GitHub](https://github.com/vittoema96/vittoema96.github.io/issues).
-> - The interface is mobile-first, primarily tested around **412 x 915 px**. Desktop has a two-panel layout, but device and browser coverage is limited.
-> - **Back up your characters:** saves are local only. See [backups and transfers](#backups-and-transfers).
+> - **Back up your characters:** saves are local only. See [backups and transfers](GUIDE.md#backups-and-transfers).
 
 ---
 
@@ -26,13 +25,28 @@
 A free, unofficial companion for a Fallout-themed tabletop RPG. Manage characters, inventory, companions, and dice rolls in a Pip-Boy-inspired interface, directly in your browser or as an installed Progressive Web App (PWA).
 
 #### Languages 🇺🇸🇮🇹
-English and Italian, selectable in Settings ⚙️.
+English and Italian, selectable in Settings ⚙️. Weights can be shown in kg or lb.  
+Want another language? [Request it](https://github.com/vittoema96/vittoema96.github.io/issues/new?template=language_request.yml) or, even better, [help translate it](#want-to-help-with-translations).
+
+---
+
+#### Contents
+
+- [📲 Install as an App](#-install-as-an-app-and-run-it-offline)
+- [What is NOT present](#what-is-not-present)
+- [✨ Features](#-features) · [📍 Map Unlock Codes](#-map-unlock-codes)
+- [📸 Screenshots](#-screenshots)
+- [📖 Guide](GUIDE.md): how to use each tab
+- [❓ FAQ](FAQ.md): quick answers to common questions
+- [House rules and rulebook interpretations](#house-rules-and-rulebook-interpretations)
+- [🛠️ Development](#️-development)
+- [⚖️ Disclaimer](#️-disclaimer) · [📜 Third-party Licenses & Credits](#-third-party-licenses--credits)
 
 ---
 
 ## 📲 Install as an App (and run it offline)
 
-You can use the app directly at [vittoema96.github.io](https://vittoema96.github.io); installation is optional.
+You can use the app directly at [vittoema96.github.io](https://vittoema96.github.io); installation is optional (but recommended: the app then opens full screen and works offline).
 
 - **Android / iOS:** look for **Install app** or **Add to Home Screen** in the browser's menu or share sheet.
 - **Desktop:** supported browsers may show an install icon in the address bar or an installation menu entry.
@@ -47,13 +61,13 @@ For offline use, first load the app **while online** and allow its files to fini
 
 ## ...and still needs implementation
 
-There are no promised completion dates. If you need a particular missing rule, [open an issue](https://github.com/vittoema96/vittoema96.github.io/issues).
+There are no promised completion dates. Missing a rule you need? [Request it](https://github.com/vittoema96/vittoema96.github.io/issues/new?template=rule_request.yml).
 
-### Perk effects (~67% without an implementation)
+### Perk effects (~68% without an implementation)
 
-As of **2026-12-06**, the app applies the effects of **48 of 183 perks** automatically.
-**12 more are partly automated**: some of their effects work, others you must apply yourself.
-The remaining **123 perks** have no automatic effects, so you must apply them yourself.
+As of **2026-12-17**, the app applies the effects of **51 of 205 perks** automatically.
+**15 more are partly automated**: some of their effects work, others you must apply yourself.
+The remaining **139 perks** have no automatic effects, so you must apply them yourself.
 
 <details>
 <summary>Perk status list</summary>
@@ -64,65 +78,78 @@ The remaining **123 perks** have no automatic effects, so you must apply them yo
 
 | English name | Italian name | ID | Effects | What you apply yourself |
 |---|---|---|---|---|
-| Accuracy | Accuratezza | `perkAccuracy` | ❌ Manual | All of its effects |
 | Action Boy/Girl | Uomo/Donna D’azione | `perkActionBoyGirl` | ❌ Manual | All of its effects |
 | Adamantium Skeleton | Scheletro Di Adamantio | `perkAdamantiumSkeleton` | ❌ Manual | All of its effects |
 | Adrenaline Rush | Scarica Di Adrenalina | `perkAdrenalineRush` | ✅ Automatic | – |
 | All Night Long | Tutta la Notte | `perkAllNightLong` | ❌ Manual | All of its effects |
+| Ammo Factory | Fabbrica di Munizioni | `perkAmmoFactory` | ❌ Manual | All of its effects |
 | Ammosmith | Fabbricante di Munizioni | `perkAmmosmith` | ❌ Manual | All of its effects |
 | Animal Friend | Amico Degli Animali | `perkAnimalFriend` | ❌ Manual | All of its effects |
-| Aqua Boy/Girl | Acquaticità | `perkAquaboyGirl` | ❌ Manual | All of its effects |
+| Aquaboy/Aquagirl | Acquaticità | `perkAquaboyGirl` | ❌ Manual | All of its effects |
 | Archer | Arciere | `perkArcher` | ✅ Automatic | – |
 | Armorer | Armaiolo | `perkArmorer` | ❌ Manual | All of its effects |
-| Awareness | Consapevolezza | `perkAwareness` | 🟡 Partial | Piercing bonus after aiming at a Close-range target is not applied: apply it yourself. |
+| Arms Breaking | Spezza Armi | `perkArmsBreaking` | 🟡 Partial | The button in the damage popup spends the AP; the broken weapon is tracked by the GM. |
+| Awareness | Consapevolezza | `perkAwareness` | 🟡 Partial | Piercing Effect after aiming at a Close-range target is not applied: apply it yourself. |
 | Barbarian | Barbaro | `perkBarbarian` | ✅ Automatic | – |
 | Basher | Sfondatore | `perkBasher` | ✅ Automatic | – |
 | Better Criticals | Critici Migliorati | `perkBetterCriticals` | ✅ Automatic | – |
-| Big Leaguer | Pezzo Grosso | `perkBigLeaguer` | ✅ Automatic | – |
+| Big Leagues | Pezzo Grosso | `perkBigLeaguer` | ✅ Automatic | – |
 | Black Widow / Lady Killer | Vedova Nera / Sciupafemmine | `perkBlackWidowLadyKiller` | ❌ Manual | All of its effects |
 | Blacksmith | Fabbro | `perkBlacksmith` | ❌ Manual | All of its effects |
 | Blitz | Blitz | `perkBlitz` | ❌ Manual | All of its effects |
 | Blocker | Difensore | `perkBlocker` | ❌ Manual | All of its effects |
+| Blood Sacrifice! | Sacrificio di Sangue! | `perkBloodSacrifice` | ❌ Manual | All of its effects |
 | Bloodsucker | Bevitore di Sangue | `perkBloodsucker` | ❌ Manual | All of its effects |
 | Bloody Mess | Carneficina | `perkBloodyMess` | ❌ Manual | All of its effects |
 | Bodyguards | Guardie del Corpo | `perkBodyguards` | ❌ Manual | All of its effects |
 | Born Survivor | Nato Sopravvissuto | `perkBornSurvivor` | ❌ Manual | All of its effects |
+| Botany Buddy | Amico della Botanica | `perkBotanyBuddy` | ❌ Manual | All of its effects |
 | Bow Before Me | Inchinati al Mio Arco | `perkBowBeforeMe` | ✅ Automatic | – |
+| Brawling Chemist | Chimico Attaccabrighe | `perkBrawlingChemist` | ❌ Manual | All of its effects |
 | Bullet Shield | Scudo di Proiettili | `perkBulletShield` | ❌ Manual | All of its effects |
 | Butcher's Bounty | Bottino del Macellaio | `perkButchersBounty` | ❌ Manual | All of its effects |
 | Can Do! | Questo Può Andare! | `perkCanDo` | ❌ Manual | All of its effects |
 | Cannibal | Cannibale | `perkCannibal` | ❌ Manual | All of its effects |
 | Cap Collector | Collezionista Di Tappi | `perkCapCollector` | ❌ Manual | All of its effects |
 | Cautious Nature | Prudente | `perkCautiousNature` | ✅ Automatic | – |
-| Center Of Mass | Baricentro | `perkCenterOfMass` | ✅ Automatic | – |
+| Center Mass | Baricentro | `perkCenterOfMass` | ✅ Automatic | – |
 | Chem Resistant | Resistente Alle Droghe | `perkChemResistant` | ❌ Manual | All of its effects |
-| Chem Squeezer | Fiuta Farmaci | `perkChemSqueezer` | ❌ Manual | All of its effects |
 | Chemist | Chimico | `perkChemist` | ❌ Manual | All of its effects |
 | Class Freak | Fenomeno di Classe | `perkClassFreak` | ❌ Manual | All of its effects |
 | Cola Nut | Amante della Cola | `perkColaNut` | ❌ Manual | All of its effects |
+| Collateral Damage | Danni Collaterali | `perkCollateralDamage` | ❌ Manual | All of its effects |
 | Commando | Commando | `perkCommando` | ✅ Automatic | – |
 | Community Organizer | Organizzatore della Comunità | `perkCommunityOrganizer` | ❌ Manual | All of its effects |
 | Comprehension | Comprensione | `perkComprehension` | ❌ Manual | All of its effects |
 | Concentrated Fire | Fuoco Concentrato | `perkConcentratedFire` | ❌ Manual | All of its effects |
 | Contractor | Appaltatore | `perkContractor` | ❌ Manual | All of its effects |
-| Covert Operator | Operatore Coperto | `perkCovertOperator` | ✅ Automatic | – |
+| Covert Operator | Agente sotto Copertura | `perkCovertOperator` | ✅ Automatic | – |
 | Crack Shot | Tiratore Preciso | `perkCrackShot` | ❌ Manual | All of its effects |
 | Daring Nature | Ardito | `perkDaringNature` | ✅ Automatic | – |
 | Dead Man Sprinting | Morto che Corre | `perkDeadManSprinting` | 🟡 Partial | The ▶ button spends the AP; move the extra zone yourself. |
 | Demolition Expert | Esperto In Demolizione | `perkDemolitionExpert` | ✅ Automatic | – |
+| Detonation Contagion | Contagio Esplosivo | `perkDetonationContagion` | ❌ Manual | All of its effects |
+| Dodger | Evasivo | `perkDodger` | ❌ Manual | All of its effects |
 | Dogmeat | Dogmeat | `perkDogmeat` | ✅ Automatic | – |
 | Dromedary | Dromedario | `perkDromedary` | ❌ Manual | All of its effects |
 | Dry Nurse | Balia Asciutta | `perkDryNurse` | ❌ Manual | All of its effects |
+| Electric Absorption | Assorbimento Elettrico | `perkElectricAbsorption` | ❌ Manual | All of its effects |
 | Enforcer | Esecutore | `perkEnforcer` | ❌ Manual | All of its effects |
 | Entomologist | Entomologo | `perkEntomologist` | ❌ Manual | All of its effects |
 | Escape Artist | Artista della Fuga | `perkEscapeArtist` | ❌ Manual | All of its effects |
-| Evasive | Evasivo | `perkEvasive` | ❌ Manual | All of its effects |
+| Evasive | Elusivo | `perkEvasive` | ✅ Automatic | – |
+| Exploding Palm | Palmo Esplosivo | `perkExplodingPalm` | 🟡 Partial | The button in the damage popup spends the AP and shows the CD of the explosion; roll them and apply them to the nearby enemies yourself. |
+| Far-Flung Fireworks | Fuochi d’Artificio a Distanza | `perkFarFlungFireworks` | ❌ Manual | All of its effects |
 | Fast Metabolism | Metabolismo Veloce | `perkFastMetabolism` | ❌ Manual | All of its effects |
+| Faster Healing | Guarigione Migliorata | `perkImprovedHealing` | ❌ Manual | All of its effects |
 | Ferocious Loyalty | Lealtà Feroce | `perkFerociousLoyalty` | ❌ Manual | All of its effects |
 | Field Surgeon | Chirurgo sul Campo | `perkFieldSurgeon` | 🟡 Partial | The ▶ button spends the AP you choose and shows the extra HP or Radiation; apply them to the patient yourself. |
+| Finesse | Accuratezza | `perkAccuracy` | ❌ Manual | All of its effects |
 | Fire in the Hole | Al Riparo! | `perkFireInTheHole` | ❌ Manual | All of its effects |
 | Fireproof | Ignifugo | `perkFireproof` | ❌ Manual | All of its effects |
+| Follow-Through | Incalzare | `perkFollowThrough` | ❌ Manual | All of its effects |
 | Fortune Finder | Cercatore Fortunato | `perkFortuneFinder` | ❌ Manual | All of its effects |
+| Funky Duds | Vestiti Stravaganti | `perkFunkyDuds` | ❌ Manual | All of its effects |
 | Ghost | Spettro | `perkGhost` | ❌ Manual | All of its effects |
 | Ghoulish | Ghoulesco | `perkGhoulish` | ❌ Manual | All of its effects |
 | Gladiator | Gladiatore | `perkGladiator` | ✅ Automatic | – |
@@ -134,6 +161,7 @@ The remaining **123 perks** have no automatic effects, so you must apply them yo
 | Gun Nut | Fanatico Delle Armi | `perkGunNut` | ❌ Manual | All of its effects |
 | Gun Runner | Corsaro Armato | `perkGunRunner` | 🟡 Partial | The ▶ button spends the AP; move the extra zone yourself. |
 | Gunslinger | Pistolero | `perkGunslinger` | ✅ Automatic | – |
+| Hack and Slash | Fendi e Squarta | `perkHackAndSlash` | 🟡 Partial | The button in the damage popup spends the AP for each extra target; the damage to the extra targets is applied by the GM. |
 | Hacker | Hacker | `perkHacker` | ❌ Manual | All of its effects |
 | Happy Camper | Campeggiatore Felice | `perkHappyCamper` | ❌ Manual | All of its effects |
 | Happy Go Lucky | Allegro e Senza Pensieri | `perkHappyGoLucky` | ❌ Manual | All of its effects |
@@ -145,7 +173,6 @@ The remaining **123 perks** have no automatic effects, so you must apply them yo
 | Home Defense | Difesa Domestica | `perkHomeDefense` | ❌ Manual | All of its effects |
 | Homebody | Casalingo | `perkHomebody` | ❌ Manual | All of its effects |
 | Hunter | Cacciatore | `perkHunter` | ❌ Manual | All of its effects |
-| Improved Healing | Guarigione Migliorata | `perkImprovedHealing` | ❌ Manual | All of its effects |
 | In Shining Armor | In Armatura Splendente | `perkInShiningArmor` | ❌ Manual | All of its effects |
 | Incisor | Incisore | `perkIncisor` | ✅ Automatic | – |
 | Infiltrator | Infiltrato | `perkInfiltrator` | ❌ Manual | All of its effects |
@@ -155,7 +182,8 @@ The remaining **123 perks** have no automatic effects, so you must apply them yo
 | Ironclad | Corazzato | `perkIronclad` | ✅ Automatic | – |
 | Junk Rounds | Munizioni di Recupero | `perkJunkRounds` | ❌ Manual | All of its effects |
 | Junk Shield | Scudo di Spazzatura | `perkJunkShield` | ❌ Manual | All of its effects |
-| Junktown Vendor | Venditore Folle Di Junktown | `perkJunktownVendor` | ❌ Manual | All of its effects |
+| Junktown Jerky Vendor | Venditore Folle Di Junktown | `perkJunktownVendor` | ❌ Manual | All of its effects |
+| Jury Rigging | Arrabattare | `perkMakeshift` | ❌ Manual | All of its effects |
 | Laser Commander | Comandante Laser | `perkLaserCommander` | ✅ Automatic | – |
 | Lead Belly | Stomaco Di Piombo | `perkLeadBelly` | ❌ Manual | All of its effects |
 | Licensed Plumber | Idraulico Autorizzato | `perkLicensedPlumber` | ✅ Automatic | – |
@@ -163,8 +191,8 @@ The remaining **123 perks** have no automatic effects, so you must apply them yo
 | Light Step | Passo Piumato | `perkLightStep` | 🟡 Partial | The ▶ button spends the AP for the complications you ignore; the re-roll against pressure-plate traps is not applied: apply it yourself. |
 | Local Leader | Leader Locale | `perkLocalLeader` | ❌ Manual | All of its effects |
 | Lock and Load | Carica e Spara | `perkLockAndLoad` | ✅ Automatic | – |
-| Makeshift | Arrabattare | `perkMakeshift` | ❌ Manual | All of its effects |
 | Martial Artist | Artista Marziale | `perkMartialArtist` | ❌ Manual | All of its effects |
+| Master Infiltrator | Maestro Infiltratore | `perkMasterInfiltrator` | ❌ Manual | All of its effects |
 | Master Thief | Ladro Esperto | `perkMasterThief` | ❌ Manual | All of its effects |
 | Mechanical Menace | Minaccia Meccanica | `perkMechanicalMenace` | ❌ Manual | All of its effects |
 | Medic | Medico | `perkMedic` | ❌ Manual | All of its effects |
@@ -182,6 +210,7 @@ The remaining **123 perks** have no automatic effects, so you must apply them yo
 | Ninja | Ninja | `perkNinja` | ✅ Automatic | – |
 | Nocturnal Fortitude | Fortezza Notturna | `perkNocturnalFortitude` | ❌ Manual | All of its effects |
 | Nuclear Physicist | Fisico Nucleare | `perkNuclearPhysicist` | ❌ Manual | All of its effects |
+| Nuclear Proliferator | Proliferatore Nucleare | `perkNuclearProliferator` | ❌ Manual | All of its effects |
 | Old World Gourmet | Gourmet del Vecchio Mondo | `perkOldWorldGourmet` | ❌ Manual | All of its effects |
 | Overly Generous | Eccessivamente Generoso | `perkOverlyGenerous` | ✅ Automatic | – |
 | Pack Rat | Accumulatore | `perkPackRat` | ✅ Automatic | – |
@@ -190,27 +219,31 @@ The remaining **123 perks** have no automatic effects, so you must apply them yo
 | Paralyzing Palm | Palmo Paralizzante | `perkParalyzingPalm` | ❌ Manual | All of its effects |
 | Party Boy/Girl | Festaiolo | `perkPartyBoyGirl` | ❌ Manual | All of its effects |
 | Pathfinder | Battitore | `perkPathfinder` | ❌ Manual | All of its effects |
+| Pharma Farma | Fiuta Farmaci | `perkChemSqueezer` | ❌ Manual | All of its effects |
 | Pharmacist | Farmacista | `perkPharmacist` | ❌ Manual | All of its effects |
 | Photosynthetic | Fotosintetico | `perkPhotosynthetic` | ❌ Manual | All of its effects |
 | Pickpocket | Borseggio | `perkPickpocket` | ❌ Manual | All of its effects |
 | Piercing Strike | Colpo Penetrante | `perkPiercingStrike` | ✅ Automatic | – |
+| Power Armor Reboot | Riavvio Armatura Atomica | `perkPowerArmorReboot` | ❌ Manual | All of its effects |
 | Power Patcher | Riparatore di Tute | `perkPowerPatcher` | ❌ Manual | All of its effects |
+| Power Sprinter | Velocista Atomico | `perkPowerSprinter` | ❌ Manual | All of its effects |
 | Power User | Esperto di Energia | `perkPowerUser` | ❌ Manual | All of its effects |
 | Psychopath | Psicopatico | `perkPsychopath` | ❌ Manual | All of its effects |
 | Pyromaniac | Piromane | `perkPyromaniac` | ✅ Automatic | – |
 | Quack Surgeon | Cerusico Improvvisato | `perkQuackSurgeon` | 🟡 Partial | The ▶ button spends the AP you choose and shows the extra HP; apply the HP and the drink to the patient yourself. |
 | Quick Draw | Estrazione Rapida | `perkQuickDraw` | ❌ Manual | All of its effects |
 | Quick Hands | Mani Veloci | `perkQuickHands` | ✅ Automatic | – |
-| Rad Resistant | Resistente Alle Radiazioni | `perkRadResistant` | ✅ Automatic | – |
-| Radicool | Radicoool | `perkRadicool` | ❌ Manual | All of its effects |
+| Rad Resistance | Resistente Alle Radiazioni | `perkRadResistant` | ✅ Automatic | – |
+| Radicool | Radicool | `perkRadicool` | ❌ Manual | All of its effects |
 | Refractor | Rifrattore | `perkRefractor` | ✅ Automatic | – |
 | Rejuvenated | Ringiovanito | `perkRejuvenated` | ❌ Manual | All of its effects |
 | Responder | Soccorritore | `perkResponder` | ❌ Manual | All of its effects |
+| Retribution | Retribuzione | `perkRareRetribution` | ✅ Automatic | – |
 | Retribution | Ritorsione | `perkRetribution` | ✅ Automatic | – |
 | Revenant | Redivivo | `perkRevenant` | ❌ Manual | All of its effects |
 | Ricochet | Rimbalzo Balistico | `perkRicochet` | ❌ Manual | All of its effects |
 | Rifleman | Fuciliere | `perkRifleman` | ✅ Automatic | – |
-| Robot Wrangler | Domatore Di Robot | `perkRobotWrangler` | ❌ Manual | All of its effects |
+| Robot Wrangler | Domatore Di Robot | `perkRobotWrangler` | ✅ Automatic | – |
 | Robotics Expert | Esperto Di Robotica | `perkRoboticsExpert` | ❌ Manual | All of its effects |
 | Scattershot | Colpo Sparso | `perkScattershot` | ❌ Manual | All of its effects |
 | Science! | Scienza! | `perkScience` | ❌ Manual | All of its effects |
@@ -221,11 +254,12 @@ The remaining **123 perks** have no automatic effects, so you must apply them yo
 | Serendipity | Serendipità | `perkSerendipity` | ❌ Manual | All of its effects |
 | Shotgun Surgeon | Chirurgo Dei Fucili | `perkShotgunSurgeon` | ✅ Automatic | – |
 | Size Matters | Le Dimensioni Contano | `perkSizeMatters` | ✅ Automatic | – |
+| Sizzling Style | Stile Rovente | `perkSizzlingStyle` | ❌ Manual | All of its effects |
 | Skilled | Abile | `perkSkilled` | ✅ Automatic | – |
 | Slayer | Sterminatore | `perkSlayer` | ✅ Automatic | – |
 | Slow Metabolizer | Metabolismo Lento | `perkSlowMetabolizer` | ❌ Manual | All of its effects |
 | Smooth Talker | Lingua Sciolta | `perkSmoothTalker` | ❌ Manual | All of its effects |
-| Snake Fancier | Mangiaserpi | `perkSnakeFancier` | ❌ Manual | All of its effects |
+| Snakeater | Mangiaserpi | `perkSnakeFancier` | ❌ Manual | All of its effects |
 | Sniper | Cecchino | `perkSniper` | ❌ Manual | All of its effects |
 | Solar Powered | Energia Solare | `perkSolarPowered` | ❌ Manual | All of its effects |
 | Spiritual Healer | Guaritore Spirituale | `perkSpiritualHealer` | ❌ Manual | All of its effects |
@@ -238,8 +272,9 @@ The remaining **123 perks** have no automatic effects, so you must apply them yo
 | Super Duper | Super Duper | `perkSuperDuper` | ❌ Manual | All of its effects |
 | Super Slam | Super Schianto | `perkSuperSlam` | ❌ Manual | All of its effects |
 | Suppressor | Soppressore | `perkSuppressor` | 🟡 Partial | The button in the damage popup spends the AP; the suppressed enemy's lower damage is applied by the GM. |
+| Survival Shortcut | Scorciatoia di Sopravvivenza | `perkSurvivalShortcut` | ❌ Manual | All of its effects |
 | Tag! | Specialista! | `perkTag` | ✅ Automatic | – |
-| Taking One for the Team | Farsi in Quattro | `perkTakingOneForTheTeam` | 🟡 Partial | From rank 2 the ▶ button adds the AP; the rank 1 CD roll and the rank 3 re-rolls are not applied: apply them yourself. |
+| Taking One for the Team | Sacrificarsi per la Squadra | `perkTakingOneForTheTeam` | 🟡 Partial | From rank 2 the ▶ button adds the AP; the rank 1 CD roll and the rank 3 re-rolls are not applied: apply them yourself. |
 | Tenderizer | Inteneritore | `perkTenderizer` | 🟡 Partial | The button in the damage popup spends the AP; the extra CD against the vulnerable enemy are added yourself. |
 | Terrifying Presence | Presenza Terrificante | `perkTerrifyingPresence` | ❌ Manual | All of its effects |
 | Thirst Quencher | Dissetante | `perkThirstQuencher` | ❌ Manual | All of its effects |
@@ -247,13 +282,14 @@ The remaining **123 perks** have no automatic effects, so you must apply them yo
 | Toughness | Robustezza | `perkToughness` | ✅ Automatic | – |
 | True Friends | Veri Amici | `perkTrueFriends` | ❌ Manual | All of its effects |
 | Vaccinated | Vaccinato | `perkVaccinated` | ❌ Manual | All of its effects |
+| What Rads? | Quali Rad? | `perkWhatRads` | ❌ Manual | All of its effects |
 
 </details>
 
-### Trait effects (~45% without an implementation)
+### Trait effects (~46% without an implementation)
 
-As of **2026-11-26**, the app applies the effects of **45 of 94 trait entries** automatically.
-**6 more are partly automated**, and **43** have no automatic effects.
+As of **2026-12-17**, the app applies the effects of **48 of 94 trait entries** automatically.
+**3 more are partly automated**, and **43** have no automatic effects.
 A trait can have several entries (for example one per origin-specific effect), and each entry is counted separately.
 
 <details>
@@ -263,10 +299,10 @@ The same three states as for perks (✅ Automatic, 🟡 Partial, ❌ Manual) app
 
 | English name | Italian name | ID | Effects | What you apply yourself |
 |---|---|---|---|---|
-| 10mm Automatic Pistol | Pistola Automatica 10mm | `traitMrHandyAutomaticPistol` | ✅ Automatic | – |
+| 10mm Auto Pistol | Pistola Automatica 10mm | `traitMrHandyAutomaticPistol` | ✅ Automatic | – |
 | Brahmin Baron | Barone dei Bramini | `traitBrahminBaron` | ❌ Manual | All of its effects |
-| Built to Destroy | Costruito per Distruggere | `traitBuiltToDestroy` | 🟡 Partial | The lower damage threshold for critical hits is not applied: apply it yourself. |
-| Circular Saw | Sega Circolare | `traitMrHandyCircularSaw` | ✅ Automatic | – |
+| Built to Destroy | Costruito per Distruggere | `traitBuiltToDestroy` | 🟡 Partial | The lower damage threshold for critical hits (to cause an injury) is not applied: apply it yourself. |
+| Buzz-Saw | Sega Circolare | `traitMrHandyCircularSaw` | ✅ Automatic | – |
 | Claustrophobia | Claustrofobia | `traitClaustrophobia` | ❌ Manual | All of its effects |
 | Come Rain or Shine | Con la Pioggia o con il Sole | `traitComeRainOrShine` | ❌ Manual | All of its effects |
 | Designed for the Frontline: Carry Weight | Progettato per il Fronte: Peso Trasportabile | `traitDesignedForTheFrontline_carryWeight` | ✅ Automatic | – |
@@ -278,7 +314,7 @@ The same three states as for perks (✅ Automatic, 🟡 Partial, ❌ Manual) app
 | Educated | Educato | `traitEducated` | ✅ Automatic | – |
 | Extra Perk | Talento Extra | `traitExtraPerk` | ✅ Automatic | – |
 | Fast Shot | Colpo Veloce | `traitFastShot` | ❌ Manual | All of its effects |
-| Flamethrower | Lanciafiamme | `traitMrHandyFlamethrower` | ✅ Automatic | – |
+| Flamer | Lanciafiamme | `traitMrHandyFlamethrower` | ✅ Automatic | – |
 | Forced Evolution: Immunity | Evoluzione Forzata: Immunità | `traitForcedEvolution_immunity` | ✅ Automatic | – |
 | Forced Evolution: Physiology | Evoluzione Forzata: Fisiologia | `traitForcedEvolution_physiology` | ✅ Automatic | – |
 | Forced Evolution: Skill Limit | Evoluzione Forzata: Limite Abilità | `traitForcedEvolution_skillLimit` | ✅ Automatic | – |
@@ -293,10 +329,10 @@ The same three states as for perks (✅ Automatic, 🟡 Partial, ❌ Manual) app
 | Hoarder | Accumulatore | `traitHoarder` | ✅ Automatic | – |
 | Home on the Range | Casa nella Prateria | `traitHomeOnTheRange` | ❌ Manual | All of its effects |
 | Hot Blooded | Sangue Caldo | `traitHotBlooded` | ✅ Automatic | – |
-| Jinxed | Iettatore | `traitJinxed` | 🟡 Partial | Attackers' complication range is not increased against you: apply it yourself. |
+| Jinxed | Iettatore | `traitJinxed` | 🟡 Partial | Attackers' complication range is not increased against you: tell your GM to apply it. |
 | Kamikaze | Kamikaze | `traitKamikaze` | ❌ Manual | All of its effects |
 | Laser Emitter | Emettitore Laser | `traitMrHandyLaserEmitter` | ✅ Automatic | – |
-| Loose Cannon | Cannone Sfrenato | `traitLooseCannon` | ❌ Manual | All of its effects |
+| Loose Cannon | Mina Vagante | `traitLooseCannon` | ❌ Manual | All of its effects |
 | Mark I Securitron: Arm Attachments | Securitron Mark I: Accessori delle Braccia | `traitMarkISecuritron_armAttachments` | ✅ Automatic | – |
 | Mark I Securitron: Balance | Securitron Mark I: Equilibrio | `traitMarkISecuritron_balance` | ❌ Manual | All of its effects |
 | Mark I Securitron: Carry Weight | Securitron Mark I: Peso Trasportabile | `traitMarkISecuritron_carryWeight` | ✅ Automatic | – |
@@ -309,7 +345,7 @@ The same three states as for perks (✅ Automatic, 🟡 Partial, ❌ Manual) app
 | Mister Handy Robot: Mobility | Robot Mister Handy: Mobilità | `traitMisterHandyRobot_mobility` | ❌ Manual | All of its effects |
 | Mister Handy Robot: Needs | Robot Mister Handy: Necessità | `traitMisterHandyRobot_needs` | ❌ Manual | All of its effects |
 | Mister Handy Robot: Senses | Robot Mister Handy: Sensi | `traitMisterHandyRobot_senses` | ❌ Manual | All of its effects |
-| More Than Human: Additional Tag Skill | Più che Umano: Abilità Tag aggiuntiva | `traitMoreThanHuman_tagSkill` | ✅ Automatic | – |
+| More Than Human: Additional Tag Skill | Più che Umano: Specialità Aggiuntiva | `traitMoreThanHuman_tagSkill` | ✅ Automatic | – |
 | More Than Human: Immunities | Più che Umano: Immunità | `traitMoreThanHuman_immunities` | ✅ Automatic | – |
 | More Than Human: Physiology | Più che Umano: Fisiologia | `traitMoreThanHuman_physiology` | ❌ Manual | All of its effects |
 | More Than Human: Recall Code | Più che Umano: Codice di Richiamo | `traitMoreThanHuman_recallCode` | ❌ Manual | All of its effects |
@@ -323,7 +359,7 @@ The same three states as for perks (✅ Automatic, 🟡 Partial, ❌ Manual) app
 | Necrotic Post-Human: Survival | Post-Umano Necrotico: Sopravvivenza | `traitNecroticPostHuman_tagSkill` | ✅ Automatic | – |
 | Nomad | Nomade | `traitNomad` | 🟡 Partial | Survival rerolls, ignoring the first complication on Survival tests, and the Barter and Speech changes in settlements are not applied: apply them yourself. |
 | Part of the Family | Parte della Famiglia | `traitPartOfTheFamily` | ❌ Manual | All of its effects |
-| Pliers | Tenaglia | `traitMrHandyPliers` | ✅ Automatic | – |
+| Pincer | Tenaglia | `traitMrHandyPliers` | ✅ Automatic | – |
 | Protect or Destroy: Carry Weight | Proteggere o Distruggere: Peso Trasportabile | `traitProtectOrDestroy_carryWeight` | ✅ Automatic | – |
 | Protect or Destroy: Hazard Reroll | Proteggere o Distruggere: Rilancio Pericoli | `traitProtectOrDestroy_hazardReroll` | ❌ Manual | All of its effects |
 | Protect or Destroy: Immunities | Proteggere o Distruggere: Immunità | `traitProtectOrDestroy_immunities` | ✅ Automatic | – |
@@ -356,20 +392,20 @@ The same three states as for perks (✅ Automatic, 🟡 Partial, ❌ Manual) app
 | Vault Kid: Disease Resistance | Figlio del Vault: Resistenza alle Malattie | `traitVaultKid_diseaseResistance` | ❌ Manual | All of its effects |
 | Vault Kid: Education | Figlio del Vault: Educazione | `traitVaultKid_education` | ✅ Automatic | – |
 | Vault Kid: Experiment | Figlio del Vault: Esperimento | `traitVaultKid_experiment` | ❌ Manual | All of its effects |
-| Wild Wasteland | Terre Desolate Selvagge | `traitWildWasteland` | ❌ Manual | All of its effects |
+| Wild Wasteland | Zona Contaminata Selvaggia | `traitWildWasteland` | ❌ Manual | All of its effects |
 
 </details>
 
-> **What the name colours mean:**
-> - **Error colour** (not implemented, ❌ Manual): the perk or trait **can still be selected**, provided its normal selection requirements are met. It has **no automatic effects** in the app, so you must apply them yourself.
-> - **Warning colour** (partial, 🟡 Partial): some effects are automated, the note under the description says which ones you must apply yourself.
-> - **Default colour** (✅ Automatic): nothing to apply by hand.
->
-> The status column is the reference for each entry.
+In the app, the colour of a perk or trait name shows its status: see [Perks and traits](GUIDE.md#perks-and-traits).
 
 ### DLC origins
 
-Origins can be selectable even when their rules are incomplete, particularly DLC origins. Tribal and NCR support also has remaining TODOs; **selection alone is not a promise of full automation**.
+Origins can be selectable even when their rules are incomplete, particularly DLC origins: **selection alone is not a promise of full automation**. The fixed traits of most origins are in the trait status list above, with what you still apply yourself. Some origin traits are not in the app at all yet:
+
+- **Commonwealth Minuteman:** *United We Stand* (the bonus Energy Weapons or Small Guns tag skill, +1 damage resistance in cover, the settlement bonuses).
+- **Child of Atom:** *Rad Sponge* (the extra perk at level 1, base Radiation damage resistance 1, Radiation Points).
+- **Brotherhood Outcast:** *The Chain that Breaks* (the extra Energy Weapons, Science or Repair tag skill, the extra junk and loot roll).
+- **Protectron:** its built-in weapons (claws, shock hand…) are not given by the origin.
 
 ### Aid item consumption
 
@@ -377,39 +413,27 @@ Aid items cannot currently be consumed with a working one-click action. Automati
 
 ### Power armor
 
-Dedicated power armor data and rule support are not implemented.
+Frames and pieces work (see [Wearing power armor](GUIDE.md#wearing-power-armor)). Not implemented yet: fusion core charges and consumption, the sealed environment, immunity to falling damage, and power armor mods (so no STR 13 from Motion-Assist Servos).
 
 ### Magazines and rare books
 
-Every Corebook magazine issue and every Wanderers rare book is in the item list (Other → Magazines / Rare Books), with its temporary and learned perk text. A rare book can be read from its card: after confirming the hour spent reading, the book is used up and its rare perk is unlocked. The Wanderers rare perks are in the perk list with a "Rare book" requirement and can be taken once unlocked. Reading magazines, tracking used or learned magazine perks, and most rare perks' mechanics are not implemented yet. Arms Breaking, Exploding Palm and Hack and Slash have a button in the damage popup that spends their AP; their effect on the enemy is applied at the table. Retribution (rare) has a ▶ button that adds its AP and HP.
+Rare books can be read (see [Rare books](GUIDE.md#rare-books)). Reading magazines, tracking used or learned magazine perks, and most rare perks' mechanics are not implemented yet.
 
 ## ...and will not be implemented anytime soon
 
 These features are not on the near-term roadmap and may remain outside the app's scope or require manual handling.
 
-### ~~A "Party" system~~
+### Party mechanics
 
-~~The app runs locally, with no backend, shared party, or connection to other players or a Game Master. There is no cloud synchronization.~~
-
-The party now exists in a limited form, but **party mechanics will be one of the last things to be implemented**. The current implementation allows **cross-party PA tracking**: players in the same group can see the shared group PA. Dice rolls and the perk buttons in the damage popup spend and add PA on their own; everything else is changed **manually**. A Game Master can follow the party from the [Overseer console](#-features) (beta). See [Party and Action Points](#party-and-action-points-pa).
-
-> **Party PA tracking is experimental (beta).** It may lose data, show stale values, or fail to sync. Do not rely on it as the official record.
+A party exists for the shared group PA, sending items and the [Overseer console](GUIDE.md#overseer-gm-console-beta) (beta): see [Party and Action Points](GUIDE.md#party-and-action-points-pa). Other **party mechanics will be one of the last things to be implemented**.
 
 ### Automatic Action Points tracking outside dice rolls
 
-Dice rolls update the PA on their own: d20s bought on a test, extra damage dice bought with AP, and the AP a test generates when you set its difficulty. Perk and weapon buttons in the damage popup (Gun Fu, Suppressor, Tenderizer, Quick Hands, Disarm…) spend their AP too. Every other spend (information, extra actions, perks used outside a roll) and the GM's AP are changed **manually** with the `+` and `-` buttons in the PA box. See [Party and Action Points](#party-and-action-points-pa).
+Dice rolls and the perk and weapon buttons spend and add PA on their own (see [Party and Action Points](GUIDE.md#party-and-action-points-pa)). Every other spend (information, extra actions, perks used outside a roll) and the GM's AP are changed **manually** with the `+` and `-` buttons in the PA box.
 
 ### "Scene" mechanics
 
-The app does not track when a scene starts or ends. Timing, eligibility, and once-per-scene limits must be handled by you and your GM.
-
-Some effects already have **manual activation buttons** that handle part of their rules:
-
-- **Rite of Passage:** rolls one combat die; confirming an effect restores one Luck, up to the character's maximum.
-- **Mother Wasteland:** spends one Luck when you confirm activation.
-- **Mysterious Stranger:** opens its special skill roller and spends one Luck only when the first roll is made, not merely when the popup opens.
-
-**These buttons do not enforce scene limits or replace GM decisions.** For example, it is still up to you to use Rite of Passage only when its once-per-scene conditions are met.
+The app does not track when a scene starts or ends. Timing, eligibility, and once-per-scene limits must be handled by you and your GM, also for the [manual activation buttons](GUIDE.md#perks-and-traits) of some perks and traits.
 
 ---
 
@@ -443,14 +467,15 @@ Some effects already have **manual activation buttons** that handle part of thei
     - **Gambling rolls:** games of chance with the tabletop rules (Royal Flush, New Vegas): a Luck + skill test, or a d20 bet for craps and roulette, which stakes no caps and wins 1–3 AP. A win pays the stake again (×2) and can spend AP on Double Downs (×3, ×3.5, ×3.75) (not in blackjack and Caravan, which win The Pot), Alternative Bets (an item) and Favors, mixed freely; a loss reminds the GM that it may cost more than the stake. Caravan is an opposed test: the GM enters the opponent's successes. Each Play settles the previous hand, a Hand line shows its caps and the total counts every hand until the popup closes (blackjack and Caravan too). A second entry uses homebrew rules: stake presets fill in the successes needed and the complication range and suggest the caps to bet, all still editable; the type of game sets the skill; a win doubles the bet, or pays the multiplier the GM sets. Games between several players are not supported yet.
     - **At the table:** blackjack against the dealer and a Caravan card game against the computer, for caps. Closing in the middle of a hand returns its bet.
     - **Holotapes:** two original arcade games, Scav Dash (dodge hazards on a three-lane road) and Sky Sentry (real-time missile defense: interceptors from three batteries, chain bursts, splitting warheads). Best scores are kept on the device.
-- **Overseer (GM) console (beta):** Settings → Characters has 3 GM slots next to the character ones. The console shows the group PA, the GM's own AP and one card per player, sorted by initiative: HP, rads, Luck, Defense and damage resistance by body part. Tap a card for the player's full sheet, read-only. Players' sheets are read from the party, also while they are offline.
-- **Action Points (PA):** dice rolls and the damage popup's perk buttons spend and add them on their own; change them manually with `+` and `-` for everything else. Group PA sharing is **experimental (beta)**. See [Party and Action Points](#party-and-action-points-pa).
+- **Overseer (GM) console (beta):** Settings → Characters lists GM slots below the character ones. The console shows the group PA, the GM's own AP and one card per player, sorted by initiative: HP, rads, Luck, Defense and damage resistance by body part. Tap a card for the player's full sheet, read-only. Players' sheets are read from the party, also while they are offline.
+- **Action Points (PA):** dice rolls and the damage popup's perk buttons spend and add them on their own; change them manually with `+` and `-` for everything else. Group PA sharing is **experimental (beta)**. See [Party and Action Points](GUIDE.md#party-and-action-points-pa).
 - **Settings:**
     - English and Italian.
     - Weight displayed in kg or lb.
     - Fallout 3 (green), New Vegas (amber), Old World Blues (blue), Dead Money (red), The Institute (white), and The Kings (purple) themes.
     - Display effects: scan lines, flicker and text glow, each off, medium or high. The old CRT setting carries over.
-    - Up to **10 character slots**, with per-character JSON import/export. See [backups and transfers](#backups-and-transfers).
+    - Up to **50 characters** (and 20 GM slots), with per-character JSON import/export. See [backups and transfers](GUIDE.md#backups-and-transfers).
+    - Several open tabs stay in step: a change saved in one is picked up by the others, each keeping its own open character.
 
 ---
 
@@ -652,94 +677,48 @@ Special thanks to [crindor7](https://github.com/crindor7) for providing the Comm
 
 ## 📝 Usage
 
-### Getting around
-
-- **STAT:** edit attributes and skills; select a skill to open the D20 roller.
-- **INV:** use the `+` next to a category to add items; use a weapon's crosshair button to open the D6 damage roller.
-- **DATA:** manage character details, perks, and traits, including supported manual actions. The **Games** sub-tab has gambling rolls with the tabletop rules, card games at the table and the holotape games.
-- **MAP:** explore New Vegas and Commonwealth and unlock locations with codes.
-- **Header:** the PA box to the left of the title shows the Action Points value (tap it to edit). HP, caps and weight are on the right; tap them to edit.
-- **Settings (gear icon)** has three sub-tabs:
-    - **Characters:** select, export, import or delete character slots.
-    - **System:** language, theme, region, weight unit (kg or lb), display effects (scan lines, flicker, glow), and Reset Memory.
-    - **Party:** create or join a group, and see its members. See [Party and Action Points](#party-and-action-points-pa).
-- **Companion (person icon):** appears only when the active character has companions.
-
-On mobile, one tab is displayed at a time. On desktop-sized screens, STAT stays in the left panel while the other selected tab appears on the right.
-
-### Party and Action Points (PA)
-
-> **Partly automatic.** Dice rolls change the PA on their own:
-> - **D20:** each d20 bought costs its AP (1, 2, 3) when you roll. If the pool has fewer, it stops at 0: the rest is paid by giving AP to the GM, as the rules allow. Cautious Nature gives its free re-roll when some of that AP came from the pool, Daring Nature when some went to the GM; free re-rolls left are shown under the dice.
-> - **D20 with a difficulty:** the successes above the difficulty are added when the popup closes or opens the damage roll, on your own tests only (not a companion's or the Mysterious Stranger's). Without a difficulty the popup only counts successes.
-> - **Only d20s bought on a test can be paid by giving AP to the GM.** Every other spend below needs the AP in the pool: a die or a button the pool cannot pay stays disabled.
-> - **D6:** extra damage dice bought with AP are paid when you roll.
-> - **Perk and weapon buttons in the damage popup** (Gun Fu, Suppressor, Tenderizer, Exploding Palm, Arms Breaking, Hack and Slash, Quick Hands, Disarm): the confirmation shows the AP used against the pool and takes them out. Gun Fu and Hack and Slash let you pick how many targets at once; Hack and Slash asks for the target's Defense.
-> - **Perk ▶ buttons in DATA** (Dead Man Sprinting, Gun Runner, Squad Maneuvers, Field Surgeon, Quack Surgeon, Green Thumb, Light Step, Miss Fortune): spend the AP you choose (Miss Fortune offers only the extra d20s the pool can pay). Retribution, Retribution (rare), Taking One for the Team and Grim Reaper's Sprint add theirs.
->
-> Everything else (a scene change, a GM decision, other spends) is changed only when you press `+` or `-`. Keep the count in step with your table yourself.
-
-**Where to find it:** the PA box to the left of the title shows the current value. Tap it to open the PA popup.
-
-**Without a party:** PA are stored on the character. Each character has its own value.
-
-**With a party:**
-
-1. In **Settings → Party**, create a group or enter a code shared by your table.
-2. The group PA is **one shared value** (0–6, +1 for every member with Inspirational): every `+`/`-` changes it for everyone, and the latest change wins. If two players press `+` at the same moment, the pool grows by 1, not 2 (they were most likely adding the same AP). Groups from earlier versions keep the value they had: until someone changes it, the app shows the old total.
-3. The Settings → Party list shows every member, with whether they are **online** (a heartbeat in the last few minutes) or **offline** (with the last time the app was open).
-4. Changes are saved on this device at once and sent to public Nostr relays. The popup shows whether they are **synced**, **waiting to sync**, or **offline** (the value is kept on the device and sent later).
-5. **Send items (beta):** long-press an item in the inventory and tap the send button to give it (or part of a stack) to another member. The item leaves your inventory at once; if no relay can be reached it comes back. The recipient gets it as soon as their app is open, also if they were offline when it was sent. Items arrive unequipped, with their mods and custom name. Granted and unacquirable items cannot be sent.
-
-**Limits to know about:**
-
-- **Anyone with the code can join**, read the member list and change the group PA. Share the code only with your table.
-- The relays are third-party services with no guarantee of keeping data. The app also keeps a copy on each device, so the last value comes back when that device opens the app.
-- "Latest" is decided by time. The app corrects a phone clock that is wrong (it compares it with the website's server when it connects), so a wrong date or time on one phone does not break the sync. Without a network at start-up the phone clock is used as it is.
-- A phone that is locked or in the background sends no heartbeat, so it can appear **offline** while its player is still at the table.
-- Leaving a group or deleting a character is recorded on the relays only if the device is online; otherwise it is retried later.
-- An item sent to a player who does not open the app within **30 days** is lost: the relays drop the transfer.
-- A pool above 6 (Inspirational) is not seen by members on an older version of the app until they update.
-- **Published data:** names, origin, level, the group PA value each member set, a heartbeat, the items sent between members and each member's full character sheet (for the Overseer console, encrypted with a key derived from the group's code) are published to the public relays above, where they can be read by anyone who has the group's code.
-- Party features have not been tested on many devices or networks. Treat the group PA as a helper, not as the official record.
-
-### Backups and transfers
-
-> **Your characters exist only in local browser/app storage (`localStorage`). There is no account, server backup, or automatic synchronization. Export JSON backups regularly and keep them outside the browser. Installing the PWA is not a backup.**
-
-Settings contains 10 character slots. Select a slot to switch characters; selecting an empty slot creates a default character.
-
-To back up or move a character:
-
-1. In Settings, use the occupied slot's export/download button to save that character as JSON. Repeat for each character you want to keep.
-2. On the destination browser or device, open Settings and import the JSON into the desired slot.
-3. Check the imported character before deleting the original or its backup.
-
-**Import replaces the chosen slot without a separate overwrite confirmation. Export an occupied slot before importing over it.**
-
-Different devices, browsers, and browser profiles have separate storage. Clearing site data, deleting a character, or using **Reset Memory** can remove saved data. Do not rely on browser storage as your only copy.
+How to use each tab is explained in the **[guide](GUIDE.md)**. Quick answers to common questions (backups, mods, currencies, party…) are in the **[FAQ](FAQ.md)**.
 
 ---
 
-## Rulebook corrections and interpretations
+## House rules and rulebook interpretations
 
-These are current app choices or workarounds, **not official errata**. Check them with your GM.
+Our own errata: places where the app knowingly departs from the printed rules, or picks one value where the manuals disagree or say nothing. They are **not official errata** (official errata are applied separately and always win over the manuals). Check them with your GM.
 
-- **Arc Welder:** uses `ammoFusionCell` because `ammoElectronChargePack` could not be found in the manuals.
-- **Musket and Assaultron Head - provisional workaround:** damage 4 and fire rate 1 instead of 5 and 0, to approximate their special rule. Mods can still reduce fire rate to 0; this needs a better solution.
+### Rule changes
+
+- **Laser Musket and Assaultron Head:** the manuals make each shot use 2 ammo, plus 1 more per capacitor mod. In the app they have damage 4 and Fire Rate 1 (instead of 5 and 0), and each capacitor gives +1 Fire Rate: "start one charge lower and add a charge per capacitor" plays the same as spending ammo on purpose, without a special rule.
 - **Tesla Rifle:** uses Wanderer's Guide stats and mods rather than Settler's Guide, providing more mods and damage rating 5 instead of 4.
-- **Cazador Sting ammunition:** rarity 3 and weight 0, which were unspecified in the manuals.
 - **Thermic Lance:** uses New Vegas stats (9 CD, Piercing 2, Vicious, Two-Handed, Parry) rather than the Wanderers' Guide stat block (6 CD, Piercing 1, Stun, Recoil 7).
-- **40mm grenade cost:** 20 caps, as in the Wanderers' Guide and New Vegas, instead of 2 in the Settlers' Guide.
-- **Pipe Bolt-Action:** Unreliable, as in the English Corebook (the Italian Corebook says Inaccurate).
+- **Arc Welder:** uses Fusion Cells, because the Electron Charge Pack could not be found in the manuals.
 - **Gatling Laser:** uses fusion cells; its Fusion Core Slot quality notes that each fusion core charge counts as 50 fusion cells.
-- **Perk requirements "don't already have a companion":** checked only when the perk is taken, not on perks you already own.
-- **Doctor's Bag:** follows the English Corebook (up to 2 additional patients during long-term care). The Italian Corebook instead says the bag is used up when two or more complications are rolled together.
-- **Maria (New Vegas):** weight 2 lbs. The manual prints 6.75 lbs, the same as Thump-Thump, which looks like a copy error for a 9mm pistol.
-- **AER14 Prototype:** weight read as 5 lbs; the manual prints "5" with no unit.
-- **NCR Ranger Combat Armor:** the manual gives the same benefits to the armor and to the helmet (+1 Reputation with NCR groups, no hot-weather exposure, gas protection). In the app only the Ranger Helmet has the gas mask effect, which also carries the gas mask's +1 difficulty on Speech tests.
 - **Targeting:** the Targeting Computer mod adds a Targeting quality (aimed targets lose cover, and the aim bonus carries to the next attack in the scene) instead of Accurate and Recon. Annabelle has the same quality built in, since the New Vegas table lists "Targeting" among its qualities.
+- **NCR Ranger Combat Armor:** the manual gives the same benefits to the armor and to the helmet (+1 Reputation with NCR groups, no hot-weather exposure, gas protection). In the app only the Ranger Helmet has the gas mask effect, which also carries the gas mask's +1 difficulty on Speech tests.
 - **New Vegas outfits:** the Boomer Jumpsuit is clothing (armor can be worn over it); Great Khan Armor, King's Outfit, Powder Ganger Outfit, Ranger Outfit and Spacesuit are outfits.
+- **Power armor weight and STR:** until fusion core charges are tracked, a worn frame counts as powered: the frame and the pieces mounted on it weigh nothing (carried, they weigh their full weight), and STR is 11 for skill tests, carry weight and melee damage.
+- **Power armor STR:** the manual replaces the wearer's STR with the frame's 11. In the app a wearer whose own STR is higher keeps it (STR = the higher of 11 and their own). In edit mode the STR gear shows and changes the character's own value.
+- **Perk requirements "don't already have a companion":** checked only when the perk is taken, not on perks you already own.
+
+### Where the manuals disagree or say nothing
+
+Value used by the app in bold.
+
+- **Pipe Bolt-Action:** **Unreliable**, as in the English Corebook (the Italian Corebook says Inaccurate).
+- **Doctor's Bag:** follows the English Corebook (**up to 2 additional patients** during long-term care). The Italian Corebook instead says the bag is used up when two or more complications are rolled together.
+- **Maria (New Vegas):** weight **2 lbs**. The manual prints 6.75 lbs, the same as Thump-Thump, which looks like a copy error for a 9mm pistol.
+- **AER14 Prototype:** weight read as **5 lbs**; the manual prints "5" with no unit.
+- **40mm Grenade Round cost:** **20 caps**, as in the Wanderers' Guide and New Vegas, instead of 2 in the Settlers' Guide.
+- **Cazador Sting ammunition:** rarity **3** and weight **0**, which the manuals do not give.
+- **Generic Syringer Ammo cost:** the manual says "Varies": shown as **?**.
+- **Stimpak Diffuser:** **100 caps, 1 lb**, as in the Corebook "other consumables" table and the Italian table (the English chem table says 200 caps, under 1 lb).
+- **Wanderers Gecko Meat:** irradiated is printed as "CD" with no number: **1**.
+- **Marklee Magic:** heals "2 CD" HP, which the HP column cannot hold: **0 HP in the column**, the heal is in the effect text.
+- **Weapon mod perks** where the stat table and the crafting recipe disagree: Large Magazine **Gun Nut 2** (recipe: 1); Machete Serrated Blade **Blacksmith 1** (table: 2); Chainsaw Flamer **Blacksmith 3** (recipe: 2); K9000 Mentat Chow **Science! 2** (recipe: 1).
+- **Pocketed / Deep Pocketed:** **no perk / Armorer 2**, as in the English recipe (the Italian table says Armorer 1 for both).
+- **Board Bladed cost:** **+12**, as in the Italian Corebook (English: +10). **Pipe Wrench Heavy weight:** **the Italian Corebook's value** (English: +7 lbs).
+- **K9000 and Zap Glove mods:** the manual gives no slots. Mentat Chow is a **receiver**, Resla Roil a **capacitor**, the Zap Glove mods share the **melee slot** (only one at a time).
+- **Under power armor:** clothing (such as the Brotherhood of Steel Uniform, the T-45's underarmor bodysuit) can be worn under power armor pieces; armor, outfits and headgear cannot.
+- **Mod descriptors** are copied as printed even where they look like typos: "Snub-noses", "Bayoneted Shredding".
 
 ---
 
@@ -747,7 +726,7 @@ These are current app choices or workarounds, **not official errata**. Check the
 
 ### Want to report a bug?
 
-[Open an issue on GitHub](https://github.com/vittoema96/vittoema96.github.io/issues). Include reproduction steps, expected/actual behavior, browser/device, and language/theme when relevant. Feature requests are welcome too. If sharing an exported character, use a minimal reproduction and remove personal information first.
+[Open a bug report](https://github.com/vittoema96/vittoema96.github.io/issues/new?template=bug_report.yml): the form asks for the steps, what you expected, what happened and your device. Missing rules have [their own form](https://github.com/vittoema96/vittoema96.github.io/issues/new?template=rule_request.yml). If sharing an exported character, use a minimal reproduction and remove personal information first.
 
 ### Refactoring walkthrough
 

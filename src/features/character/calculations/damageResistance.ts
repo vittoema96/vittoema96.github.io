@@ -3,6 +3,7 @@ import { CharacterItem } from '@/features/character/model/types.ts';
 import { DamageResistanceMap, GenericBodyPart } from '@/features/item/types.ts';
 import { isType } from '@/features/item/utils.ts';
 import { mapItemLocations } from '@/features/item/apparel.ts';
+import { getArmorPieceStatus, isFrameWorn, isPowerArmorPiece } from '@/features/item/powerArmor.ts';
 import type { Origin } from '@/features/character/origins/types';
 import { getLocationDRBonus, hasRadiationImmunity } from '@/features/character/feats/rules';
 import { PerkId } from '@/features/character/feats/perks.ts';
@@ -28,6 +29,12 @@ export function calculateDamageResistances(
         ]),
     ) as Record<GenericBodyPart, DamageResistanceMap>;
 
+    // A Power Armor piece mounted on the worn frame replaces the wearer's DR on its locations
+    // while it is intact; once damaged, hits strike the wearer (Corebook p.140, Ablative
+    // Resilience). Frameless pieces (NCR Salvaged) are plain armor.
+    const frameWorn = isFrameWorn(items);
+    const armorPieceDR: Partial<Record<GenericBodyPart, DamageResistanceMap>> = {};
+
     // Calculate DR from equipped items only (with mods applied)
     // Use MAX value between under and over layers for each damage type
     items.forEach(item => {
@@ -48,6 +55,19 @@ export function calculateDamageResistances(
         // Get locations this item covers
         const locations = mapItemLocations(itemData.LOCATIONS_COVERED, item.side);
 
+        if (frameWorn && isPowerArmorPiece(itemData)) {
+            if (!getArmorPieceStatus(item)?.broken) {
+                for (const location of locations) {
+                    armorPieceDR[location] = {
+                        physical: itemData.PHYSICAL_RES,
+                        energy: itemData.ENERGY_RES,
+                        radiation: itemData.RADIATION_RES,
+                    };
+                }
+            }
+            return;
+        }
+
         // Use MAX between current DR and item DR for each damage type
         locations.forEach(location => {
             if (locationsDR[location]) {
@@ -66,6 +86,12 @@ export function calculateDamageResistances(
             }
         });
     });
+
+    for (const [location, dr] of Object.entries(armorPieceDR)) {
+        if (locationsDR[location as GenericBodyPart]) {
+            locationsDR[location as GenericBodyPart] = { ...dr };
+        }
+    }
 
     const drBonus = getLocationDRBonus(special, items, perks, traits, origin, { isEncumbered });
     const implantDR = getImplantDamageResistance(implants);

@@ -36,10 +36,30 @@ const EFFECT_LEVEL_LABEL: Record<EffectLevel, string> = {
     high: 'displayHigh',
 };
 
-/** Opens a new GitHub issue. No character data is sent: the link carries no parameters. */
-const BUG_REPORT_URL = 'https://github.com/vittoema96/vittoema96.github.io/issues/new';
+const REPO_URL = 'https://github.com/vittoema96/vittoema96.github.io';
+/** A new GitHub bug report. No character data is sent: the link carries only the template. */
+const BUG_REPORT_URL = `${REPO_URL}/issues/new?template=bug_report.yml`;
+const GUIDE_URL = `${REPO_URL}/blob/main/GUIDE.md`;
+const FAQ_URL = `${REPO_URL}/blob/main/FAQ.md`;
 
-/** Settings → System: language, theme, region, units, display and sound, bug report, reset. */
+/** A secondary button that opens a GitHub page in another tab. */
+function ExternalLinkButton({ href, label }: Readonly<{ href: string; label: string }>) {
+    return (
+        <a
+            className={`${buttonClassName({ variant: 'secondary' })} buttonlike`}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            {label}
+        </a>
+    );
+}
+
+/**
+ * Settings → System: language, theme, region, units, display and sound, bug report, guide and
+ * FAQ, reset.
+ */
 function SystemSettings() {
     const { t } = useTranslation();
     const { showConfirm } = usePopup();
@@ -219,15 +239,12 @@ function SystemSettings() {
 
             <hr />
 
-            {/* Bug report: opens a new GitHub issue in another tab */}
-            <a
-                className={`${buttonClassName({ variant: 'secondary' })} buttonlike`}
-                href={BUG_REPORT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                {t('reportBug')}
-            </a>
+            {/* Bug report, then the guide and the FAQ, each in another tab */}
+            <ExternalLinkButton href={BUG_REPORT_URL} label={t('reportBug')} />
+            <div className="row l-distributed">
+                <ExternalLinkButton href={GUIDE_URL} label={t('appGuide')} />
+                <ExternalLinkButton href={FAQ_URL} label={t('faq')} />
+            </div>
 
             {/* Reset Memory */}
             <Button variant="danger" onClick={handleResetMemory}>

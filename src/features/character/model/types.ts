@@ -7,6 +7,7 @@ import type {
     ItemType,
     Side,
 } from '@/features/item/types.ts';
+import type { PowerArmorState } from '@/features/item/powerArmor.ts';
 import type { SpecialMap } from '@/features/character/model/special.ts';
 import type { ImplantId } from '@/features/character/model/implants.ts';
 import type { SkillType } from '@/features/character/model/skills.ts';
@@ -51,6 +52,10 @@ export interface CharacterItem {
      * CUSTOM_DEFINITION_ID). Saved with the stack; read through getItemDefinition.
      */
     definition?: ItemDefinition | undefined;
+    /** Power Armor piece: health points lost (missing = undamaged). */
+    armorDamage?: number | undefined;
+    /** Power Armor piece: damaged by a critical hit, even with health points left. */
+    armorBroken?: boolean | undefined;
 }
 
 /**
@@ -176,6 +181,8 @@ export interface Character
     meleeDamage: number;
 
     locationsDR: Record<GenericBodyPart, Record<DamageType, number>>;
+    /** Worn Power Armor: frame and mounted pieces with their health points. */
+    powerArmor: PowerArmorState;
 }
 
 export type RollerType = 'companion' | 'mysteriousStranger' | undefined;

@@ -38,7 +38,8 @@ export const APPAREL_CATEGORIES = [
     'legionaryArmor',
     'woodArmor',
 
-    'powerArmor', // TODO check, unsure how to handle it
+    // Power Armor pieces and the frame they are mounted on (ARMOR_SET 'frame')
+    'powerArmor',
 ] as const;
 export const AID_CATEGORIES = ['food', 'drinks', 'chems', 'misc'] as const;
 export const AMMO_CATEGORIES = ['ammo'] as const;
@@ -103,7 +104,7 @@ export type ItemCategory =
 // *---- MAP TYPE -> CATEGORIES ----*
 export const ITEM_TYPE_MAP: Record<ItemType, readonly ItemCategory[]> = {
     weapon: WEAPON_CATEGORIES,
-    apparel: APPAREL_CATEGORIES.filter(category => category !== 'powerArmor'), // TODO fix it once powerArmor gets implemented
+    apparel: APPAREL_CATEGORIES,
     aid: AID_CATEGORIES,
     ammo: AMMO_CATEGORIES,
     mod: MOD_CATEGORIES,

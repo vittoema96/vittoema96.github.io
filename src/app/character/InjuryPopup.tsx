@@ -4,6 +4,7 @@ import Button from '@/shared/ui/Button.tsx';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { INJURY_KIND, InjuryKind } from '@/features/character/model/injuries.ts';
 import type { GenericBodyPart } from '@/features/item/types.ts';
+import ArmorPieceControls from '@/app/character/ArmorPieceControls.tsx';
 import './InjuryPopup.css';
 
 const PENALTY_KEY: Readonly<Record<InjuryKind, string>> = {
@@ -19,13 +20,15 @@ export interface InjuryPopupProps {
 }
 
 /**
- * The injury of one body location (at most one): the penalty it imposes, its state, and the
- * actions that apply to it (Add, Treat/Reopen, Heal).
+ * One body location, in sections with their own actions: the Power Armor piece mounted on it,
+ * when there is one (its HP and damaged state), then its injury (at most one): the penalty it
+ * imposes, its state, and Add, Treat/Reopen, Heal. The footer only closes.
  */
 function InjuryPopup({ location, onClose }: Readonly<InjuryPopupProps>) {
     const { t } = useTranslation();
     const { character, updateCharacter, readOnly } = useCharacter();
     const injury = character.injuries.find(i => i.location === location);
+    const armorPiece = character.powerArmor.pieces[location];
 
     const addInjury = () =>
         updateCharacter(prev =>
@@ -68,18 +71,22 @@ function InjuryPopup({ location, onClose }: Readonly<InjuryPopupProps>) {
     }
 
     return (
-        <BasePopup title={location} onClose={onClose} footerChildren={actions}>
+        <BasePopup title={location} onClose={onClose}>
             <div className="stack injury-popup">
-                <p className="injury-popup__penalty">{t(PENALTY_KEY[INJURY_KIND[location]])}</p>
-                <p className={`injury-popup__state${stateClass}`}>
-                    {injury && (
-                        <i
-                            className={`fas ${injury.treated ? 'fa-bandage' : 'fa-droplet'}`}
-                            aria-hidden="true"
-                        />
-                    )}{' '}
-                    {t(stateKey)}
-                </p>
+                {armorPiece && <ArmorPieceControls piece={armorPiece} />}
+                <div className="stack injury-popup__injury">
+                    <p className="injury-popup__penalty">{t(PENALTY_KEY[INJURY_KIND[location]])}</p>
+                    <p className={`injury-popup__state${stateClass}`}>
+                        {injury && (
+                            <i
+                                className={`fas ${injury.treated ? 'fa-bandage' : 'fa-droplet'}`}
+                                aria-hidden="true"
+                            />
+                        )}{' '}
+                        {t(stateKey)}
+                    </p>
+                    {actions && <div className="injury-popup__actions">{actions}</div>}
+                </div>
             </div>
         </BasePopup>
     );

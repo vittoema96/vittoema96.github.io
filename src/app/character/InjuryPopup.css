@@ -14,3 +14,8 @@
 .injury-popup__state.is-treated {
     color: var(--warning-color);
 }
+/* The injury's actions, under its state, as wide as the popup */
+.injury-popup__actions {
+    display: flex;
+    gap: var(--space-m);
+}

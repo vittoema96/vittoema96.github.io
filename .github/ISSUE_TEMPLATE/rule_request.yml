@@ -1,0 +1,23 @@
+name: Missing rule
+description: Ask for a perk, trait, origin, item or rule the app does not apply yet.
+title: '[Rule] '
+labels: ['enhancement']
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Check the ["What is NOT present"](https://github.com/vittoema96/vittoema96.github.io#what-is-not-present) section of the README first: it lists what the app does not apply yet. There are no promised dates.
+    - type: input
+      id: rule
+      attributes:
+          label: Rule
+          description: The perk, trait, origin, item or rule (English or Italian name).
+      validations:
+          required: true
+    - type: textarea
+      id: expected
+      attributes:
+          label: What the app should do
+          description: What you have to apply by hand today, and what you would like the app to do for you.
+      validations:
+          required: true

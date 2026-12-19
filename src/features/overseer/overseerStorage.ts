@@ -10,7 +10,11 @@ import type { GroupLocal } from '@/features/party/groupSync.ts';
 export const OVERSEER_KEY = 'PB3K_overseer';
 export const GM_SLOTS_KEY = 'PB3K_overseer_slots';
 export const OVERSEER_SHEETS_KEY = 'PB3K_overseer_sheets';
-export const MAX_GM_SLOTS = 3;
+/**
+ * Hard cap on GM slots. They are a plain list: since 2026-12-19 it is written without empty
+ * entries, and older data (three numbered slots, some empty) is compacted on load.
+ */
+export const MAX_GM_SLOTS = 20;
 /** Sanity cap on the Overseer's own AP pool (the rules set no maximum). */
 export const MAX_OVERSEER_AP = 99;
 
@@ -27,7 +31,7 @@ export type GmSlot = {
 export type GmStorage = {
     /** Index of the open GM slot, or null while a character is open. */
     activeGm: number | null;
-    slots: (GmSlot | null)[];
+    slots: GmSlot[];
 };
 
 /** A member's sheet event as last read: still encrypted, with its relay time (seconds). */
@@ -51,13 +55,7 @@ const GmSlotSchema = z
     .catch(null);
 
 const GmStorageSchema = z.object({
-    activeGm: z
-        .number()
-        .int()
-        .min(0)
-        .max(MAX_GM_SLOTS - 1)
-        .nullable()
-        .catch(null),
+    activeGm: z.number().int().min(0).nullable().catch(null),
     slots: z.array(GmSlotSchema).catch([]),
 });
 
@@ -83,10 +81,7 @@ export const EMPTY_GM_SLOT: GmSlot = {
     overseerAP: 0,
 };
 
-const emptyStorage = (): GmStorage => ({
-    activeGm: null,
-    slots: Array.from({ length: MAX_GM_SLOTS }, () => null),
-});
+const emptyStorage = (): GmStorage => ({ activeGm: null, slots: [] });
 
 function readJson(key: string): unknown {
     try {
@@ -105,11 +100,17 @@ function writeJson(key: string, value: unknown) {
     }
 }
 
-/** Keeps the slot list at its fixed length and never leaves `activeGm` on an empty slot. */
+/** The slots without empty entries, within the cap; `activeGm` follows its slot (or is null). */
 function fitStorage(data: { activeGm: number | null; slots: (GmSlot | null)[] }): GmStorage {
-    const slots = Array.from({ length: MAX_GM_SLOTS }, (_, index) => data.slots[index] ?? null);
-    const activeGm = data.activeGm !== null && slots[data.activeGm] !== null ? data.activeGm : null;
-    return { activeGm, slots };
+    const open = data.activeGm === null ? null : (data.slots[data.activeGm] ?? null);
+    const slots = data.slots.filter((slot): slot is GmSlot => slot !== null).slice(0, MAX_GM_SLOTS);
+    const activeGm = open ? slots.indexOf(open) : -1;
+    return { activeGm: activeGm === -1 ? null : activeGm, slots };
+}
+
+/** Where a new GM slot goes: after the others. -1 when there are MAX_GM_SLOTS. */
+export function getNewGmSlot(slots: readonly GmSlot[]): number {
+    return slots.length < MAX_GM_SLOTS ? slots.length : -1;
 }
 
 export function loadGmStorage(): GmStorage {
@@ -140,7 +141,7 @@ export function loadGmStorage(): GmStorage {
 }
 
 export function saveGmStorage(storage: GmStorage) {
-    writeJson(GM_SLOTS_KEY, storage);
+    writeJson(GM_SLOTS_KEY, fitStorage(storage));
 }
 
 /** Cached sheets of the party `code` (sheets of another party are not returned). */

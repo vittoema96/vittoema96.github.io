@@ -3,9 +3,12 @@
  *
  * Storage layout (unchanged since the Zustand persist days, so older cached builds still read it):
  *   PB3K_character_saves = { state: { activeSlot, slots: (character | null)[] }, version: 0 }
+ * The characters are a plain list, up to MAX_SLOTS: `activeSlot` is the open one's position.
+ * Since 2026-12-19 the list is written without empty entries; older data, with empty entries
+ * (one per numbered slot), is compacted on load. Builds before then read only the first 10.
  * Item uids are never written. Unreadable data is copied to a PB3K_quarantine_* key, which the
- * user can export from Settings. An unreadable slot is also written back in place until the user
- * reuses the slot or deletes its entry. Unreadable legacy keys are left in place. Limit: when the
+ * user can export from Settings. It is also written back, after the characters, until the user
+ * deletes its quarantine entry. Unreadable legacy keys are left in place. Limit: when the
  * whole PB3K_character_saves entry is unreadable and storage also refuses the quarantine copy
  * (storage full), the next save replaces it.
  */
@@ -13,7 +16,8 @@ import type { RawCharacter } from '@/features/character/model/types.ts';
 import { createCharacter, parseSave } from '@/features/character/save/parseSave.ts';
 import { toStoredSave } from '@/features/character/save/saveFormat.ts';
 
-export const MAX_SLOTS = 10;
+/** Hard cap on characters (a save is a few KB; localStorage holds about 5 MB). */
+export const MAX_SLOTS = 50;
 export const SAVES_KEY = 'PB3K_character_saves';
 export const QUARANTINE_PREFIX = 'PB3K_quarantine_';
 const APP_KEY_PREFIX = 'PB3K';
@@ -21,11 +25,12 @@ const APP_KEY_PREFIX = 'PB3K';
 // Pre-2026 layout: one key per slot.
 const LEGACY_SLOT_PREFIX = 'character_slot_';
 const LEGACY_ACTIVE_KEY = 'character_active_slot';
+const LEGACY_SLOTS = 10;
 
 /** Data that could not be loaded, kept so the user can export it. */
 export interface QuarantinedSave {
     key: string;
-    /** Slot it came from, or null when the whole storage entry was unreadable. */
+    /** Position it was stored at, or null when the whole storage entry was unreadable. */
     slot: number | null;
     quarantinedAt: string;
     reason: string;
@@ -34,7 +39,7 @@ export interface QuarantinedSave {
 }
 
 const isValidSlot = (index: unknown): index is number =>
-    typeof index === 'number' && Number.isInteger(index) && index >= 0 && index < MAX_SLOTS;
+    typeof index === 'number' && Number.isInteger(index) && index >= 0;
 
 function readItem(key: string): string | null {
     try {
@@ -69,20 +74,20 @@ export function listQuarantined(): QuarantinedSave[] {
 }
 
 /**
- * Original data of the slots this session could not load, by slot index. saveSlots writes it
- * back in place of the empty slot, so the stored save stays intact (for example for a newer
- * build that can read it) until the user puts a character in that slot or deletes the entry.
+ * Original data of the stored characters this session could not load. saveSlots writes it back
+ * after the characters, so it stays intact (for example for a newer build that can read it)
+ * until the user deletes its quarantine entry.
  */
-const unreadableSlots = new Map<number, unknown>();
+let unreadableSaves: unknown[] = [];
 
 /**
- * Deletes a quarantine entry and stops writing its slot back. Callers save the slots right after
+ * Deletes a quarantine entry and stops writing its data back. Callers save the slots right after
  * (the store does), so the data also leaves the main entry and does not come back on restart.
  */
 export function removeQuarantined(key: string) {
     const entry = listQuarantined().find(candidate => candidate.key === key);
-    if (entry?.slot !== null && entry?.slot !== undefined) {
-        unreadableSlots.delete(entry.slot);
+    if (entry) {
+        unreadableSaves = unreadableSaves.filter(data => JSON.stringify(data) !== entry.raw);
     }
     try {
         localStorage.removeItem(key);
@@ -121,7 +126,7 @@ function migrateLegacyKeys(): string | null {
     const slots: unknown[] = [];
     const unreadable = new Set<number>();
     let found = legacyActive !== null;
-    for (let i = 0; i < MAX_SLOTS; i++) {
+    for (let i = 0; i < LEGACY_SLOTS; i++) {
         const text = readItem(`${LEGACY_SLOT_PREFIX}${i}`);
         if (text === null) {
             slots.push(null);
@@ -149,7 +154,7 @@ function migrateLegacyKeys(): string | null {
         return text;
     }
     localStorage.removeItem(LEGACY_ACTIVE_KEY);
-    for (let i = 0; i < MAX_SLOTS; i++) {
+    for (let i = 0; i < LEGACY_SLOTS; i++) {
         if (!unreadable.has(i)) {
             localStorage.removeItem(`${LEGACY_SLOT_PREFIX}${i}`);
         }
@@ -158,14 +163,15 @@ function migrateLegacyKeys(): string | null {
 }
 
 /**
- * Reads every slot through parseSave. The active slot always holds a character: when the stored
- * active slot is unreadable, the first free slot becomes active, so the unreadable one is kept.
+ * Reads every stored character through parseSave into a list without empty entries (older data
+ * had one per numbered slot). The open character is always in the list: when the stored one is
+ * unreadable or missing, the first character opens, or a new one when there is none.
  */
 export function loadSlots() {
     const text = migrateLegacyKeys();
-    const slots: (RawCharacter | null)[] = Array.from({ length: MAX_SLOTS }, () => null);
-    let activeSlot = 0;
-    unreadableSlots.clear();
+    const slots: RawCharacter[] = [];
+    let activeSlot = -1;
+    unreadableSaves = [];
 
     if (text !== null) {
         let stored: { activeSlot?: unknown; slots?: unknown } | undefined;
@@ -177,49 +183,76 @@ export function loadSlots() {
         if (!stored || !Array.isArray(stored.slots)) {
             quarantine(null, text, 'The saved characters are not in a readable format.');
         } else {
-            activeSlot = isValidSlot(stored.activeSlot) ? stored.activeSlot : 0;
-            stored.slots.slice(0, MAX_SLOTS).forEach((slot: unknown, index) => {
+            const storedActive = isValidSlot(stored.activeSlot) ? stored.activeSlot : 0;
+            stored.slots.forEach((slot: unknown, index) => {
                 if (slot === null || slot === undefined) {
                     return;
                 }
                 const result = parseSave(slot);
                 if (result.ok) {
-                    slots[index] = result.save;
+                    if (index === storedActive) {
+                        activeSlot = slots.length;
+                    }
+                    slots.push(result.save);
                 } else {
-                    unreadableSlots.set(index, slot);
+                    unreadableSaves.push(slot);
                     quarantine(index, JSON.stringify(slot), result.error);
                 }
             });
         }
     }
 
-    if (unreadableSlots.has(activeSlot)) {
-        const free = slots.findIndex((slot, index) => !slot && !unreadableSlots.has(index));
-        activeSlot = free === -1 ? activeSlot : free;
-        if (free === -1) {
-            unreadableSlots.delete(activeSlot); // No free slot: the copy in quarantine remains.
-        }
+    if (slots.length === 0) {
+        slots.push(createCharacter());
     }
-    slots[activeSlot] ??= createCharacter();
-    return { activeSlot, slots, quarantined: listQuarantined() };
+    return {
+        activeSlot: activeSlot === -1 ? 0 : activeSlot,
+        slots,
+        quarantined: listQuarantined(),
+    };
 }
 
 /**
- * Writes every slot, without item uids. Empty slots that held unreadable data get that data
- * back. Throws when storage refuses the write.
+ * Writes the characters, item uids stripped, then the unreadable data kept for its quarantine
+ * entry. Throws when storage refuses the write.
  */
-export function saveSlots(activeSlot: number, slots: (RawCharacter | null)[]) {
-    const stored = slots.map((slot, index) => {
-        if (slot) {
-            unreadableSlots.delete(index); // The user put a character here: the slot is reused.
-            return toStoredSave(slot);
-        }
-        return unreadableSlots.get(index) ?? null;
-    });
+export function saveSlots(activeSlot: number, slots: readonly RawCharacter[]) {
+    const stored = [...slots.map(toStoredSave), ...unreadableSaves];
     localStorage.setItem(
         SAVES_KEY,
         JSON.stringify({ state: { activeSlot, slots: stored }, version: 0 }),
     );
+}
+
+/**
+ * Where `character` is in `slots`, which another tab may have changed: the same party member,
+ * else the same saved data, else the same position (or the last one when the list got shorter).
+ */
+export function findCharacter(
+    slots: readonly RawCharacter[],
+    character: RawCharacter | undefined,
+    position: number,
+): number {
+    if (character?.memberId) {
+        const memberId = character.memberId;
+        const index = slots.findIndex(slot => slot.memberId === memberId);
+        if (index !== -1) {
+            return index;
+        }
+    }
+    if (character) {
+        const stored = JSON.stringify(toStoredSave(character));
+        const index = slots.findIndex(slot => JSON.stringify(toStoredSave(slot)) === stored);
+        if (index !== -1) {
+            return index;
+        }
+    }
+    return Math.max(0, Math.min(position, slots.length - 1));
+}
+
+/** Where a new character goes: after the others. -1 when there are MAX_SLOTS characters. */
+export function getNewSlot(slots: readonly RawCharacter[]): number {
+    return slots.length < MAX_SLOTS ? slots.length : -1;
 }
 
 /** Removes every app key (characters, quarantine, settings, party queue). */

@@ -20,6 +20,10 @@ export interface ApparelItem extends BaseItem {
     CARRY_WEIGHT_BONUS?: number | undefined;
     /** Added to max carry weight as this value times the wearer's STR. */
     CARRY_WEIGHT_STRENGTH_BONUS?: number | undefined;
+    /** Health points of a Power Armor piece (0 for every other apparel). */
+    HP?: number | undefined;
+    /** Power Armor model (`t45`, `x01`…), or `frame` for the frame the pieces are mounted on. */
+    ARMOR_SET?: string | undefined;
 }
 
 export const ApparelSchema: z.ZodType<ApparelItem> = BaseItemSchema.extend({
@@ -45,4 +49,6 @@ export const ApparelSchema: z.ZodType<ApparelItem> = BaseItemSchema.extend({
     AVAILABLE_MODS: z.array(z.string()).default([]),
     CARRY_WEIGHT_BONUS: z.number().default(0),
     CARRY_WEIGHT_STRENGTH_BONUS: z.number().default(0),
+    HP: z.number().int().min(0).default(0),
+    ARMOR_SET: z.string().optional(),
 });

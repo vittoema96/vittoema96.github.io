@@ -6,6 +6,8 @@ import { isType, getItemDefinition } from '@/features/item/utils.ts';
 import { getGrantedItems } from '@/features/character/feats/rules.ts';
 import type { FeatSelection } from '@/features/character/feats/types.ts';
 import { canEquipApparel } from '@/features/character/calculations/equipment.ts';
+import { canMountPowerArmorPiece, isFrameWorn } from '@/features/item/powerArmor.ts';
+import { getEffectiveSpecial } from '@/features/character/implants.ts';
 
 /**
  * The single normalization pipeline, shared by load, import and update:
@@ -25,7 +27,15 @@ export function normalize(
     { prev, explicitHp = false }: { prev?: RawCharacter; explicitHp?: boolean } = {},
 ): RawCharacter {
     const selection = getFeatSelection(save);
-    const items = assignUids(normalizeStacks(reconcileItems(save.items, selection))).map(item => ({
+    const items = assignUids(
+        normalizeStacks(
+            reconcileItems(
+                save.items,
+                selection,
+                getEffectiveSpecial(save.special, save.implants).strength,
+            ),
+        ),
+    ).map(item => ({
         ...item,
         equipped: item.equipped ?? false,
     }));
@@ -69,6 +79,9 @@ export function normalizeStacks(items: CharacterItem[]): CharacterItem[] {
             item.mods.toSorted(),
             item.grantedBy ?? '',
             item.definition ?? null,
+            // A damaged Power Armor piece never merges with an intact one
+            item.armorDamage ?? 0,
+            item.armorBroken ?? false,
         ]);
         const existing = unequipped.get(key);
         if (existing) {
@@ -82,15 +95,28 @@ export function normalizeStacks(items: CharacterItem[]): CharacterItem[] {
     return result;
 }
 
+/** The item without its `side` key (an absent key, not an undefined value). */
+function withoutSide(item: CharacterItem): CharacterItem {
+    const copy = { ...item };
+    delete copy.side;
+    return copy;
+}
+
 /**
  * Equipment rules on saved items (normalize step 2):
  * - intrinsic robot parts of the current origin are equipped (and created when missing);
- * - equipped apparel the selection cannot wear is unequipped, keeping its configuration;
+ * - equipped apparel the selection cannot wear is unequipped, keeping its configuration; so are
+ *   Power Armor pieces without a worn frame (`strength`: for sets worn without one);
  * - grants of active feats are added when missing. Hidden grants and foreign robot parts stay
  *   in the save unchanged.
  */
-export function reconcileItems(items: CharacterItem[], selection: FeatSelection): CharacterItem[] {
+export function reconcileItems(
+    items: CharacterItem[],
+    selection: FeatSelection,
+    strength = 0,
+): CharacterItem[] {
     const { origin } = selection;
+    const frameWorn = isFrameWorn(items);
     const intrinsicPartIds = new Set<string>(origin?.isRobot ? origin.bodyParts : []);
     const result = items.map(item => {
         const data = getItemDefinition(item);
@@ -99,10 +125,17 @@ export function reconcileItems(items: CharacterItem[], selection: FeatSelection)
                 ? { ...item, equipped: true }
                 : item;
         }
-        if (item.equipped && isType(data, 'apparel') && !canEquipApparel(data, selection)) {
-            return { ...item, equipped: false };
+        if (
+            item.equipped &&
+            isType(data, 'apparel') &&
+            (!canEquipApparel(data, selection) ||
+                !canMountPowerArmorPiece(data, frameWorn, strength))
+        ) {
+            // As unequipItem: a piece taken off has no side
+            return { ...withoutSide(item), equipped: false };
         }
-        return item;
+        // A side is only meaningful while worn (older saves kept it on unmounted pieces)
+        return !item.equipped && item.side !== undefined ? withoutSide(item) : item;
     });
 
     for (const grant of getGrantedItems(selection)) {

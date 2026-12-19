@@ -35,9 +35,9 @@ import RollActionPopup, { type RollActionPopupProps } from '@/app/dice/RollActio
 const minApPerUse = (action: FeatRollAction) => (action.apCostInput ? 1 : (action.cost?.ap ?? 0));
 
 const EFFECT_OUTCOMES: Record<string, string | null> = {
-    effectArc: 'rollEffectArc',
+    effectArc: 'rollEffectTargets',
     effectBreaking: 'rollEffectBreaking',
-    effectBurst: 'rollEffectBurst',
+    effectBurst: 'rollEffectTargets',
     effectFreeze: 'rollEffectFreeze',
     effectPersistent: 'rollEffectPersistent',
     effectPiercing: 'rollEffectPiercing',

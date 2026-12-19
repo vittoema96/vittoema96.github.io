@@ -33,7 +33,9 @@ export default function UpdateRequestToast() {
         },
     });
 
-    if (!needRefresh && !DEBUG_SHOW) {
+    // The development service worker changes on every dev-server start, so it would always
+    // look like an update: the prompt is for built versions only
+    if ((!needRefresh || import.meta.env.DEV) && !DEBUG_SHOW) {
         return null;
     }
 

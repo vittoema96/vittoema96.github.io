@@ -77,6 +77,8 @@ export const CharacterItemSchema = z.object({
     side: z.enum([LEFT, RIGHT]).optional(),
     grantedBy: z.string().optional(),
     definition: ItemDefinitionSchema.optional(),
+    armorDamage: z.number().int().min(0).optional(),
+    armorBroken: z.boolean().optional(),
 });
 
 export const CustomItemSchema = z.object({

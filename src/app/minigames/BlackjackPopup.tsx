@@ -18,8 +18,8 @@ import PlayingCard from '@/app/minigames/PlayingCard.tsx';
 import { BetField, useCapsTable } from '@/app/minigames/useCapsTable.tsx';
 
 const OUTCOME_KEYS: Record<BlackjackOutcome, string> = {
-    blackjack: 'blackjackOutcomeBlackjack',
-    win: 'blackjackOutcomeWin',
+    blackjack: 'gambleBlackjack',
+    win: 'gambleOpposedWon',
     push: 'blackjackOutcomePush',
     lose: 'blackjackOutcomeLose',
     bust: 'blackjackOutcomeBust',
@@ -86,7 +86,7 @@ function BlackjackPopup({ onClose }: Readonly<{ onClose: () => void }>) {
                 // The second card stays face down while the player decides
                 hideSecond={inPlay}
             />
-            <Hand label={t('blackjackYou')} cards={hand?.player} />
+            <Hand label={t('you')} cards={hand?.player} />
 
             <hr />
 
@@ -105,7 +105,10 @@ function BlackjackPopup({ onClose }: Readonly<{ onClose: () => void }>) {
                 // This hand alone: its bet while in play (closing returns it), then its outcome
                 <div className="row l-spaceBetween">
                     <span className="h4" role="status">
-                        {hand.outcome ? t(OUTCOME_KEYS[hand.outcome]) : t('gamesInPlay')}
+                        {hand.outcome
+                            ? t(OUTCOME_KEYS[hand.outcome]) +
+                              (hand.outcome === 'blackjack' ? '!' : '')
+                            : t('gamesInPlay')}
                     </span>
                     {hand.outcome ? (
                         <CapsAmount value={table.result(hand)} small />

@@ -3,7 +3,8 @@ import { isType, getItemDefinition } from '@/features/item/utils.ts';
 import { RawCharacter, Encumbrance } from '@/features/character/model/types.ts';
 import { mod as modData } from '@/data';
 import type { Origin } from '@/features/character/origins/types';
-import { getEffectiveSpecial } from '@/features/character/implants.ts';
+import { isCarriedByFrame, isFrameWorn } from '@/features/item/powerArmor.ts';
+import { getSpecialInUse } from '@/features/character/calculations/special.ts';
 
 import { PerkId } from '@/features/character/feats/perks.ts';
 import { TraitId } from '@/features/character/feats/traits.ts';
@@ -49,8 +50,8 @@ export function calculateMaxWeight(
     perks: PerkId[],
     traits: TraitId[],
 ) {
-    // SPECIAL with implants
-    const special = getEffectiveSpecial(raw.special, raw.implants);
+    // SPECIAL with implants and the worn Power Armor's STR
+    const special = getSpecialInUse(raw);
     // A carry weight fixed by the origin (robots) ignores every perk and trait weight rule
     const fixedWeight = getFixedMaxWeight(origin);
     let maxWeight =
@@ -98,8 +99,13 @@ export function calculateCurrentWeight(
     const isWeightFixed = getFixedMaxWeight(origin) !== undefined;
     const weightPerks = isWeightFixed ? [] : perks;
     const weightTraits = isWeightFixed ? [] : traits;
+    const frameWorn = isFrameWorn(raw.items);
     let total = 0;
     total += raw.items.reduce((total, item) => {
+        // The worn Power Armor carries itself
+        if (isCarriedByFrame(item, frameWorn)) {
+            return total;
+        }
         // Aid, ammo and other items have no modded data: they weigh what their definition says
         const itemData = getModifiedItemData(item, perks) ?? getItemDefinition(item);
         const weight = Number(itemData?.WEIGHT) || 0;

@@ -5,7 +5,7 @@ import type { ApparelItem } from '@/features/item/schemas/apparel.schemas.ts';
 import { capitalize } from '@/shared/utils/strings.ts';
 
 import { isType, getItemDefinition } from '@/features/item/utils.ts';
-import type { BaseItem } from '@/features/item/types.ts';
+import type { BaseItem, Item } from '@/features/item/types.ts';
 
 // Apparel that is not armor: a rule that says "armor you wear" does not cover these. The Corebook
 // lists clothing, outfits, armor pieces and headgear apart; the helmets of an armor set are in
@@ -90,6 +90,12 @@ export function hasApparelConflict(item1: CharacterItem, item2: CharacterItem) {
         return true;
     }
 
+    // A worn frame takes another frame's place, and leaves room only for its pieces and for
+    // clothing worn under them (Corebook p.137)
+    if (isFrame(itemData1) || isFrame(itemData2)) {
+        return blocksPowerArmorFrame(itemData1) && blocksPowerArmorFrame(itemData2);
+    }
+
     // Has location conflict
     const locations1 = mapItemLocations(itemData1.LOCATIONS_COVERED, item1.side);
     const locations2 = mapItemLocations(itemData2.LOCATIONS_COVERED, item2.side);
@@ -104,6 +110,36 @@ export function hasApparelConflict(item1: CharacterItem, item2: CharacterItem) {
     return layer1 === 'both' || layer2 === 'both' || layer1 === layer2;
 }
 
+// Not a type guard, so that apparel stays apparel in the code that tests it
+const isFrame = (data: ApparelItem): boolean =>
+    data.CATEGORY === 'powerArmor' && data.ARMOR_SET === 'frame';
+
+/** The frame the pieces are mounted on: Power Armor with ARMOR_SET `frame`. */
+export function isPowerArmorFrame(data: Item | null | undefined): data is ApparelItem {
+    return isType(data, 'apparel') && isFrame(data);
+}
+
+/** A Power Armor piece (helm, chest piece, arm, leg): Power Armor that is not the frame. */
+export function isPowerArmorPiece(data: Item | null | undefined): data is ApparelItem {
+    return isType(data, 'apparel') && data.CATEGORY === 'powerArmor' && data.ARMOR_SET !== 'frame';
+}
+
+/**
+ * Apparel that cannot be worn together with a Power Armor frame: another frame, and anything
+ * worn over the body (armor, outfits, headgear). Its own pieces, clothing worn under them and
+ * backpacks (which cover no location) go with it.
+ */
+function blocksPowerArmorFrame(data: ApparelItem): boolean {
+    if (isFrame(data)) {
+        return true;
+    }
+    return (
+        data.CATEGORY !== 'powerArmor' &&
+        data.LOCATIONS_COVERED.length > 0 &&
+        getApparelLayer(data) !== 'under'
+    );
+}
+
 /** The layer of a piece: the one chosen for a custom piece, else the one of its category. */
 export const getApparelLayer = (item: ApparelItem): ApparelLayer =>
     item.LAYER ?? getCategoryLayer(item.CATEGORY);
@@ -116,8 +152,11 @@ export const getCategoryLayer = (itemCategory: ApparelCategory): ApparelLayer =>
         case 'backpack':
         case 'robotPart':
         case 'headgear':
-        case 'powerArmor': // TODO check this
             return 'both';
+        // Clothing goes under Power Armor (the Brotherhood fatigues are its underarmor bodysuit);
+        // armor, outfits and headgear do not. The frame covers no location.
+        case 'powerArmor':
+            return 'over';
         case 'armor':
         case 'raiderArmor':
         case 'leatherArmor':

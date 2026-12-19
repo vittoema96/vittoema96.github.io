@@ -1,8 +1,4 @@
 {
-    "activate": {
-        "en": "Activate",
-        "it": "Attiva"
-    },
     "actions": {
         "en": "Actions",
         "it": "Azioni"
@@ -183,10 +179,6 @@
         "en": "Aid",
         "it": "Aiuto"
     },
-    "aim": {
-        "en": "Aim",
-        "it": "Mirare"
-    },
     "all": {
         "en": "All",
         "it": "Tutti"
@@ -194,10 +186,6 @@
     "ammo": {
         "en": "Ammo",
         "it": "Muniz."
-    },
-    "ammoCost": {
-        "en": "Ammo Cost",
-        "it": "Cost Muniz."
     },
     "ammoType": {
         "en": "Ammo Type",
@@ -219,10 +207,6 @@
         "en": "AP",
         "it": "PA"
     },
-    "apCost": {
-        "en": "AP Cost",
-        "it": "Costo PA"
-    },
     "apparel": {
         "en": "Apparel",
         "it": "Abbigl."
@@ -242,18 +226,6 @@
     "apparelLayer_under": {
         "en": "Under",
         "it": "Sotto"
-    },
-    "applied": {
-        "en": "Applied",
-        "it": "Applicata"
-    },
-    "appliedMods": {
-        "en": "Applied Mods",
-        "it": "Mod Applicate"
-    },
-    "apply": {
-        "en": "Apply",
-        "it": "Applica"
     },
     "arm": {
         "en": "Arm",
@@ -278,10 +250,6 @@
     "attacks": {
         "en": "Attacks",
         "it": "Attacchi"
-    },
-    "availableMods": {
-        "en": "Available Mods",
-        "it": "Mod Disponibili"
     },
     "availableSkillPoints": {
         "en": "Skill Points",
@@ -319,10 +287,6 @@
         "en": "Body",
         "it": "Corpo"
     },
-    "bootWelcome": {
-        "en": "WELCOME, OVERSEER",
-        "it": "BENVENUTO, SOVRINTENDENTE"
-    },
     "boughtForCaps": {
         "en": "Bought for {{caps}} caps!",
         "it": "Comprato per {{caps}} tappi!"
@@ -346,10 +310,6 @@
     "buying": {
         "en": "Buying",
         "it": "Comprare"
-    },
-    "buyMods": {
-        "en": "Buy mods",
-        "it": "Compra mod"
     },
     "cancel": {
         "en": "Cancel",
@@ -379,10 +339,6 @@
         "en": "Characters",
         "it": "Personaggi"
     },
-    "characterSlots": {
-        "en": "Character Slots",
-        "it": "Slot Personaggi"
-    },
     "charisma": {
         "en": "Charisma",
         "it": "Carisma"
@@ -410,18 +366,6 @@
     "companion": {
         "en": "Companion",
         "it": "Compagno"
-    },
-    "companionNamePlaceholder": {
-        "en": "Companion Name...",
-        "it": "Nome Compagno..."
-    },
-    "companionTypeBodyMind": {
-        "en": "BODY/MIND-based Companion",
-        "it": "Compagno basato su CORPO/MENTE"
-    },
-    "companionTypeSpecial": {
-        "en": "SPECIAL-based Companion",
-        "it": "Compagno basato su SPECIAL"
     },
     "complexity": {
         "en": "Complexity",
@@ -575,10 +519,6 @@
         "en": "Currency",
         "it": "Valuta"
     },
-    "current": {
-        "en": "Current",
-        "it": "Attuale"
-    },
     "custom": {
         "en": "Custom",
         "it": "Personalizzati"
@@ -595,14 +535,6 @@
         "en": "Damage",
         "it": "Danni"
     },
-    "damageDice": {
-        "en": "Damage Dice",
-        "it": "Dadi Danno"
-    },
-    "damagePoison": {
-        "en": "Poison",
-        "it": "Veleno"
-    },
     "damageRating": {
         "en": "Damage Rating",
         "it": "Grado di Danno"
@@ -615,18 +547,6 @@
         "en": "Damage Resistance",
         "it": "Resistenza ai Danni"
     },
-    "damageType": {
-        "en": "Damage Type",
-        "it": "Tipo di Danno"
-    },
-    "dataWipeAlert": {
-        "en": "Local data was wiped",
-        "it": "Dati locali eliminati"
-    },
-    "default_add_item_option": {
-        "en": "Select %s to Add",
-        "it": "Scegli %s da Aggiungere"
-    },
     "defense": {
         "en": "Defense",
         "it": "Difesa"
@@ -634,10 +554,6 @@
     "delete": {
         "en": "Delete",
         "it": "Elimina"
-    },
-    "deleteCharacterAlert": {
-        "en": "Are you really sure you want to DELETE YOUR CHARACTER and EVERY OTHER SAVED DATA?",
-        "it": "Sei davvero sicuro di CANCELLARE IL TUO PERSONAGGIO e OGNI ALTRO DATO SALVATO?"
     },
     "deleteMarker": {
         "en": "Do you really want to delete the marker?",
@@ -691,10 +607,6 @@
         "en": "Dog",
         "it": "Cane"
     },
-    "downloadPG": {
-        "en": "Download PG",
-        "it": "Scarica PG"
-    },
     "drinks": {
         "en": "Drinks",
         "it": "Bevande"
@@ -723,9 +635,13 @@
         "en": "Edit Stats",
         "it": "Modifica Statistiche"
     },
-    "emptySlot": {
-        "en": "Empty Slot",
-        "it": "Slot Vuoto"
+    "newCharacter": {
+        "en": "New character",
+        "it": "Nuovo personaggio"
+    },
+    "newOverseer": {
+        "en": "New Overseer",
+        "it": "Nuovo Sovrintendente"
     },
     "endurance": {
         "en": "Endurance",
@@ -746,10 +662,6 @@
     "equipped": {
         "en": "Equipped",
         "it": "Equipaggiato"
-    },
-    "errorLoadingItems": {
-        "en": "Error loading items",
-        "it": "Errore nel caricamento oggetti"
     },
     "explosiveRes": {
         "en": "Explosive Res",
@@ -774,14 +686,6 @@
     "fallDamageRes": {
         "en": "Fall Damage Res",
         "it": "Res. Caduta"
-    },
-    "fileReadError": {
-        "en": "Error reading the file.",
-        "it": "Errore nella lettura del file."
-    },
-    "filterByRarity": {
-        "en": "Filter by rarity",
-        "it": "Filtra per rarità"
     },
     "filterByType": {
         "en": "Filter by type",
@@ -823,6 +727,38 @@
         "en": "HP",
         "it": "HP"
     },
+    "armorPieceBroken": {
+        "en": "Damaged",
+        "it": "Danneggiato"
+    },
+    "armorPieceMarkBroken": {
+        "en": "Damage",
+        "it": "Danneggia"
+    },
+    "armorPieceClearBroken": {
+        "en": "Repair",
+        "it": "Ripara"
+    },
+    "powerArmorAsArmor": {
+        "en": "As armor",
+        "it": "Come armatura"
+    },
+    "powerArmorHowToWear": {
+        "en": "Wear it as plain armor, or mount it on your Power Armor Frame?",
+        "it": "Indossarlo come armatura normale o montarlo sull'Intelaiatura?"
+    },
+    "powerArmorOnFrame": {
+        "en": "On the frame",
+        "it": "Sull'Intelaiatura"
+    },
+    "powerArmorNeedsFrame": {
+        "en": "You have no Power Armor Frame: the pieces are mounted on one.",
+        "it": "Non hai un'Intelaiatura: i pezzi si montano su di essa."
+    },
+    "powerArmorNeedsFrameOrStrength": {
+        "en": "These pieces go on a Power Armor Frame, or without one with STR {{n}}.",
+        "it": "Questi pezzi si montano su un'Intelaiatura, o senza con FOR {{n}}."
+    },
     "hpDamageWarningToast": {
         "en": "You suffered ≥5 points of damage. You may have suffered an injury.",
         "it": "Hai subito ≥5 danni. Potresti aver riportato una ferita."
@@ -842,10 +778,6 @@
     "importFailed": {
         "en": "Import failed",
         "it": "Importazione fallita"
-    },
-    "importPG": {
-        "en": "Import PG",
-        "it": "Importa PG"
     },
     "initiative": {
         "en": "Initiative",
@@ -878,26 +810,6 @@
     "intelligence": {
         "en": "Intelligence",
         "it": "Intelligenza"
-    },
-    "invalidCapsAlert": {
-        "en": "CAPS value is invalid!",
-        "it": "TAPPI non validi!"
-    },
-    "invalidCharacterFileError": {
-        "en": "Error: Invalid character file format.",
-        "it": "Errore: Formato file personaggio non valido."
-    },
-    "invalidHpAlert": {
-        "en": "HP value is invalid!",
-        "it": "HP non validi!"
-    },
-    "invalidJsonFileError": {
-        "en": "Error: The selected file is not a valid JSON file.",
-        "it": "Errore: Il file selezionato non è un file JSON valido."
-    },
-    "invalidLuckAlert": {
-        "en": "LUCK value is invalid!",
-        "it": "FORTUNA non valida!"
     },
     "itemDeleted": {
         "en": "Item deleted.",
@@ -979,14 +891,6 @@
         "en": "Level",
         "it": "Livello"
     },
-    "loadingItems": {
-        "en": "Loading items...",
-        "it": "Caricamento oggetti..."
-    },
-    "localDataWiped": {
-        "en": "Local data was wiped",
-        "it": "I dati locali sono stati cancellati"
-    },
     "lockpick": {
         "en": "Lockpick",
         "it": "Scassinare"
@@ -994,10 +898,6 @@
     "luck": {
         "en": "Luck",
         "it": "Fortuna"
-    },
-    "luckCost": {
-        "en": "Luck Cost",
-        "it": "Costo Fortuna"
     },
     "marineArmor": {
         "en": "Marine Armor",
@@ -1015,13 +915,9 @@
         "en": "Melee",
         "it": "Mischia"
     },
-    "melee-damage": {
-        "en": "Melee Damage",
-        "it": "Danno in Mischia"
-    },
     "meleeDamage": {
         "en": "Melee Damage",
-        "it": "Danno Mischia"
+        "it": "Danno in Mischia"
     },
     "meleeRes": {
         "en": "Melee Res",
@@ -1059,25 +955,9 @@
         "en": "Miscellaneous",
         "it": "Miscellanea"
     },
-    "modEffects": {
-        "en": "Mod Effects",
-        "it": "Effetti Mod"
-    },
-    "modHeavyTireIron": {
-        "en": "Heavy Tire Iron",
-        "it": "Leva Pesante"
-    },
-    "modHeavyTireIronDescription": {
-        "en": "+1 damage CD",
-        "it": "+1 danno DC"
-    },
     "modify": {
         "en": "Modify",
         "it": "Modifica"
-    },
-    "modifyItem": {
-        "en": "Modify Item",
-        "it": "Modifica Oggetto"
     },
     "modSlotBallisticWeave": {
         "en": "Ballistic Weave",
@@ -1111,10 +991,6 @@
         "en": "Legendary Eff.",
         "it": "Eff. Leggendario"
     },
-    "modSlotLining": {
-        "en": "Lining",
-        "it": "Fodera"
-    },
     "modSlotMagazine": {
         "en": "Magazine",
         "it": "Caricatore"
@@ -1126,10 +1002,6 @@
     "modSlotMelee": {
         "en": "Melee Mod",
         "it": "Mod Mischia"
-    },
-    "modSlotMisc": {
-        "en": "Misc",
-        "it": "Varie"
     },
     "modSlotMuzzle": {
         "en": "Muzzle",
@@ -1175,25 +1047,9 @@
         "en": "Underarmor Lining",
         "it": "Rivestimento Sottoarmatura"
     },
-    "modSlotWeave": {
-        "en": "Weave",
-        "it": "Trama"
-    },
-    "modSpikedTireIron": {
-        "en": "Spiked Tire Iron",
-        "it": "Leva Chiodata"
-    },
-    "modSpikedTireIronDescription": {
-        "en": "+1 damage CD, gains Piercing 1",
-        "it": "+1 danno DC, ottiene Penetrante 1"
-    },
     "mrHandy": {
         "en": "Mr. Handy",
         "it": "Mr. Handy"
-    },
-    "mrHandyWeapons": {
-        "en": "Mr Handy Weapons",
-        "it": "Armi Mr Handy"
     },
     "na": {
         "en": "N/A",
@@ -1231,18 +1087,6 @@
         "en": "No items",
         "it": "Nessun oggetto"
     },
-    "noItemsFound": {
-        "en": "No items found",
-        "it": "Nessun oggetto trovato"
-    },
-    "noModsApplied": {
-        "en": "No mods applied",
-        "it": "Nessuna mod applicata"
-    },
-    "noModsAvailable": {
-        "en": "No compatible mods in inventory",
-        "it": "Nessuna mod compatibile nell'inventario"
-    },
     "none": {
         "en": "-",
         "it": "-"
@@ -1271,10 +1115,6 @@
         "en": "You don't have enough LUCK to do it!",
         "it": "Non hai abbastanza FORTUNA per farlo!"
     },
-    "noTrait": {
-        "en": "No Trait",
-        "it": "Nessun Tratto"
-    },
     "noTraitsAvailable": {
         "en": "No traits available",
         "it": "Nessun tratto disponibile"
@@ -1290,10 +1130,6 @@
     "origin": {
         "en": "Origin",
         "it": "Origine"
-    },
-    "originTraits": {
-        "en": "Origin Traits",
-        "it": "Tratti dell'Origine"
     },
     "other": {
         "en": "Other",
@@ -1451,10 +1287,6 @@
         "en": "Rate",
         "it": "Tasso"
     },
-    "remove": {
-        "en": "Remove",
-        "it": "Rimuovi"
-    },
     "removes": {
         "en": "Removes",
         "it": "Rimuove"
@@ -1462,10 +1294,6 @@
     "repair": {
         "en": "Repair",
         "it": "Riparare"
-    },
-    "replenishLuckAlert": {
-        "en": "Do you really want to replenish luck?",
-        "it": "Vuoi davvero ripristinare la tua fortuna?"
     },
     "replenishLuckConfirm": {
         "en": "Replenish luck to maximum?",
@@ -1482,6 +1310,14 @@
     "reportBug": {
         "en": "Report a bug",
         "it": "Segnala un bug"
+    },
+    "appGuide": {
+        "en": "App guide",
+        "it": "Guida all'app"
+    },
+    "faq": {
+        "en": "FAQ",
+        "it": "FAQ"
     },
     "resetMemory": {
         "en": "RESET MEMORY",
@@ -1543,17 +1379,9 @@
         "en": "Scout Armor",
         "it": "Arm. Scout"
     },
-    "searchItems": {
-        "en": "Search items...",
-        "it": "Cerca oggetti..."
-    },
     "securitron": {
         "en": "Securitron",
         "it": "Securitron"
-    },
-    "selectableTraits": {
-        "en": "Selectable Traits",
-        "it": "Tratti Selezionabili"
     },
     "selectDiceAlert": {
         "en": "Select some dice to (re)roll!",
@@ -1791,10 +1619,6 @@
         "en": "Weapons",
         "it": "Armi"
     },
-    "weaponId": {
-        "en": "Weapon",
-        "it": "Arma"
-    },
     "weight": {
         "en": "Weight",
         "it": "Peso"
@@ -1802,10 +1626,6 @@
     "weightUnit": {
         "en": "Weight unit",
         "it": "Unità di peso"
-    },
-    "partyTitle": {
-        "en": "Party",
-        "it": "Gruppo"
     },
     "partyCodeLabel": {
         "en": "Party code",
@@ -1831,10 +1651,6 @@
         "en": "Waiting for others to join this code...",
         "it": "In attesa che altri entrino con questo codice..."
     },
-    "partyPoolShort": {
-        "en": "AP",
-        "it": "PA"
-    },
     "partyCreate": {
         "en": "Create party",
         "it": "Crea gruppo"
@@ -1859,9 +1675,9 @@
         "en": "Unnamed",
         "it": "Senza nome"
     },
-    "partyYou": {
-        "en": "you",
-        "it": "tu"
+    "you": {
+        "en": "You",
+        "it": "Tu"
     },
     "partyLevelShort": {
         "en": "Lv",
@@ -1886,10 +1702,6 @@
     "partyNeedGroup": {
         "en": "You are not in a party. Your AP are only saved on this character. Join a party in Settings → Party to share them.",
         "it": "Non sei in un gruppo. I tuoi PA restano solo su questo personaggio. Entra in un gruppo da Impostazioni → Gruppo per condividerli."
-    },
-    "partyButton": {
-        "en": "Group AP",
-        "it": "PA di gruppo"
     },
     "partySyncSynced": {
         "en": "Synced",
@@ -1955,13 +1767,9 @@
         "en": "These saved characters could not be loaded. They are kept unchanged: export them to keep a copy, or delete them.",
         "it": "Questi personaggi salvati non sono stati caricati. Sono conservati senza modifiche: esportali per tenerne una copia, oppure eliminali."
     },
-    "unreadableSaveSlot": {
-        "en": "Slot {{slot}}",
-        "it": "Slot {{slot}}"
-    },
-    "unreadableSaveAllSlots": {
-        "en": "All slots",
-        "it": "Tutti gli slot"
+    "unreadableSaveAll": {
+        "en": "All characters",
+        "it": "Tutti i personaggi"
     },
     "confirmDeleteUnreadableSave": {
         "en": "Delete this unreadable save for good? Export it first if you might need it.",
@@ -2087,17 +1895,13 @@
         "en": "ammo",
         "it": "mun."
     },
-    "rollEffectArc": {
+    "rollEffectTargets": {
         "en": "+{{n}} targets",
         "it": "+{{n}} bersagli"
     },
     "rollEffectBreaking": {
         "en": "−{{n}} cover/DR",
         "it": "−{{n}} copertura/RD"
-    },
-    "rollEffectBurst": {
-        "en": "+{{n}} targets",
-        "it": "+{{n}} bersagli"
     },
     "rollEffectFreeze": {
         "en": "{{n}} vs ½ END",
@@ -2118,10 +1922,6 @@
     "rollEffectSpread": {
         "en": "+{{n}} hits",
         "it": "+{{n}} colpi"
-    },
-    "test": {
-        "en": "Test",
-        "it": "Prova"
     },
     "recipeRarity": {
         "en": "Recipe",
@@ -2283,14 +2083,6 @@
         "en": "Damage Types",
         "it": "Tipi di Danno"
     },
-    "qualities": {
-        "en": "Qualities",
-        "it": "Qualità"
-    },
-    "effects": {
-        "en": "Effects",
-        "it": "Effetti"
-    },
     "locations": {
         "en": "Locations",
         "it": "Parti del Corpo"
@@ -2406,14 +2198,6 @@
     "overseerSheetUnreadable": {
         "en": "sheet not readable",
         "it": "scheda non leggibile"
-    },
-    "headShort": {
-        "en": "Head",
-        "it": "Testa"
-    },
-    "torsoShort": {
-        "en": "Torso",
-        "it": "Torso"
     },
     "leftArmShort": {
         "en": "L.Arm",
@@ -2647,18 +2431,6 @@
         "en": "Dealer",
         "it": "Banco"
     },
-    "blackjackYou": {
-        "en": "You",
-        "it": "Tu"
-    },
-    "blackjackOutcomeBlackjack": {
-        "en": "Blackjack!",
-        "it": "Blackjack!"
-    },
-    "blackjackOutcomeWin": {
-        "en": "You win",
-        "it": "Hai vinto"
-    },
     "blackjackOutcomePush": {
         "en": "Push",
         "it": "Pareggio"
@@ -2770,10 +2542,6 @@
     "tradeRoutesOpponent": {
         "en": "Opponent",
         "it": "Avversario"
-    },
-    "tradeRoutesYou": {
-        "en": "You",
-        "it": "Tu"
     },
     "tradeRoutesCards": {
         "en": "Hand: {{hand}} · Deck: {{deck}}",
