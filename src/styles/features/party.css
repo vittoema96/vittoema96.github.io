@@ -74,14 +74,6 @@
     border-right: none;
     border-left: var(--border-primary-thick);
 }
-.app-header__party--static {
-    cursor: default;
-}
-.overseer-pools {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-    gap: var(--space-s);
-}
 .overseer-pool {
     flex-direction: column;
     justify-content: space-between;

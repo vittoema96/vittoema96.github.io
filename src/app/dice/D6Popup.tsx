@@ -35,7 +35,7 @@ import RollActionPopup, { type RollActionPopupProps } from '@/app/dice/RollActio
 /** Least AP one use of an action costs: an AP that depends on an input costs at least 1. */
 const minApPerUse = (action: FeatRollAction) => (action.apCostInput ? 1 : (action.cost?.ap ?? 0));
 
-const EFFECT_OUTCOMES: Record<string, string | null> = {
+export const EFFECT_OUTCOMES: Record<string, string | null> = {
     effectArc: 'rollEffectTargets',
     effectBreaking: 'rollEffectBreaking',
     effectBurst: 'rollEffectTargets',

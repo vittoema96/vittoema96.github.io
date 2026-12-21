@@ -6,6 +6,8 @@ import OverseerPartyTab from '@/app/overseer/OverseerPartyTab.tsx';
 import OverseerPartySection from '@/app/overseer/OverseerPartySection.tsx';
 import SettingsTab from '@/app/settings/SettingsTab.tsx';
 import WipTab from '@/app/overseer/WipTab.tsx';
+import CombatTab from '@/app/overseer/combat/CombatTab.tsx';
+import OverseerApPopup from '@/app/overseer/OverseerApPopup.tsx';
 import { useOpenGm, useOverseerStore } from '@/app/overseer/useOverseerStore.ts';
 import { useSheets } from '@/app/overseer/useSheets.ts';
 import { useGroup } from '@/app/party/useGroup.ts';
@@ -60,6 +62,9 @@ function OverseerApp() {
         },
         [profile.memberId, setPartyCode],
     );
+    // Rendered here, not through the popup stack, so it shows the group AP as it changes
+    const [isApOpen, setIsApOpen] = useState(false);
+
     const leave = () => {
         group.leave();
         setPartyCode(null);
@@ -68,23 +73,27 @@ function OverseerApp() {
     return (
         <>
             <header className="app-header">
-                <div
-                    className="app-header__party app-header__party--static"
+                <button
+                    type="button"
+                    className="app-header__party"
                     title={t('partyGroupAP')}
+                    onClick={() => setIsApOpen(true)}
                 >
                     <span className="app-header__label">{t('ap')}</span>
                     <span className="app-header__value">{code ? group.playerAP : '—'}</span>
-                </div>
+                </button>
                 <div className="app-header__title">
                     <FitText maxSize={35}>{t('overseer')}</FitText>
                 </div>
-                <div
-                    className="app-header__party app-header__party--static app-header__party--end"
+                <button
+                    type="button"
+                    className="app-header__party app-header__party--end"
                     title={t('overseerAP')}
+                    onClick={() => setIsApOpen(true)}
                 >
                     <span className="app-header__label">{t('overseerAPShort')}</span>
                     <span className="app-header__value">{profile.overseerAP}</span>
-                </div>
+                </button>
             </header>
             <hr />
             <nav>
@@ -101,11 +110,8 @@ function OverseerApp() {
                 {activeTab === 'party' && (
                     <OverseerPartyTab
                         inParty={code !== null}
-                        group={group}
                         players={players}
                         partySheets={partySheets}
-                        overseerAP={profile.overseerAP}
-                        onAdjustOverseerAP={adjustOverseerAP}
                         onCreate={() => join(generatePartyCode())}
                         onJoin={raw => {
                             const next = parsePartyCode(raw);
@@ -117,7 +123,8 @@ function OverseerApp() {
                         }}
                     />
                 )}
-                {(activeTab === 'combat' || activeTab === 'loot') && <WipTab />}
+                {activeTab === 'combat' && <CombatTab />}
+                {activeTab === 'loot' && <WipTab />}
                 {activeTab === 'map' && (
                     <OverseerMapTab code={code} players={players} partySheets={partySheets} />
                 )}
@@ -127,6 +134,15 @@ function OverseerApp() {
                     />
                 )}
             </main>
+            {isApOpen && (
+                <OverseerApPopup
+                    inParty={code !== null}
+                    group={group}
+                    overseerAP={profile.overseerAP}
+                    onAdjustOverseerAP={adjustOverseerAP}
+                    onClose={() => setIsApOpen(false)}
+                />
+            )}
             <PopupOutlet />
         </>
     );

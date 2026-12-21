@@ -9,5 +9,6 @@
 @import './features/dice.css';
 @import './features/party.css';
 @import './features/crafting.css';
+@import './features/overseerCombat.css';
 
 @import './styles.css';

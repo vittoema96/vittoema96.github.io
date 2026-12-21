@@ -262,9 +262,12 @@ Create a party or join one with a code. See below.
 
 # Overseer (GM) console (beta)
 
-Open an Overseer slot (or **New Overseer**) in **Settings → Characters**. The console has its own tabs:
+Open an Overseer slot (or **New Overseer**) in **Settings → Characters**. Tap **PA** or **GM** in the header to change the group AP and your own GM AP. The console has its own tabs:
 
-- **PARTY:** create or join the party, change the group AP and your own GM AP, and see one card per player, sorted by initiative: HP, rads, Luck, Defense and damage resistance by body part. Tap a card for the player's full sheet, read-only. Sheets are read from the party, also while the players are offline.
+- **PARTY:** create or join the party and see one card per player, sorted by initiative: HP, rads, Luck, Defense and damage resistance by body part. Tap a card for the player's full sheet, read-only. Sheets are read from the party, also while the players are offline.
 - **MAP:** every marker of the region, faint when no player has it. Tap one to reveal it to some or all players.
-- **COMBAT** and **LOOT:** work in progress.
+- **COMBAT:** N d6 and N d20 as on the STAT tab, and a **Skill** cell for any NPC test.
+  - **Arsenal:** the weapons your NPCs use, from the database or custom (creature claws, unique guns), with no quantity. Tap one to attack: pick an NPC preset (or none and set the target number yourself) and buy d20s with your GM AP; the AP the attack gains go to you. **Damage** rolls the weapon's dice: no ammo, melee may buy up to 3 dice with AP, and a ranged NPC may **let rip** once per combat (+Fire Rate dice, free Burst).
+  - **NPC presets:** creatures (Body/Mind, Melee/Guns/Other) or characters (S.P.E.C.I.A.L. and skills with Tag). HP, Initiative, Defense and Luck points follow the Corebook unless you type your own. Presets and arsenal are shared by every GM slot of the device.
+- **LOOT:** work in progress.
 - **Settings:** the same as a player's.

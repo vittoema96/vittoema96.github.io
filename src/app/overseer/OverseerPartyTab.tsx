@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { GroupState, RosterMember } from '@/app/party/useGroup.ts';
+import type { RosterMember } from '@/app/party/useGroup.ts';
 import PartyStatusDot from '@/app/party/PartyStatusDot.tsx';
 import PlayerSheetView from '@/app/overseer/PlayerSheetView.tsx';
 import { memberStatus, PartyJoinForm } from '@/app/party/PartyBlocks.tsx';
@@ -8,25 +8,20 @@ import { calculateCharacter } from '@/features/character/calculations/characterC
 import type { Character } from '@/features/character/model/types.ts';
 import type { DamageType, GenericBodyPart } from '@/features/item/types.ts';
 import type { PartySheets } from '@/app/overseer/useSheets.ts';
-import { MAX_OVERSEER_AP } from '@/features/overseer/overseerStorage.ts';
 import SectionHeader from '@/shared/ui/SectionHeader.tsx';
-import Stepper from '@/shared/ui/Stepper.tsx';
 
 type Props = {
     inParty: boolean;
-    group: GroupState;
     players: RosterMember[];
     partySheets: PartySheets;
-    overseerAP: number;
-    onAdjustOverseerAP: (delta: number) => void;
     onCreate: () => void;
     onJoin: (code: string) => boolean;
 };
 
-/** Overseer → PARTY: the two AP pools and the players; a player opens their read-only sheet. */
+/** Overseer → PARTY: the players; a player opens their read-only sheet. The AP are in the header. */
 function OverseerPartyTab(props: Readonly<Props>) {
     const { t } = useTranslation();
-    const { inParty, group, players, partySheets } = props;
+    const { inParty, players, partySheets } = props;
     const { sheets, unreadable } = partySheets;
     const [openId, setOpenId] = useState<string | null>(null);
 
@@ -68,32 +63,6 @@ function OverseerPartyTab(props: Readonly<Props>) {
 
     return (
         <section className="tabContent party-body">
-            <div className="overseer-pools">
-                <div className="party-pa overseer-pool">
-                    <span className="overseer-pool__label">{t('partyGroupAP')}</span>
-                    <Stepper
-                        large
-                        label={t('partyGroupAP')}
-                        value={group.playerAP}
-                        min={0}
-                        max={group.maxAP}
-                        suffix={`/ ${group.maxAP}`}
-                        onChange={(_next, delta) => group.adjust(delta)}
-                    />
-                </div>
-                <div className="party-pa overseer-pool">
-                    <span className="overseer-pool__label">{t('overseerAP')}</span>
-                    <Stepper
-                        large
-                        label={t('overseerAP')}
-                        value={props.overseerAP}
-                        min={0}
-                        max={MAX_OVERSEER_AP}
-                        onChange={(_next, delta) => props.onAdjustOverseerAP(delta)}
-                    />
-                </div>
-            </div>
-
             <SectionHeader level="sub" title={t('partyPlayers', { count: players.length })} />
             {players.length === 0 && <p className="party-hint">{t('partyWaiting')}</p>}
             {players.length > 0 && (

@@ -1,0 +1,184 @@
+/* Overseer → COMBAT: dice and arsenal, then NPC presets (second column on wide screens) */
+.combat-tab {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-l);
+    align-items: start;
+}
+/* Desktop (DESKTOP_MIN_WIDTH): two columns with a divider between them */
+@media (min-width: 900px) {
+    .combat-tab {
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        align-items: stretch;
+    }
+    .combat-tab__column:first-child {
+        padding-inline-end: var(--space-l);
+    }
+    .combat-tab__column + .combat-tab__column {
+        padding-inline-start: var(--space-l);
+        border-left: var(--border-primary-thin);
+    }
+}
+.combat-tab__column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    min-width: 0;
+}
+.combat-arsenal,
+.combat-presets {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+.combat-arsenal__picker {
+    display: flex;
+    flex-direction: column;
+    /* Fixed height, so the popup does not jump while the search narrows the list */
+    height: 50vh;
+    overflow-y: auto;
+}
+.combat-arsenal__effects {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-xs);
+}
+
+/* Preset card: the main area edits, the d20 on the right rolls a test */
+.combat-preset {
+    display: flex;
+    align-items: stretch;
+    border: var(--border-primary-thin);
+    border-radius: var(--radius-m);
+    min-width: 0;
+}
+.combat-preset__main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    min-width: 0;
+    padding: var(--space-s) var(--space-m);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    border: none;
+    cursor: pointer;
+}
+.combat-preset__main:hover {
+    background: var(--secondary-color);
+}
+.combat-preset__roll {
+    align-self: center;
+    margin-inline-end: var(--space-s);
+}
+.combat-preset__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-m);
+    min-width: 0;
+}
+.combat-preset__name {
+    font-size: var(--fs-m);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.combat-preset__meta,
+.combat-preset__line {
+    font-size: var(--fs-s);
+    opacity: var(--opacity-muted);
+}
+.combat-preset__notes {
+    font-size: var(--fs-s);
+    font-style: italic;
+    white-space: pre-line;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+}
+.combat-preset__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+}
+.combat-preset__stat-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+}
+
+/* Preset editor */
+.combat-preset__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-s) var(--space-m);
+}
+.combat-preset__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+}
+.combat-preset__special {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--space-xs);
+}
+.combat-preset__derived {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(3.5rem, 1fr));
+    gap: var(--space-s);
+}
+.combat-preset__special-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--fs-s);
+    text-align: center;
+}
+.combat-preset__special-cell input {
+    width: 100%;
+    text-align: center;
+}
+.combat-preset__fixed {
+    padding-block: var(--space-xs);
+    font-size: var(--fs-m);
+}
+.combat-preset__skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: var(--space-xs) var(--space-m);
+}
+.combat-preset__skill {
+    display: grid;
+    grid-template-columns: auto 1fr 3.5rem;
+    align-items: center;
+    gap: var(--space-s);
+}
+.combat-preset__skill input[type='number'] {
+    width: 100%;
+    text-align: center;
+}
+.combat-preset__skill-name {
+    text-align: start;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* NPC roll popup */
+.combat-roll__selects {
+    gap: var(--space-s);
+}
+.combat-roll__selects select {
+    flex: 1;
+    min-width: 0;
+}

@@ -2706,5 +2706,185 @@
     "displayHigh": {
         "en": "High",
         "it": "Alto"
+    },
+    "combatNpcTest": {
+        "en": "NPC test",
+        "it": "Test PNG"
+    },
+    "combatNpc": {
+        "en": "NPC",
+        "it": "PNG"
+    },
+    "combatNoPreset": {
+        "en": "None (manual)",
+        "it": "Nessuno (manuale)"
+    },
+    "combatUnnamedNpc": {
+        "en": "Unnamed NPC",
+        "it": "PNG senza nome"
+    },
+    "combatTargetNumber": {
+        "en": "Target number",
+        "it": "Numero bersaglio"
+    },
+    "combatCritUpTo": {
+        "en": "Critical up to",
+        "it": "Critico fino a"
+    },
+    "combatNoGuns": {
+        "en": "This creature cannot make ranged attacks.",
+        "it": "Questa creatura non può attaccare a distanza."
+    },
+    "combatNotEnoughAp": {
+        "en": "Not enough AP in the pool!",
+        "it": "Non ci sono abbastanza PA nella riserva!"
+    },
+    "combatComplications": {
+        "en": "Complications: {{count}}",
+        "it": "Complicazioni: {{count}}"
+    },
+    "combatLetRip": {
+        "en": "Let rip",
+        "it": "Scatenarsi"
+    },
+    "combatLetRipHint": {
+        "en": "Once per combat: + Fire Rate in d6 (twice for Gatling) and free Burst.",
+        "it": "Una volta per combattimento: + Cadenza di Fuoco in d6 (doppia per Gatling) e Raffica gratis."
+    },
+    "combatArsenal": {
+        "en": "Arsenal",
+        "it": "Armeria"
+    },
+    "combatArsenalEmpty": {
+        "en": "No weapons yet. Add the ones your NPCs shoot with: tap one to attack.",
+        "it": "Nessuna arma. Aggiungi quelle dei tuoi PNG: toccane una per attaccare."
+    },
+    "combatAddWeapon": {
+        "en": "Add weapon",
+        "it": "Aggiungi arma"
+    },
+    "combatEditWeapon": {
+        "en": "Edit weapon",
+        "it": "Modifica arma"
+    },
+    "combatDatabase": {
+        "en": "Database",
+        "it": "Database"
+    },
+    "combatSearchWeapon": {
+        "en": "Search weapon",
+        "it": "Cerca arma"
+    },
+    "combatCustomWeapon": {
+        "en": "Custom weapon",
+        "it": "Arma personalizzata"
+    },
+    "combatUnknownWeapon": {
+        "en": "Weapon no longer in the database",
+        "it": "Arma non più nel database"
+    },
+    "combatConfirmRemoveWeapon": {
+        "en": "Remove this weapon from the arsenal?",
+        "it": "Togliere quest'arma dall'armeria?"
+    },
+    "combatCategory": {
+        "en": "Category",
+        "it": "Categoria"
+    },
+    "combatDamageType": {
+        "en": "Damage type",
+        "it": "Tipo di danno"
+    },
+    "combatEffectsHint": {
+        "en": "Tap the effects the weapon has.",
+        "it": "Tocca gli effetti che ha l'arma."
+    },
+    "combatFireRateShort": {
+        "en": "FR",
+        "it": "CdF"
+    },
+    "combatPresets": {
+        "en": "NPC presets",
+        "it": "Preset PNG"
+    },
+    "combatPresetsEmpty": {
+        "en": "No presets yet. Rolling does not need one: a preset fills in target numbers and damage bonus.",
+        "it": "Nessun preset. Non servono per tirare: un preset compila numeri bersaglio e bonus ai danni."
+    },
+    "combatNewNpc": {
+        "en": "New NPC",
+        "it": "Nuovo PNG"
+    },
+    "combatEditNpc": {
+        "en": "Edit NPC",
+        "it": "Modifica PNG"
+    },
+    "combatConfirmDeleteNpc": {
+        "en": "Delete this NPC preset?",
+        "it": "Eliminare questo preset PNG?"
+    },
+    "combatKind": {
+        "en": "Kind",
+        "it": "Tipo"
+    },
+    "combatKindCreature": {
+        "en": "Creature",
+        "it": "Creatura"
+    },
+    "combatKindCharacter": {
+        "en": "Character",
+        "it": "Personaggio"
+    },
+    "combatGrade": {
+        "en": "Grade",
+        "it": "Grado"
+    },
+    "combatGradeNormal": {
+        "en": "Normal",
+        "it": "Normale"
+    },
+    "combatGradeMighty": {
+        "en": "Mighty",
+        "it": "Possente"
+    },
+    "combatGradeLegendary": {
+        "en": "Legendary",
+        "it": "Leggendario"
+    },
+    "combatGradeNotable": {
+        "en": "Notable",
+        "it": "Notevole"
+    },
+    "combatGradeMajor": {
+        "en": "Major",
+        "it": "Maggiore"
+    },
+    "combatTag": {
+        "en": "Tag skill",
+        "it": "Abilità contrassegnata"
+    },
+    "combatSkillsHint": {
+        "en": "Tick the Tag skills: they crit up to their rank.",
+        "it": "Spunta le abilità contrassegnate: fanno critico fino al loro grado."
+    },
+    "combatDerivedHint": {
+        "en": "Empty fields follow the rules (value shown).",
+        "it": "I campi vuoti seguono le regole (valore mostrato)."
+    },
+    "combatDr": {
+        "en": "DR",
+        "it": "RD"
+    },
+    "combatNotes": {
+        "en": "Notes",
+        "it": "Note"
+    },
+    "combatMeleeBonusShort": {
+        "en": "Melee",
+        "it": "Mischia"
+    },
+    "combatInArsenal": {
+        "en": "In the arsenal",
+        "it": "Nell'armeria"
     }
 }
