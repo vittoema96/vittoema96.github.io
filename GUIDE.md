@@ -45,7 +45,7 @@ Every field accepts an absolute value (`12`) or a change (`+3`, `-2`).
 - **S.P.E.C.I.A.L.**: the seven gears. The inner circle of Luck shows your current Luck: tap it to refill it to the maximum.
 - **Defense, Initiative, Melee Damage**: calculated for you. Initiative changes colour when you are encumbered, and again when you cannot move.
 - **Active effects**: global effects of your equipped armor, encumbrance and addictions. Tap a tag for its description; use `+` to add an addiction, long-press it to remove it.
-- **Body diagram**: the damage resistances of each location (∞ = immune).
+- **Body diagram**: the damage resistances of each location (∞ = immune). The small box with the skull in the top-right corner is the poison resistance, one value for the whole body.
 - **Skills**: tap a skill to open the [D20 roller](#d20-roller). The checkbox marks a Specialty. The **Nd6** and **Nd20** icons next to the title roll plain dice.
 
 ### Edit Stats
@@ -73,7 +73,7 @@ Open it by tapping a skill, a weapon's attack button, or a ▶ action.
 - The **target number** (skill + SPECIAL) is calculated for you. You can pick a different SPECIAL, or tick Luck to use it instead (it costs 1 Luck).
 - Two d20s are always rolled. Tap a `+` die to buy more: 1, 2, then 3 AP each. If the pool has fewer, the rest is paid by giving AP to the GM.
 - Set a **difficulty** to know whether you succeeded: the extra successes become AP when the popup closes. With `–` the popup only counts successes.
-- Weapons add **Aim?** and **Sneak Attack?**, and some perks add their own options.
+- Weapons add **Aim?** and **Sneak Attack?**, and some perks add their own options. Some appear only while Aim is ticked: with Awareness, tick **Close Range?** when the target is within Close range.
 - After the roll, select dice and **Reroll** them: each costs 1 Luck, unless a perk gives free re-rolls.
 - On an attack, **Damage** opens the D6 roller.
 
@@ -131,7 +131,7 @@ Three sub-tabs: **Character**, **Actions** and **Games**.
 
 ### Character
 
-Name, level, origin and background, then your **traits** and **perks**. Tap an empty slot to add one, tap an entry to read it, long-press it to remove it. The list icon next to the title lets you browse every perk or trait.
+Name, level, origin and background, then your **traits** and **perks**. Tap an empty slot to add one (in the list, tap anywhere on an entry to pick it), tap an entry to read it, long-press it to remove it. The list icon next to the title lets you browse every perk or trait.
 
 ### Perks and traits
 
@@ -175,6 +175,8 @@ Only unlocked markers are shown. Type a location's 4-character code and press **
 # Companion
 
 The tab appears when a perk gives you a companion (Dogmeat, Robot Wrangler). Choose its type and name, track its HP, set its BODY and MIND with **Edit Stats**, and tap a skill or an attack to roll for it.
+
+Skills, attacks, HP, Defense and resistances follow the manual's profile of its type. The companion gains a BODY/MIND point at level 3 and every two levels after, and a perk at level 5 and every five levels: a dot on the tab shows when some are left to assign. Companion perks are tracked but have no automatic effects: apply them yourself.
 
 ---
 

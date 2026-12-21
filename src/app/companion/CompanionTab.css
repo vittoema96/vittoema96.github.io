@@ -1,4 +1,39 @@
+/* Derived values as in STAT, capped so the wide right panel on desktop does not blow them up */
+.companion-tab .derived-stat {
+    font-size: clamp(10px, 3vw, 18px);
+}
+
+/* HP next to the name (both in the name field) */
 .companion-tab__hp-input {
     width: 3rem;
+    flex: 0 0 auto;
     text-align: center;
+}
+
+/* Damage resistance: one box like a STAT body location, for the whole body */
+.companion-dr {
+    width: 100%;
+    max-width: 400px;
+    align-self: center;
+}
+.companion-dr__title {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    font-size: var(--fs-s);
+    padding: var(--space-xs);
+    text-align: center;
+}
+.companion-dr__cell {
+    flex: 1;
+    padding: var(--space-xs) var(--space-s);
+    border: var(--border-primary-thin);
+    background-color: var(--secondary-color);
+    align-items: center;
+    text-align: center;
+}
+.companion-dr__icon {
+    font-size: var(--fs-xs);
+}
+.companion-dr__value {
+    font-size: var(--fs-m);
 }

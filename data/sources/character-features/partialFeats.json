@@ -3,10 +3,6 @@
     "en": "The button in the damage popup spends the AP; the broken weapon is tracked by the GM.",
     "it": "Il pulsante nel popup dei danni spende i PA; l'arma rotta la gestisce il GM."
   },
-  "perkAwarenessPartial": {
-    "en": "Piercing Effect after aiming at a Close-range target is not applied: apply it yourself.",
-    "it": "L'Effetto Perforante dopo aver mirato a un bersaglio a corta distanza non è applicato: applicalo tu."
-  },
   "perkDeadManSprintingPartial": {
     "en": "The ▶ button spends the AP; move the extra zone yourself.",
     "it": "Il pulsante ▶ spende i PA; la zona in più la percorri tu."

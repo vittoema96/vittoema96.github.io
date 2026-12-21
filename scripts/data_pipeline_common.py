@@ -194,7 +194,7 @@ def format_issue(issue: DataIssue) -> str:
 
 
 ITEM_DATASETS = ("weapon", "apparel", "aid", "ammo", "other", "mod")
-RECIPE_STATIONS = {"stationChemistry", "stationCooking"}
+RECIPE_STATIONS = {"stationChemistry", "stationCooking", "stationNone"}
 RECIPE_SKILLS = {"science", "explosives", "survival", "repair"}
 RECIPE_RARITIES = {"common", "uncommon", "rare"}
 

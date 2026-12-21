@@ -806,6 +806,29 @@ function migrateToVersion6(save: RawObject): RawObject {
     };
 }
 
+/**
+ * 2026-12-21 (version 7): Dogmeat's MIND baseline went from 3 to 4 (Corebook p.63). A saved dog
+ * stores BODY/MIND with its assigned points included: raise MIND by 1 so they are kept.
+ */
+function migrateToVersion7(save: RawObject): RawObject {
+    const { companions } = save;
+    if (!isObject(companions) || !isObject(companions['dog'])) {
+        return save;
+    }
+    const dog = companions['dog'];
+    const special = dog['special'];
+    if (!isObject(special) || typeof special['mind'] !== 'number') {
+        return save;
+    }
+    return {
+        ...save,
+        companions: {
+            ...companions,
+            dog: { ...dog, special: { ...special, mind: Math.min(10, special['mind'] + 1) } },
+        },
+    };
+}
+
 type MigrationStep = { to: number; migrate: (save: RawObject) => RawObject };
 
 /** Ordered steps; each `to` is one above the previous one. */
@@ -815,6 +838,7 @@ const MIGRATION_STEPS: readonly MigrationStep[] = [
     { to: 4, migrate: migrateToVersion4 },
     { to: 5, migrate: migrateToVersion5 },
     { to: 6, migrate: migrateToVersion6 },
+    { to: 7, migrate: migrateToVersion7 },
 ];
 
 /** Version of a raw save: missing, invalid or the retired 0/1 marker all mean "pre-version" (0). */

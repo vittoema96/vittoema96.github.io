@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CharacterItem, CustomItem } from '@/features/character/model/types.ts';
+import { CharacterItem, CustomItem, RollerType } from '@/features/character/model/types.ts';
+import { getCompanionAttackSkill } from '@/features/character/companions.ts';
 import {
     canEquipApparel,
     getSkillForWeaponCategory,
@@ -34,7 +35,7 @@ interface PrimaryAction {
 }
 
 /** The primary action of the item's kind, if it has one. */
-function usePrimaryAction(view: ItemView | null): PrimaryAction | undefined {
+function usePrimaryAction(view: ItemView | null, roller: RollerType): PrimaryAction | undefined {
     const { character } = useCharacter();
     const { showD20Popup } = usePopup();
     const { equipItem, readRareBook, consumeItem } = useInventoryActions();
@@ -42,6 +43,20 @@ function usePrimaryAction(view: ItemView | null): PrimaryAction | undefined {
     switch (view?.kind) {
         case 'weapon': {
             const { item, data, stats } = view;
+            if (roller === 'companion' && character.companion) {
+                // The companion attacks with its own skill, without ammo
+                return {
+                    icon: 'attack',
+                    onClick: () =>
+                        showD20Popup({
+                            skillId: getCompanionAttackSkill(character.companion!, data),
+                            usingItem: item,
+                            roller,
+                        }),
+                    checked: true,
+                    disabled: false,
+                };
+            }
             return {
                 icon: 'attack',
                 onClick: () =>
@@ -126,6 +141,8 @@ interface ItemCardProps {
      */
     onModify?: (() => void) | undefined;
     className?: string;
+    /** Whose card it is: 'companion' for a companion's attacks (its own stats and roll). */
+    roller?: RollerType;
 }
 
 /**
@@ -137,16 +154,17 @@ function ItemCard({
     showActions = true,
     onModify,
     className = '',
+    roller,
 }: Readonly<ItemCardProps>) {
     const { t } = useTranslation();
     const { showModifyItemPopup, showCustomItemPopup } = usePopup();
     const weightUnit = useWeightUnit();
     const [showDescription, setShowDescription] = useState(false);
 
-    const view = useItemView(characterItem);
+    const view = useItemView(characterItem, roller);
     // The Overseer's view of a sheet: only the description, no use, equip or edit
     const { readOnly } = useCharacter();
-    const primaryAction = usePrimaryAction(view);
+    const primaryAction = usePrimaryAction(view, roller);
     const canAct = showActions && !readOnly;
 
     if (!view) {
@@ -180,22 +198,25 @@ function ItemCard({
                         {view.name}
                     </FitText>
                 </div>
-                <div className="card-header__stats">
-                    <div className="card-stat-icon" title={t('cost')}>
-                        <i className="fas fa-coins"></i>
-                        <span>{view.cost}</span>
+                {/* A companion's attacks have no cost, weight or rarity */}
+                {!roller && (
+                    <div className="card-header__stats">
+                        <div className="card-stat-icon" title={t('cost')}>
+                            <i className="fas fa-coins"></i>
+                            <span>{view.cost}</span>
+                        </div>
+                        <div className="card-stat-icon" title={t('weight')}>
+                            <i className="fas fa-weight-hanging"></i>
+                            <span>
+                                {view.weight === '-' ? '-' : formatWeight(view.weight, weightUnit)}
+                            </span>
+                        </div>
+                        <div className="card-stat-icon" title={t('rarity')}>
+                            <i className="fas fa-star"></i>
+                            <span>{view.rarity}</span>
+                        </div>
                     </div>
-                    <div className="card-stat-icon" title={t('weight')}>
-                        <i className="fas fa-weight-hanging"></i>
-                        <span>
-                            {view.weight === '-' ? '-' : formatWeight(view.weight, weightUnit)}
-                        </span>
-                    </div>
-                    <div className="card-stat-icon" title={t('rarity')}>
-                        <i className="fas fa-star"></i>
-                        <span>{view.rarity}</span>
-                    </div>
-                </div>
+                )}
             </div>
 
             <div className="card-content card-content--compact">

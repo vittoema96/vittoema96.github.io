@@ -67,10 +67,36 @@ function DamageReductionDisplay() {
                     <ArmorPieceHp location={key} />
                 </div>
             ))}
+            <PoisonDR />
             <div
                 className={`apparel-vaultboy themed-svg ${isMrHandy ? 'apparel-mrhandy' : ''}`}
                 data-icon={characterIcon}
             ></div>
+        </div>
+    );
+}
+
+/** Poison DR: one value for the whole body, in the top-right corner. */
+function PoisonDR() {
+    const { t } = useTranslation();
+    const { character } = useCharacter();
+    const value = character.poisonResistance;
+    const label = `${t('poison')}: ${value === Infinity ? t('immune') : value}`;
+    return (
+        // Built like a location box: filled header (the skull), one resistance cell below
+        <div className="apparel-stat apparel-stat--poison" title={label} aria-label={label}>
+            <div>
+                <i className="fas fa-skull-crossbones" aria-hidden="true" />
+            </div>
+            <div className="apparel-stat__cell">
+                <span className="apparel-stat__value">
+                    {value === Infinity ? (
+                        <i className="fas fa-infinity" aria-hidden="true" />
+                    ) : (
+                        value
+                    )}
+                </span>
+            </div>
         </div>
     );
 }

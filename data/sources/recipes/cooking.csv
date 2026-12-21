@@ -1,5 +1,5 @@
 ID,RESULT,QUANTITY,STATION,COMPLEXITY,SKILL,PERKS,RECIPE_RARITY,INGREDIENTS,SOURCE
-recipeMiscCookingStation,miscCookingStation,1,stationCooking,2,survival,[],common,"[""miscCommonJunkMaterials:3""]",Corebook
+recipeMiscCookingStation,miscCookingStation,1,stationNone,2,survival,[],common,"[""miscCommonJunkMaterials:3""]",Corebook
 recipeDrinkDirtyWastelander,drinkDirtyWastelander,1,stationCooking,3,survival,[],rare,"[""foodMutfruit:1"", ""drinkNukaCola:1"", ""drinkWhiskey:2""]",Corebook
 recipeDrinkPurifiedWater,drinkPurifiedWater,1,stationCooking,1,survival,[],common,"[""drinkDirtyWater:3""]",Corebook
 recipeDrinkMelonJuice,drinkMelonJuice,1,stationCooking,2,survival,[],common,"[""drinkPurifiedWater:1"", ""foodMelon:1""]",Corebook

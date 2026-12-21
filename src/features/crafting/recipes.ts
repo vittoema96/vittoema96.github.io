@@ -10,8 +10,12 @@ import type { SkillType } from '@/features/character/model/skills.ts';
 import { MOD_RARITY_NAMES } from '@/features/item/types.ts';
 import { isUnacquirable } from '@/features/item/utils.ts';
 
-/** Every workbench of the manuals (Core p.211), in the order the crafting tab lists them. */
+/**
+ * Every workbench of the manuals (Core p.211), in the order the crafting tab lists them, after
+ * `stationNone` for recipes made without one (the cooking station itself, Core p.216).
+ */
 export const CRAFTING_STATIONS = [
+    'stationNone',
     'stationChemistry',
     'stationCooking',
     'stationWeapons',

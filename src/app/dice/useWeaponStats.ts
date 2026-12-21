@@ -12,12 +12,15 @@ import { Character, CharacterItem } from '@/features/character/model/types.ts';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { useMemo } from 'react';
 import { isCloseCombat, isType } from '@/features/item/utils.ts';
+import { getStrengthMeleeDamage } from '@/features/character/calculations/meleeDamage.ts';
 import {
     getDamageRatingBonus,
     getFireRateBonus,
     getRollSpecial,
 } from '@/features/character/feats/rules';
 import type { RollerType } from '@/features/character/model/types.ts';
+import { getSpecialFromSkillCompanion } from '@/features/character/model/companion.ts';
+import { getCompanionAttackSkill } from '@/features/character/companions.ts';
 
 /** Everything a weapon card or attack roll shows for a weapon, or null if it is not a weapon. */
 export function getWeaponStats(
@@ -26,15 +29,34 @@ export function getWeaponStats(
     isSneakAttack?: boolean,
     roller?: RollerType,
 ) {
-    // The Mysterious Stranger's profile has no perks, traits or origin: its damage is its
-    // weapon's own (mods included), never the player's perks or bonuses.
-    const isStranger = roller === 'mysteriousStranger';
+    // The Mysterious Stranger and the companion have no perks, traits or origin of the player:
+    // their damage is their weapon's own (mods included), never the player's perks or bonuses.
+    const companion = roller === 'companion' ? character.companion : undefined;
+    const isStranger = roller === 'mysteriousStranger' || companion !== undefined;
     const perks = isStranger ? [] : character.perks;
     const activeEffects = isStranger ? [] : character.activeEffects;
     const itemData = getModifiedItemData(characterItem, perks, character.items, activeEffects);
 
     if (!isType(itemData, 'weapon')) {
         return null;
+    }
+
+    if (companion) {
+        // The companion rolls its own BODY/MIND + skill: the skill its type gives the attack
+        const skill = getCompanionAttackSkill(companion, itemData);
+        return {
+            itemData,
+            targetNumber:
+                companion.special[getSpecialFromSkillCompanion(skill)] + companion.skills[skill],
+            critThreshold: 1,
+            damageBonus: 0,
+            fireRateBonus: 0,
+            // Companion attacks use no ammo (like weapons without one)
+            ammoCount: Infinity,
+            hasAmmo: true,
+            ammoPerShot: 0,
+            legendaryMods: characterItem.mods.filter(m => m.startsWith('legendary')),
+        };
     }
 
     const weaponSkill = getSkillForWeaponCategory(itemData.CATEGORY);
@@ -49,7 +71,12 @@ export function getWeaponStats(
     const critThreshold = character.specialties.includes(weaponSkill) ? Math.max(skillValue, 1) : 1;
 
     // Damage
-    const meleeDamageBonus = isCloseCombat(itemData.CATEGORY) ? character.meleeDamage : 0;
+    // A melee attack uses the STR of the roll (Adrenaline Rush counts it as 10)
+    const meleeDamageBonus = isCloseCombat(itemData.CATEGORY)
+        ? character.meleeDamage +
+          getStrengthMeleeDamage(effectiveSpecial.strength) -
+          getStrengthMeleeDamage(character.special.strength)
+        : 0;
     const damageBonus = isStranger
         ? 0
         : getDamageRatingBonus(character, characterItem, itemData, isSneakAttack) +

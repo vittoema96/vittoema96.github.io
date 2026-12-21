@@ -1050,7 +1050,12 @@ test('Companion map edits preserve other companions and the legacy import format
     assert.deepEqual(next.companions[robot.type], prev.companions[robot.type]);
     const { companions: _companions, saveVersion: _version, ...legacy } = prev;
     const imported = transitions.loadCharacter({ ...legacy, companion: dog });
-    assert.deepEqual(imported.companions[dog.type], prev.companions[dog.type]);
+    // A pre-version dog had MIND 3 as its baseline: version 7 adds 1 to keep its assigned points
+    const legacyDog = prev.companions[dog.type];
+    assert.deepEqual(imported.companions[dog.type], {
+        ...legacyDog,
+        special: { ...legacyDog.special, mind: legacyDog.special.mind + 1 },
+    });
     assert.equal(imported.activeCompanionId, dog.type);
 });
 
@@ -1090,7 +1095,7 @@ test('First companion edits save legitimate defaults but do not recreate unavail
     assert.deepEqual(unlocked.companions, {});
     const saved = transitions.applyUpdate(unlocked, rename(unlocked));
     assert.equal(saved.companions.dog.name, 'First saved edit');
-    assert.equal(saved.companions.dog.special.mind, 3);
+    assert.equal(saved.companions.dog.special.mind, 4);
     assert.deepEqual(unlocked.companions, {});
     assert.throws(
         () => rename(transitions.loadCharacter(character())),

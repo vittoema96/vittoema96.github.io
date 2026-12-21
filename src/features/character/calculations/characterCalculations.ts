@@ -8,8 +8,12 @@ import { calculateDamageResistances } from './damageResistance.ts';
 import { getHpModel } from './hp.ts';
 import { calculateMaxLuck } from './luck.ts';
 import { calculateMeleeDamage } from './meleeDamage.ts';
-import { getAvailableCompanions, getPoisonResistance } from '@/features/character/feats/rules';
-import { createDefaultCompanion } from '@/features/character/companions.ts';
+import {
+    getAvailableCompanions,
+    getPoisonResistance,
+    hasPoisonImmunity,
+} from '@/features/character/feats/rules';
+import { createDefaultCompanion, withTypeDefaults } from '@/features/character/companions.ts';
 import {
     calculateSpecialPoints,
     getSpecialInUse,
@@ -58,8 +62,9 @@ export function calculateCharacter(raw: RawCharacter): Character {
 
     const availableCompanions = getAvailableCompanions(perks, traits, origin);
     const companions = availableCompanions.reduce<typeof raw.companions>((acc, c) => {
-        if (raw.companions[c]) {
-            acc[c] = raw.companions[c];
+        const saved = raw.companions[c];
+        if (saved) {
+            acc[c] = withTypeDefaults(saved);
         }
         return acc;
     }, {});
@@ -123,7 +128,10 @@ export function calculateCharacter(raw: RawCharacter): Character {
         effectiveMaxHp,
         maxHpBonus,
         maxLuck,
-        poisonResistance: getPoisonResistance(level, perks, traits, origin),
+        // Infinity when immune, as the companions' poison DR
+        poisonResistance: hasPoisonImmunity(perks, traits, origin)
+            ? Infinity
+            : getPoisonResistance(level, perks, traits, origin),
         maxWeight,
         currentWeight,
         encumbrance,

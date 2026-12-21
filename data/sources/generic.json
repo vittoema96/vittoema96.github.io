@@ -723,6 +723,10 @@
         "en": "Hit Torso?",
         "it": "Mirare al Torso?"
     },
+    "attackConditionAimedCloseRange": {
+        "en": "Close Range?",
+        "it": "Attacco Ravvicinato?"
+    },
     "hp": {
         "en": "HP",
         "it": "HP"
@@ -1846,6 +1850,10 @@
     "stationCooking": {
         "en": "Cooking Station",
         "it": "Cucina da Campo"
+    },
+    "stationNone": {
+        "en": "No Workbench",
+        "it": "Senza Banco"
     },
     "stationWeapons": {
         "en": "Weapons Workbench",

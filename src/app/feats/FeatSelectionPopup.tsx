@@ -9,7 +9,7 @@ import IconButton from '@/shared/ui/IconButton.tsx';
 import ListRow from '@/shared/ui/ListRow.tsx';
 import EmptyState from '@/shared/ui/EmptyState.tsx';
 import { SPECIAL, SpecialType } from '@/features/character/model/special.ts';
-import { perks, traits } from '@/data';
+import { companionPerks, perks, traits } from '@/data';
 import {
     getPerkRankRequirements,
     getUnmetPerkFlags,
@@ -124,7 +124,11 @@ function FeatPickerItem({
                 )
             }
         >
-            <div className="feat-picker__description">
+            {/* The whole row picks the feat; the header stays the keyboard target */}
+            <div
+                className={`feat-picker__description${onSelect ? ' u-cursor-pointer' : ''}`}
+                onClick={onSelect}
+            >
                 <PerkArt id={id} size="small" />
                 {description}
                 {!implemented && (
@@ -386,6 +390,51 @@ export function TraitSelectionPopup({
                                     : t(id + 'Benefit') // TODO might want to add penalty too
                             }
                             onSelect={onSelect ? () => handleSelect(id) : undefined}
+                        />
+                    ))
+                )}
+            </div>
+        </BasePopup>
+    );
+}
+
+/** Companion perks: no requirements, each one once. Picks one for a free slot. */
+export function CompanionPerkSelectionPopup({
+    taken,
+    onSelect,
+    onClose,
+}: Readonly<{
+    taken: readonly string[];
+    onSelect: (id: string) => void;
+    onClose: () => void;
+}>) {
+    const { t } = useTranslation();
+    const ids = useMemo(
+        () =>
+            sortByLocalizedLabel(
+                Object.keys(companionPerks).filter(id => !taken.includes(id)),
+                t,
+            ),
+        [taken, t],
+    );
+
+    return (
+        <BasePopup title="selectPerk" size="wide" onClose={onClose}>
+            <div className="list">
+                {ids.length === 0 ? (
+                    <EmptyState>{t('noPerksAvailable')}</EmptyState>
+                ) : (
+                    ids.map(id => (
+                        <FeatPickerItem
+                            key={id}
+                            id={id}
+                            // Companion perks have no rules in the app yet
+                            implemented={false}
+                            description={t(id + 'Description')}
+                            onSelect={() => {
+                                onSelect(id);
+                                onClose();
+                            }}
                         />
                     ))
                 )}

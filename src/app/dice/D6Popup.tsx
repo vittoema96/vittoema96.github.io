@@ -20,6 +20,7 @@ import { getWeaponAmmoCount } from '@/features/character/calculations/inventory.
 import { calculateCharacter } from '@/features/character/calculations/characterCalculations.ts';
 import type { FeatRollAction } from '@/features/character/feats/types';
 import { getRollActions, getWeaponEffects } from '@/features/character/feats/rules';
+import type { AttackConditionId } from '@/features/character/feats/types.ts';
 import { MYSTERIOUS_STRANGER_FEATS } from '@/features/character/feats/perks/perkMysteriousStranger.ts';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import { SoundManager } from '@/services/SoundManager.ts';
@@ -48,6 +49,8 @@ const EFFECT_OUTCOMES: Record<string, string | null> = {
 export interface D6PopupProps extends GenericPopupProps {
     usingItem: CharacterItem;
     hasAimed?: boolean;
+    /** Attack conditions ticked in the d20 popup (Awareness). */
+    attackConditions?: readonly AttackConditionId[];
     hasSneakAttack?: boolean;
     roller?: RollerType;
     hitTorso?: boolean;
@@ -57,6 +60,7 @@ function D6Popup({
     onClose,
     usingItem,
     hasAimed = false,
+    attackConditions = [],
     hasSneakAttack = false,
     roller = undefined,
     hitTorso = false,
@@ -80,8 +84,9 @@ function D6Popup({
     const weaponEffects = getWeaponEffects(
         character,
         itemData,
-        hasAimed,
-        roller === 'mysteriousStranger' ? MYSTERIOUS_STRANGER_FEATS : character,
+        { isAiming: hasAimed, conditions: attackConditions },
+        // The companion and the Stranger do not use the player's perks or traits
+        roller ? MYSTERIOUS_STRANGER_FEATS : character,
     );
     const hasWeaponVicious = weaponEffects.some(e => e.effect === 'effectVicious');
     const hasBurst = weaponEffects.some(e => e.effect === 'effectBurst');

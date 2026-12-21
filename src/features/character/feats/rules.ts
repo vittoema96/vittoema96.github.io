@@ -12,6 +12,8 @@ import type { ActiveFeat } from './registry.ts';
 import { getFixedTraits } from './traits.ts';
 import { mergeWeaponEffects } from './weaponEffectMerge.ts';
 import type {
+    AttackConditionToggle,
+    AttackContext,
     FeatContext,
     FeatManualAction,
     FeatSelection,
@@ -368,13 +370,24 @@ export function getGrantedItems(selection: FeatSelection) {
 export function getWeaponEffects(
     character: Character,
     itemData: WeaponItem,
-    isAiming: boolean,
+    attack: AttackContext,
     feats: FeatSelection = character,
 ) {
     const bonuses = collectActiveFeatValues(feats, (feat, ctx) =>
-        feat.getWeaponEffects?.(ctx, character, itemData, isAiming),
+        feat.getWeaponEffects?.(ctx, character, itemData, attack),
     );
     return mergeWeaponEffects(itemData.EFFECTS, bonuses);
+}
+
+/** Attack conditions offered for this weapon, one per id. */
+export function getAttackConditions(
+    character: Character,
+    itemData: WeaponItem,
+): AttackConditionToggle[] {
+    const toggles = collectActiveFeatValues(character, (feat, ctx) =>
+        feat.getAttackConditions?.(ctx, character, itemData),
+    );
+    return toggles.filter((toggle, i) => toggles.findIndex(t => t.id === toggle.id) === i);
 }
 
 export function getRollActions(character: Character) {

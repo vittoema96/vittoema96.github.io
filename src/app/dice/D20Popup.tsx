@@ -39,7 +39,9 @@ import {
     getFreeRerollSources,
     getRollComplicationModifiers,
     getRollToggleables,
+    getAttackConditions,
 } from '@/features/character/feats/rules';
+import type { AttackConditionId } from '@/features/character/feats/types.ts';
 import { capitalize } from '@/shared/utils/strings.ts';
 import { MYSTERIOUS_STRANGER } from '@/features/character/feats/perks/perkMysteriousStranger.ts';
 import { CompanionData } from '@/features/character/model/companion.ts';
@@ -126,6 +128,8 @@ function D20Popup({
 
     const rollToggleables =
         isType(itemData, 'weapon') && !roller ? getRollToggleables(character, itemData) : {};
+    const attackConditionToggles =
+        isType(itemData, 'weapon') && !roller ? getAttackConditions(character, itemData) : [];
 
     const currentLuck = character.currentLuck;
     const isCompanion = roller === 'companion';
@@ -156,6 +160,7 @@ function D20Popup({
     const [isUsingLuck, setIsUsingLuck] = useState(false);
     const [isAiming, setIsAiming] = useState(false);
     const [isSneakAttacking, setIsSneakAttacking] = useState(false);
+    const [attackConditions, setAttackConditions] = useState<AttackConditionId[]>([]);
     const [hasRolled, setHasRolled] = useState(false);
     // Optional: without a difficulty the popup only counts successes.
     const [difficulty, setDifficulty] = useState<number | null>(initialDifficulty ?? null);
@@ -277,6 +282,10 @@ function D20Popup({
                 bought: diceValues.filter(v => v !== '?').length - 2,
                 apFromPool: initialApCost - initialApToGm,
                 apToGm: initialApToGm,
+                isAiming,
+                ...(isCharacterSkill(skillId) ? { skillId } : {}),
+                // Only the player gets here (no roller), so the SPECIAL is a character one
+                special: activeSpecialId as SpecialType,
                 ...(hitLocation ? { hitLocation } : {}),
             }),
         ];
@@ -290,6 +299,8 @@ function D20Popup({
         hitLocation,
         initialApCost,
         initialApToGm,
+        skillId,
+        activeSpecialId,
     ]);
     const totalFreeRerolls = freeRerollSources.reduce((total, source) => total + source.count, 0);
 
@@ -479,6 +490,16 @@ function D20Popup({
             return;
         }
         setIsAiming(checked);
+        if (!checked) {
+            // Conditions of the Aim go with it
+            setAttackConditions(prev =>
+                prev.filter(id => !attackConditionToggles.find(c => c.id === id)?.requiresAim),
+            );
+        }
+    }
+
+    function toggleAttackCondition(id: AttackConditionId, checked: boolean) {
+        setAttackConditions(prev => (checked ? [...prev, id] : prev.filter(c => c !== id)));
     }
 
     return (
@@ -525,6 +546,7 @@ function D20Popup({
                                 showD6Popup({
                                     usingItem: damageItem,
                                     hasAimed: isAiming,
+                                    attackConditions,
                                     hasSneakAttack: isSneakAttacking,
                                     roller,
                                     hitTorso: hitLocation === 'torso',
@@ -665,6 +687,36 @@ function D20Popup({
                                 />
                             </div>
                         </div>
+
+                        {attackConditionToggles
+                            .filter(condition => !condition.requiresAim || isAiming)
+                            .map(condition => {
+                                const label = t(`attackCondition${capitalize(condition.id)}`);
+                                return (
+                                    <div
+                                        key={condition.id}
+                                        className="row l-distributed l-lastSmall"
+                                    >
+                                        <span>{label}</span>
+                                        <div>
+                                            <input
+                                                type="checkbox"
+                                                className="themed-svg"
+                                                data-icon="attack"
+                                                checked={attackConditions.includes(condition.id)}
+                                                disabled={hasRolled}
+                                                onChange={e =>
+                                                    toggleAttackCondition(
+                                                        condition.id,
+                                                        e.target.checked,
+                                                    )
+                                                }
+                                                aria-label={label}
+                                            />
+                                        </div>
+                                    </div>
+                                );
+                            })}
 
                         <div className="row l-distributed l-lastSmall">
                             <span>{t('sneakAttack')}?</span>

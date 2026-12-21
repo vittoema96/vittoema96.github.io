@@ -41,6 +41,7 @@ const STATE_ICONS: Record<RecipeState, string> = {
 const STATION_ICONS: Record<CraftingStation, string> = {
     stationChemistry: 'fas fa-flask',
     stationCooking: 'fas fa-utensils',
+    stationNone: 'fas fa-campground',
     stationWeapons: 'fas fa-gun',
     stationArmor: 'fas fa-shield-halved',
     stationPowerArmor: 'fas fa-user-shield',

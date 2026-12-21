@@ -92,12 +92,17 @@ test('item recipes come from the data, mod recipes from the mods', () => {
 });
 
 test('the crafting tab lists item recipes by station', () => {
-    assert.equal(recipes.CRAFTING_STATIONS.length, 6);
+    assert.equal(recipes.CRAFTING_STATIONS.length, 7);
     assert.ok(recipes.getAllRecipes().every(entry => entry.kind === 'item'));
     const withRecipes = recipes.CRAFTING_STATIONS.filter(
         station => recipes.getStationRecipes(station).length > 0,
     );
-    assert.deepEqual(withRecipes, ['stationChemistry', 'stationCooking']);
+    assert.deepEqual(withRecipes, ['stationNone', 'stationChemistry', 'stationCooking']);
+    // The cooking station is built without a workbench (Core p.216)
+    assert.deepEqual(
+        recipes.getStationRecipes('stationNone').map(entry => entry.result),
+        ['miscCookingStation'],
+    );
     for (const entry of recipes.getStationRecipes('stationCooking')) {
         assert.equal(entry.station, 'stationCooking');
     }

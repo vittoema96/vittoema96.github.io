@@ -172,6 +172,18 @@ function select(input, value) {
     input.dispatchEvent(new Event('change', { bubbles: true }));
     return pause();
 }
+// Companion tab: "+" on the perk list, then the perk's row in the picker
+async function addCompanionPerk(perkId) {
+    const add = document.querySelector('.tabContent .add-row-button');
+    check(add, 'Missing companion perk add button');
+    add.click();
+    await pause();
+    const row = [...document.querySelectorAll('dialog [role="button"]')]
+        .find(r => r.textContent.trim().startsWith(i18next.t(perkId)));
+    check(row, 'Missing companion perk in the picker: ' + perkId);
+    row.click();
+    await pause();
+}
 function changeInput(input, value) {
     check(input, 'Missing input');
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, value);
@@ -235,7 +247,7 @@ const cases = [
             companions: { dog, eyebot }, activeCompanionId: 'dog',
         }, 'companion');
         await select(document.querySelector('select'), 'eyebot');
-        await select(document.querySelectorAll('select')[2], 'companionPerkCoordinated');
+        await addCompanionPerk('companionPerkCoordinated');
         check(JSON.stringify(raw().companions.eyebot.perks) === JSON.stringify([
             'companionPerkASenseForDanger', 'companionPerkCoordinated',
         ]), 'Switching companion lost a saved perk');
@@ -247,7 +259,7 @@ const cases = [
         }));
         context.setActiveSlot(1);
         await pause();
-        await select(document.querySelectorAll('select')[2], 'companionPerkASenseForDanger');
+        await addCompanionPerk('companionPerkASenseForDanger');
         check(JSON.stringify(raw().companions.eyebot.perks) === JSON.stringify([
             'companionPerkCoordinated', 'companionPerkASenseForDanger',
         ]), 'Switching character reused the previous companion state');
@@ -494,7 +506,7 @@ const cases = [
     async () => {
         await reset({ perks: ['perkDogmeat'] }, 'companion');
         check(!raw().companions.dog, 'Fixture should start with an unsaved default companion');
-        await select(document.querySelectorAll('select')[2], 'companionPerkASenseForDanger');
+        await addCompanionPerk('companionPerkASenseForDanger');
         check(raw().companions.dog?.perks.includes('companionPerkASenseForDanger'), 'First perk edit did not save the default companion');
         await changeInput(document.querySelector('input[type="text"]'), 'First saved dog');
         check(raw().companions.dog?.name === 'First saved dog', 'First name edit did not save the default companion');
@@ -511,7 +523,7 @@ const cases = [
         plus.click();
         await pause();
         check(raw().companions.dog.special.body === body + 2, 'Consecutive SPECIAL changes reused a rendered snapshot');
-        check(raw().companions.dog.special.mind === 3, 'Companion edit lost the default MIND');
+        check(raw().companions.dog.special.mind === 4, 'Companion edit lost the default MIND');
         check(raw().companions.dog.name === 'First saved dog' && raw().companions.dog.currentHp === 2, 'SPECIAL editing overwrote companion name or HP');
         check(raw().companions.dog.perks.includes('companionPerkASenseForDanger'), 'Companion edits overwrote saved perks');
     },

@@ -1,7 +1,12 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { Character, CharacterItem, CustomItem } from '@/features/character/model/types.ts';
+import {
+    Character,
+    CharacterItem,
+    CustomItem,
+    RollerType,
+} from '@/features/character/model/types.ts';
 import type { AidItem, BaseItem } from '@/features/item/types.ts';
 import type { ApparelItem } from '@/features/item/schemas/apparel.schemas.ts';
 import type { PerkId } from '@/features/character/feats/perks.ts';
@@ -140,11 +145,15 @@ function otherSections(
     return sections.filter(section => section.text);
 }
 
-/** Resolves everything an item card shows. Returns null for an unknown item ID. */
+/**
+ * Resolves everything an item card shows. Returns null for an unknown item ID.
+ * With a roller (the companion's attacks), weapon stats are the roller's, not the player's.
+ */
 export function buildItemView(
     characterItem: CharacterItem | CustomItem,
     character: Character,
     t: TFunction,
+    roller?: RollerType,
 ): ItemView | null {
     const name = getCanonicalDisplayName(characterItem, t);
 
@@ -165,7 +174,7 @@ export function buildItemView(
     }
 
     const item = characterItem;
-    const stats = getWeaponStats(character, item);
+    const stats = getWeaponStats(character, item, false, roller);
     // Weapons take their data from the stats, so header and body read the same values
     const data = stats?.itemData ?? getCharacterItemData(item, character);
     if (!data) {
@@ -189,8 +198,8 @@ export function buildItemView(
             item,
             data: stats.itemData,
             stats,
-            // Custom weapons have no database mod slots
-            isModdable: !item.definition,
+            // Custom weapons have no database mod slots; a companion's attacks take no mods
+            isModdable: !item.definition && !roller,
             tags: [
                 ...stats.itemData.EFFECTS.map(effect => effectTag(effect, t)),
                 ...stats.itemData.QUALITIES.map(quality => qualityTag(quality, t)),
@@ -238,8 +247,14 @@ export function buildItemView(
     return null;
 }
 
-export function useItemView(characterItem: CharacterItem | CustomItem): ItemView | null {
+export function useItemView(
+    characterItem: CharacterItem | CustomItem,
+    roller?: RollerType,
+): ItemView | null {
     const { character } = useCharacter();
     const { t } = useTranslation();
-    return useMemo(() => buildItemView(characterItem, character, t), [characterItem, character, t]);
+    return useMemo(
+        () => buildItemView(characterItem, character, t, roller),
+        [characterItem, character, t, roller],
+    );
 }

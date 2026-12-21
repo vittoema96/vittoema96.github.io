@@ -4,21 +4,22 @@ import { PerkId } from '@/features/character/feats/perks.ts';
 import { getMeleeDamageBonus } from '@/features/character/feats/rules';
 import type { Origin } from '@/features/character/origins/types.ts';
 
+/** Melee damage bonus (CD) given by STR alone: +1 at 7, +2 at 9, +3 at 11. */
+export function getStrengthMeleeDamage(strength: number): number {
+    if (strength >= 11) {
+        return 3;
+    }
+    if (strength >= 9) {
+        return 2;
+    }
+    return strength >= 7 ? 1 : 0;
+}
+
 export function calculateMeleeDamage(
     special: SpecialMap,
     traits: TraitId[],
     perks: PerkId[] = [],
     origin?: Origin,
 ) {
-    let base = 0;
-    if (special.strength >= 7) {
-        base = 1;
-    }
-    if (special.strength >= 9) {
-        base = 2;
-    }
-    if (special.strength >= 11) {
-        base = 3;
-    }
-    return base + getMeleeDamageBonus(perks, traits, origin);
+    return getStrengthMeleeDamage(special.strength) + getMeleeDamageBonus(perks, traits, origin);
 }

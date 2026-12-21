@@ -105,6 +105,25 @@ export type FeatManualAction = { label: string } & (
       }
 );
 
+/**
+ * A situation of an attack that the player confirms in the d20 popup, offered by a feat (Awareness:
+ * the Aim was taken at a target within Close range). Its label is `attackCondition<Id>`.
+ */
+export type AttackConditionId = 'aimedCloseRange';
+
+export interface AttackConditionToggle {
+    id: AttackConditionId;
+    /** Shown only while the Aim box is ticked. */
+    requiresAim?: boolean;
+}
+
+/** What the damage roll knows about the attack. */
+export interface AttackContext {
+    isAiming: boolean;
+    /** Conditions the player ticked in the d20 popup. */
+    conditions: readonly AttackConditionId[];
+}
+
 export interface SpecialModifierContext {
     skillId?: SkillType;
     usingItem?: WeaponItem;
@@ -137,6 +156,11 @@ export interface SpecialtySkillBonus {
 }
 
 export interface RollContext {
+    /** Skill of the test; absent for companion rolls. */
+    skillId?: SkillType;
+    /** SPECIAL the test uses (the player may pick another one than the skill's). */
+    special?: SpecialType;
+    isAiming?: boolean;
     hitLocation?: BodyPart;
     /** d20s bought for this test. */
     bought?: number;
@@ -233,8 +257,14 @@ export interface FeatImplementation {
         ctx: FeatContext,
         character: Character,
         itemData: WeaponItem,
-        isAiming: boolean,
+        attack: AttackContext,
     ) => `${string}:${number}`[];
+    /** Attack conditions the d20 popup offers as checkboxes for this weapon. */
+    getAttackConditions?: (
+        ctx: FeatContext,
+        character: Character,
+        itemData: WeaponItem,
+    ) => AttackConditionToggle[];
 
     getRollActions?: (ctx: FeatContext, character: Character) => FeatRollAction[];
     getFreeRerolls?: (

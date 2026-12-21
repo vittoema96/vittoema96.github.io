@@ -6,5 +6,13 @@
       "en": "An energy weapon used by robotic companions.",
       "it": "Un'arma a energia usata dai compagni robot."
     }
+  },
+  "weaponDogBite": {
+    "en": "Bite",
+    "it": "Morso",
+    "_description": {
+      "en": "The natural attack of a dog companion.",
+      "it": "L'attacco naturale di un cane compagno."
+    }
   }
 }

@@ -5,28 +5,34 @@ import { usePopup } from '@/app/shell/PopupContext.tsx';
 import StatGear from '@/app/character/StatGear.tsx';
 import StatEditBar from '@/app/character/StatEditBar.tsx';
 import { StatSelection } from '@/app/character/useStatEdit.ts';
-import { CharacterItem, CompanionId } from '@/features/character/model/types.ts';
-import { COMPANION_TYPES } from '@/features/character/companions.ts';
+import { getCompanionAllocationAlert } from '@/app/character/allocationAlert.ts';
+import ItemCard from '@/app/inventory/cards/ItemCard.tsx';
+import CompanionPerkList from '@/app/companion/CompanionPerkList.tsx';
+import { CompanionId } from '@/features/character/model/types.ts';
+import { COMPANION_TYPES, getCompanionAllocation } from '@/features/character/companions.ts';
+import {
+    COMPANION_SKILLS,
+    CompanionSkillType,
+    getSpecialFromSkillCompanion,
+} from '@/features/character/model/companion.ts';
+import { updateCompanion } from '@/features/character/save/companion.ts';
 import useInputNumberState from '@/shared/hooks/useInputNumberState.ts';
 import { FitText } from '@/shared/ui/FitText.tsx';
 import Button from '@/shared/ui/Button.tsx';
-import './CompanionTab.css';
 import SectionHeader from '@/shared/ui/SectionHeader.tsx';
-import { COMPANION_SKILLS, CompanionSkillType } from '@/features/character/model/companion.ts';
-import { allItems, companionPerks } from '@/data';
-import { isType } from '@/features/item/utils.ts';
-import { updateCompanion } from '@/features/character/save/companion.ts';
+import { Field, FormGrid } from '@/shared/ui/Field.tsx';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
+import './CompanionTab.css';
 
 /**
- * Companion Tab - Shows companion stats and info
- * Visible when player has a companion (controlled by perk in future)
+ * Companion Tab: the companion's sheet with the parts of the other tabs. Name and type as in
+ * DATA, BODY/MIND, derived values and skills as in STAT, attacks as INV cards, perks as in DATA.
+ * Shown when the player has a companion.
  */
 function CompanionTab() {
     const { t } = useTranslation();
     const { character, updateCharacter, readOnly } = useCharacter();
     const companion = character.companion!; // TODO better check for companion existence
-    const { showD20Popup } = usePopup();
     const [isEditing, setIsEditing] = useState(false);
     // Edit mode: BODY or MIND, changed by the stepper bar
     const [selection, setSelection] = useState<StatSelection>(null);
@@ -39,135 +45,107 @@ function CompanionTab() {
         setHpInput(companion.currentHp);
     }, [companion.currentHp]);
 
-    // Memoize companionDefault
     const companionDefault = useMemo(() => COMPANION_TYPES[companion.type], [companion.type]);
-
-    // Calculate perk slots: 1 every 5 levels
-    const perkSlots = Math.floor(character.level / 5);
 
     const bodyBonus = companion.special.body - companionDefault.special.body;
     const maxHp = companionDefault.maxHp + (character.level - 1) + bodyBonus;
 
-    // Handle perk selection
-    const handlePerkChange = (slotIndex: number, perkId: string) => {
-        updateCharacter(
-            updateCompanion(companion.type, current => {
-                const newPerks: (string | undefined)[] = [...current.perks]; // TODO CompanionPerkType
-                newPerks[slotIndex] = perkId === 'none' ? undefined : perkId;
-                return { perks: newPerks.filter(p => p !== undefined) };
-            }),
-        );
-    };
+    const remainingSpecialPoints = getCompanionAllocation(companion, character.level).specialPoints;
+    const allocationAlert = getCompanionAllocationAlert(character);
 
-    const getAvailablePerksForSlot = (currentSlotIndex: number): string[] => {
-        const allCompanionPerks = sortByLocalizedLabel(Object.keys(companionPerks), t);
-        return allCompanionPerks.filter(perk => {
-            if (companion.perks[currentSlotIndex] === perk) {
-                return true;
-            }
-            // Don't allow selecting same perk in multiple slots
-            return !companion.perks.some(
-                (selected, index) => index !== currentSlotIndex && selected === perk,
-            );
-        });
+    const toggleEditing = () => {
+        setIsEditing(!isEditing);
+        setSelection(null);
     };
-
-    // Handle attack click - opens D20 popup with companion weapon (no ammo consumption)
-    const handleAttackClick = (attackItem: CharacterItem) => {
-        // Find the weapon definition in companion type to get the correct skill
-        const companionWeapon = companionDefault.items.find(w => w.id === attackItem.id);
-        if (companionWeapon) {
-            // Use the skill defined in companion type (melee/guns/other)
-            showD20Popup({
-                skillId: companionWeapon.skill,
-                usingItem: attackItem,
-                roller: 'companion',
-            });
-        }
-    };
-
-    // Calculate available companion SPECIAL points
-    const companionSpecialPoints = Math.floor((character.level - 1) / 2);
-    const baseSpecialSum = companionDefault.special.body + companionDefault.special.mind;
-    const currentSpecialSum = companion.special.body + companion.special.mind;
-    const usedSpecialPoints = currentSpecialSum - baseSpecialSum;
-    const remainingSpecialPoints = companionSpecialPoints - usedSpecialPoints;
 
     return (
-        <section className="tabContent">
-            {/* Companion Type Selector */}
-            <div className="row l-spaceBetween u-mb-xs">
-                <select
-                    value={companion.type}
-                    onChange={e =>
-                        updateCharacter({
-                            activeCompanionId: e.target.value as CompanionId,
-                        })
-                    }
-                    className="u-flex-grow"
-                >
-                    {sortByLocalizedLabel(Object.keys(character.companions), t).map(companion => (
-                        <option key={companion} value={companion}>
-                            {t(companion)}
-                        </option>
-                    ))}
-                </select>
-            </div>
-
-            {/* Companion Name (editable) and HP */}
-            <div className="row l-spaceBetween u-mb-s">
-                <input
-                    type="text"
-                    value={companion.name}
-                    onChange={e =>
-                        updateCharacter(updateCompanion(companion.type, { name: e.target.value }))
-                    }
-                    placeholder={t(companion.type)}
-                    className="u-flex-grow u-mr-m"
-                />
-                <div className="inline-control">
-                    <span>{t('hp')}:</span>
+        <section className="tabContent companion-tab">
+            {/* Type and name (with HP), as the character's data in DATA */}
+            <FormGrid>
+                <Field label={t('type')} htmlFor="companion-type">
+                    <select
+                        id="companion-type"
+                        value={companion.type}
+                        onChange={e =>
+                            updateCharacter({ activeCompanionId: e.target.value as CompanionId })
+                        }
+                    >
+                        {sortByLocalizedLabel(Object.keys(character.companions), t).map(id => (
+                            <option key={id} value={id}>
+                                {t(id)}
+                            </option>
+                        ))}
+                    </select>
+                </Field>
+                <Field label={t('name')} htmlFor="companion-name">
                     <input
-                        type="number"
-                        value={hpInput}
-                        onChange={e => {
-                            const value = e.target.value;
-                            // Allow empty string temporarily
-                            if (value === '') {
-                                setHpInput('');
-                                return;
-                            }
-                            const numValue = Number(value);
-                            if (!Number.isNaN(numValue) && numValue >= 0) {
-                                setHpInput(numValue);
-                                updateCharacter(
-                                    updateCompanion(companion.type, { currentHp: numValue }),
-                                );
-                            }
-                        }}
-                        onBlur={() => {
-                            // On blur, if empty or invalid, restore previous value
-                            if (hpInput === '' || hpInput < 0) {
-                                setHpInput(companion.currentHp);
-                            }
-                        }}
-                        className="companion-tab__hp-input"
+                        id="companion-name"
+                        type="text"
+                        value={companion.name ?? ''}
+                        onChange={e =>
+                            updateCharacter(
+                                updateCompanion(companion.type, { name: e.target.value }),
+                            )
+                        }
+                        placeholder={t(companion.type)}
                     />
-                    <span>/{maxHp}</span>
-                </div>
-            </div>
+                    <label className="inline-control" htmlFor="companion-hp">
+                        <span>{t('hp')}:</span>
+                        <input
+                            id="companion-hp"
+                            type="number"
+                            min="0"
+                            value={hpInput}
+                            disabled={readOnly}
+                            onChange={e => {
+                                const value = e.target.value;
+                                // Allow empty string temporarily
+                                if (value === '') {
+                                    setHpInput('');
+                                    return;
+                                }
+                                const numValue = Number(value);
+                                if (!Number.isNaN(numValue) && numValue >= 0) {
+                                    setHpInput(numValue);
+                                    updateCharacter(
+                                        updateCompanion(companion.type, {
+                                            currentHp: numValue,
+                                        }),
+                                    );
+                                }
+                            }}
+                            onBlur={() => {
+                                // On blur, if empty or invalid, restore previous value
+                                if (hpInput === '' || hpInput < 0) {
+                                    setHpInput(companion.currentHp);
+                                }
+                            }}
+                            className="companion-tab__hp-input"
+                        />
+                        <span>/{maxHp}</span>
+                    </label>
+                </Field>
+            </FormGrid>
 
-            {/* Available SPECIAL Points (only when editing) */}
+            {/* Available BODY/MIND points (only when editing) */}
             {isEditing && (
-                <div
-                    className={`inventory-list__controls row l-distributed${remainingSpecialPoints < 0 ? ' text-failure' : ''}`}
-                >
-                    <span className="h4">{t('availableSpecial')}</span>
-                    <span className="h4">{remainingSpecialPoints}</span>
+                <div className="inventory-list__controls stack">
+                    <div
+                        className={[
+                            'row l-distributed l-lastSmall',
+                            remainingSpecialPoints < 0 && 'text-failure',
+                            remainingSpecialPoints > 0 && 'text-warning',
+                        ]
+                            .filter(Boolean)
+                            .join(' ')}
+                    >
+                        <span className="h4">{t('availableSpecial')}</span>
+                        <span className="h4">{remainingSpecialPoints}</span>
+                    </div>
                 </div>
             )}
 
-            {/* BODY/MIND Stats */}
+            {/* BODY/MIND */}
             <div id="c-special">
                 {(['body', 'mind'] as const).map(statType => (
                     <StatGear
@@ -184,176 +162,65 @@ function CompanionTab() {
                 ))}
             </div>
 
-            {/* Edit Stats Button - Right after SPECIAL/BODY-MIND (not on a read-only sheet) */}
-            {!readOnly && (
-                <Button
-                    active={isEditing}
-                    onClick={() => {
-                        setIsEditing(!isEditing);
-                        setSelection(null);
-                    }}
-                >
-                    {isEditing ? t('stopEditing') : t('editStats')}
-                </Button>
-            )}
-
-            {/* Compact Stats Row: Melee/Guns/Other + Init/Def */}
-            <div className={'row l-distributed'}>
-                {[
-                    {
-                        columnLabel: 'skills',
-                        children: COMPANION_SKILLS.map((skillType: CompanionSkillType) => {
-                            // TODO only non "creature" companions can increase skill points
-                            return (
-                                <button
-                                    key={skillType}
-                                    className="row l-distributed l-lastSmall skill"
-                                    onClick={() => {
-                                        if (!isEditing) {
-                                            // Roll a d20 using the companion's sheet for this skill
-                                            showD20Popup({
-                                                skillId: skillType,
-                                                roller: 'companion',
-                                            });
-                                        }
-                                    }}
-                                >
-                                    <span>{t(skillType)}</span>
-                                    <span>{companion.skills[skillType]}</span>
-                                </button>
-                            );
-                        }),
-                    },
-                    {
-                        columnLabel: 'derivedStats',
-                        children: [
-                            { label: 'level', value: character.level },
-                            { label: 'initiative', value: character.initiative },
-                            { label: 'defense', value: companionDefault.defense },
-                        ].map(({ label, value }) => (
-                            <div
-                                key={label}
-                                className="buttonlike row l-distributed l-lastSmall skill u-bg-secondary"
-                            >
-                                <span>{t(label)}</span>
-                                <span>{value}</span>
-                            </div>
-                        )),
-                    },
-                ].map(({ columnLabel, children }) => (
-                    <div className={'stack l-distributed u-height-full'} key={columnLabel}>
-                        <FitText
-                            wrap
-                            center={false}
-                            minSize={10}
-                            maxSize={15}
-                            className="u-max-width-80"
-                        >
-                            {t(columnLabel)}
-                        </FitText>
-                        {children}
-                    </div>
-                ))}
-            </div>
-
-            {/* Damage Reduction by Type */}
-            <div>
-                <SectionHeader level="sub" title={t('damageReductionFull')} />
-                <div className="row l-spaceEvenly">
-                    <div className="derived-stat">
-                        <span>
-                            <i className="fas fa-shield-halved" title={t('physical')}></i>
-                        </span>
-                        <DRValue value={companionDefault.dr.physical} />
-                    </div>
-                    <div className="derived-stat">
-                        <span>
-                            <i className="fas fa-bolt" title={t('energy')}></i>
-                        </span>
-                        <DRValue value={companionDefault.dr.energy} />
-                    </div>
-                    <div className="derived-stat">
-                        <span>
-                            <i className="fas fa-radiation" title={t('radiation')}></i>
-                        </span>
-                        <DRValue value={companionDefault.dr.radiation} />
-                    </div>
-                    <div className="derived-stat">
-                        <span>{t('poison')}</span>
-                        <DRValue value={companionDefault.dr.poison} />
-                    </div>
+            {/* Derived values, as in STAT */}
+            <div className="row l-spaceEvenly">
+                <div className="derived-stat">
+                    <span>{t('defense')}</span>
+                    <span>{companionDefault.defense}</span>
+                </div>
+                <div className="derived-stat">
+                    <span>{t('initiative')}</span>
+                    <span>{character.initiative}</span>
                 </div>
             </div>
 
-            {/* Attack Items - Clickable */}
-            <div>
-                <SectionHeader level="sub" title={t('attacks')} />
-                <section>
-                    {companion.items.map(attack => {
-                        const weaponData = allItems[attack.id];
-                        const displayName = attack.customName || t(weaponData?.ID ?? attack.id);
+            {!isEditing && <CompanionDamageReduction dr={companionDefault.dr} />}
 
-                        return (
-                            <button
-                                key={attack.id}
-                                className="row l-distributed skill u-cursor-pointer"
-                                onClick={() => handleAttackClick(attack)}
-                            >
-                                <span>{displayName}</span>
-                                {weaponData && isType(weaponData, 'weapon') && (
-                                    <>
-                                        <span>{weaponData.DAMAGE_RATING}CD</span>
-                                        <span className="u-font-xs u-opacity-80">
-                                            {weaponData.EFFECTS.join(', ') || '-'}
-                                        </span>
-                                    </>
-                                )}
-                            </button>
-                        );
-                    })}
+            {/* Skills, as in STAT */}
+            <div>
+                <SectionHeader title={t('skills')} />
+                <section className="skills-grid">
+                    {COMPANION_SKILLS.map(skillId => (
+                        <CompanionSkill
+                            key={skillId}
+                            skillId={skillId}
+                            value={companion.skills[skillId]}
+                            isEditing={isEditing}
+                        />
+                    ))}
                 </section>
             </div>
 
-            {/* Perks - Selectable */}
-            <div>
-                <SectionHeader
-                    level="sub"
-                    title={`${t('perks')} (${companion.perks.filter(Boolean).length}/${perkSlots})`}
-                />
-                <div className="stack u-gap-s">
-                    {Array.from({ length: perkSlots }, (_, index) => {
-                        const selectedPerk = companion.perks[index];
-                        const availablePerks = getAvailablePerksForSlot(index);
-
-                        return (
-                            <div key={index} className="stack u-gap-xs">
-                                {/* Perk Selector */}
-                                <select
-                                    value={selectedPerk || 'none'}
-                                    onChange={e => handlePerkChange(index, e.target.value)}
-                                    className={`u-width-full u-padding-s u-font-s${selectedPerk ? ' text-bold' : ''}`}
-                                >
-                                    <option value="none">
-                                        {selectedPerk ? t('noPerk') : '+ ' + t('selectPerk')}
-                                    </option>
-                                    {availablePerks.map(perk => (
-                                        <option key={perk} value={perk}>
-                                            {t(perk)}
-                                        </option>
-                                    ))}
-                                </select>
-
-                                {/* Perk Description */}
-                                {selectedPerk && (
-                                    <div className="description-box">
-                                        {t(selectedPerk + 'Description')}
-                                    </div>
-                                )}
-                            </div>
-                        );
-                    })}
+            {/* Attacks, as INV weapon cards with the companion's own values */}
+            {!isEditing && companion.items.length > 0 && (
+                <div>
+                    <SectionHeader title={t('attacks')} />
+                    <div className="list">
+                        {companion.items.map(attack => (
+                            <ItemCard key={attack.id} characterItem={attack} roller="companion" />
+                        ))}
+                    </div>
                 </div>
-            </div>
+            )}
+
+            {!isEditing && <CompanionPerkList />}
+
+            {/* Edit Stats Button (not on a read-only sheet) */}
+            {!readOnly && (
+                <Button active={isEditing} onClick={toggleEditing}>
+                    {!isEditing && allocationAlert && (
+                        <i
+                            className={`fas fa-triangle-exclamation text-${allocationAlert}`}
+                            title={t(
+                                allocationAlert === 'failure'
+                                    ? 'overspentPoints'
+                                    : 'unassignedPoints',
+                            )}
+                        />
+                    )}{' '}
+                    {isEditing ? t('stopEditing') : t('editStats')}
+                </Button>
+            )}
 
             {/* BODY/MIND stepper; last, so it pins over the tab's bottom edge */}
             {isEditing && <StatEditBar selection={selection} />}
@@ -361,18 +228,73 @@ function CompanionTab() {
     );
 }
 
-const DRValue = ({ value }: { value: number }) => {
+/** One companion skill, drawn as a STAT skill: a tap rolls it on the companion's sheet. */
+function CompanionSkill({
+    skillId,
+    value,
+    isEditing,
+}: Readonly<{ skillId: CompanionSkillType; value: number; isEditing: boolean }>) {
     const { t } = useTranslation();
+    const { showD20Popup } = usePopup();
 
     return (
-        <span>
-            {value === Infinity ? (
-                <i className="fas fa-infinity" aria-label={t('immune')} title={t('immune')} />
-            ) : (
-                value
-            )}
-        </span>
+        <button
+            className="row skill"
+            onClick={() => {
+                // Companion skills are not edited: in edit mode a tap does nothing
+                if (!isEditing) {
+                    showD20Popup({ skillId, roller: 'companion' });
+                }
+            }}
+        >
+            <div className="stack skill__name">
+                <FitText minSize={1} maxSize={15}>
+                    {t(skillId)}
+                </FitText>
+                <span className="skill__special">
+                    <i>[{t(getSpecialFromSkillCompanion(skillId))}]</i>
+                </span>
+            </div>
+            <span className="skill__value">{value}</span>
+        </button>
     );
-};
+}
+
+const DR_TYPES = [
+    { type: 'physical', icon: 'fa-shield-halved' },
+    { type: 'energy', icon: 'fa-bolt' },
+    { type: 'radiation', icon: 'fa-radiation' },
+    { type: 'poison', icon: 'fa-skull-crossbones' },
+] as const;
+
+/** The companion's damage resistances (one for the whole body), drawn as a STAT location box. */
+function CompanionDamageReduction({
+    dr,
+}: Readonly<{ dr: Record<(typeof DR_TYPES)[number]['type'], number> }>) {
+    const { t } = useTranslation();
+    return (
+        <div className="companion-dr">
+            <div className="companion-dr__title">{t('damageReductionFull')}</div>
+            <div className="row no-gap">
+                {DR_TYPES.map(({ type, icon }) => (
+                    <div key={type} className="stack no-gap l-centered companion-dr__cell">
+                        <i className={`fas ${icon} companion-dr__icon`} title={t(type)} />
+                        <span className="companion-dr__value">
+                            {dr[type] === Infinity ? (
+                                <i
+                                    className="fas fa-infinity"
+                                    aria-label={t('immune')}
+                                    title={t('immune')}
+                                />
+                            ) : (
+                                dr[type]
+                            )}
+                        </span>
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+}
 
 export default CompanionTab;

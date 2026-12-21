@@ -63,11 +63,11 @@ For offline use, first load the app **while online** and allow its files to fini
 
 There are no promised completion dates. Missing a rule you need? [Request it](https://github.com/vittoema96/vittoema96.github.io/issues/new?template=rule_request.yml).
 
-### Perk effects (~68% without an implementation)
+### Perk effects (~66% without an implementation)
 
-As of **2026-12-17**, the app applies the effects of **51 of 205 perks** automatically.
-**15 more are partly automated**: some of their effects work, others you must apply yourself.
-The remaining **139 perks** have no automatic effects, so you must apply them yourself.
+As of **2026-12-21**, the app applies the effects of **55 of 205 perks** automatically.
+**14 more are partly automated**: some of their effects work, others you must apply yourself.
+The remaining **136 perks** have no automatic effects, so you must apply them yourself.
 
 <details>
 <summary>Perk status list</summary>
@@ -89,7 +89,7 @@ The remaining **139 perks** have no automatic effects, so you must apply them yo
 | Archer | Arciere | `perkArcher` | ✅ Automatic | – |
 | Armorer | Armaiolo | `perkArmorer` | ❌ Manual | All of its effects |
 | Arms Breaking | Spezza Armi | `perkArmsBreaking` | 🟡 Partial | The button in the damage popup spends the AP; the broken weapon is tracked by the GM. |
-| Awareness | Consapevolezza | `perkAwareness` | 🟡 Partial | Piercing Effect after aiming at a Close-range target is not applied: apply it yourself. |
+| Awareness | Consapevolezza | `perkAwareness` | ✅ Automatic | – |
 | Barbarian | Barbaro | `perkBarbarian` | ✅ Automatic | – |
 | Basher | Sfondatore | `perkBasher` | ✅ Automatic | – |
 | Better Criticals | Critici Migliorati | `perkBetterCriticals` | ✅ Automatic | – |
@@ -175,7 +175,7 @@ The remaining **139 perks** have no automatic effects, so you must apply them yo
 | Hunter | Cacciatore | `perkHunter` | ❌ Manual | All of its effects |
 | In Shining Armor | In Armatura Splendente | `perkInShiningArmor` | ❌ Manual | All of its effects |
 | Incisor | Incisore | `perkIncisor` | ✅ Automatic | – |
-| Infiltrator | Infiltrato | `perkInfiltrator` | ❌ Manual | All of its effects |
+| Infiltrator | Infiltrato | `perkInfiltrator` | ✅ Automatic | – |
 | Inspirational | Fonte D’Ispirazione | `perkInspirational` | ✅ Automatic | – |
 | Intense Training | Allenamento Intensivo | `perkIntenseTraining` | ✅ Automatic | – |
 | Iron Fist | Pugno Di Ferro | `perkIronFist` | ✅ Automatic | – |
@@ -234,7 +234,7 @@ The remaining **139 perks** have no automatic effects, so you must apply them yo
 | Quick Draw | Estrazione Rapida | `perkQuickDraw` | ❌ Manual | All of its effects |
 | Quick Hands | Mani Veloci | `perkQuickHands` | ✅ Automatic | – |
 | Rad Resistance | Resistente Alle Radiazioni | `perkRadResistant` | ✅ Automatic | – |
-| Radicool | Radicool | `perkRadicool` | ❌ Manual | All of its effects |
+| Radicool | Radicool | `perkRadicool` | ✅ Automatic | – |
 | Refractor | Rifrattore | `perkRefractor` | ✅ Automatic | – |
 | Rejuvenated | Ringiovanito | `perkRejuvenated` | ❌ Manual | All of its effects |
 | Responder | Soccorritore | `perkResponder` | ❌ Manual | All of its effects |
@@ -259,7 +259,7 @@ The remaining **139 perks** have no automatic effects, so you must apply them yo
 | Slayer | Sterminatore | `perkSlayer` | ✅ Automatic | – |
 | Slow Metabolizer | Metabolismo Lento | `perkSlowMetabolizer` | ❌ Manual | All of its effects |
 | Smooth Talker | Lingua Sciolta | `perkSmoothTalker` | ❌ Manual | All of its effects |
-| Snakeater | Mangiaserpi | `perkSnakeFancier` | ❌ Manual | All of its effects |
+| Snakeater | Mangiaserpi | `perkSnakeFancier` | ✅ Automatic | – |
 | Sniper | Cecchino | `perkSniper` | ❌ Manual | All of its effects |
 | Solar Powered | Energia Solare | `perkSolarPowered` | ❌ Manual | All of its effects |
 | Spiritual Healer | Guaritore Spirituale | `perkSpiritualHealer` | ❌ Manual | All of its effects |
@@ -449,6 +449,7 @@ The app does not track when a scene starts or ends. Timing, eligibility, and onc
     - Apply supported origin, perk, and trait effects.
     - Save changes automatically to local browser storage.
     - Track injuries per body location: tap a location on the body diagram to add, treat, reopen or heal its injury. The badge shows open and treated injuries; the penalties are shown, not applied.
+    - Poison resistance (one value for the whole body) is shown in the top-right corner of the body diagram, ∞ when immune.
 - **Inventory:**
     - Weapons, apparel, supplies, and ammunition in expandable item cards.
     - Weapon and apparel modifications, plus equipment-layer conflict detection.
@@ -461,9 +462,12 @@ The app does not track when a scene starts or ends. Timing, eligibility, and onc
     - D6 damage rolls with supported extra hits and damage effects.
     - Selected burst ammunition is reserved until the damage popup closes; perk actions cannot spend those reserved rounds.
     - Luck options for supported rerolls and bonuses.
+    - Perks that depend on the situation add a checkbox to the attack roll (Awareness: "Close Range?" under Aim).
 - **Companions:**
     - View and manage companions attached to the active character.
-    - A dedicated companion tab appears when the character has companions.
+    - A dedicated companion tab appears when the character has companions, with a dot on the tab when BODY/MIND points or perk slots are left to assign.
+    - Each companion type has the manual's profile (skills, attacks, HP, Defense, DR); the companion rolls its own skills and attacks.
+    - Companion perks are tracked, but their effects are not applied: apply them yourself.
 - **Interactive map:**
     - Zoomable and pannable **New Vegas and Commonwealth maps** (+ Capital Wasteland but markers are absent at the moment).
     - Unlock markers using the [codes below](#-map-unlock-codes).
@@ -692,6 +696,7 @@ Our own errata: places where the app knowingly departs from the printed rules, o
 
 ### Rule changes
 
+- **Mod perk requirements:** shown (in red when missing) but not enforced when a mod is installed, so a character without the perk can install a mod with help from one who has it.
 - **Laser Musket and Assaultron Head:** the manuals make each shot use 2 ammo, plus 1 more per capacitor mod. In the app they have damage 4 and Fire Rate 1 (instead of 5 and 0), and each capacitor gives +1 Fire Rate: "start one charge lower and add a charge per capacitor" plays the same as spending ammo on purpose, without a special rule.
 - **Tesla Rifle:** uses Wanderer's Guide stats and mods rather than Settler's Guide, providing more mods and damage rating 5 instead of 4.
 - **Thermic Lance:** uses New Vegas stats (9 CD, Piercing 2, Vicious, Two-Handed, Parry) rather than the Wanderers' Guide stat block (6 CD, Piercing 1, Stun, Recoil 7).

@@ -71,7 +71,20 @@
 
 .activeApparel--mrhandy .apparel-stat.leftArm,
 .activeApparel--mrhandy .apparel-stat.rightArm {
-    top: 10%; /* 8rem - 3rem */
+    top: 24%; /* clear of the poison box */
+}
+
+/* Poison DR: one value for the whole body, a narrow location box in the top-right corner */
+.apparel-stat--poison {
+    top: 0;
+    right: 0;
+    width: 2.25rem;
+    cursor: default;
+}
+.apparel-stat--poison .apparel-stat__cell {
+    padding: 3px 0;
+    border-top: none;
+    line-height: 1;
 }
 
 .apparel-stat__cell {

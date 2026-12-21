@@ -1,17 +1,13 @@
 import type { PerkImplementation } from '@/features/character/feats/types.ts';
-import { WeaponItem } from '@/features/item/schemas/weapon.schemas.ts';
-import { Character } from '@/features/character/model/types.ts';
 
+/** Aim at a target within Close range: the next attack gains Piercing 1, or +1 to its Piercing. */
 const perkAwareness: PerkImplementation = {
     id: 'perkAwareness',
-    // TODO: Require Aim against a Close-range target and carry the bonus to the
-    //       next attack against that target, increasing existing Piercing X.
-    getWeaponEffects: (_ctx, _character: Character, _itemData: WeaponItem, isAiming: boolean) => {
-        if (isAiming) {
-            return ['effectPiercing:1'];
-        }
-        return [];
-    },
+    getAttackConditions: () => [{ id: 'aimedCloseRange', requiresAim: true }],
+    getWeaponEffects: (_ctx, _character, _itemData, attack) =>
+        attack.isAiming && attack.conditions.includes('aimedCloseRange')
+            ? ['effectPiercing:1']
+            : [],
 };
 
 export default perkAwareness;

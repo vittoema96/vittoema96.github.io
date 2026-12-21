@@ -1,5 +1,5 @@
 ID,TYPE,CATEGORY,DAMAGE_RATING,EFFECTS,DAMAGE_TYPES,FIRE_RATE,RANGE,QUALITIES,WEIGHT,COST,RARITY,AMMO_TYPE,AVAILABLE_MODS,TAGS,SOURCE
-weaponMolotovCocktail,weapon,explosives,4,"[""effectPersistent""]","[""energy""]",-,rangeM,"[""qualityThrown"", ""qualityBlast""]",0.5,20,1,self,[],[],Corebook
+weaponMolotovCocktail,weapon,explosives,4,"[""effectPersistent""]","[""energy""]",-,rangeM,"[""qualityThrown"", ""qualityBlast""]",0.5,20,1,self,[],"[""fire""]",Corebook
 weaponFragGrenade,weapon,explosives,6,[],"[""physical""]",-,rangeM,"[""qualityThrown"", ""qualityBlast""]",0,50,2,self,[],"[""fragGrenade""]",Corebook
 weaponPulseGrenade,weapon,explosives,6,"[""effectStun""]","[""energy""]",-,rangeM,"[""qualityThrown"", ""qualityBlast"", ""qualitySpecialPulse""]",0,100,3,self,[],[],Corebook
 weaponNukaGrenade,weapon,explosives,9,"[""effectVicious"",""effectBreaking"",""effectRadioactive""]","[""energy""]",-,rangeM,"[""qualityThrown"", ""qualityBlast""]",0.5,100,4,self,[],[],Corebook
