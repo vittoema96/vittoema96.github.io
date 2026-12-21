@@ -1,6 +1,6 @@
 import { useOpenGm, useOverseerStore } from '@/app/overseer/useOverseerStore.ts';
 
-/** The Overseer's AP pool, as NPC rolls spend and gain it. */
+/** The Overseer's AP pool, as NPC rolls spend it (never below 0). */
 export function useOverseerAp() {
     const available = useOpenGm().overseerAP;
     const adjust = useOverseerStore(state => state.adjustOverseerAP);
@@ -9,11 +9,6 @@ export function useOverseerAp() {
         spend: (ap: number) => {
             if (ap > 0) {
                 adjust(-ap);
-            }
-        },
-        gain: (ap: number) => {
-            if (ap > 0) {
-                adjust(ap);
             }
         },
     };

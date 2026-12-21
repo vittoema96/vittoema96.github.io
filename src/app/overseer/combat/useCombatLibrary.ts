@@ -7,13 +7,20 @@ import {
     saveCombatLibrary,
     type CombatLibrary,
 } from '@/features/overseer/combatLibrary.ts';
-import type { CustomNpcWeapon, NpcPreset } from '@/features/overseer/npc.ts';
+import {
+    isSameArsenalWeapon,
+    type CustomNpcWeapon,
+    type NpcPreset,
+} from '@/features/overseer/npc.ts';
 
 interface CombatLibraryState extends CombatLibrary {
     /** Adds the preset, or replaces the one with its id. */
     savePreset: (preset: NpcPreset) => void;
     deletePreset: (id: string) => void;
-    addWeapon: (weaponId: string) => void;
+    /** Adds a database weapon; false when the arsenal already has it with these mods, or is full. */
+    addWeapon: (weaponId: string, mods: string[]) => boolean;
+    /** Changes the mods of a database weapon; false when that would make it a copy of another row. */
+    setWeaponMods: (key: string, mods: string[]) => boolean;
     addCustomWeapon: (custom: CustomNpcWeapon) => void;
     /** Replaces a custom weapon of the arsenal. */
     updateCustomWeapon: (key: string, custom: CustomNpcWeapon) => void;
@@ -25,7 +32,7 @@ export const newLibraryId = () =>
     `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 
 /** NPC presets and enemy weapons of this device, written back to storage on every change. */
-export const useCombatLibrary = create<CombatLibraryState>()(set => ({
+export const useCombatLibrary = create<CombatLibraryState>()((set, get) => ({
     ...loadCombatLibrary(),
 
     savePreset: preset =>
@@ -45,12 +52,32 @@ export const useCombatLibrary = create<CombatLibraryState>()(set => ({
             presets: state.presets.filter(p => p.id !== id),
             lastPresetId: state.lastPresetId === id ? '' : state.lastPresetId,
         })),
-    addWeapon: weaponId =>
-        set(state =>
-            state.arsenal.length < MAX_ARSENAL
-                ? { arsenal: [...state.arsenal, { key: newLibraryId(), weaponId }] }
-                : {},
-        ),
+    addWeapon: (weaponId, mods) => {
+        const { arsenal } = get();
+        if (
+            arsenal.length >= MAX_ARSENAL ||
+            arsenal.some(entry => isSameArsenalWeapon(entry, weaponId, mods))
+        ) {
+            return false;
+        }
+        set({ arsenal: [...arsenal, { key: newLibraryId(), weaponId, mods }] });
+        return true;
+    },
+    setWeaponMods: (key, mods) => {
+        const { arsenal } = get();
+        const current = arsenal.find(entry => entry.key === key);
+        if (!current || !('weaponId' in current)) {
+            return false;
+        }
+        const weaponId = current.weaponId;
+        if (arsenal.some(e => e.key !== key && isSameArsenalWeapon(e, weaponId, mods))) {
+            return false;
+        }
+        set({
+            arsenal: arsenal.map(entry => (entry.key === key ? { key, weaponId, mods } : entry)),
+        });
+        return true;
+    },
     addCustomWeapon: custom =>
         set(state =>
             state.arsenal.length < MAX_ARSENAL

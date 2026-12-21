@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
 import Button from '@/shared/ui/Button.tsx';
@@ -33,7 +33,6 @@ export interface NpcRollPopupProps {
 const BASE_DICE = 2;
 const MAX_BOUGHT = 3;
 const OWN_DICE = BASE_DICE + MAX_BOUGHT;
-const MAX_DIFFICULTY = 10;
 
 type Die = number | '?';
 
@@ -53,12 +52,13 @@ function getDefaultTest(preset: NpcPreset | undefined, weapon: NpcWeapon | undef
 
 /**
  * An NPC's d20 test, or its attack with a weapon of the arsenal. With a preset the target number
- * and critical range come from it; without one the Overseer sets them. Bought dice and the AP
- * the test gains use the Overseer's pool.
+ * and critical range come from it; without one the Overseer sets them. Bought dice use the
+ * Overseer's AP, also when there are not enough (the pool stops at 0). No difficulty: the
+ * Overseer compares the successes and adds the AP gained from the header.
  */
 function NpcRollPopup({ weapon, presetId: initialPresetId, onClose }: Readonly<NpcRollPopupProps>) {
     const { t } = useTranslation();
-    const { open, showAlert } = usePopup();
+    const { open } = usePopup();
     const presets = useCombatLibrary(state => state.presets);
     const lastPresetId = useCombatLibrary(state => state.lastPresetId);
     const setLastPresetId = useCombatLibrary(state => state.setLastPresetId);
@@ -69,7 +69,6 @@ function NpcRollPopup({ weapon, presetId: initialPresetId, onClose }: Readonly<N
     const [test, setTest] = useState(() => getDefaultTest(preset, weapon));
     const [manualTarget, setManualTarget] = useState(10);
     const [manualCrit, setManualCrit] = useState(1);
-    const [difficulty, setDifficulty] = useState<number | null>(weapon ? 1 : null);
     const [bought, setBought] = useState(0);
 
     const [hasRolled, setHasRolled] = useState(false);
@@ -109,30 +108,12 @@ function NpcRollPopup({ weapon, presetId: initialPresetId, onClose }: Readonly<N
     const complications = hasRolled
         ? own.filter(v => v !== '?' && v >= complicationFrom).length
         : 0;
-    const isSuccess = hasRolled && difficulty !== null && successes >= difficulty;
-    const apGained = isSuccess ? successes - difficulty! : 0;
-
-    // AP gained go to the Overseer's pool when the popup closes or opens the damage roll; rerolls and
-    // difficulty changes after that add or remove only the difference.
-    const appliedGain = useRef(0);
-    const settleGain = () => {
-        const delta = apGained - appliedGain.current;
-        if (delta > 0) {
-            pool.gain(delta);
-        } else if (delta < 0) {
-            pool.spend(-delta);
-        }
-        appliedGain.current = apGained;
-    };
 
     const rollDie = () => Math.floor(Math.random() * 20) + 1;
 
     const handleRoll = () => {
         if (!hasRolled) {
-            if (apCost > pool.available) {
-                showAlert(t('combatNotEnoughAp'));
-                return;
-            }
+            // The Overseer may roll without the AP: the pool only goes down to 0
             pool.spend(apCost);
             const count = BASE_DICE + bought;
             SoundManager.playDiceRoll(count);
@@ -188,7 +169,6 @@ function NpcRollPopup({ weapon, presetId: initialPresetId, onClose }: Readonly<N
         if (!weapon) {
             return;
         }
-        settleGain();
         open<Omit<NpcDamagePopupProps, 'onClose'>>(NpcDamagePopup, {
             weapon,
             meleeBonus: preset ? getNpcStats(preset).meleeBonus : 0,
@@ -202,10 +182,6 @@ function NpcRollPopup({ weapon, presetId: initialPresetId, onClose }: Readonly<N
         <BasePopup
             title={weapon ? getWeaponLabel(weapon, t) : t('combatNpcTest')}
             onClose={onClose}
-            beforeClose={() => {
-                settleGain();
-                return true;
-            }}
             footerChildren={
                 <>
                     <Button
@@ -348,17 +324,6 @@ function NpcRollPopup({ weapon, presetId: initialPresetId, onClose }: Readonly<N
                 </div>
             </div>
 
-            <div className="row l-distributed l-lastSmall">
-                <span>{t('difficulty')}</span>
-                <Stepper
-                    label={t('difficulty')}
-                    value={difficulty ?? -1}
-                    min={-1}
-                    max={MAX_DIFFICULTY}
-                    display={difficulty ?? '–'}
-                    onChange={next => setDifficulty(next < 0 ? null : next)}
-                />
-            </div>
             <div className="dice-popup__costs d20-popup__costs dice-popup__costs--close">
                 <div className="row dice-popup__cost-row">
                     <span>{t('overseerAP')}:</span>
@@ -378,18 +343,10 @@ function NpcRollPopup({ weapon, presetId: initialPresetId, onClose }: Readonly<N
             <div className="stack no-gap">
                 <span className="h3">
                     {t('successes')}: {hasRolled ? successes : '?'}
-                    {hasRolled && difficulty !== null && (
-                        <> · {t(isSuccess ? 'rollSucceeded' : 'rollFailed')}</>
-                    )}
                 </span>
                 {complications > 0 && (
                     <span className="h5 d20-popup__complication">
                         {t('combatComplications', { count: complications })}
-                    </span>
-                )}
-                {apGained > 0 && (
-                    <span className="h5">
-                        +{apGained} {t('overseerAP')}
                     </span>
                 )}
             </div>

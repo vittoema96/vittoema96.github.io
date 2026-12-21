@@ -231,16 +231,29 @@ export type CustomNpcWeapon = {
     effects: string[];
 };
 
-/** One row of the arsenal: a database weapon (by ID) or a custom one. No quantity. */
+/**
+ * One row of the arsenal: a database weapon (by ID, with its mods) or a custom one. No quantity:
+ * a database weapon is there once for each set of mods.
+ */
 export type ArsenalEntry =
-    | { key: string; weaponId: string }
+    | { key: string; weaponId: string; mods: string[] }
     | { key: string; custom: CustomNpcWeapon };
+
+/** Whether `entry` is the database weapon `weaponId` with the same mods, in any order. */
+export function isSameArsenalWeapon(entry: ArsenalEntry, weaponId: string, mods: string[]) {
+    if (!('weaponId' in entry) || entry.weaponId !== weaponId) {
+        return false;
+    }
+    return entry.mods.length === mods.length && mods.every(mod => entry.mods.includes(mod));
+}
 
 /** A weapon as the NPC attack popups read it, whatever its source. */
 export type NpcWeapon = {
     /** Translation key (database weapon) or the custom name. */
     name: string;
     isCustom: boolean;
+    /** Mods of a database weapon, already applied to the values below. */
+    mods: string[];
     category: WeaponCategory;
     damage: number;
     damageTypes: DamageType[];

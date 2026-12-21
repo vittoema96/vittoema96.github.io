@@ -1,12 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
 import { Field, FormGrid } from '@/shared/ui/Field.tsx';
-import ListRow from '@/shared/ui/ListRow.tsx';
 import Stepper from '@/shared/ui/Stepper.tsx';
 import SubTabs from '@/shared/ui/SubTabs.tsx';
 import Tag from '@/shared/ui/Tag.tsx';
-import { weapon as weaponData } from '@/data';
+import { usePopup } from '@/app/shell/PopupContext.tsx';
+import { AddItemFromListContent } from '@/app/inventory/AddItemPopup.tsx';
+import type { CharacterItem } from '@/features/character/model/types.ts';
 import {
     DAMAGE_TYPES,
     WEAPON_CATEGORIES,
@@ -26,8 +27,6 @@ export interface ArsenalWeaponPopupProps {
     onClose: () => void;
 }
 
-type Mode = 'database' | 'custom';
-
 const EMPTY_CUSTOM: CustomNpcWeapon = {
     name: '',
     category: 'unarmed',
@@ -38,30 +37,32 @@ const EMPTY_CUSTOM: CustomNpcWeapon = {
 };
 
 /**
- * Adds weapons to the arsenal: from the database (search, tap to add; the popup stays open to
- * add more) or made up (creature attacks, unique guns). With `edit` it changes a custom one.
+ * Adds a weapon to the arsenal, as the inventory's add popup does: a database weapon (type,
+ * rarity, card and mods; no quantity) or a made-up one (creature attacks, unique guns). With
+ * `edit` it changes a custom one.
  */
+/** The arsenal sells nothing: the list's buy action stays unset. */
+const noBuy = () => {};
+
 function ArsenalWeaponPopup({ edit, onClose }: Readonly<ArsenalWeaponPopupProps>) {
     const { t } = useTranslation();
-    const arsenal = useCombatLibrary(state => state.arsenal);
+    const { showAlert } = usePopup();
     const addWeapon = useCombatLibrary(state => state.addWeapon);
     const addCustomWeapon = useCombatLibrary(state => state.addCustomWeapon);
     const updateCustomWeapon = useCombatLibrary(state => state.updateCustomWeapon);
-    const [mode, setMode] = useState<Mode>(edit ? 'custom' : 'database');
-    const [query, setQuery] = useState('');
+    const [isCustomMode, setIsCustomMode] = useState(Boolean(edit));
     const [custom, setCustom] = useState<CustomNpcWeapon>(edit?.custom ?? EMPTY_CUSTOM);
+    const [isPickValid, setIsPickValid] = useState(false);
+    const [onPickConfirm, setOnPickConfirm] = useState<() => void>(() => () => {});
 
-    const weapons = useMemo(() => {
-        const needle = query.trim().toLowerCase();
-        return Object.values(weaponData)
-            .map(w => ({ data: w, label: t(w.ID) }))
-            .filter(w => !needle || w.label.toLowerCase().includes(needle))
-            .sort((a, b) => a.label.localeCompare(b.label));
-    }, [query, t]);
-
-    const inArsenal = useMemo(
-        () => new Set(arsenal.flatMap(entry => ('weaponId' in entry ? [entry.weaponId] : []))),
-        [arsenal],
+    // Stable: the list registers its confirm again whenever this changes
+    const pickWeapon = useCallback(
+        (item: CharacterItem) => {
+            if (!addWeapon(item.id, item.mods)) {
+                showAlert(t('combatAlreadyInArsenal'));
+            }
+        },
+        [addWeapon, showAlert, t],
     );
 
     const update = (patch: Partial<CustomNpcWeapon>) => setCustom(prev => ({ ...prev, ...patch }));
@@ -87,7 +88,6 @@ function ArsenalWeaponPopup({ edit, onClose }: Readonly<ArsenalWeaponPopupProps>
         } else {
             addCustomWeapon(next);
         }
-        onClose();
     };
 
     return (
@@ -95,55 +95,28 @@ function ArsenalWeaponPopup({ edit, onClose }: Readonly<ArsenalWeaponPopupProps>
             title={edit ? 'combatEditWeapon' : 'combatAddWeapon'}
             onClose={onClose}
             size="wide"
-            {...(mode === 'custom'
-                ? {
-                      confirmLabel: 'save',
-                      onConfirm: saveCustom,
-                      confirmDisabled: !custom.name.trim(),
-                  }
-                : {})}
+            onConfirm={() => {
+                if (isCustomMode) {
+                    saveCustom();
+                } else {
+                    onPickConfirm();
+                }
+                onClose();
+            }}
+            confirmDisabled={isCustomMode ? !custom.name.trim() : !isPickValid}
         >
             {!edit && (
                 <SubTabs
                     tabs={[
-                        { id: 'database', label: t('combatDatabase') },
-                        { id: 'custom', label: t('custom') },
+                        { id: 'list', label: t('backToList') },
+                        { id: 'custom', label: t('customTab') },
                     ]}
-                    active={mode}
-                    onSelect={setMode}
+                    active={isCustomMode ? 'custom' : 'list'}
+                    onSelect={tab => setIsCustomMode(tab === 'custom')}
                 />
             )}
 
-            {mode === 'database' ? (
-                <>
-                    <input
-                        type="search"
-                        value={query}
-                        placeholder={t('combatSearchWeapon')}
-                        aria-label={t('combatSearchWeapon')}
-                        onChange={e => setQuery(e.target.value)}
-                    />
-                    <div className="combat-arsenal__picker">
-                        {weapons.map(({ data, label }) => (
-                            <ListRow
-                                key={data.ID}
-                                title={label}
-                                subtitle={`${t(data.CATEGORY)} · ${data.DAMAGE_RATING} CD`}
-                                badges={
-                                    inArsenal.has(data.ID) && (
-                                        <i
-                                            className="fas fa-check"
-                                            title={t('combatInArsenal')}
-                                            aria-label={t('combatInArsenal')}
-                                        />
-                                    )
-                                }
-                                onSelect={() => addWeapon(data.ID)}
-                            />
-                        ))}
-                    </div>
-                </>
-            ) : (
+            {isCustomMode ? (
                 <>
                     <FormGrid>
                         <Field label={t('name')} htmlFor="custom-weapon-name">
@@ -242,6 +215,16 @@ function ArsenalWeaponPopup({ edit, onClose }: Readonly<ArsenalWeaponPopupProps>
                             </div>
                         ))}
                 </>
+            ) : (
+                <AddItemFromListContent
+                    itemType="weapon"
+                    withQuantity={false}
+                    includeUnacquirable
+                    setIsFormValid={setIsPickValid}
+                    setOnConfirmCallback={setOnPickConfirm}
+                    setOnBuyCallback={noBuy}
+                    onPick={pickWeapon}
+                />
             )}
         </BasePopup>
     );

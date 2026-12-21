@@ -2735,10 +2735,6 @@
         "en": "This creature cannot make ranged attacks.",
         "it": "Questa creatura non può attaccare a distanza."
     },
-    "combatNotEnoughAp": {
-        "en": "Not enough AP in the pool!",
-        "it": "Non ci sono abbastanza PA nella riserva!"
-    },
     "combatComplications": {
         "en": "Complications: {{count}}",
         "it": "Complicazioni: {{count}}"
@@ -2766,14 +2762,6 @@
     "combatEditWeapon": {
         "en": "Edit weapon",
         "it": "Modifica arma"
-    },
-    "combatDatabase": {
-        "en": "Database",
-        "it": "Database"
-    },
-    "combatSearchWeapon": {
-        "en": "Search weapon",
-        "it": "Cerca arma"
     },
     "combatCustomWeapon": {
         "en": "Custom weapon",
@@ -2883,8 +2871,8 @@
         "en": "Melee",
         "it": "Mischia"
     },
-    "combatInArsenal": {
-        "en": "In the arsenal",
-        "it": "Nell'armeria"
+    "combatAlreadyInArsenal": {
+        "en": "The arsenal already has this weapon with these mods.",
+        "it": "L'armeria ha già quest'arma con queste mod."
     }
 }

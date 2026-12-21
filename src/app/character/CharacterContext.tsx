@@ -99,11 +99,14 @@ const ignoreAction = () => {};
 /**
  * Shows another character (a party member's sheet, for the Overseer) with the normal tabs: every
  * change made through the context is ignored, so nothing is ever written to it or to the slots.
+ * With `readOnly` false it is a scratch character (the Overseer's COMBAT tab): changes are still
+ * ignored, but the controls stay, so item drafts (the mods of a new item) work.
  */
 export function ReadOnlyCharacterProvider({
     save,
+    readOnly = true,
     children,
-}: Readonly<{ save: RawCharacter; children: ReactNode }>) {
+}: Readonly<{ save: RawCharacter; readOnly?: boolean; children: ReactNode }>) {
     const outer = useCharacter();
     const character = useMemo(() => calculateCharacter(save), [save]);
     const value = useMemo<CharacterContextValue>(
@@ -114,9 +117,9 @@ export function ReadOnlyCharacterProvider({
             updateCharacter: ignoreUpdate,
             replenishLuck: ignoreAction,
             spendLuck: ignoreAction,
-            readOnly: true,
+            readOnly,
         }),
-        [outer, save, character],
+        [outer, save, character, readOnly],
     );
     return <CharacterContext.Provider value={value}>{children}</CharacterContext.Provider>;
 }

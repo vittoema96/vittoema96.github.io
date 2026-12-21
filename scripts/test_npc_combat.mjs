@@ -95,6 +95,7 @@ test('damage dice: melee bonus and letting rip', () => {
     const rifle = {
         name: 'x',
         isCustom: true,
+        mods: [],
         category: 'smallGuns',
         damage: 5,
         damageTypes: ['physical'],
@@ -126,5 +127,15 @@ test('library parsing keeps good entries and drops broken ones', () => {
     assert.deepEqual(parsed.presets[0].tags, []);
     assert.equal(parsed.presets[0].kind, 'creature');
     assert.equal(parsed.arsenal.length, 1);
+    // Entries saved before weapon mods read as unmodded
+    assert.deepEqual(parsed.arsenal[0].mods, []);
     assert.deepEqual(library.parseCombatLibrary('garbage'), library.emptyLibrary());
+});
+
+test('a database weapon is in the arsenal once per set of mods', () => {
+    const entry = { key: 'k', weaponId: 'w', mods: ['modA', 'modB'] };
+    assert.equal(npc.isSameArsenalWeapon(entry, 'w', ['modB', 'modA']), true);
+    assert.equal(npc.isSameArsenalWeapon(entry, 'w', ['modA']), false);
+    assert.equal(npc.isSameArsenalWeapon(entry, 'other', ['modA', 'modB']), false);
+    assert.equal(npc.isSameArsenalWeapon({ key: 'c', custom: {} }, 'w', []), false);
 });

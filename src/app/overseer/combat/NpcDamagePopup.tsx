@@ -7,7 +7,6 @@ import Tag from '@/shared/ui/Tag.tsx';
 import { D6Dice } from '@/app/dice/dice.tsx';
 import { EFFECT_OUTCOMES } from '@/app/dice/D6Popup.tsx';
 import { CreatureType, getHitLocationFromRoll, rollD20 } from '@/app/dice/diceUtils.ts';
-import { usePopup } from '@/app/shell/PopupContext.tsx';
 import { SoundManager } from '@/services/SoundManager.ts';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import { isCloseCombat } from '@/features/item/utils.ts';
@@ -36,7 +35,6 @@ const rollD6 = () => Math.floor(Math.random() * 6) + 1;
  */
 function NpcDamagePopup({ weapon, meleeBonus, onClose }: Readonly<NpcDamagePopupProps>) {
     const { t } = useTranslation();
-    const { showAlert } = usePopup();
     const pool = useOverseerAp();
 
     const isMelee = isCloseCombat(weapon.category);
@@ -72,10 +70,6 @@ function NpcDamagePopup({ weapon, meleeBonus, onClose }: Readonly<NpcDamagePopup
 
     const handleRoll = () => {
         if (!dice) {
-            if (extra > pool.available) {
-                showAlert(t('combatNotEnoughAp'));
-                return;
-            }
             pool.spend(extra);
             const count = baseCount + extra;
             SoundManager.playDiceRoll(count);

@@ -1,10 +1,12 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { capitalize } from '@/shared/utils/strings.ts';
 import IconButton from '@/shared/ui/IconButton.tsx';
 import ListRow from '@/shared/ui/ListRow.tsx';
 import SectionHeader from '@/shared/ui/SectionHeader.tsx';
-import { usePopup } from '@/app/shell/PopupContext.tsx';
+import { PopupOutlet, PopupProvider, usePopup } from '@/app/shell/PopupContext.tsx';
+import { ReadOnlyCharacterProvider } from '@/app/character/CharacterContext.tsx';
+import { createCharacter } from '@/features/character/save/parseSave.ts';
 import {
     createNpcPreset,
     getGrade,
@@ -25,16 +27,49 @@ import ArsenalWeaponPopup, {
 import { getWeaponLabel, resolveArsenalEntry } from '@/app/overseer/combat/weaponLabel.ts';
 
 /**
- * Overseer → COMBAT: the dice as on the STAT tab (N d6, N d20 and a Skill cell that stands for any
- * skill test), the arsenal of enemy weapons (tap one to attack with it) and the NPC presets (tap
- * one to edit it, its d20 to roll a test). On desktop the presets sit in a second column.
+ * Overseer → COMBAT. Its popups read a blank character, not the last one opened on the device:
+ * weapon cards and mods show the weapon's own values, with no perk of a player.
  */
 function CombatTab() {
+    const [blank] = useState(createCharacter);
+    return (
+        <ReadOnlyCharacterProvider save={blank} readOnly={false}>
+            <PopupProvider withOutlet>
+                <CombatTabContent />
+                <PopupOutlet />
+            </PopupProvider>
+        </ReadOnlyCharacterProvider>
+    );
+}
+
+/**
+ * The dice as on the STAT tab (N d6, N d20 and a Skill cell that stands for any skill test), the
+ * arsenal of enemy weapons (tap one to attack with it) and the NPC presets (tap one to edit it,
+ * its d20 to roll a test). On desktop the presets sit in a second column.
+ */
+function CombatTabContent() {
     const { t } = useTranslation();
-    const { open, showNd20Popup, showNd6Popup, showConfirm } = usePopup();
+    const { open, showNd20Popup, showNd6Popup, showConfirm, showModifyItemPopup, showAlert } =
+        usePopup();
     const presets = useCombatLibrary(state => state.presets);
     const arsenal = useCombatLibrary(state => state.arsenal);
     const removeWeapon = useCombatLibrary(state => state.removeWeapon);
+    const setWeaponMods = useCombatLibrary(state => state.setWeaponMods);
+
+    const editEntry = (entry: ArsenalEntry) => {
+        if ('custom' in entry) {
+            editWeapon({ edit: entry });
+            return;
+        }
+        showModifyItemPopup({
+            characterItem: { id: entry.weaponId, quantity: 1, equipped: false, mods: entry.mods },
+            onApply: mods => {
+                if (!setWeaponMods(entry.key, mods)) {
+                    showAlert(t('combatAlreadyInArsenal'));
+                }
+            },
+        });
+    };
 
     const roll = (props: Omit<NpcRollPopupProps, 'onClose'>) =>
         open<Omit<NpcRollPopupProps, 'onClose'>>(NpcRollPopup, props);
@@ -84,9 +119,7 @@ function CombatTab() {
                             key={entry.key}
                             entry={entry}
                             onAttack={weapon => roll({ weapon })}
-                            onEdit={
-                                'custom' in entry ? () => editWeapon({ edit: entry }) : undefined
-                            }
+                            onEdit={() => editEntry(entry)}
                             onRemove={() =>
                                 showConfirm(t('combatConfirmRemoveWeapon'), () =>
                                     removeWeapon(entry.key),
@@ -159,19 +192,20 @@ function ArsenalRow({
 }: Readonly<{
     entry: ArsenalEntry;
     onAttack: (weapon: NonNullable<ReturnType<typeof resolveArsenalEntry>>) => void;
-    onEdit: (() => void) | undefined;
+    onEdit: () => void;
     onRemove: () => void;
 }>) {
     const { t } = useTranslation();
     const weapon = resolveArsenalEntry(entry);
     const trailing = (
         <>
-            {onEdit && <IconButton icon="fas fa-pen" label={t('edit')} onClick={onEdit} />}
+            <IconButton icon="fas fa-wrench" label={t('modify')} onClick={onEdit} />
             <IconButton icon="fas fa-trash" label={t('delete')} onClick={onRemove} />
         </>
     );
     if (!weapon) {
-        return <ListRow title={t('combatUnknownWeapon')} disabled trailing={trailing} />;
+        const remove = <IconButton icon="fas fa-trash" label={t('delete')} onClick={onRemove} />;
+        return <ListRow title={t('combatUnknownWeapon')} disabled trailing={remove} />;
     }
     const effects = weapon.effects.map(raw => {
         const { effect, rating } = parseEffect(raw);

@@ -160,16 +160,29 @@ function AddItemPopup({ onClose, itemType }: Readonly<AddItemPopupProps>) {
 
 export default AddItemPopup;
 
-function AddItemFromListContent({
+/**
+ * Pick a database item by type and rarity, see its card and set its mods. Without `onPick` the
+ * confirm adds it to the character; the Overseer's arsenal passes `onPick` (one weapon, no
+ * quantity, every weapon of the data).
+ */
+export function AddItemFromListContent({
     itemType,
     setIsFormValid,
     setOnConfirmCallback,
     setOnBuyCallback,
+    onPick,
+    withQuantity = true,
+    includeUnacquirable = false,
 }: Readonly<{
     itemType: ItemType;
     setIsFormValid: (valid: boolean) => void;
     setOnConfirmCallback: (callback: () => void) => void;
     setOnBuyCallback: (callback: (() => void) | null) => void;
+    /** Receives the chosen item instead of adding it to the character. */
+    onPick?: ((item: CharacterItem) => void) | undefined;
+    withQuantity?: boolean;
+    /** Lists unacquirable, Mr Handy and companion weapons too. */
+    includeUnacquirable?: boolean;
 }>) {
     const { t } = useTranslation();
     const { addItem } = useItemManagement();
@@ -189,7 +202,7 @@ function AddItemFromListContent({
     const availableItems = useMemo(() => {
         const allItems = Object.values(compiledData[itemType]).filter(item => {
             // Remove unacquirable
-            if (isUnacquirable(item.ID)) {
+            if (!includeUnacquirable && isUnacquirable(item.ID)) {
                 return false;
             }
             // If rarity or category filters, filter out what doesn't adhere
@@ -215,13 +228,14 @@ function AddItemFromListContent({
             // Filter out mrHandyOnly and companionWeapons
             const isWeapon = isType(item, 'weapon');
             return !(
+                !includeUnacquirable &&
                 isWeapon &&
                 (item.QUALITIES.includes('qualityMrHandyOnly') || item.TAGS.includes('companion'))
             );
         });
 
         return sortByLocalizedLabel(allItems, t, item => item.ID);
-    }, [itemType, categoryFilter, rarityFilter, rarityOperator, t]);
+    }, [itemType, categoryFilter, rarityFilter, rarityOperator, includeUnacquirable, t]);
 
     useEffect(() => {
         setSelectedItem(availableItems[0]);
@@ -272,14 +286,14 @@ function AddItemFromListContent({
 
     const handleConfirm = useCallback(() => {
         if (selectedItem && quantity) {
-            addItem({
+            (onPick ?? addItem)({
                 id: selectedItem.ID,
                 quantity: quantity,
                 equipped: false,
                 mods,
             });
         }
-    }, [selectedItem, quantity, mods, addItem]);
+    }, [selectedItem, quantity, mods, addItem, onPick]);
 
     // Registra la callback quando cambia
     useEffect(() => {
@@ -375,17 +389,19 @@ function AddItemFromListContent({
                     </select>
                 </Field>
 
-                <Field label={t('quantity')} htmlFor="add-item-quantity">
-                    <input
-                        id="add-item-quantity"
-                        type="number"
-                        min={1}
-                        value={quantity}
-                        onChange={e => {
-                            setQuantity(e.target.value);
-                        }}
-                    />
-                </Field>
+                {withQuantity && (
+                    <Field label={t('quantity')} htmlFor="add-item-quantity">
+                        <input
+                            id="add-item-quantity"
+                            type="number"
+                            min={1}
+                            value={quantity}
+                            onChange={e => {
+                                setQuantity(e.target.value);
+                            }}
+                        />
+                    </Field>
+                )}
             </FormGrid>
 
             {previewCharacterItem && (

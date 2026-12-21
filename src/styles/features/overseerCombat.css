@@ -32,13 +32,6 @@
     flex-direction: column;
     gap: var(--space-xs);
 }
-.combat-arsenal__picker {
-    display: flex;
-    flex-direction: column;
-    /* Fixed height, so the popup does not jump while the search narrows the list */
-    height: 50vh;
-    overflow-y: auto;
-}
 .combat-arsenal__effects {
     display: flex;
     flex-wrap: wrap;

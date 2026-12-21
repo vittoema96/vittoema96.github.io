@@ -87,7 +87,11 @@ const CustomWeaponSchema = z.object({
 });
 
 const ArsenalEntrySchema = z.union([
-    z.object({ key: z.string().min(1), weaponId: z.string().min(1) }),
+    z.object({
+        key: z.string().min(1),
+        weaponId: z.string().min(1),
+        mods: z.array(z.string()).catch([]),
+    }),
     z.object({ key: z.string().min(1), custom: CustomWeaponSchema }),
 ]);
 
