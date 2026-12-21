@@ -6,6 +6,8 @@ import { SKILLS, type SkillType } from '@/features/character/model/skills.ts';
 import { DAMAGE_TYPES, WEAPON_CATEGORIES } from '@/features/item/types.ts';
 import {
     createNpcPreset,
+    MAX_DR_ZONES,
+    NPC_ANATOMIES,
     NPC_GRADES,
     NPC_KINDS,
     type ArsenalEntry,
@@ -27,6 +29,25 @@ const stat = (min: number, max: number, fallback: number) =>
     z.number().int().min(min).max(max).catch(fallback);
 
 const DEFAULTS = createNpcPreset('');
+
+/** Each item parsed alone: one broken entry is dropped, the rest of the list stays. */
+const listOf = <T>(schema: z.ZodType<T>) =>
+    z
+        .array(z.unknown())
+        .catch([])
+        .transform(items =>
+            items.flatMap(item => {
+                const parsed = schema.safeParse(item);
+                return parsed.success ? [parsed.data] : [];
+            }),
+        );
+
+const DrSchema = z.object({
+    physical: stat(0, 99, 0),
+    energy: stat(0, 99, 0),
+    radiation: stat(0, 99, 0),
+    poison: stat(0, 99, 0),
+});
 
 const PresetSchema = z
     .object({
@@ -56,14 +77,12 @@ const PresetSchema = z
         hp: z.number().int().min(0).max(9999).nullable().catch(null),
         initiative: z.number().int().min(0).max(99).nullable().catch(null),
         defense: z.number().int().min(0).max(9).nullable().catch(null),
-        dr: z
-            .object({
-                physical: stat(0, 99, 0),
-                energy: stat(0, 99, 0),
-                radiation: stat(0, 99, 0),
-                poison: stat(0, 99, 0),
-            })
-            .catch(DEFAULTS.dr),
+        dr: DrSchema.catch(DEFAULTS.dr),
+        anatomy: z.enum(NPC_ANATOMIES).catch('humanoid'),
+        // Presets saved before zones have none: their DR is the whole body's
+        drZones: listOf(
+            z.object({ locations: z.array(z.string()).catch([]), dr: DrSchema.catch(DEFAULTS.dr) }),
+        ).transform(zones => zones.slice(0, MAX_DR_ZONES)),
         notes: z.string().catch(''),
     })
     .transform((preset): NpcPreset => {
@@ -94,18 +113,6 @@ const ArsenalEntrySchema = z.union([
     }),
     z.object({ key: z.string().min(1), custom: CustomWeaponSchema }),
 ]);
-
-/** Each item parsed alone: one broken entry is dropped, the rest of the list stays. */
-const listOf = <T>(schema: z.ZodType<T>) =>
-    z
-        .array(z.unknown())
-        .catch([])
-        .transform(items =>
-            items.flatMap(item => {
-                const parsed = schema.safeParse(item);
-                return parsed.success ? [parsed.data] : [];
-            }),
-        );
 
 const LibrarySchema = z.object({
     presets: listOf(PresetSchema),

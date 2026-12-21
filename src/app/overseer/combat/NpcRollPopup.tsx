@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
 import Button from '@/shared/ui/Button.tsx';
 import Stepper from '@/shared/ui/Stepper.tsx';
+import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import { D20Dice } from '@/app/dice/dice.tsx';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
 import { SoundManager } from '@/services/SoundManager.ts';
@@ -176,7 +177,7 @@ function NpcRollPopup({ weapon, presetId: initialPresetId, onClose }: Readonly<N
     };
 
     const attributes = preset ? getNpcAttributes(preset.kind) : [];
-    const skills = preset ? getNpcSkills(preset.kind) : [];
+    const skills = preset ? sortByLocalizedLabel(getNpcSkills(preset.kind), t) : [];
 
     return (
         <BasePopup

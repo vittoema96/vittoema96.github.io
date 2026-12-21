@@ -223,15 +223,15 @@ function NpcDamagePopup({ weapon, meleeBonus, onClose }: Readonly<NpcDamagePopup
                                     isRerolled={rerolled.has(index)}
                                     onClick={() => handleDieClick(index)}
                                 />
-                                {hasRolled ? (
-                                    selected.has(index) && (
-                                        <span className="d6-popup__reroll-mark">↻</span>
-                                    )
-                                ) : (
-                                    <span className="d6-popup__die-label">
-                                        {isExtra ? `1 ${t('ap')}` : ''}
-                                    </span>
-                                )}
+                                <span className="d6-popup__die-label">
+                                    {hasRolled
+                                        ? selected.has(index)
+                                            ? '↻'
+                                            : ''
+                                        : isExtra
+                                          ? `1 ${t('ap')}`
+                                          : ''}
+                                </span>
                             </div>
                         );
                     })}

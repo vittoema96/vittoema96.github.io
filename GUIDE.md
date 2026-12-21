@@ -176,7 +176,7 @@ Only unlocked markers are shown. Type a location's 4-character code and press **
 
 The tab appears when a perk gives you a companion (Dogmeat, Robot Wrangler). Choose its type and name, track its HP, set its BODY and MIND with **Edit Stats**, and tap a skill or an attack to roll for it.
 
-Skills, attacks, HP, Defense and resistances follow the manual's profile of its type. The companion gains a BODY/MIND point at level 3 and every two levels after, and a perk at level 5 and every five levels: a dot on the tab shows when some are left to assign. Companion perks are tracked but have no automatic effects: apply them yourself.
+Skills, attacks, HP, Defense and resistances follow the manual's profile of its type. Melee and Guns are always Specialties for a companion, as for every creature: their rolls crit up to the skill's rank. The companion gains a BODY/MIND point at level 3 and every two levels after, and a perk at level 5 and every five levels: a dot on the tab shows when some are left to assign. Companion perks are tracked but have no automatic effects: apply them yourself.
 
 ---
 
@@ -267,7 +267,7 @@ Open an Overseer slot (or **New Overseer**) in **Settings → Characters**. Tap 
 - **PARTY:** create or join the party and see one card per player, sorted by initiative: HP, rads, Luck, Defense and damage resistance by body part. Tap a card for the player's full sheet, read-only. Sheets are read from the party, also while the players are offline.
 - **MAP:** every marker of the region, faint when no player has it. Tap one to reveal it to some or all players.
 - **COMBAT:** N d6 and N d20 as on the STAT tab, and a **Skill** cell for any NPC test.
-  - **Arsenal:** the weapons your NPCs use, from the database (with mods: the pencil changes them) or custom (creature claws, unique guns). No quantity: a weapon is there once for each set of mods. Tap one to attack: pick an NPC preset (or none and set the target number yourself) and buy d20s with your GM AP, even without enough of them. There is no difficulty: compare the successes yourself and add the AP gained from the header. **Damage** rolls the weapon's dice: no ammo, melee may buy up to 3 dice with AP, and a ranged NPC may **let rip** once per combat (+Fire Rate dice, free Burst).
-  - **NPC presets:** creatures (Body/Mind, Melee/Guns/Other) or characters (S.P.E.C.I.A.L. and skills with Tag). HP, Initiative, Defense and Luck points follow the Corebook unless you type your own. Presets and arsenal are shared by every GM slot of the device.
+  - **Arsenal:** the weapons your NPCs use, from the database (with mods: the wrench changes them) or custom (creature claws, unique guns). No quantity: a weapon is there once for each set of mods. Tap one to attack: pick an NPC preset (or none and set the target number yourself) and buy d20s with your GM AP, even without enough of them. There is no difficulty: compare the successes yourself and add the AP gained from the header. **Damage** rolls the weapon's dice: no ammo, melee may buy up to 3 dice with AP, and a ranged NPC may **let rip** once per combat (+Fire Rate dice, free Burst).
+  - **NPC presets:** creatures (Body/Mind, Melee/Guns/Other) or characters (S.P.E.C.I.A.L. and skills with Tag). HP, Initiative, Defense and Luck points follow the Corebook unless you type your own. Damage resistance covers the whole body; **DR by location** sets other values for the locations you pick (humanoid, Mister Handy or Securitron). Presets and arsenal are shared by every GM slot of the device.
 - **LOOT:** work in progress.
 - **Settings:** the same as a player's.

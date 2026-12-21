@@ -14,6 +14,7 @@ import {
     COMPANION_SKILLS,
     CompanionSkillType,
     getSpecialFromSkillCompanion,
+    isCreatureSpecialty,
 } from '@/features/character/model/companion.ts';
 import { updateCompanion } from '@/features/character/save/companion.ts';
 import useInputNumberState from '@/shared/hooks/useInputNumberState.ts';
@@ -256,6 +257,16 @@ function CompanionSkill({
                 </span>
             </div>
             <span className="skill__value">{value}</span>
+            {/* Melee and Guns are always Specialties for a creature: shown, never toggled */}
+            <input
+                type="checkbox"
+                disabled
+                checked={isCreatureSpecialty(skillId)}
+                readOnly
+                aria-label={t('specialty')}
+                className="themed-svg skill__specialty"
+                data-icon="vaultboy"
+            />
         </button>
     );
 }

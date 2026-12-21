@@ -2847,13 +2847,9 @@
         "en": "Major",
         "it": "Maggiore"
     },
-    "combatTag": {
-        "en": "Tag skill",
-        "it": "Abilità contrassegnata"
-    },
     "combatSkillsHint": {
-        "en": "Tick the Tag skills: they crit up to their rank.",
-        "it": "Spunta le abilità contrassegnate: fanno critico fino al loro grado."
+        "en": "Tick the Specialties: they crit up to their rank.",
+        "it": "Spunta le Specialità: fanno critico fino al loro grado."
     },
     "combatDerivedHint": {
         "en": "Empty fields follow the rules (value shown).",
@@ -2874,5 +2870,29 @@
     "combatAlreadyInArsenal": {
         "en": "The arsenal already has this weapon with these mods.",
         "it": "L'armeria ha già quest'arma con queste mod."
+    },
+    "combatHitLocations": {
+        "en": "Hit locations",
+        "it": "Locazioni"
+    },
+    "combatDrAll": {
+        "en": "Whole body",
+        "it": "Tutto il corpo"
+    },
+    "combatDrRest": {
+        "en": "Rest of the body",
+        "it": "Resto del corpo"
+    },
+    "combatDrAddZone": {
+        "en": "DR by location",
+        "it": "RD per zona"
+    },
+    "combatDrZoneHint": {
+        "en": "Tap the locations this DR covers.",
+        "it": "Tocca le zone coperte da questa RD."
+    },
+    "combatCreatureSkillsHint": {
+        "en": "Melee and Guns are always Specialties. Leave Guns empty for a creature without ranged attacks.",
+        "it": "Mischia e Proiettile sono sempre Specialità. Lascia vuoto Proiettile per una creatura senza attacchi a distanza."
     }
 }

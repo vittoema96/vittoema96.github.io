@@ -706,9 +706,10 @@ function D6Popup({
                                 isRerolled={diceRerolled[index]!}
                                 onClick={() => handleDiceClick(index)}
                             />
-                            {hasRolled && diceActive[index] && (
-                                <span className="d6-popup__reroll-mark">↻</span>
-                            )}
+                            {/* Under the die, as on the d20: always there, so rows keep their spacing */}
+                            <span className="d6-popup__die-label">
+                                {hasRolled && diceActive[index] ? '↻' : ''}
+                            </span>
                         </div>
                     ))}
                 </div>
@@ -751,15 +752,13 @@ function D6Popup({
                                             isRerolled={extraDiceRerolled[index]!}
                                             onClick={() => handleExtraDiceClick(index)}
                                         />
-                                        {hasRolled ? (
-                                            extraDiceActive[index] && (
-                                                <span className="d6-popup__reroll-mark">↻</span>
-                                            )
-                                        ) : (
-                                            <span className="d6-popup__die-label">
-                                                {getExtraDiceLabel(index)}
-                                            </span>
-                                        )}
+                                        <span className="d6-popup__die-label">
+                                            {hasRolled
+                                                ? extraDiceActive[index]
+                                                    ? '↻'
+                                                    : ''
+                                                : getExtraDiceLabel(index)}
+                                        </span>
                                     </div>
                                 ),
                             )}

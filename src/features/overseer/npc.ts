@@ -9,6 +9,7 @@ import { getStrengthMeleeDamage } from '@/features/character/calculations/meleeD
 import {
     COMPANION_SKILLS,
     COMPANION_SPECIAL,
+    isCreatureSpecialty,
     type CompanionSkillType,
     type CompanionSpecialType,
 } from '@/features/character/model/companion.ts';
@@ -27,6 +28,31 @@ export type NpcGrade = (typeof NPC_GRADES)[number];
 
 export const NPC_DR_TYPES = ['physical', 'energy', 'radiation', 'poison'] as const;
 export type NpcDrType = (typeof NPC_DR_TYPES)[number];
+export type NpcDr = Record<NpcDrType, number>;
+
+/** Hit-location tables an NPC can use: the same as the damage popup's. */
+export const NPC_ANATOMIES = ['humanoid', 'mrHandy', 'securitron'] as const;
+export type NpcAnatomy = (typeof NPC_ANATOMIES)[number];
+
+/** The locations of each table, head first. */
+export const NPC_LOCATIONS: Record<NpcAnatomy, readonly string[]> = {
+    humanoid: ['head', 'torso', 'leftArm', 'rightArm', 'leftLeg', 'rightLeg'],
+    mrHandy: [
+        'robotPartOptics',
+        'robotPartBody',
+        'robotPartArm1',
+        'robotPartArm2',
+        'robotPartArm3',
+        'robotPartThrusters',
+    ],
+    securitron: ['head', 'torso', 'leftArm', 'rightArm', 'robotPartWheel'],
+};
+
+/** Damage resistance of some locations, in place of the whole-body one. */
+export type NpcDrZone = { locations: string[]; dr: NpcDr };
+export const MAX_DR_ZONES = 6;
+
+export const emptyDr = (): NpcDr => ({ physical: 0, energy: 0, radiation: 0, poison: 0 });
 
 /**
  * A saved NPC. Creatures use Body/Mind and Melee/Guns/Other, characters the full SPECIAL and
@@ -51,7 +77,11 @@ export type NpcPreset = {
     hp: number | null;
     initiative: number | null;
     defense: number | null;
-    dr: Record<NpcDrType, number>;
+    /** Damage resistance of every location no zone covers. */
+    dr: NpcDr;
+    anatomy: NpcAnatomy;
+    /** Locations with their own damage resistance; a location is in one zone at most. */
+    drZones: NpcDrZone[];
     notes: string;
 };
 
@@ -90,7 +120,9 @@ export function createNpcPreset(id: string, kind: NpcKind = 'creature'): NpcPres
         hp: null,
         initiative: null,
         defense: null,
-        dr: { physical: 0, energy: 0, radiation: 0, poison: 0 },
+        dr: emptyDr(),
+        anatomy: 'humanoid',
+        drZones: [],
         notes: '',
     };
 }
@@ -146,6 +178,19 @@ export function getNpcStats(preset: NpcPreset): NpcStats {
     };
 }
 
+/** The zones that apply to the preset's anatomy: only its own locations, and none left empty. */
+export function getDrZones(preset: Pick<NpcPreset, 'anatomy' | 'drZones'>): NpcDrZone[] {
+    const locations = NPC_LOCATIONS[preset.anatomy];
+    return preset.drZones
+        .map(zone => ({ ...zone, locations: locations.filter(l => zone.locations.includes(l)) }))
+        .filter(zone => zone.locations.length > 0);
+}
+
+/** Damage resistance of one location: its zone's, or the whole-body one. */
+export function getNpcDr(preset: Pick<NpcPreset, 'anatomy' | 'drZones' | 'dr'>, location: string) {
+    return getDrZones(preset).find(zone => zone.locations.includes(location))?.dr ?? preset.dr;
+}
+
 export type NpcAttribute = SpecialType | CompanionSpecialType;
 export type NpcSkill = SkillType | CompanionSkillType;
 
@@ -183,7 +228,7 @@ export type NpcTest = {
     attributeValue: number;
     skillValue: number;
     targetNumber: number;
-    /** Dice up to this value count two successes: the skill's rank when it is a Tag skill. */
+    /** Dice up to this value count two successes: the skill's rank when it is a Specialty. */
     critMax: number;
     /** The creature has no Guns rating: it cannot make ranged attacks. */
     unavailable: boolean;
@@ -203,8 +248,7 @@ export function getNpcTest(preset: NpcPreset, attribute: string, skill: string):
         } else {
             skillValue = skill === 'other' ? preset.other : preset.melee;
         }
-        // Melee and Guns are always Tag skills for a creature
-        tagged = skill !== 'other';
+        tagged = isCreatureSpecialty(skill);
     } else {
         attributeValue = preset.special[attribute as SpecialType] ?? 0;
         skillValue = preset.skills[skill as SkillType] ?? 0;

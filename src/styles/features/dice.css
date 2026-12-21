@@ -255,20 +255,11 @@
     margin: var(--space-s) 0 0;
 }
 
-/* D6: extra dice show their price under them before the roll; ↻ marks a die selected for a
-   reroll in its corner, so rows of dice of the same kind stay close */
+/* D6: every die has a label row under it (an extra die's price before the roll, ↻ on a die
+   selected for a reroll after it), so rows keep their spacing */
 .d6-popup__die {
-    position: relative;
     display: grid;
     justify-items: center;
-}
-.d6-popup__reroll-mark {
-    position: absolute;
-    top: -0.35rem;
-    right: 0;
-    font-size: var(--fs-s);
-    line-height: 1;
-    pointer-events: none;
 }
 /* Extra dice: wide enough for a price label such as "2 mun." under each die */
 .dice-popup__dice-grid--priced {

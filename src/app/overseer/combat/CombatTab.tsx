@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { capitalize } from '@/shared/utils/strings.ts';
+import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import IconButton from '@/shared/ui/IconButton.tsx';
 import ListRow from '@/shared/ui/ListRow.tsx';
 import SectionHeader from '@/shared/ui/SectionHeader.tsx';
@@ -10,10 +11,12 @@ import { createCharacter } from '@/features/character/save/parseSave.ts';
 import {
     createNpcPreset,
     getGrade,
+    getDrZones,
     getNpcStats,
     NPC_DR_TYPES,
     parseEffect,
     type ArsenalEntry,
+    type NpcDr,
     type NpcPreset,
 } from '@/features/overseer/npc.ts';
 import { SKILLS } from '@/features/character/model/skills.ts';
@@ -252,16 +255,19 @@ function PresetCard({
                   `${t('guns')} ${preset.guns ?? '–'}`,
                   `${t('other')} ${preset.other}`,
               ].join(' · ')
-            : SPECIAL.map(s => `${t(s).charAt(0)}${preset.special[s]}`).join(' ');
+            : SPECIAL.map((s, index) => `${'SPECIAL'[index]}${preset.special[s]}`).join(' ');
     const skills =
         preset.kind === 'character'
-            ? SKILLS.filter(s => (preset.skills[s] ?? 0) > 0 || preset.tags.includes(s))
+            ? sortByLocalizedLabel(SKILLS, t)
+                  .filter(s => (preset.skills[s] ?? 0) > 0 || preset.tags.includes(s))
                   .map(s => `${preset.tags.includes(s) ? '★' : ''}${t(s)} ${preset.skills[s] ?? 0}`)
                   .join(' · ')
             : '';
-    const dr = NPC_DR_TYPES.filter(type => preset.dr[type] > 0)
-        .map(type => `${t(type)} ${preset.dr[type]}`)
-        .join(' · ');
+    const drText = (dr: NpcDr) =>
+        NPC_DR_TYPES.filter(type => dr[type] > 0)
+            .map(type => `${t(type)} ${dr[type]}`)
+            .join(' · ') || '0';
+    const zones = getDrZones(preset);
 
     return (
         <div className="combat-preset">
@@ -286,8 +292,15 @@ function PresetCard({
                 <span className="combat-preset__line">{attributes}</span>
                 {skills && <span className="combat-preset__line">{skills}</span>}
                 <span className="combat-preset__line">
-                    {t('combatDr')}: {dr || '0'}
+                    {t('combatDr')}
+                    {zones.length > 0 && ` (${t('combatDrRest')})`}: {drText(preset.dr)}
                 </span>
+                {zones.map(zone => (
+                    <span key={zone.locations.join()} className="combat-preset__line">
+                        {t('combatDr')} ({zone.locations.map(l => t(l)).join(', ')}):{' '}
+                        {drText(zone.dr)}
+                    </span>
+                ))}
                 {preset.notes && <span className="combat-preset__notes">{preset.notes}</span>}
             </button>
             <IconButton

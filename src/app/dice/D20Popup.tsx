@@ -20,6 +20,7 @@ import {
     CompanionSkillType,
     getSpecialFromSkillCompanion,
     isCompanionSkill,
+    isCreatureSpecialty,
 } from '@/features/character/model/companion.ts';
 import {
     getSpecialFromSkill,
@@ -213,6 +214,7 @@ function D20Popup({
         const cSkill = isCompanionSkill(skillId) ? skillId : 'guns';
         specialValue = rollerStats.special[cSpecial];
         skillValue = rollerStats.skills[cSkill];
+        hasSpecialty = isCreatureSpecialty(cSkill);
     } else {
         const pSpecial = isCharacterSpecial(activeSpecialId) ? activeSpecialId : 'strength';
         const pSkill = isCharacterSkill(skillId) ? skillId : 'smallGuns';

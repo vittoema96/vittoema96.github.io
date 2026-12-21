@@ -10,6 +10,8 @@
     gap: var(--space-m);
     /* full width, and over the tab's bottom padding (the bar is the tab's last element) */
     margin: 0 calc(-1 * var(--space-xl)) calc(-1 * var(--space-xl));
+    /* A short tab (the companion's) leaves room below: keep the bar at the bottom anyway */
+    margin-top: auto;
     padding: var(--space-m) var(--space-xl);
     background-color: var(--secondary-color);
     border-top: var(--border-primary-thick);

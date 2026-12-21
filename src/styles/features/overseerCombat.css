@@ -108,17 +108,6 @@
 }
 
 /* Preset editor */
-.combat-preset__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-s) var(--space-m);
-}
-.combat-preset__stat {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-xs);
-}
 .combat-preset__special {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -128,6 +117,11 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(3.5rem, 1fr));
     gap: var(--space-s);
+}
+.combat-preset__special--creature {
+    grid-template-columns: repeat(2, minmax(0, 6rem));
+    justify-content: center;
+    gap: var(--space-m);
 }
 .combat-preset__special-cell {
     display: flex;
@@ -156,6 +150,9 @@
     align-items: center;
     gap: var(--space-s);
 }
+.combat-preset__skill--untagged {
+    grid-template-columns: 1fr 3.5rem;
+}
 .combat-preset__skill input[type='number'] {
     width: 100%;
     text-align: center;
@@ -174,4 +171,12 @@
 .combat-roll__selects select {
     flex: 1;
     min-width: 0;
+}
+
+.combat-preset__zone {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-s);
+    border: var(--border-primary-thin);
 }

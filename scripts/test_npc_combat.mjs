@@ -139,3 +139,46 @@ test('a database weapon is in the arsenal once per set of mods', () => {
     assert.equal(npc.isSameArsenalWeapon(entry, 'other', ['modA', 'modB']), false);
     assert.equal(npc.isSameArsenalWeapon({ key: 'c', custom: {} }, 'w', []), false);
 });
+
+test('damage resistance by location: zones first, the whole body otherwise', () => {
+    const preset = {
+        ...npc.createNpcPreset('z', 'character'),
+        dr: { physical: 1, energy: 0, radiation: 0, poison: 0 },
+        drZones: [
+            {
+                locations: ['head', 'torso'],
+                dr: { physical: 3, energy: 2, radiation: 0, poison: 0 },
+            },
+            // Not a humanoid location, and an empty zone: both ignored
+            {
+                locations: ['robotPartWheel'],
+                dr: { physical: 9, energy: 9, radiation: 9, poison: 9 },
+            },
+        ],
+    };
+    assert.equal(npc.getNpcDr(preset, 'head').physical, 3);
+    assert.equal(npc.getNpcDr(preset, 'leftLeg').physical, 1);
+    assert.equal(npc.getDrZones(preset).length, 1);
+    assert.equal(npc.getNpcDr({ ...preset, anatomy: 'securitron' }, 'robotPartWheel').physical, 9);
+});
+
+test('presets saved before DR zones read with the whole-body DR only', () => {
+    const parsed = library.parseCombatLibrary({
+        presets: [{ id: 'p', dr: { physical: 2, energy: 1, radiation: 0, poison: 0 } }],
+    });
+    assert.equal(parsed.presets[0].anatomy, 'humanoid');
+    assert.deepEqual(parsed.presets[0].drZones, []);
+    assert.equal(parsed.presets[0].dr.physical, 2);
+});
+
+test('creatures and companions count Melee and Guns as Specialties, not Other', async () => {
+    const companion = await server.ssrLoadModule('/src/features/character/model/companion.ts');
+    assert.deepEqual(['melee', 'guns', 'other'].map(companion.isCreatureSpecialty), [
+        true,
+        true,
+        false,
+    ]);
+    const creature = { ...npc.createNpcPreset('c'), melee: 3, guns: 2, other: 4 };
+    assert.equal(npc.getNpcTest(creature, 'body', 'melee').critMax, 3);
+    assert.equal(npc.getNpcTest(creature, 'mind', 'other').critMax, 1);
+});

@@ -12,6 +12,9 @@ export type CompanionSkillType = (typeof COMPANION_SKILLS)[number];
 export const isCompanionSkill = (val: any): val is CompanionSkillType => {
     return COMPANION_SKILLS.includes(val);
 };
+
+/** Creatures (companions included) always count Melee and Guns as Specialties (Corebook, Creatures). */
+export const isCreatureSpecialty = (skill: string) => skill === 'melee' || skill === 'guns';
 const _COMPANION_SKILL_TO_SPECIAL_MAP: Record<CompanionSkillType, CompanionSpecialType> = {
     melee: 'body', // Physical melee attacks use body
     guns: 'body', // Ranged attacks use body for coordination

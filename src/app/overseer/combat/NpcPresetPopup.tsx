@@ -1,19 +1,28 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { capitalize } from '@/shared/utils/strings.ts';
+import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
 import Button from '@/shared/ui/Button.tsx';
 import { Field, FormGrid } from '@/shared/ui/Field.tsx';
-import Stepper from '@/shared/ui/Stepper.tsx';
+import IconButton from '@/shared/ui/IconButton.tsx';
+import Tag from '@/shared/ui/Tag.tsx';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
 import { SKILLS, type SkillType } from '@/features/character/model/skills.ts';
 import { SPECIAL } from '@/features/character/model/special.ts';
 import {
+    emptyDr,
     getGrade,
     getGrades,
     getNpcRuleStats,
+    MAX_DR_ZONES,
+    NPC_ANATOMIES,
     NPC_DR_TYPES,
     NPC_KINDS,
+    NPC_LOCATIONS,
+    type NpcAnatomy,
+    type NpcDr,
+    type NpcDrType,
     type NpcKind,
     type NpcPreset,
 } from '@/features/overseer/npc.ts';
@@ -26,22 +35,32 @@ export interface NpcPresetPopupProps {
     onClose: () => void;
 }
 
-/** A number input; empty means "follow the rules" (null) when `optional`. */
+/** Value an emptied SPECIAL field gets; other emptied fields get 0. */
+const SPECIAL_FALLBACK = 4;
+
+/**
+ * A number input that can be emptied while typing. Empty means "follow the rules" (null) for the
+ * optional fields; a field with `fallback` gets that value instead, and shows it once left.
+ */
 function NumberInput({
     id,
     value,
     placeholder,
+    fallback,
     min = 0,
     max = 99,
     onChange,
 }: Readonly<{
     id?: string;
     value: number | null;
-    placeholder?: number;
+    placeholder?: number | string;
+    fallback?: number;
     min?: number;
     max?: number;
     onChange: (value: number | null) => void;
 }>) {
+    // True while a field with a fallback is empty: the value is the fallback, the field stays blank
+    const [isBlank, setIsBlank] = useState(false);
     return (
         <input
             id={id}
@@ -49,20 +68,47 @@ function NumberInput({
             inputMode="numeric"
             min={min}
             max={max}
-            value={value ?? ''}
+            value={isBlank ? '' : (value ?? '')}
             placeholder={placeholder === undefined ? undefined : String(placeholder)}
+            onBlur={() => setIsBlank(false)}
             onChange={e => {
                 const raw = e.target.value;
                 if (raw === '') {
-                    onChange(null);
+                    setIsBlank(fallback !== undefined);
+                    onChange(fallback ?? null);
                     return;
                 }
                 const next = Math.trunc(Number(raw));
                 if (Number.isFinite(next)) {
+                    setIsBlank(false);
                     onChange(Math.min(max, Math.max(min, next)));
                 }
             }}
         />
+    );
+}
+
+/** The four damage resistances of the whole body or of one zone. */
+function DrInputs({
+    dr,
+    onChange,
+}: Readonly<{ dr: NpcDr; onChange: (type: NpcDrType, value: number) => void }>) {
+    const { t } = useTranslation();
+    return (
+        <div className="combat-preset__derived">
+            {NPC_DR_TYPES.map(type => (
+                <label key={type} className="combat-preset__special-cell">
+                    <span>
+                        {t('combatDr')} {t(type)}
+                    </span>
+                    <NumberInput
+                        value={dr[type]}
+                        fallback={0}
+                        onChange={value => onChange(type, value ?? 0)}
+                    />
+                </label>
+            ))}
+        </div>
     );
 }
 
@@ -90,13 +136,49 @@ function NpcPresetPopup({ preset: initial, isSaved, onClose }: Readonly<NpcPrese
                 : [...prev.tags, skill],
         }));
 
+    const addZone = () =>
+        setPreset(prev => ({
+            ...prev,
+            drZones: [...prev.drZones, { locations: [], dr: emptyDr() }],
+        }));
+    const removeZone = (index: number) =>
+        setPreset(prev => ({ ...prev, drZones: prev.drZones.filter((_, i) => i !== index) }));
+    const setZoneDr = (index: number, type: NpcDrType, value: number) =>
+        setPreset(prev => ({
+            ...prev,
+            drZones: prev.drZones.map((zone, i) =>
+                i === index ? { ...zone, dr: { ...zone.dr, [type]: value } } : zone,
+            ),
+        }));
+    // A location belongs to one zone: choosing it here takes it out of the others
+    const toggleZoneLocation = (index: number, location: string) =>
+        setPreset(prev => ({
+            ...prev,
+            drZones: prev.drZones.map((zone, i) => {
+                if (i === index) {
+                    return {
+                        ...zone,
+                        locations: zone.locations.includes(location)
+                            ? zone.locations.filter(l => l !== location)
+                            : [...zone.locations, location],
+                    };
+                }
+                return { ...zone, locations: zone.locations.filter(l => l !== location) };
+            }),
+        }));
+
     return (
         <BasePopup
             title={isSaved ? 'combatEditNpc' : 'combatNewNpc'}
             onClose={onClose}
             confirmLabel="save"
             onConfirm={() => {
-                savePreset({ ...preset, name: preset.name.trim(), grade: getGrade(preset) });
+                savePreset({
+                    ...preset,
+                    name: preset.name.trim(),
+                    grade: getGrade(preset),
+                    drZones: preset.drZones.filter(zone => zone.locations.length > 0),
+                });
                 onClose();
             }}
             footerChildren={
@@ -160,6 +242,7 @@ function NpcPresetPopup({ preset: initial, isSaved, onClose }: Readonly<NpcPrese
                         id="npc-level"
                         value={preset.level}
                         max={99}
+                        fallback={0}
                         onChange={value => update({ level: value ?? 0 })}
                     />
                 </Field>
@@ -168,66 +251,70 @@ function NpcPresetPopup({ preset: initial, isSaved, onClose }: Readonly<NpcPrese
             <hr />
 
             {isCreature ? (
-                <div className="combat-preset__grid">
-                    {(['body', 'mind'] as const).map(attribute => (
-                        <div key={attribute} className="combat-preset__stat">
-                            <span>{t(attribute)}</span>
-                            <Stepper
-                                label={t(attribute)}
-                                value={preset[attribute]}
-                                min={1}
-                                max={20}
-                                onChange={value => update({ [attribute]: value })}
-                            />
-                        </div>
-                    ))}
-                    <div className="combat-preset__stat">
-                        <span>{t('melee')}</span>
-                        <Stepper
-                            label={t('melee')}
-                            value={preset.melee}
-                            min={0}
-                            max={9}
-                            onChange={value => update({ melee: value })}
-                        />
+                <>
+                    <div className="combat-preset__special combat-preset__special--creature">
+                        {(['body', 'mind'] as const).map(attribute => (
+                            <label key={attribute} className="combat-preset__special-cell">
+                                <span>{t(attribute)}</span>
+                                <NumberInput
+                                    value={preset[attribute]}
+                                    min={1}
+                                    max={20}
+                                    fallback={SPECIAL_FALLBACK}
+                                    onChange={value =>
+                                        update({ [attribute]: value ?? SPECIAL_FALLBACK })
+                                    }
+                                />
+                            </label>
+                        ))}
                     </div>
-                    <div className="combat-preset__stat">
-                        <span>{t('guns')}</span>
-                        {/* -1 is "–": the creature has no ranged attacks */}
-                        <Stepper
-                            label={t('guns')}
-                            value={preset.guns ?? -1}
-                            min={-1}
-                            max={9}
-                            display={preset.guns ?? '–'}
-                            onChange={value => update({ guns: value < 0 ? null : value })}
-                        />
+                    <span className="u-font-s">{t('combatCreatureSkillsHint')}</span>
+                    <div className="combat-preset__skills">
+                        {sortByLocalizedLabel(['guns', 'melee', 'other'] as const, t).map(skill => (
+                            <div
+                                key={skill}
+                                className="combat-preset__skill combat-preset__skill--untagged"
+                            >
+                                <span className="combat-preset__skill-name">{t(skill)}</span>
+                                {skill === 'guns' ? (
+                                    // Empty is "–": the creature has no ranged attacks
+                                    <NumberInput
+                                        value={preset.guns}
+                                        placeholder="–"
+                                        max={9}
+                                        onChange={guns => update({ guns })}
+                                    />
+                                ) : (
+                                    <NumberInput
+                                        value={preset[skill]}
+                                        max={9}
+                                        fallback={0}
+                                        onChange={value => update({ [skill]: value ?? 0 })}
+                                    />
+                                )}
+                            </div>
+                        ))}
                     </div>
-                    <div className="combat-preset__stat">
-                        <span>{t('other')}</span>
-                        <Stepper
-                            label={t('other')}
-                            value={preset.other}
-                            min={0}
-                            max={9}
-                            onChange={value => update({ other: value })}
-                        />
-                    </div>
-                </div>
+                </>
             ) : (
                 <>
                     <div className="combat-preset__special">
-                        {SPECIAL.map(special => (
+                        {SPECIAL.map((special, index) => (
                             <label key={special} className="combat-preset__special-cell">
-                                <span>{t(special).charAt(0)}</span>
+                                <span title={t(special)}>{'SPECIAL'[index]}</span>
                                 <NumberInput
                                     value={preset.special[special]}
                                     min={1}
                                     max={20}
+                                    fallback={SPECIAL_FALLBACK}
                                     onChange={value =>
-                                        update({
-                                            special: { ...preset.special, [special]: value ?? 1 },
-                                        })
+                                        setPreset(prev => ({
+                                            ...prev,
+                                            special: {
+                                                ...prev.special,
+                                                [special]: value ?? SPECIAL_FALLBACK,
+                                            },
+                                        }))
                                     }
                                 />
                             </label>
@@ -235,19 +322,20 @@ function NpcPresetPopup({ preset: initial, isSaved, onClose }: Readonly<NpcPrese
                     </div>
                     <span className="u-font-s">{t('combatSkillsHint')}</span>
                     <div className="combat-preset__skills">
-                        {SKILLS.map(skill => (
+                        {sortByLocalizedLabel(SKILLS, t).map(skill => (
                             <div key={skill} className="combat-preset__skill">
                                 <input
                                     type="checkbox"
                                     checked={preset.tags.includes(skill)}
                                     onChange={() => toggleTag(skill)}
-                                    aria-label={`${t('combatTag')} ${t(skill)}`}
-                                    title={t('combatTag')}
+                                    aria-label={`${t('specialty')} ${t(skill)}`}
+                                    title={t('specialty')}
                                 />
                                 <span className="combat-preset__skill-name">{t(skill)}</span>
                                 <NumberInput
                                     value={preset.skills[skill] ?? 0}
                                     max={9}
+                                    fallback={0}
                                     onChange={value => setSkill(skill, value ?? 0)}
                                 />
                             </div>
@@ -294,19 +382,64 @@ function NpcPresetPopup({ preset: initial, isSaved, onClose }: Readonly<NpcPrese
             </div>
             <span className="u-font-s">{t('combatDerivedHint')}</span>
 
-            <div className="combat-preset__derived">
-                {NPC_DR_TYPES.map(type => (
-                    <label key={type} className="combat-preset__special-cell">
-                        <span>
-                            {t('combatDr')} {t(type)}
-                        </span>
-                        <NumberInput
-                            value={preset.dr[type]}
-                            onChange={value => update({ dr: { ...preset.dr, [type]: value ?? 0 } })}
-                        />
-                    </label>
-                ))}
+            <hr />
+
+            <div className="row l-distributed l-lastSmall">
+                <span>{t('combatHitLocations')}</span>
+                <select
+                    value={preset.anatomy}
+                    onChange={e => update({ anatomy: e.target.value as NpcAnatomy })}
+                    aria-label={t('combatHitLocations')}
+                >
+                    {NPC_ANATOMIES.map(anatomy => (
+                        <option key={anatomy} value={anatomy}>
+                            {t(anatomy)}
+                        </option>
+                    ))}
+                </select>
             </div>
+            <span className="u-font-s">
+                {preset.drZones.length > 0 ? t('combatDrRest') : t('combatDrAll')}
+            </span>
+            <DrInputs
+                dr={preset.dr}
+                onChange={(type, value) =>
+                    setPreset(prev => ({ ...prev, dr: { ...prev.dr, [type]: value } }))
+                }
+            />
+            {preset.drZones.map((zone, index) => (
+                // eslint-disable-next-line react/no-array-index-key -- zones have no id; a zone is its position
+                <div key={index} className="combat-preset__zone">
+                    <div className="row l-spaceBetween">
+                        <span className="u-font-s">{t('combatDrZoneHint')}</span>
+                        <IconButton
+                            icon="fas fa-trash"
+                            label={t('delete')}
+                            onClick={() => removeZone(index)}
+                        />
+                    </div>
+                    <div className="combat-arsenal__effects">
+                        {NPC_LOCATIONS[preset.anatomy].map(location => (
+                            <Tag
+                                key={location}
+                                isEmpty={!zone.locations.includes(location)}
+                                onClick={() => toggleZoneLocation(index, location)}
+                            >
+                                {t(location)}
+                            </Tag>
+                        ))}
+                    </div>
+                    <DrInputs
+                        dr={zone.dr}
+                        onChange={(type, value) => setZoneDr(index, type, value)}
+                    />
+                </div>
+            ))}
+            {preset.drZones.length < MAX_DR_ZONES && (
+                <Button onClick={addZone}>
+                    <i className="fas fa-plus" aria-hidden="true" /> {t('combatDrAddZone')}
+                </Button>
+            )}
 
             <Field label={t('combatNotes')} htmlFor="npc-notes" layout="stacked">
                 <textarea
