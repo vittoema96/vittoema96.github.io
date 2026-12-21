@@ -497,40 +497,43 @@ Enter a location's code in the MAP tab to unlock its marker. This reference cont
 
 | Location | Code | Location | Code |
 | --- | --- | --- | --- |
-| 188 Trading Post | `188t` | Nellis Air Force Base | `n4fb` |
-| Abandoned BoS Bunker | `ab0s` | Nelson | `n3l5` |
-| Aerotech Office Park | `4r0t` | New Vegas Medical Clinic | `nvmc` |
-| Atomic Wrangler | `at0m` | New Vegas Strip | `nvg5` |
-| Bitter Springs | `b15p` | Nipton | `n1pt` |
-| Black Mountain | `bm0t` | North Vegas Square | `nv3s` |
-| Boulder City | `b0ul` | Northern Passage | `nrps` |
-| Camp Forlorn Hope | `c4fh` | Novac | `nv4c` |
-| Camp Golf | `c4g0` | Old Mormon Fort | `0mm4` |
-| Camp McCarran | `cmcc` | Primm | `pr1m` |
-| Camp Searchlight | `cmsl` | Quarry Junction | `quju` |
-| Canyon Wreckage | `cnwr` | Ranger Station Alpha | `rs4l` |
-| Cassidy Caravan Wreckage | `ccwr` | Ranger Station Bravo | `rs8r` |
-| Cottonwood Cove | `c0tt` | Ranger Station Charlie | `rsc3` |
-| Crimson Caravan Company | `cc4c` | Ranger Station Delta | `rsd3` |
-| Follower's Outpost | `f040` | Ranger Station Echo | `rs3c` |
-| Freeside East Gate | `fr3g` | Ranger Station Foxtrot | `rsfx` |
-| Freeside North Gate | `frng` | Red Rock Canyon | `rrck` |
-| Gibson Scrap Yard | `g1sy` | REPCONN Headquarters | `r3h3` |
+| 188 Trading Post | `188t` | NCRCF | `ncrc` |
+| Abandoned BoS Bunker | `ab0s` | Nellis Air Force Base | `n4fb` |
+| Aerotech Office Park | `4r0t` | Nelson | `n3l5` |
+| Atomic Wrangler | `at0m` | New Vegas Medical Clinic | `nvmc` |
+| Bitter Springs | `b15p` | New Vegas Strip Gate | `nvsg` |
+| Black Mountain | `bm0t` | Nipton | `n1pt` |
+| Boulder City | `b0ul` | North Vegas Square | `nv3s` |
+| Camp Forlorn Hope | `c4fh` | Northern Passage | `nrps` |
+| Camp Golf | `c4g0` | Novac | `nv4c` |
+| Camp McCarran | `cmcc` | Old Mormon Fort | `0mm4` |
+| Camp Searchlight | `cmsl` | Primm | `pr1m` |
+| Canyon Wreckage | `cnwr` | Quarry Junction | `quju` |
+| Cassidy Caravan Wreckage | `ccwr` | Ranger Station Alpha | `rs4l` |
+| Cottonwood Cove | `c0tt` | Ranger Station Bravo | `rs8r` |
+| Crimson Caravan Company | `cc4c` | Ranger Station Charlie | `rsc3` |
+| Follower's Outpost | `f040` | Ranger Station Delta | `rsd3` |
+| Freeside East Gate | `fr3g` | Ranger Station Echo | `rs3c` |
+| Freeside North Gate | `frng` | Ranger Station Foxtrot | `rsfx` |
+| Gibson Scrap Yard | `g1sy` | Red Rock Canyon | `rrck` |
+| Gomorrah | `gm0r` | REPCONN Headquarters | `r3h3` |
 | Goodsprings | `g00d` | REPCONN Test Site | `r3tt` |
 | Goodsprings Cemetery | `gc3m` | Silver Rush | `slvr` |
 | Grub n Gulp Rest Stop | `gngp` | Sloan | `sl4n` |
 | Gun Runners | `gunr` | Sunset Sarsaparilla HQ | `sshq` |
 | H&H Tools Factory | `hhtf` | The Fort | `th4t` |
 | HELIOS One | `h3l1` | The Thorn | `t3th` |
-| Hidden Valley | `h1v4` | Vault 11 | `vt11` |
-| Hoover Dam | `h00v` | Vault 19 | `vt19` |
-| Jacobstown | `j4ck` | Vault 21 | `vt21` |
-| King's School of Impersonation | `ks01` | Vault 22 | `vt22` |
-| Legate's Camp | `l3g4` | Vault 3 | `vt03` |
+| Hidden Valley | `h1v4` | The Tops | `t0ps` |
+| Hoover Dam | `h00v` | Ultra-Luxe | `ulux` |
+| Jacobstown | `j4ck` | Vault 11 | `vt11` |
+| King's School of Impersonation | `ks01` | Vault 19 | `vt19` |
+| Legate's Camp | `l3g4` | Vault 21 | `vt21` |
+| Lucky 38 | `lk38` | Vault 22 | `vt22` |
+| Mick & Ralph's | `mr4l` | Vault 3 | `vt03` |
 | Mojave Drive-In | `m0d1` | Vault 34 | `vt34` |
 | Mojave Outpost | `m00t` | Westside South Entrance | `w3s3` |
-| NCR Sharecropper Farms | `ncrs` | Westside West Entrance | `w3w3` |
-| NCRCF | `ncrc` |  |  |
+| NCR Embassy | `ncre` | Westside West Entrance | `w3w3` |
+| NCR Sharecropper Farms | `ncrs` |  |  |
 
 </details>
 

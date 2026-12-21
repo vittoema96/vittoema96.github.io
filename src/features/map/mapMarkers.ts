@@ -8,7 +8,13 @@ export const mojaveMarkers = [
     { id: 'Nipton', code: 'n1pt', x: 45.5, y: 88, category: 'settlement' },
     { id: 'Novac', code: 'nv4c', x: 62.5, y: 68, category: 'settlement' },
     { id: 'NCRCF', code: 'ncrc', x: 45.3, y: 66.3, category: 'prison' },
-    { id: 'New Vegas Strip', code: 'nvg5', x: 50, y: 27, category: 'city' },
+    // The Strip
+    { id: 'Lucky 38', code: 'lk38', x: 49.85, y: 27.2, category: 'city' },
+    { id: 'New Vegas Strip Gate', code: 'nvsg', x: 49.3, y: 26.4, category: 'city' },
+    { id: 'Gomorrah', code: 'gm0r', x: 48.3, y: 26.9, category: 'city' },
+    { id: 'The Tops', code: 't0ps', x: 48.5, y: 28.45, category: 'city' },
+    { id: 'Ultra-Luxe', code: 'ulux', x: 50.3, y: 30, category: 'city' },
+    { id: 'NCR Embassy', code: 'ncre', x: 48.7, y: 32, category: 'military' },
     { id: 'Hoover Dam', code: 'h00v', x: 79.5, y: 50, category: 'dam' },
     { id: 'Jacobstown', code: 'j4ck', x: 22, y: 28, category: 'settlement' },
     { id: 'Red Rock Canyon', code: 'rrck', x: 33, y: 43, category: 'canyon' },
@@ -45,6 +51,7 @@ export const mojaveMarkers = [
     { id: 'REPCONN Headquarters', code: 'r3h3', x: 56.3, y: 44.3, category: 'industrial' },
     { id: "Follower's Outpost", code: 'f040', x: 61.3, y: 41.7, category: 'medical' },
     { id: 'Crimson Caravan Company', code: 'cc4c', x: 54.5, y: 23.5, category: 'store' },
+    { id: "Mick & Ralph's", code: 'mr4l', x: 52.2, y: 24.3, category: 'store' },
     { id: 'Old Mormon Fort', code: '0mm4', x: 51.7, y: 23.5, category: 'medical' },
     { id: "King's School of Impersonation", code: 'ks01', x: 51, y: 25, category: 'school' },
 
