@@ -3,6 +3,7 @@ import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { DamageType, GenericBodyPart } from '@/features/item/types.ts';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
 import InjuryPopup from '@/app/character/InjuryPopup.tsx';
+import { getInjuryLocations } from '@/features/character/model/injuries.ts';
 import './DamageReductionDisplay.css';
 
 /**
@@ -101,24 +102,27 @@ function PoisonDR() {
     );
 }
 
-/** Badge on the location's corner: an open injury in full, a treated one dimmed. */
+/**
+ * Badge on the location's corner: an open injury in full, a treated one dimmed. Mr Handy's arms
+ * show the worst of their injuries, with how many arms are injured when more than one.
+ */
 function InjuryMarker({ location }: Readonly<{ location: GenericBodyPart }>) {
     const { t } = useTranslation();
     const { character } = useCharacter();
-    const injury = character.injuries.find(i => i.location === location);
-    if (!injury) {
+    const parts = getInjuryLocations(location);
+    const injuries = character.injuries.filter(i => parts.includes(i.location));
+    if (injuries.length === 0) {
         return null;
     }
+    const treated = injuries.every(i => i.treated);
     return (
         <span
-            className={`apparel-stat__injury${injury.treated ? ' is-treated' : ''}`}
-            title={t(injury.treated ? 'injuryTreated' : 'injuryOpen')}
+            className={`apparel-stat__injury${treated ? ' is-treated' : ''}`}
+            title={`${t(treated ? 'injuryTreated' : 'injuryOpen')}${injuries.length > 1 ? ` (${injuries.length})` : ''}`}
         >
             {/* Droplet when open, bandage when treated: shapes differ, not only colors */}
-            <i
-                className={`fas ${injury.treated ? 'fa-bandage' : 'fa-droplet'}`}
-                aria-hidden="true"
-            />
+            <i className={`fas ${treated ? 'fa-bandage' : 'fa-droplet'}`} aria-hidden="true" />
+            {injuries.length > 1 && injuries.length}
         </span>
     );
 }

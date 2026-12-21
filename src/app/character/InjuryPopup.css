@@ -14,6 +14,17 @@
 .injury-popup__state.is-treated {
     color: var(--warning-color);
 }
+/* Mr Handy's arms: one button per arm, the arm's injury icon in its color */
+.injury-popup__parts {
+    display: flex;
+    gap: var(--space-s);
+}
+.injury-popup__part-state.is-open {
+    color: var(--failure-color);
+}
+.injury-popup__part-state.is-treated {
+    color: var(--warning-color);
+}
 /* The injury's actions, under its state, as wide as the popup */
 .injury-popup__actions {
     display: flex;

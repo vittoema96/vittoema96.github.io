@@ -829,6 +829,25 @@ function migrateToVersion7(save: RawObject): RawObject {
     };
 }
 
+/**
+ * 2026-12-21 (version 8): Mr Handy's arms are injured one by one. An injury on the whole
+ * `robotPartArms` location moves to the first arm.
+ */
+function migrateToVersion8(save: RawObject): RawObject {
+    const { injuries } = save;
+    if (!Array.isArray(injuries)) {
+        return save;
+    }
+    return {
+        ...save,
+        injuries: injuries.map(injury =>
+            isObject(injury) && injury['location'] === 'robotPartArms'
+                ? { ...injury, location: 'robotPartArm1' }
+                : injury,
+        ),
+    };
+}
+
 type MigrationStep = { to: number; migrate: (save: RawObject) => RawObject };
 
 /** Ordered steps; each `to` is one above the previous one. */
@@ -839,6 +858,7 @@ const MIGRATION_STEPS: readonly MigrationStep[] = [
     { to: 5, migrate: migrateToVersion5 },
     { to: 6, migrate: migrateToVersion6 },
     { to: 7, migrate: migrateToVersion7 },
+    { to: 8, migrate: migrateToVersion8 },
 ];
 
 /** Version of a raw save: missing, invalid or the retired 0/1 marker all mean "pre-version" (0). */

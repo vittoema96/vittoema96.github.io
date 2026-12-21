@@ -108,9 +108,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 1.05rem;
+    /* A circle; a pill when it also shows how many of Mr Handy's arms are injured */
+    gap: 0.1rem;
+    min-width: 1.05rem;
     height: 1.05rem;
-    border-radius: 50%;
+    padding: 0 0.15rem;
+    border-radius: 0.55rem;
     background-color: var(--failure-color);
     color: var(--secondary-color);
     font-size: var(--fs-2xs);

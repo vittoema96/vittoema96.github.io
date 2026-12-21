@@ -38,6 +38,28 @@ const special = {
     luck: 5,
 };
 
+test("version 8 moves an injury on all of Mr Handy's arms to the first arm", () => {
+    const save = parse.loadSave({
+        saveVersion: 7,
+        origin: 'mrHandy',
+        special,
+        injuries: [
+            { location: 'robotPartArms', treated: true },
+            { location: 'robotPartBody', treated: false },
+        ],
+    });
+    assert.deepEqual(save.injuries, [
+        { location: 'robotPartArm1', treated: true },
+        { location: 'robotPartBody', treated: false },
+    ]);
+    // Each arm holds its own injury
+    const again = parse.loadSave({
+        ...save,
+        injuries: [...save.injuries, { location: 'robotPartArm3', treated: false }],
+    });
+    assert.equal(again.injuries.length, 3);
+});
+
 test('version 7 keeps the points assigned to a saved dog after the MIND baseline fix', () => {
     const save = parse.loadSave({
         saveVersion: 6,

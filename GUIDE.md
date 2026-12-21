@@ -54,7 +54,7 @@ Press **Edit Stats** at the bottom to change SPECIAL, skills and specialties. Th
 
 ### Injuries
 
-Tap a location on the body diagram to **Add injury**, then **Treat**, **Reopen** or **Heal** it. The badge on the location shows an open (droplet) or treated (bandage) injury. Each location has one injury at most. The penalties are shown, not applied.
+Tap a location on the body diagram to **Add injury**, then **Treat**, **Reopen** or **Heal** it. The badge on the location shows an open (droplet) or treated (bandage) injury. Each location has one injury at most, except Mr Handy's arms: pick the arm with the buttons at the top, each arm has its own injury, and the badge counts the injured arms. The penalties are shown, not applied.
 
 ### Wearing power armor
 
