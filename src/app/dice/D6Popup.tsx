@@ -630,11 +630,9 @@ function D6Popup({
 
                         {itemData.QUALITIES.map(effect => {
                             const [qualityType, qualityOpt] = effect.split(':');
-                            let displayValue = t(qualityOpt!);
-                            if (displayValue) {
-                                displayValue = ` ${displayValue}`;
-                            }
-                            const displayText = `${t(qualityType!)}${displayValue}`;
+                            const displayText = qualityOpt
+                                ? `${t(qualityType!)} ${t(qualityOpt)}`
+                                : t(qualityType!);
                             return (
                                 <Tag
                                     key={effect}

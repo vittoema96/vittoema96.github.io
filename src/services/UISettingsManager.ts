@@ -158,7 +158,12 @@ const loadSettings = (): UISettings => {
 };
 
 const saveSettings = (settings: UISettings): void => {
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    } catch (error) {
+        // Full or unavailable storage: the change still applies to this session.
+        console.error('Could not save UI settings', error);
+    }
     settingsListeners.forEach(listener => listener());
 };
 

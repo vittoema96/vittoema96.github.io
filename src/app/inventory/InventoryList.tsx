@@ -128,9 +128,7 @@ function InventoryList({
                     }
                     // Aid - sort by HP restoration
                     else if (isType(aData, 'aid') && isType(bData, 'aid')) {
-                        const aHP = { HP: 0, ...aData }.HP;
-                        const bHP = { HP: 0, ...bData }.HP;
-                        comparison = bHP - aHP;
+                        comparison = (bData.HP_GAIN ?? 0) - (aData.HP_GAIN ?? 0);
                     }
                     // Ammo or mixed types - sort by quantity
                     else {

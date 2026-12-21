@@ -261,7 +261,8 @@ function SettingsTab({ overseerParty }: Readonly<{ overseerParty?: ReactNode }>)
                                         type="radio"
                                         name="activeGm"
                                         checked={activeGm === index}
-                                        onChange={() => openGm(index)}
+                                        // The click reaches the row's onSelect (no double sound)
+                                        readOnly
                                         tabIndex={-1}
                                         aria-hidden="true"
                                     />

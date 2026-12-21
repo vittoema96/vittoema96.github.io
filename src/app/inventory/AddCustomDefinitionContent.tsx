@@ -23,7 +23,7 @@ import {
 } from '@/features/item/types.ts';
 import { ItemDefinitionSchema } from '@/features/item/schemas/definition.schemas.ts';
 import { RANGES } from '@/features/item/schemas/weapon.schemas.ts';
-import { isType, isUnacquirable } from '@/features/item/utils.ts';
+import { isPlayerAcquirable, isType } from '@/features/item/utils.ts';
 import { getApparelLayer, getCategoryLayer, mapItemLocations } from '@/features/item/apparel.ts';
 import type { ApparelItem } from '@/features/item/schemas/apparel.schemas.ts';
 import type { WeightUnit } from '@/services/UISettingsManager.ts';
@@ -358,7 +358,7 @@ function AddCustomDefinitionContent({
             sortByLocalizedLabel(
                 Object.values(compiledData[itemType] as Record<string, Item>).filter(
                     item =>
-                        !isUnacquirable(item.ID) &&
+                        isPlayerAcquirable(item) &&
                         // Robot parts and power armor cannot be custom apparel
                         (itemType !== 'apparel' ||
                             (CUSTOM_APPAREL_CATEGORIES as readonly string[]).includes(

@@ -12,7 +12,7 @@ import { ITEM_TYPE_MAP, ItemCategory, ItemType } from '@/features/item/types.ts'
 import ItemCard from '@/app/inventory/cards/ItemCard.tsx';
 import { BaseItem } from '@/features/item/types.ts';
 import { compiledData } from '@/data';
-import { isType, isUnacquirable } from '@/features/item/utils.ts';
+import { isPlayerAcquirable, isType } from '@/features/item/utils.ts';
 import { useItemManagement } from '@/app/inventory/useItemManagement.ts';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import { useWeightUnit } from '@/app/settings/useWeightUnit.ts';
@@ -201,8 +201,8 @@ export function AddItemFromListContent({
 
     const availableItems = useMemo(() => {
         const allItems = Object.values(compiledData[itemType]).filter(item => {
-            // Remove unacquirable
-            if (!includeUnacquirable && isUnacquirable(item.ID)) {
+            // Remove unacquirable, Mr Handy arms and companion weapons
+            if (!includeUnacquirable && !isPlayerAcquirable(item)) {
                 return false;
             }
             // If rarity or category filters, filter out what doesn't adhere
@@ -224,14 +224,7 @@ export function AddItemFromListContent({
                     return false;
                 }
             }
-
-            // Filter out mrHandyOnly and companionWeapons
-            const isWeapon = isType(item, 'weapon');
-            return !(
-                !includeUnacquirable &&
-                isWeapon &&
-                (item.QUALITIES.includes('qualityMrHandyOnly') || item.TAGS.includes('companion'))
-            );
+            return true;
         });
 
         return sortByLocalizedLabel(allItems, t, item => item.ID);

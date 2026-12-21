@@ -87,5 +87,7 @@ export async function announceLeaveFromSlot(slot: {
     const accepted = await publishMember(secret, slot.memberId, payload);
     if (accepted < 1) {
         enqueueLeave({ code: slot.partyCode, memberId: slot.memberId, payload });
+    } else {
+        dequeueLeave(slot.partyCode, slot.memberId);
     }
 }

@@ -1,4 +1,5 @@
 import { getCharacterItemData } from '@/features/character/calculations/equipment.ts';
+import { calculateCharacter } from '@/features/character/calculations/characterCalculations.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { useTranslation } from 'react-i18next';
@@ -435,8 +436,14 @@ function D20Popup({
         });
     };
 
+    // A second click before the re-render would roll again on the old state (and pay twice)
+    const rollPendingRef = useRef(false);
+    useEffect(() => {
+        rollPendingRef.current = false;
+    }, [diceValues]);
+
     const handleRoll = () => {
-        if (roller && hasRolled) {
+        if ((roller && hasRolled) || rollPendingRef.current) {
             return;
         }
         const activeDiceCount = diceActive.filter(Boolean).length;
@@ -448,6 +455,7 @@ function D20Popup({
             showAlert(t('notEnoughLuckAlert'));
             return;
         }
+        rollPendingRef.current = true;
 
         if (!hasRolled) {
             const apCost = getApCost();
@@ -479,7 +487,9 @@ function D20Popup({
         setDiceActive(Array.from(diceActive).fill(false));
 
         if (luckCost > 0) {
-            updateCharacter({ currentLuck: currentLuck - luckCost });
+            updateCharacter(prev => ({
+                currentLuck: Math.max(0, calculateCharacter(prev).currentLuck - luckCost),
+            }));
         }
     };
 

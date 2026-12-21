@@ -242,7 +242,10 @@ function AppHeaderPopup({ onClose }: Readonly<{ onClose: () => void }>) {
                                 value={form.rads}
                                 baseValue={character.rads}
                                 min={0}
-                                max={Math.max(0, character.maxHp + resolvedValues.maxHpBonus - 1)}
+                                max={Math.max(
+                                    0,
+                                    character.baseMaxHp + resolvedValues.maxHpBonus - 1,
+                                )}
                                 compact
                                 title={t('radiation')}
                                 onChangeValue={setField('rads')}

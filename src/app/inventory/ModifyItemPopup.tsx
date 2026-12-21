@@ -18,7 +18,7 @@ import { setItemMods, setRobotPlating } from '@/features/character/save/inventor
 import { hasStack } from '@/app/inventory/useItemManagement.ts';
 import { getCurrencyUpdate } from '@/features/character/save/currency.ts';
 import { useWeightUnit } from '@/app/settings/useWeightUnit.ts';
-import { convertWeight, formatWeight } from '@/shared/utils/weight.ts';
+import { formatWeight } from '@/shared/utils/weight.ts';
 import './ModifyItemPopup.css';
 
 /**
@@ -331,11 +331,11 @@ function ModifyItemPopup({ onClose, characterItem, onApply }: Readonly<ModifyIte
                                     {previewData.WEIGHT !== itemData.WEIGHT && (
                                         <span className="mod-stat-change">
                                             {previewData.WEIGHT > itemData.WEIGHT ? '+' : ''}
-                                            {convertWeight(
+                                            {formatWeight(
                                                 (Number(previewData.WEIGHT) || 0) -
                                                     (Number(itemData.WEIGHT) || 0),
                                                 weightUnit,
-                                            ).toFixed(1)}
+                                            )}
                                         </span>
                                     )}
                                 </span>
@@ -408,11 +408,11 @@ function ModifyItemPopup({ onClose, characterItem, onApply }: Readonly<ModifyIte
                                     {previewData.WEIGHT !== itemData.WEIGHT && (
                                         <span className="mod-stat-change">
                                             {previewData.WEIGHT > itemData.WEIGHT ? '+' : ''}
-                                            {convertWeight(
+                                            {formatWeight(
                                                 (Number(previewData.WEIGHT) || 0) -
                                                     (Number(itemData.WEIGHT) || 0),
                                                 weightUnit,
-                                            ).toFixed(1)}
+                                            )}
                                         </span>
                                     )}
                                 </span>

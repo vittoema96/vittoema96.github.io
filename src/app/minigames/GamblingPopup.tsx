@@ -285,7 +285,7 @@ function GamblingPopup({
                             type="number"
                             inputMode="numeric"
                             min={0}
-                            max={character.caps}
+                            max={Math.max(0, character.caps + capsChange)}
                             value={stake}
                             // The caps the stake level suggests
                             placeholder={stakeLevel ? capsRange(stakeLevel) : undefined}

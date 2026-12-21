@@ -62,6 +62,20 @@ export function isUnacquirable(target: string | Pick<BaseItem, 'ID' | 'TAGS'>): 
     return item?.TAGS?.includes('unacquirable') ?? false;
 }
 
+/**
+ * Whether a player can get this item normally: not unacquirable, not a Mr Handy arm,
+ * not a companion weapon.
+ */
+export function isPlayerAcquirable(item: Item): boolean {
+    if (isUnacquirable(item)) {
+        return false;
+    }
+    return !(
+        isType(item, 'weapon') &&
+        (item.QUALITIES.includes('qualityMrHandyOnly') || item.TAGS.includes('companion'))
+    );
+}
+
 export function getUniqueKey(item: CharacterItem | CustomItem) {
     const itemData = {
         grantedBy: undefined,

@@ -45,9 +45,8 @@ export function calculateSpecialtyPoints(
     specialties.forEach(skill => {
         let coveredByBonus = false;
 
-        // TODO we need to handle where to remove points first if both contain the skill
-        //      ie repair and science are in both brotherhoodInitiate and in goodNatured
-        // CURRENTLY not a problem as one can't have both goodNatured and brotherhoodInitiate
+        // One specialty uses one bonus point: the narrowest bonus that lists it first
+        // (ie repair and science are in both brotherhoodInitiate and goodNatured).
         for (const b of bonuses.toSorted(
             (a, b) => a.skills.length - b.skills.length || a.bonus - b.bonus,
         )) {
@@ -57,6 +56,7 @@ export function calculateSpecialtyPoints(
                     coveredByBonus = true;
                     b.skills = b.skills.filter((_, i) => i !== index);
                     b.bonus -= 1;
+                    break;
                 }
             }
         }
