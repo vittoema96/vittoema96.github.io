@@ -13,12 +13,15 @@ import SubTabs from '@/shared/ui/SubTabs.tsx';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import ActionsList from '@/app/feats/ActionsList.tsx';
 import GamesTab from '@/app/minigames/GamesTab.tsx';
+import CraftingPanel from '@/app/crafting/CraftingPanel.tsx';
 import './DataTab.css';
 
 export default function DataTab() {
     const { t } = useTranslation();
     const { character, updateCharacter, readOnly } = useCharacter();
-    const [activeSubTab, selectSubTab] = useSubTab<'character' | 'actions' | 'games'>('character');
+    const [activeSubTab, selectSubTab] = useSubTab<'character' | 'actions' | 'crafting' | 'games'>(
+        'character',
+    );
     const [levelInput, setLevelInput] = useInputNumberState(character.level);
 
     const [background, setBackground] = useState(character.background ?? '');
@@ -58,6 +61,7 @@ export default function DataTab() {
                 tabs={[
                     { id: 'character', label: t('characterData') },
                     { id: 'actions', label: t('actions') },
+                    { id: 'crafting', label: t('crafting') },
                     // Games change caps: not on the Overseer's read-only view
                     ...(readOnly ? [] : [{ id: 'games' as const, label: t('games') }]),
                 ]}
@@ -66,6 +70,7 @@ export default function DataTab() {
             />
 
             {activeSubTab === 'actions' && <ActionsList />}
+            {activeSubTab === 'crafting' && <CraftingPanel />}
             {activeSubTab === 'games' && !readOnly && <GamesTab />}
             {activeSubTab === 'character' && (
                 <>

@@ -1,0 +1,139 @@
+/* DATA → Crafting: workbenches, recipes of one workbench, recipe details */
+.crafting {
+    gap: var(--space-m);
+}
+.crafting__header {
+    align-items: center;
+    gap: var(--space-s);
+}
+.crafting__header .section-header {
+    flex: 1;
+    margin: 0;
+}
+.crafting__icon {
+    font-size: var(--fs-l);
+}
+
+/* Recipe list: one group per state (ready, missing ingredients, not known) */
+.crafting__list {
+    max-height: 40vh;
+    overflow-y: auto;
+    /* The details below can be long: the list keeps its height, the tab scrolls */
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    border: var(--border-primary-thin);
+    border-radius: var(--radius-s);
+}
+.crafting__group-label {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+    padding: var(--space-s) var(--space-l);
+    background-color: var(--secondary-color);
+    border-bottom: var(--border-primary-thin);
+    font-size: var(--fs-xs);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.crafting__group-count {
+    margin-left: auto;
+    opacity: var(--opacity-muted);
+}
+.crafting__recipe--ready {
+    box-shadow: inset 4px 0 0 var(--primary-color);
+}
+.crafting__recipe .list-row__main {
+    padding: var(--space-m) var(--space-l);
+}
+.crafting__recipe--ready:not(.is-selected) .list-row__title {
+    color: var(--primary-color);
+}
+.crafting__recipe--missingIngredients:not(.is-selected) .list-row__title {
+    opacity: 0.75;
+}
+.crafting__recipe--missingIngredients:not(.is-selected) .list-row__subtitle {
+    color: var(--failure-color);
+    opacity: 1;
+}
+.crafting__recipe--locked:not(.is-selected) {
+    opacity: 0.5;
+}
+.crafting__recipe:last-child {
+    border-bottom: none;
+}
+
+/* Badges: Rare mark and difficulty, spaced apart */
+.crafting__recipe .list-row__badges {
+    gap: var(--space-m);
+}
+.crafting__difficulty {
+    padding: var(--space-2xs) var(--space-m);
+    font-size: var(--fs-xs);
+}
+.crafting__rare {
+    display: inline-block;
+    padding: var(--space-2xs) var(--space-m);
+    border-radius: var(--radius-s);
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    text-shadow: none;
+    font-size: var(--fs-xs);
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.is-selected .crafting__rare {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+/* Details of the selected recipe */
+.crafting__details {
+    gap: var(--space-s);
+    padding: var(--space-m) var(--space-l);
+    border: var(--border-primary-thin);
+    border-radius: var(--radius-s);
+    background-color: var(--secondary-color-translucent);
+}
+.crafting__details > .section-header {
+    margin: 0 0 var(--space-xs);
+}
+.crafting__details .l-distributed > :last-child {
+    justify-content: flex-end;
+    text-align: end;
+}
+.crafting__subheading {
+    margin-top: var(--space-s);
+    padding-bottom: var(--space-xs);
+    border-bottom: var(--border-primary-thin);
+    font-size: var(--fs-xs);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.crafting__ingredient {
+    font-size: var(--fs-s);
+}
+.crafting__ingredient-name {
+    align-items: center;
+    gap: var(--space-m);
+}
+.crafting__ingredient-name > i {
+    width: 1rem;
+    text-align: center;
+}
+.crafting__ingredient.is-missing {
+    color: var(--failure-color);
+}
+.crafting__hint {
+    font-size: var(--fs-xs);
+    opacity: var(--opacity-muted);
+}
+.crafting__actions {
+    justify-content: center;
+    gap: var(--space-m);
+}

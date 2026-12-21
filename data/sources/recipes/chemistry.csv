@@ -21,7 +21,7 @@ recipeChemRadAway,chemRadAway,1,stationChemistry,4,science,[],common,"[""miscRar
 recipeDrinkRefreshingBeverage,drinkRefreshingBeverage,1,stationChemistry,5,science,[],common,"[""miscRareJunkMaterials:3"", ""drinkBloodPack:1"", ""drinkPurifiedWater:2"", ""chemRadAway:2"", ""chemStimpak:1""]",Corebook
 recipeAidRobotRepairKit,aidRobotRepairKit,1,stationChemistry,4,science,[],common,"[""miscRareJunkMaterials:2"", ""ammoFusionCell:4"", ""miscUncommonJunkMaterials:2"", ""miscCommonJunkMaterials:1""]",Corebook
 recipeChemSkeetoSpit,chemSkeetoSpit,1,stationChemistry,4,science,[],common,"[""miscBloodSac:1"", ""miscBloodleaf:1"", ""miscUncommonJunkMaterials:1"", ""miscCommonJunkMaterials:1""]",Corebook
-recipeChemStimpak,chemStimpak,1,stationChemistry,3,science,[],common,"[""miscAntiseptic:2"", ""drinkBloodPack:1"", ""miscCommonJunkMaterials:1""]",Corebook
+recipeChemStimpak,chemStimpak,1,stationChemistry,3,science,[],common,"[""miscRareJunkMaterials:2"", ""drinkBloodPack:1"", ""miscCommonJunkMaterials:1""]",Corebook
 recipeChemUltraJet,chemUltraJet,1,stationChemistry,4,science,"[""perkChemist:1""]",uncommon,"[""miscBloodleaf:1"", ""miscUncommonJunkMaterials:1"", ""chemJet:1"", ""miscCommonJunkMaterials:2""]",Corebook
 recipeWeaponBaseballGrenade,weaponBaseballGrenade,1,stationChemistry,5,explosives,"[""perkDemolitionExpert:1""]",uncommon,"[""miscCommonJunkMaterials:3"", ""miscUncommonJunkMaterials:2""]",Corebook
 recipeWeaponFragGrenade,weaponFragGrenade,1,stationChemistry,5,explosives,"[""perkDemolitionExpert:1""]",uncommon,"[""miscCommonJunkMaterials:2"", ""miscUncommonJunkMaterials:3""]",Corebook
@@ -37,7 +37,7 @@ recipeAmmoSyringerBleedOut,ammoSyringerBleedOut,1,stationChemistry,3,science,[],
 recipeAmmoSyringerBloatflyLarva,ammoSyringerBloatflyLarva,1,stationChemistry,3,science,[],common,"[""miscBloatflyGland:1"", ""miscUncommonJunkMaterials:1"", ""chemPsycho:1""]",Corebook
 recipeAmmoSyringerEndangerol,ammoSyringerEndangerol,1,stationChemistry,4,science,[],common,"[""miscUncommonJunkMaterials:3"", ""chemMedX:1""]",Corebook
 recipeAmmoSyringerLockJoint,ammoSyringerLockJoint,1,stationChemistry,5,science,[],common,"[""drinkDirtyWater:1"", ""miscUncommonJunkMaterials:2"", ""miscCommonJunkMaterials:1"", ""miscStingwingBarb:1"", ""foodTarberry:2""]",Corebook
-recipeAmmoSyringerMindCloud,ammoSyringerMindCloud,1,stationChemistry,4,science,[],common,"[""miscUncommonJunkMaterials:2"", ""miscRareJunkMaterials:3"", ""miscAsbestos:2"", ""drinkPurifiedWater:1""]",Corebook
+recipeAmmoSyringerMindCloud,ammoSyringerMindCloud,1,stationChemistry,4,science,[],common,"[""miscUncommonJunkMaterials:2"", ""miscRareJunkMaterials:5"", ""drinkPurifiedWater:1""]",Corebook
 recipeAmmoSyringerPax,ammoSyringerPax,1,stationChemistry,3,science,[],common,"[""foodMutfruit:2"", ""drinkNukaCola:1"", ""miscCommonJunkMaterials:1""]",Corebook
 recipeAmmoSyringerRadscorpionVenom,ammoSyringerRadscorpionVenom,1,stationChemistry,3,science,[],common,"[""miscUncommonJunkMaterials:1"", ""miscRadscorpionStinger:1"", ""miscCommonJunkMaterials:1""]",Corebook
 recipeAmmoSyringerYellowBelly,ammoSyringerYellowBelly,1,stationChemistry,4,science,[],common,"[""miscUncommonJunkMaterials:5""]",Corebook

@@ -415,6 +415,10 @@ Aid items cannot currently be consumed with a working one-click action. Automati
 
 Frames and pieces work (see [Wearing power armor](GUIDE.md#wearing-power-armor)). Not implemented yet: fusion core charges and consumption, the sealed environment, immunity to falling damage, and power armor mods (so no STR 13 from Motion-Assist Servos).
 
+### Crafting
+
+Chemistry and cooking recipes can be crafted (DATA → Crafting). The weapons, armor, power armor and robot workbenches are listed but have no recipes yet: mods cannot be crafted onto items, and Ammosmith is not implemented.
+
 ### Magazines and rare books
 
 Rare books can be read (see [Rare books](GUIDE.md#rare-books)). Reading magazines, tracking used or learned magazine perks, and most rare perks' mechanics are not implemented yet.
@@ -467,6 +471,7 @@ The app does not track when a scene starts or ends. Timing, eligibility, and onc
     - **Gambling rolls:** games of chance with the tabletop rules (Royal Flush, New Vegas): a Luck + skill test, or a d20 bet for craps and roulette, which stakes no caps and wins 1–3 AP. A win pays the stake again (×2) and can spend AP on Double Downs (×3, ×3.5, ×3.75) (not in blackjack and Caravan, which win The Pot), Alternative Bets (an item) and Favors, mixed freely; a loss reminds the GM that it may cost more than the stake. Caravan is an opposed test: the GM enters the opponent's successes. Each Play settles the previous hand, a Hand line shows its caps and the total counts every hand until the popup closes (blackjack and Caravan too). A second entry uses homebrew rules: stake presets fill in the successes needed and the complication range and suggest the caps to bet, all still editable; the type of game sets the skill; a win doubles the bet, or pays the multiplier the GM sets. Games between several players are not supported yet.
     - **At the table:** blackjack against the dealer and a Caravan card game against the computer, for caps. Closing in the middle of a hand returns its bet.
     - **Holotapes:** two original arcade games, Scav Dash (dodge hazards on a three-lane road) and Sky Sentry (real-time missile defense: interceptors from three batteries, chain bursts, splitting warheads). Best scores are kept on the device.
+- **Crafting (DATA → Crafting):** pick a workbench, then a recipe: it shows the INT + skill test and its difficulty, the perks it needs and the ingredients you own. Roll the test from the recipe; a success spends the ingredients and adds the item, a failure at a chemistry or cooking station uses them up.
 - **Overseer (GM) console (beta):** Settings → Characters lists GM slots below the character ones. The console shows the group PA, the GM's own AP and one card per player, sorted by initiative: HP, rads, Luck, Defense and damage resistance by body part. Tap a card for the player's full sheet, read-only. Players' sheets are read from the party, also while they are offline.
 - **Action Points (PA):** dice rolls and the damage popup's perk buttons spend and add them on their own; change them manually with `+` and `-` for everything else. Group PA sharing is **experimental (beta)**. See [Party and Action Points](GUIDE.md#party-and-action-points-pa).
 - **Settings:**
@@ -698,6 +703,8 @@ Our own errata: places where the app knowingly departs from the printed rules, o
 - **Power armor weight and STR:** until fusion core charges are tracked, a worn frame counts as powered: the frame and the pieces mounted on it weigh nothing (carried, they weigh their full weight), and STR is 11 for skill tests, carry weight and melee damage.
 - **Power armor STR:** the manual replaces the wearer's STR with the frame's 11. In the app a wearer whose own STR is higher keeps it (STR = the higher of 11 and their own). In edit mode the STR gear shows and changes the character's own value.
 - **Perk requirements "don't already have a companion":** checked only when the perk is taken, not on perks you already own.
+- **Rare recipes taught by the GM:** the app cannot know which ones your GM gave you, so they can be crafted like the others and are marked **Rare**. Craft them only if you learned them.
+- **Antiseptic and Asbestos in recipes:** the Corebook lists antiseptic chemicals and asbestos among rare materials, so the Stimpak (Antiseptic ×2) and Mind Cloud (Asbestos ×2) recipes use **rare materials** instead: salvaging only gives generic materials, and the printed recipes could never be crafted.
 
 ### Where the manuals disagree or say nothing
 

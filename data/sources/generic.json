@@ -1823,13 +1823,17 @@
         "en": "Craft",
         "it": "Crea"
     },
-    "craftSucceeded": {
-        "en": "Succeeded",
-        "it": "Riuscita"
+    "craftConfirmFailureLost": {
+        "en": "Failed: ingredients lost",
+        "it": "Fallita: ingredienti persi"
     },
-    "craftFailed": {
-        "en": "Failed",
-        "it": "Fallita"
+    "craftConfirmFailureKept": {
+        "en": "Failed: ingredients kept",
+        "it": "Fallita: ingredienti salvi"
+    },
+    "craftRollForAp": {
+        "en": "Roll anyway for AP",
+        "it": "Tira comunque per i PA"
     },
     "craftingStation": {
         "en": "Crafting station",
@@ -1854,6 +1858,22 @@
     "stationRobot": {
         "en": "Robot Workbench",
         "it": "Banco da Lavoro per Robot"
+    },
+    "stationPowerArmor": {
+        "en": "Power Armor Station",
+        "it": "Banco da Lavoro per Armature Atomiche"
+    },
+    "comingSoon": {
+        "en": "Coming soon",
+        "it": "Prossimamente"
+    },
+    "craftTest": {
+        "en": "Test",
+        "it": "Prova"
+    },
+    "craftingBackToStations": {
+        "en": "Workbenches",
+        "it": "Banchi di lavoro"
     },
     "recipes": {
         "en": "Recipes",
@@ -1960,8 +1980,8 @@
         "it": "Ingredienti"
     },
     "recipeRareGm": {
-        "en": "Rare recipe: learned from someone or found written down, at the GM's discretion.",
-        "it": "Ricetta rara: si impara da qualcuno o trovandola scritta, a discrezione del GM."
+        "en": "Rare recipe: craft it only if the GM taught it to you.",
+        "it": "Ricetta rara: creala solo se il GM te l'ha insegnata."
     },
     "recipeNeedsPerks": {
         "en": "You need the perks in red to know this recipe.",
@@ -1972,12 +1992,12 @@
         "it": "Ti mancano gli ingredienti in rosso."
     },
     "recipeNoRollNeeded": {
-        "en": "Difficulty 0: you succeed without rolling.",
-        "it": "Difficoltà 0: riesci senza tirare."
+        "en": "Difficulty 0: you succeed without rolling. Roll anyway for AP, with the risk of complications.",
+        "it": "Difficoltà 0: riesci senza tirare. Puoi tirare comunque per i PA, rischiando complicazioni."
     },
     "recipeRollThenReport": {
-        "en": "Roll the test, then tell whether it succeeded.",
-        "it": "Tira la prova, poi indica se è riuscita."
+        "en": "Roll the test: the result decides whether you make the item.",
+        "it": "Tira la prova: il risultato decide se crei l'oggetto."
     },
     "recipeFailureLosesIngredients": {
         "en": "On a failure the ingredients are used up.",
@@ -2022,6 +2042,22 @@
     "noRecipes": {
         "en": "No recipes match.",
         "it": "Nessuna ricetta corrisponde."
+    },
+    "recipeGroup_ready": {
+        "en": "Ready",
+        "it": "Pronte"
+    },
+    "recipeGroup_missingIngredients": {
+        "en": "Missing ingredients",
+        "it": "Mancano ingredienti"
+    },
+    "recipeGroup_locked": {
+        "en": "Not known",
+        "it": "Non conosciute"
+    },
+    "recipeIngredientsOwned": {
+        "en": "Ingredients {{owned}}/{{total}}",
+        "it": "Ingredienti {{owned}}/{{total}}"
     },
     "modRecipeSlot": {
         "en": "Slot",

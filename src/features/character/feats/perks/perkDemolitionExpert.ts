@@ -1,6 +1,6 @@
 import type { PerkImplementation } from '@/features/character/feats/types.ts';
 
-// TODO this unlocks recipes too... We still need to implement recipes tho...
+// Its explosives recipes list it in PERKS (data/sources/recipes): crafting unlocks them.
 const perkDemolitionExpert: PerkImplementation = {
     id: 'perkDemolitionExpert',
     getWeaponItemEffects: (_, itemData) =>
