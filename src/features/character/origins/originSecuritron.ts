@@ -1,13 +1,11 @@
-import { BODY_PARTS } from '@/features/item/types.ts';
+import { SECURITRON_PARTS } from '@/features/item/types.ts';
 import { DEFAULT_ORIGIN } from './defaultOrigin.ts';
 import type { Origin } from './types.ts';
 
 const originSecuritron: Origin = {
     ...DEFAULT_ORIGIN,
     id: 'securitron' as const,
-    // TODO model Securitron's specialized weapons.
-    bodyParts: BODY_PARTS,
-    // TODO replace the two legs with the single wheel body part.
+    bodyParts: SECURITRON_PARTS,
     isRobot: true,
     needsSpecializedArmor: true,
     needsSpecializedWeapons: true,

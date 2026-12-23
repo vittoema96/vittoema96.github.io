@@ -4,8 +4,12 @@ import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import TraitList from '@/app/feats/TraitList.tsx';
 import PerkList from '@/app/feats/PerkList.tsx';
 import useInputNumberState from '@/shared/hooks/useInputNumberState.ts';
-import { originDefinitions } from '@/features/character/origins/registry';
-import type { OriginId } from '@/features/character/origins/types';
+import {
+    ORIGIN_BOOK,
+    ORIGIN_BOOKS,
+    ORIGIN_IDS,
+    type OriginId,
+} from '@/features/character/origins/types';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
 import { Field, FormGrid } from '@/shared/ui/Field.tsx';
 import { useSubTab } from '@/shared/hooks/useSubTab.ts';
@@ -110,18 +114,22 @@ export default function DataTab() {
                                 <option value="" disabled>
                                     -
                                 </option>
-                                {sortByLocalizedLabel(
-                                    originDefinitions.filter(origin => origin.id),
-                                    t,
-                                    origin => origin.id!,
-                                ).map(
-                                    origin =>
-                                        origin.id && (
-                                            <option key={origin.id} value={origin.id}>
-                                                {t(origin.id)}
-                                            </option>
-                                        ),
-                                )}
+                                {/* One group per manual, the Corebook first */}
+                                {ORIGIN_BOOKS.map(book => (
+                                    <React.Fragment key={book}>
+                                        <hr />
+                                        <optgroup label={t(book)}>
+                                            {sortByLocalizedLabel(
+                                                ORIGIN_IDS.filter(id => ORIGIN_BOOK[id] === book),
+                                                t,
+                                            ).map(id => (
+                                                <option key={id} value={id}>
+                                                    {t(id)}
+                                                </option>
+                                            ))}
+                                        </optgroup>
+                                    </React.Fragment>
+                                ))}
                             </select>
                         </Field>
 

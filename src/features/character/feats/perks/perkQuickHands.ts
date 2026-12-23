@@ -6,12 +6,12 @@ const perkQuickHands: PerkImplementation = {
     getRollActions: () => [
         {
             id: 'perkQuickHands',
-            // Ranged weapons that can buy extra dice with ammo
+            // Every weapon with a Fire Rate, 0 included: +2 lets it buy dice for this attack
             isApplicable: (_, item) =>
-                !isCloseCombat(item.CATEGORY) && (Number(item.FIRE_RATE) || 0) > 0,
+                !isCloseCombat(item.CATEGORY) && Number.isFinite(Number(item.FIRE_RATE)),
             cost: { ap: 2 },
             beforeRoll: true,
-            fireRateMultiplier: 2,
+            fireRateAdd: 2,
             getContent: t => t('confirmQuickHands'),
         },
     ],

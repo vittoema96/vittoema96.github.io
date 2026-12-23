@@ -20,7 +20,7 @@
     },
     "_descriptor": {
       "en": "Weighted {{name}}",
-      "it": "{{name}} Bilanciata"
+      "it": "{{name}} Bilanciat[o/a]"
     }
   },
   "modBioCommMesh": {
@@ -56,7 +56,7 @@
     },
     "_descriptor": {
       "en": "Braced {{name}}",
-      "it": "{{name}} Lavorata"
+      "it": "{{name}} Lavorat[o/a]"
     }
   },
   "modPadded": {
@@ -68,7 +68,7 @@
     },
     "_descriptor": {
       "en": "Padded {{name}}",
-      "it": "{{name}} Imbottito"
+      "it": "{{name}} Imbottit[o/a]"
     }
   },
   "modDeepPocketed": {
@@ -104,7 +104,7 @@
     },
     "_descriptor": {
       "en": "Lead Lined {{name}}",
-      "it": "{{name}} Piombata"
+      "it": "{{name}} Piombat[o/a]"
     }
   },
   "modLighterBuild": {
@@ -116,7 +116,7 @@
     },
     "_descriptor": {
       "en": "Lighter Build {{name}}",
-      "it": "{{name}} Leggera"
+      "it": "{{name}} Legger[o/a]"
     }
   },
   "modMuffled": {
@@ -128,7 +128,7 @@
     },
     "_descriptor": {
       "en": "Muffled {{name}}",
-      "it": "{{name}} Attenuata"
+      "it": "{{name}} Attenuat[o/a]"
     }
   },
   "modPneumatic": {
@@ -140,7 +140,7 @@
     },
     "_descriptor": {
       "en": "Pneumatic {{name}}",
-      "it": "{{name}} Pneumatico"
+      "it": "{{name}} Pneumatic[o/a]"
     }
   },
   "modPocketed": {
@@ -164,7 +164,7 @@
     },
     "_descriptor": {
       "en": "Cushioned {{name}}",
-      "it": "{{name}} Ammortizzata"
+      "it": "{{name}} Ammortizzat[o/a]"
     }
   },
   "modStabilized": {
@@ -176,7 +176,7 @@
     },
     "_descriptor": {
       "en": "Stabilized {{name}}",
-      "it": "{{name}} Stabilizzata"
+      "it": "{{name}} Stabilizzat[o/a]"
     }
   },
   "modAerodynamic": {
@@ -188,7 +188,7 @@
     },
     "_descriptor": {
       "en": "Aerodynamic {{name}}",
-      "it": "{{name}} Aerodinamica"
+      "it": "{{name}} Aerodinamic[o/a]"
     }
   },
   "modUltraLightBuild": {
@@ -200,7 +200,7 @@
     },
     "_descriptor": {
       "en": "Ultra-Light Build {{name}}",
-      "it": "{{name}} Ultraleggera"
+      "it": "{{name}} Ultralegger[o/a]"
     }
   }
 }

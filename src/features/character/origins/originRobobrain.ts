@@ -4,7 +4,8 @@ import type { Origin } from './types.ts';
 const originRobobrain: Origin = {
     ...DEFAULT_ORIGIN,
     id: 'robobrain' as const,
-    // TODO model Mesmetron and whether normal weapons are allowed.
+    /** One weapon per arm */
+    numberOfTraits: 2,
     isRobot: true,
     needsSpecializedArmor: true,
     needsSpecializedWeapons: true,

@@ -1,2 +1,3 @@
 ID,TYPE,CATEGORY,EFFECTS,WEIGHT,COST,SKILL,PERKS,COMPLEXITY,RARITY,TAGS,SOURCE
 modMrHandyArm,mod,modSlotRobotArm,"[""qualityAdd:qualityMrHandyOnly"",""qualityRemove:qualityTwoHanded"",""weightSet:0""]",0,0,repair,[],-,-,"[""unacquirable""]",Corebook
+modRobotBuiltIn,mod,modSlotRobotArm,"[""qualityAdd:qualityRobotOnly"",""qualityRemove:qualityTwoHanded"",""weightSet:0""]",0,0,repair,[],-,-,"[""unacquirable""]",Settlers DLC

@@ -848,6 +848,64 @@ function migrateToVersion8(save: RawObject): RawObject {
     };
 }
 
+/** Traits whose granted weapons became built-in ones (`modRobotBuiltIn`) in version 9. */
+const BUILT_IN_WEAPON_TRAITS = [
+    'traitDesignedForTheFrontline_headLaser',
+    'traitMarkISecuritron_armAttachments',
+    'traitRobobrainRobot_manipulators',
+];
+
+/** Item entries the app wrongly created for robots with the human body locations. */
+const BODY_LOCATION_ITEMS = ['head', 'leftArm', 'rightArm', 'torso', 'leftLeg', 'rightLeg'];
+
+function moveLegInjuriesToWheel(save: RawObject): RawObject {
+    const { injuries } = save;
+    if (!Array.isArray(injuries)) {
+        return save;
+    }
+    const isLeg = (injury: unknown): injury is RawObject =>
+        isObject(injury) && ['leftLeg', 'rightLeg'].includes(String(injury['location']));
+    const legs = injuries.filter(isLeg);
+    if (legs.length === 0) {
+        return save;
+    }
+    return {
+        ...save,
+        injuries: [
+            ...injuries.filter(injury => !isLeg(injury)),
+            { location: 'robotPartWheel', treated: legs.every(injury => injury['treated']) },
+        ],
+    };
+}
+
+/**
+ * 2026-12-22 (version 9): the weapons that Assaultron, Robobrain and Securitron already had get
+ * the built-in mod (no weight, robots only), and the empty body location items are dropped. The
+ * Securitron has a wheel instead of legs: a leg injury moves to it (open if either leg's was).
+ */
+function migrateToVersion9(save: RawObject): RawObject {
+    const moved = save['origin'] === 'securitron' ? moveLegInjuriesToWheel(save) : save;
+    const { items } = moved;
+    if (!Array.isArray(items)) {
+        return moved;
+    }
+    return {
+        ...moved,
+        items: items
+            .filter(item => !isObject(item) || !BODY_LOCATION_ITEMS.includes(String(item['id'])))
+            .map(item => {
+                if (
+                    !isObject(item) ||
+                    !BUILT_IN_WEAPON_TRAITS.includes(String(item['grantedBy']))
+                ) {
+                    return item;
+                }
+                const mods = Array.isArray(item['mods']) ? item['mods'] : [];
+                return { ...item, mods: [...mods, 'modRobotBuiltIn'] };
+            }),
+    };
+}
+
 type MigrationStep = { to: number; migrate: (save: RawObject) => RawObject };
 
 /** Ordered steps; each `to` is one above the previous one. */
@@ -859,6 +917,7 @@ const MIGRATION_STEPS: readonly MigrationStep[] = [
     { to: 6, migrate: migrateToVersion6 },
     { to: 7, migrate: migrateToVersion7 },
     { to: 8, migrate: migrateToVersion8 },
+    { to: 9, migrate: migrateToVersion9 },
 ];
 
 /** Version of a raw save: missing, invalid or the retired 0/1 marker all mean "pre-version" (0). */

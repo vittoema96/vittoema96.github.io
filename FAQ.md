@@ -30,6 +30,9 @@ INV → `+` → **Custom**. Its stats are yours: the app does not check them aga
 **How do I use a stimpak or other aid?**
 Aid items cannot be consumed yet: change HP, rads or Luck by hand from the header.
 
+**How do I choose the arms and armor of a robot?**
+The Assaultron, Protectron, Robobrain and Mr Handy choose their arms as traits, in DATA → Character. Plating, armor and modules go on the body parts in INV → Apparel, with the **wrench**. See [Modifying weapons and armor](GUIDE.md#modifying-weapons-and-armor).
+
 ### Rules
 
 **I picked a perk and nothing changed. Why?**

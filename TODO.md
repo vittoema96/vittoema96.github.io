@@ -14,9 +14,10 @@ Open work only. Remove an item when it is done; keep it only if it records a dec
 
 ## Decisions needed
 
-- [ ] **Smoke Claw** - Not in the data: add it or drop it?
+- [ ] **Ammo on a missed shot** - Corebook p.89: the attack itself costs one shot (10 for a Gatling weapon), hit or miss; extra shots only add damage. Today ammo is spent in the damage popup, so a miss is free. To discuss before changing: when to charge the first shot.
+- [ ] **Trade prices** - Manual: buy at full price, sell at 25%; an opposed CHA + Barter test moves the price 10% (20% with 2 AP). `TradeItemPopup` starts selling at 100% with an editable rate. Left as is for now (2026-12-22).
 - [ ] **Assaultron Head** - Printed in two manuals with different stats (data: -1 DC, +1 FR).
-- [ ] **Automatron weapons** (Settlers) - Model them as robot-only weapons like the Mr Handy arms, or leave them out?
+- [ ] **Automatron weapons** (Settlers) - The ones origins grant are robot-only weapons (claw, construction claw, shock hand, smoke claw, self-destruct), plus the Fire Brigadier's axe. Add the others of the Settler's Guide, or leave them out?
 - [ ] **Unacquirable weapons and mods** - How to show them (today: `unacquirable` tag, e.g. CryoJet).
 - [ ] **Robot effect model** - Robot mod effects (`effectActivationArms`, `effectActivationThrusters`, `effectAimDamageBonus`, `effectHydraulic`, `effectKnurled`, `effectMeleeBonusAP`, `effectPersistentImmunity`, `effectStunResistance`, `effectVoltaic`) are shown as tokens with no consumer. Define item-local, part-conditional, robot-wide, aura, attack-context and turn/scene semantics before implementing; decide between localized `_effect` text and a typed capability model instead of `ifArms:` strings.
 - [ ] **Modern Renegade** (`perkModernRenegade`) - +1 AP per rank after an unaimed one-handed ranged hit, which may not be saved. The group pool has no "spend now" AP: decide how to show them (postponed 2026-12-06).
@@ -36,7 +37,7 @@ Audited against every manual and the errata (2026-12-01/03): all weapon categori
 - [ ] **Stealth Blade** (`modStealthBladeCombatKnife`) - +2 CD on Sneak Attacks is only in its description, not in `EFFECTS`.
 - [ ] **Italian mod descriptors vs Corebook ITA** - Mostly gender agreement ("Lunga" vs "Lungo"), plus Baton Electrified ("Fulminante"), Junk Jet Electrification Module ("Elettrificato"), Bull Barrel, Comfort Grip.
 - [ ] **Aluminum Baseball Bat** - Its mods should need Blacksmith 1 (today they share the Baseball Bat mods). Mod perk requirements are shown in `ModifyItemPopup`, not enforced (house rule).
-- [ ] **Robot origins other than Mr Handy** - Assaultron, Protectron, Robobrain and Securitron use the human body parts and have no specialized weapons (TODOs in `origins/origin*.ts`): Securitron's wheel instead of two legs, Protectron's traits and disease immunity, Robobrain's Mesmetron, dedicated SVGs.
+- [ ] **Robot origins other than Mr Handy** - Missing: the Securitron's Mk II operating system (missile and grenade launchers), mounting any weapon on an arm, swapping body parts (Settler's Guide), dedicated SVGs.
 
 Decided values and deliberate rule changes are in `README.md` → "House rules and rulebook interpretations": do not reopen them here. Errata-driven values (Burst on the Wanderers automatic receivers, Two-Handed on the Full Stock) are in `docs/errata-applied.md`.
 
@@ -44,7 +45,7 @@ Decided values and deliberate rule changes are in `README.md` → "House rules a
 
 Perk and trait coverage is tracked in `README.md`.
 
-- [ ] **Origin trait mechanics** - Hidden & Hunted (caches, exposure, faction hostility, bounty hunters), Trying to Make a Difference (Speech rerolls, intimidation, non-lethal/Luck), Winding Way of the Great Snake (poison crafting), Come Rain or Shine (travel AP, complications), Part of the Family (family choice and benefits).
+- [ ] **Origin trait mechanics** - Hidden & Hunted (cache contents, exposure, faction hostility, bounty hunters), Trying to Make a Difference (intimidation), Winding Way of the Great Snake (poison crafting), Come Rain or Shine (travel AP, complications), Part of the Family (Omertas and White Glove Society benefits), United We Stand (cover, outnumbered, settlements), The Chain that Breaks (salvage), Rad Sponge (Radiation Points).
 - [ ] **Injury penalties** - Added by hand from the body diagram (`InjuryPopup`) and shown; the penalties are not applied to rolls and the damage flow does not offer an injury on a critical hit (Corebook p.34).
 - [ ] **Aid item consumption** - The Use button is a stub (`consumeItem` in `useInventoryActions.ts` shows "coming soon"): no HP, rads, effects or durations.
 - [ ] **Syringer rounds** - The 9 rounds are inventory only: the Syringer fires generic "Syringer Ammo" and no round effect is applied.

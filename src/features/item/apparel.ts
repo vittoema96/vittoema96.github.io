@@ -34,6 +34,25 @@ export function isWornArmor(
 }
 
 /**
+ * True when a legendary armor property fits the piece: armor or Power Armor (Wanderers p.104)
+ * covering one of the property's locations. Armor covering several takes the property of any.
+ */
+export function fitsLegendaryArmor(
+    itemData: Pick<ApparelItem, 'CATEGORY' | 'LOCATIONS_COVERED'>,
+    propertyLocations: readonly string[],
+): boolean {
+    const isArmor =
+        itemData.CATEGORY === 'powerArmor' || !NON_ARMOR_CATEGORIES.includes(itemData.CATEGORY);
+    return (
+        isArmor &&
+        itemData.LOCATIONS_COVERED.some(location =>
+            // Data writes both `arm` (one piece) and `arms` (a suit)
+            propertyLocations.includes(location.replace(/^(arm|leg)s$/, '$1')),
+        )
+    );
+}
+
+/**
  * Body location utilities
  * Centralized logic for mapping and handling body part locations
  */

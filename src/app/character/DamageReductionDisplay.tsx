@@ -22,7 +22,6 @@ function DamageReductionDisplay() {
     // Get body parts to display based on origin
     const getBodyPartsToDisplay = (): { key: GenericBodyPart; className: string }[] => {
         if (isMrHandy) {
-            // TODO handle other type of robots when introduced
             // Mr Handy has 4 robot parts with unique locations
             return [
                 { key: 'robotPartOptics', className: 'leftArm' }, // Top-left position

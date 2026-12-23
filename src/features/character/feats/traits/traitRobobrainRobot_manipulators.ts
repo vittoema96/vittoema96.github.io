@@ -7,7 +7,7 @@ const traitRobobrainRobot_manipulators: TraitImplementation = {
             id: 'weaponMesmetron',
             quantity: 1,
             equipped: false,
-            mods: [],
+            mods: ['modRobotBuiltIn'],
         },
     ],
 };

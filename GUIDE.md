@@ -81,7 +81,8 @@ Open it by tapping a skill, a weapon's attack button, or a ▶ action.
 
 ![Damage roll popup](./public/docs/d6_damage.jpg)
 
-- Damage dice plus **extra dice**, paid with ammo or AP (shown under each die).
+- Damage dice plus **extra dice** (the cost is shown under each die): ammo for weapons with a Fire Rate, AP for melee, unarmed and thrown weapons.
+- A **Sneak Attack** gives the Vicious effect, or 2 more dice when the weapon already has it.
 - The **hit location** is rolled for you; pick the type of target (humanoid, Mr Handy, securitron).
 - The result shows the damage, the effects (with their explanation) and the extra hits.
 - Perk and weapon buttons (Gun Fu, Suppressor, Quick Hands…) appear at the bottom when they can be used.
@@ -111,6 +112,10 @@ Press `+` next to the sub-tabs:
 
 Tap the item, then the **wrench**. Choose a mod for each slot: the preview shows the new values. Tick the caps box of a slot to pay for that mod; the skills needed to craft it can be rolled from the popup.
 
+Armor and Power Armor pieces (not clothing) can also get a **legendary property** that fits their location, with +1 Physical and Energy resistance.
+
+**Robots:** the body parts of a robot character are in **Apparel**. Tap one, then the wrench, to choose its plating and armor; robot modules go on the main body or torso (3 at most, 2 for a Protectron). The weapons built into a robot come from its origin and traits: they weigh nothing and cannot be sold, deleted or sent.
+
 ### Buying and selling
 
 ![Selling an item](./public/docs/trade_item.jpg)
@@ -131,7 +136,7 @@ Three sub-tabs: **Character**, **Actions** and **Games**.
 
 ### Character
 
-Name, level, origin and background, then your **traits** and **perks**. Tap an empty slot to add one (in the list, tap anywhere on an entry to pick it), tap an entry to read it, long-press it to remove it. The list icon next to the title lets you browse every perk or trait.
+Name, level, origin (grouped by manual) and background, then your **traits** and **perks**. Tap an empty slot to add one (in the list, tap anywhere on an entry to pick it), tap an entry to read it, long-press it to remove it. The list icon next to the title lets you browse every perk or trait.
 
 ### Perks and traits
 
@@ -145,7 +150,8 @@ Name, level, origin and background, then your **traits** and **perks**. Tap an e
 Some perks and traits have **manual activation buttons** (▶ in DATA) that handle part of their rules:
 
 - **Rite of Passage:** rolls one combat die; confirming an effect restores one Luck, up to the character's maximum.
-- **Mother Wasteland:** spends one Luck when you confirm activation.
+- **Mother Wasteland**, **Hidden & Hunted: Supply Caches** and **Trying to Make a Difference: Non-Violence:** take one Luck when you confirm.
+- **Vault Kid: Experiment:** gives back one Luck, up to the maximum.
 - **Mysterious Stranger:** opens its special skill roller and spends one Luck only when the first roll is made, not merely when the popup opens.
 
 **These buttons do not enforce scene limits or replace GM decisions.** For example, it is still up to you to use Rite of Passage only when its once-per-scene conditions are met.
@@ -156,7 +162,7 @@ The minor and major actions of the rules. Those that need a test have a ▶ that
 
 ### Games
 
-- **Gambling rolls:** games of chance with the tabletop rules (Royal Flush, New Vegas), and a homebrew version.
+- **Gambling rolls:** games of chance with the tabletop rules (Royal Flush, New Vegas), and a homebrew version. With the tabletop rules a plain win only returns the stake: spend AP on Double Downs to earn caps.
 - **At the table:** blackjack and Caravan against the computer, for caps.
 - **Holotapes:** Scav Dash and Sky Sentry, two arcade games. Best scores are kept on the device.
 

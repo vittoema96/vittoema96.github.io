@@ -10,6 +10,7 @@
     "weaponCrossbow": {
         "en": "Crossbow",
         "it": "Balestra",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "A bow with the typical assembly mounted on a sturdy frame with a stock, wielded more similarly to a firearm than a traditional bow. Despite the mechanical engineering compared to a traditional bow, it still can only house and launch a single bolt at a time.",
             "it": "Un arco con il solito meccanismo montato su un telaio robusto con un calcio, usato in modo più simile a un'arma da fuoco che a un arco tradizionale. Nonostante l'ingegneria meccanica rispetto a un arco tradizionale, può ancora contenere e lanciare un solo dardo alla volta."

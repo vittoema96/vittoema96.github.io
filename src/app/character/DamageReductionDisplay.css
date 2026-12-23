@@ -45,12 +45,14 @@
     top: 53%;
 }
 .apparel-stat.leftLeg,
-.apparel-stat.rightLeg {
+.apparel-stat.rightLeg,
+.apparel-stat.robotPartWheel {
     top: 80%;
 }
 
 .apparel-stat.head,
-.apparel-stat.torso {
+.apparel-stat.torso,
+.apparel-stat.robotPartWheel {
     left: 50%;
     transform: translate(-50%, 0);
 }

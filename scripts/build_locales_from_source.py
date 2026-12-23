@@ -11,6 +11,9 @@ Authoring file format (bilingual):
 Every field that starts with _ and contains a bilingual block is expanded
 to key + Suffix in runtime output (for example: _description -> Description,
 _benefit -> Benefit, _penalty -> Penalty, _foo_bar -> FooBar).
+
+_gender: { it: "f" } holds only the languages whose item names have a gender, and only when it
+is not the default one (masculine).
 """
 
 from __future__ import annotations

@@ -493,11 +493,11 @@ function GamblingPopup({
 
 export default GamblingPopup;
 
-/** Double Downs offered: none (the stake is paid once more) and 1-3 AP. */
+/** Double Downs offered: none (the win breaks even) and 1-3 AP. */
 const DOUBLE_DOWN_STEPS = [0, 1, 2, 3] as const;
 
-/** What a win returns, in stakes: 2 (the stake and one more), then +1, +½, +¼ for each Double Down. */
-const returnMultiplier = (doubleDowns: number) => 4 - 2 * 0.5 ** doubleDowns;
+/** What a win returns, in stakes: 1 (the stake), then +1, +½, +¼ for each Double Down. */
+const returnMultiplier = (doubleDowns: number) => 3 - 2 * 0.5 ** doubleDowns;
 
 /** The caps a stake level suggests, e.g. "21–40" or "81+". */
 const capsRange = (level: HomebrewStake) =>

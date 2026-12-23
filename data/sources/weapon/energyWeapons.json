@@ -42,6 +42,7 @@
     "weaponAssaultronHead": {
         "en": "Assaultron Head",
         "it": "Testa di Assaultron",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "The head of an Assaultron contains a high-yield laser emitter, shielded behind sturdy Armor plating. Assaultrons use this laser to blast the enemy as they close into melee. The laser itself uses a capacitor that can build up an extremely powerful charge, but which requires considerable energy for each fully charged blast. Due to the solid design, destroyed Assaultrons sometimes have an intact head that can be used as an impromptu hand-held laser. Special: Firing an Assaultron Head consumes two shots of ammunition each time it fires. Each capacitor mod for the Assaultron head increases both damage and number of shots consumed. You may reduce the number of shots consumed, reducing the damage by -1 CD for each shot consumed fewer than normal (for a minimum of 4 CD damage and 1 shot consumed).",
             "it": "La testa di un Assaultron contiene un emettitore laser ad alto rendimento, protetto da solide piastre di armatura. Gli Assaultron usano questo laser per colpire il nemico mentre si avvicinano per il combattimento in mischia. Il laser stesso usa un condensatore che può accumulare una carica estremamente potente, ma che richiede molta energia per ogni scarica a piena carica. Grazie al design robusto, gli Assaultron distrutti a volte hanno una testa intatta che può essere usata come laser improvvisato portatile. Speciale: sparare con una Testa di Assaultron consuma due colpi di munizioni ogni volta che spari. Ogni mod condensatore per la testa dell'Assaultron aumenta sia il danno sia il numero di colpi consumati. Puoi ridurre il numero di colpi consumati, riducendo il danno di -1 DC per ogni colpo consumato in meno del normale (con un minimo di 4 DC di danno e 1 colpo consumato)."
@@ -50,6 +51,7 @@
     "weaponGammaGun": {
         "en": "Gamma Gun",
         "it": "Pistola Gamma",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "A crude-looking weapon, the gamma gun emits directed blasts of high-intensity ionizing radiation which can be devastating to any creature not immune nor massively resistant to radiation, while leaving other targets largely unharmed.",
             "it": "La pistola gamma, col suo aspetto apparentemente rozzo, emette dei raggi direzionali di radiazioni ionizzanti ad alta intensità, che possono essere devastanti per qualsiasi creatura non sia immune o incredibilmente resistente alle radiazioni ma, al contempo, non fanno quasi alcun danno sugli altri bersagli."
@@ -86,6 +88,7 @@
     "weaponLaserGun": {
         "en": "Laser Gun",
         "it": "Pistola Laser",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "Laser guns are high-tech weapons which emit a concentrated beam of coherent, directional light, intense enough to inflict serious damage. They were a relatively new development in the years before the Great War, and thus are not an especially common sight in the wasteland, outside of those groups who've secured old military weapons caches. Most surviving models of laser gun—such as the dependable AER9, widely used by the U. S. Army—use an internal capacitor charged by a microfusion power cell. The default profile is for a laser pistol. Any Stock mods change the weapon to a laser rifle.",
             "it": "Le pistole laser sono armi tecnologiche in grado di emettere un raggio di luce direzionale coeso e abbastanza intenso da causare gravi danni. Negli anni prima della Grande Guerra erano un’evoluzione relativamente nuova, per cui è difficile trovarle nella Zona Contaminata, al di fuori dei gruppi che sono riusciti ad accaparrarsi i vecchi depositi delle armi dell’esercito. La maggior parte dei modelli sopravvissuti di pistole laser, come l’affidabile AER9, ampiamente usata dall’esercito americano, si serve di un condensatore interno caricato da una batteria a microfusione. Ogni mod Calcio la trasforma in un fucile laser."
@@ -114,6 +117,7 @@
     "weaponPlasmaGun": {
         "en": "Plasma Gun",
         "it": "Pistola al Plasma",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "Plasma guns, or plasma casters, are high-tech weapons firing superheated ionized gas, or plasma. Powered by a plasma cartridge, these weapons are rare and potent, delivering damage through the high-speed impact of the plasma bolt and then thermal transfer as the heat from the plasma bolt is transferred into the target at the moment of impact. Special: Plasma guns inflict both Physical and Energy damage. Roll damage as normal, and then reduce the total by whichever of the target’s damage resistances is lower out of Physical or Energy. Any Persistent damage effects (applied by weapon mods) inflict Energy damage. The default profile is for a plasma pistol. Any Stock mods change the weapon to a plasma rifle.",
             "it": "Le armi al plasma, dette anche plasmacaster, sono delle armi altamente tecnologiche che sparano gas ionizzato ad altissime temperature, o plasma. Queste armi, che funzionano con cartucce al plasma, sono rare e molto potenti, in grado come sono di arrecare danno attraverso l’impatto ad alta velocità del raggio al plasma e, successivamente, con il trasferimento termico del calore che viene riversato sul bersaglio al momento dell’impatto. Speciale: Le armi al plasma infliggono danni sia Fisici che da Energia. Si esegue il tiro per il danno come sempre, quindi si sottrae al risultato il valore di Resistenza ai Danni più basso del bersaglio tra Fisica o Energia. Qualsiasi effetto Persistente dei danni (applicato attraverso le mod dell’arma) infligge danni da Energia. Ogni mod Calcio la trasforma in un fucile al plasma."
@@ -166,6 +170,7 @@
     "weaponRechargerPistol": {
         "en": "Recharger Pistol",
         "it": "Pistola Ricaricatrice",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "Waste not want not with the Recharger Pistol, the latest in microfusion technology!",
             "it": "Niente sprechi con la Pistola Ricaricatrice, l'ultima novità della tecnologia a microfusione!"

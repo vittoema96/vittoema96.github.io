@@ -286,10 +286,10 @@ The remaining **136 perks** have no automatic effects, so you must apply them yo
 
 </details>
 
-### Trait effects (~46% without an implementation)
+### Trait effects (~35% without an implementation)
 
-As of **2026-12-17**, the app applies the effects of **48 of 94 trait entries** automatically.
-**3 more are partly automated**, and **43** have no automatic effects.
+As of **2026-12-23**, the app applies the effects of **69 of 119 trait entries** automatically.
+**8 more are partly automated**, and **42** have no automatic effects.
 A trait can have several entries (for example one per origin-specific effect), and each entry is counted separately.
 
 <details>
@@ -300,21 +300,28 @@ The same three states as for perks (✅ Automatic, 🟡 Partial, ❌ Manual) app
 | English name | Italian name | ID | Effects | What you apply yourself |
 |---|---|---|---|---|
 | 10mm Auto Pistol | Pistola Automatica 10mm | `traitMrHandyAutomaticPistol` | ✅ Automatic | – |
+| Axe | Ascia | `traitRobotArmAxe` | ✅ Automatic | – |
+| Baton | Manganello | `traitRobotArmBaton` | ✅ Automatic | – |
 | Brahmin Baron | Barone dei Bramini | `traitBrahminBaron` | ❌ Manual | All of its effects |
 | Built to Destroy | Costruito per Distruggere | `traitBuiltToDestroy` | 🟡 Partial | The lower damage threshold for critical hits (to cause an injury) is not applied: apply it yourself. |
 | Buzz-Saw | Sega Circolare | `traitMrHandyCircularSaw` | ✅ Automatic | – |
 | Claustrophobia | Claustrofobia | `traitClaustrophobia` | ❌ Manual | All of its effects |
+| Claw | Artiglio | `traitRobotArmClaw` | ✅ Automatic | – |
+| Claw with Laser Gun | Artiglio con Pistola Laser | `traitRobotArmLaserClaw` | ✅ Automatic | – |
 | Come Rain or Shine | Con la Pioggia o con il Sole | `traitComeRainOrShine` | ❌ Manual | All of its effects |
+| Construction Claw | Artiglio da Costruzione | `traitRobotArmConstructionClaws` | ✅ Automatic | – |
+| Cryojet | Criojet | `traitRobotArmCryojet` | ✅ Automatic | – |
 | Designed for the Frontline: Carry Weight | Progettato per il Fronte: Peso Trasportabile | `traitDesignedForTheFrontline_carryWeight` | ✅ Automatic | – |
-| Designed for the Frontline: Claws | Progettato per il Fronte: Artigli | `traitDesignedForTheFrontline_claws` | ❌ Manual | All of its effects |
+| Designed for the Frontline: Claws | Progettato per il Fronte: Artigli | `traitDesignedForTheFrontline_claws` | ✅ Automatic | – |
 | Designed for the Frontline: Head Laser | Progettato per il Fronte: Laser della Testa | `traitDesignedForTheFrontline_headLaser` | ✅ Automatic | – |
 | Designed for the Frontline: Immunities | Progettato per il Fronte: Immunità | `traitDesignedForTheFrontline_immunities` | ✅ Automatic | – |
 | Designed for the Frontline: Physiology | Progettato per il Fronte: Fisiologia | `traitDesignedForTheFrontline_physiology` | ❌ Manual | All of its effects |
-| Designed for the Frontline: Self-Destruct | Progettato per il Fronte: Autodistruzione | `traitDesignedForTheFrontline_selfDestruct` | ❌ Manual | All of its effects |
+| Designed for the Frontline: Self-Destruct | Progettato per il Fronte: Autodistruzione | `traitDesignedForTheFrontline_selfDestruct` | ✅ Automatic | – |
 | Educated | Educato | `traitEducated` | ✅ Automatic | – |
 | Extra Perk | Talento Extra | `traitExtraPerk` | ✅ Automatic | – |
 | Fast Shot | Colpo Veloce | `traitFastShot` | ❌ Manual | All of its effects |
 | Flamer | Lanciafiamme | `traitMrHandyFlamethrower` | ✅ Automatic | – |
+| Flamer | Lanciafiamme | `traitRobotArmFlamer` | ✅ Automatic | – |
 | Forced Evolution: Immunity | Evoluzione Forzata: Immunità | `traitForcedEvolution_immunity` | ✅ Automatic | – |
 | Forced Evolution: Physiology | Evoluzione Forzata: Fisiologia | `traitForcedEvolution_physiology` | ✅ Automatic | – |
 | Forced Evolution: Skill Limit | Evoluzione Forzata: Limite Abilità | `traitForcedEvolution_skillLimit` | ✅ Automatic | – |
@@ -324,7 +331,7 @@ The same three states as for perks (✅ Automatic, 🟡 Partial, ❌ Manual) app
 | Grunt | Fante | `traitGrunt` | ✅ Automatic | – |
 | Heavy Handed | Mano Pesante | `traitHeavyHanded` | ✅ Automatic | – |
 | Hidden & Hunted: Additional Tag Skill | Nascosto e Braccato: Specialità Aggiuntiva | `traitHiddenHunted_tagSkill` | ✅ Automatic | – |
-| Hidden & Hunted: Supply Caches | Nascosto e Braccato: Scorte Nascoste | `traitHiddenHunted_supplyCaches` | ❌ Manual | All of its effects |
+| Hidden & Hunted: Supply Caches | Nascosto e Braccato: Scorte Nascoste | `traitHiddenHunted_supplyCaches` | 🟡 Partial | The ▶ button spends the Luck point; what the caches hold, the once-per-quest limit and the Sneak test are up to you. |
 | Hidden & Hunted: Wanted Identity | Nascosto e Braccato: Identità Ricercata | `traitHiddenHunted_hiddenIdentity` | ❌ Manual | All of its effects |
 | Hoarder | Accumulatore | `traitHoarder` | ✅ Automatic | – |
 | Home on the Range | Casa nella Prateria | `traitHomeOnTheRange` | ❌ Manual | All of its effects |
@@ -332,6 +339,7 @@ The same three states as for perks (✅ Automatic, 🟡 Partial, ❌ Manual) app
 | Jinxed | Iettatore | `traitJinxed` | 🟡 Partial | Attackers' complication range is not increased against you: tell your GM to apply it. |
 | Kamikaze | Kamikaze | `traitKamikaze` | ❌ Manual | All of its effects |
 | Laser Emitter | Emettitore Laser | `traitMrHandyLaserEmitter` | ✅ Automatic | – |
+| Laser Gun | Pistola Laser | `traitRobotArmLaserGun` | ✅ Automatic | – |
 | Loose Cannon | Mina Vagante | `traitLooseCannon` | ❌ Manual | All of its effects |
 | Mark I Securitron: Arm Attachments | Securitron Mark I: Accessori delle Braccia | `traitMarkISecuritron_armAttachments` | ✅ Automatic | – |
 | Mark I Securitron: Balance | Securitron Mark I: Equilibrio | `traitMarkISecuritron_balance` | ❌ Manual | All of its effects |
@@ -365,33 +373,50 @@ The same three states as for perks (✅ Automatic, 🟡 Partial, ❌ Manual) app
 | Protect or Destroy: Immunities | Proteggere o Distruggere: Immunità | `traitProtectOrDestroy_immunities` | ✅ Automatic | – |
 | Protect or Destroy: Physiology | Proteggere o Distruggere: Fisiologia | `traitProtectOrDestroy_physiology` | ❌ Manual | All of its effects |
 | Protect or Destroy: Purpose Expertise | Proteggere o Distruggere: Competenza del Modello | `traitProtectOrDestroy_purposeExpertise` | ❌ Manual | All of its effects |
-| Protect or Destroy: Robot Mod Limit | Proteggere o Distruggere: Limite Mod Robot | `traitProtectOrDestroy_robotModLimit` | ❌ Manual | All of its effects |
+| Protect or Destroy: Robot Mod Limit | Proteggere o Distruggere: Limite Mod Robot | `traitProtectOrDestroy_robotModLimit` | ✅ Automatic | – |
+| Protect or Destroy: Self-Destruct | Proteggere o Distruggere: Autodistruzione | `traitProtectOrDestroy_selfDestruct` | ✅ Automatic | – |
+| Rad Sponge: Extra Perk | Spugna di Radiazioni: Talento Extra | `traitRadSponge_extraPerk` | ✅ Automatic | – |
+| Rad Sponge: Radiation Points | Spugna di Radiazioni: Punti Radiazione | `traitRadSponge_radiationPoints` | ❌ Manual | All of its effects |
+| Rad Sponge: Radiation Resistance | Spugna di Radiazioni: Resistenza alle Radiazioni | `traitRadSponge_radiationResistance` | ✅ Automatic | – |
+| Railway Rifle | Fucile Sparachiodi | `traitRobotArmRailwayRifle` | ✅ Automatic | – |
 | Rite of Passage | Rito di Passaggio | `traitRiteOfPassage` | ✅ Automatic | – |
 | Robobrain Robot: Carry Weight | Robot Robobrain: Peso Trasportabile | `traitRobobrainRobot_carryWeight` | ✅ Automatic | – |
 | Robobrain Robot: Immunities | Robot Robobrain: Immunità | `traitRobobrainRobot_immunities` | ✅ Automatic | – |
 | Robobrain Robot: Manipulators | Robot Robobrain: Manipolatori | `traitRobobrainRobot_manipulators` | ✅ Automatic | – |
 | Robobrain Robot: Physiology | Robot Robobrain: Fisiologia | `traitRobobrainRobot_physiology` | ❌ Manual | All of its effects |
 | Robobrain Robot: Senses | Robot Robobrain: Sensi | `traitRobobrainRobot_senses` | ❌ Manual | All of its effects |
+| Shock Hand | Mano Elettrica | `traitRobotArmShockHand` | ✅ Automatic | – |
+| Sledgehammer | Martello Demolitore | `traitRobotArmSledgehammer` | ✅ Automatic | – |
 | Small Frame | Minuto | `traitSmallFrame` | ✅ Automatic | – |
+| Smoke Claw | Artiglio Fumogeno | `traitRobotArmSmokeClaw` | ✅ Automatic | – |
 | Stealth Boy Addict: Addiction | Dipendente dagli Stealth Boy: Dipendenza | `traitStealthBoyAddict_addiction` | ❌ Manual | All of its effects |
 | Stealth Boy Addict: Immunity | Dipendente dagli Stealth Boy: Immunità | `traitStealthBoyAddict_immunity` | ✅ Automatic | – |
 | Stealth Boy Addict: Physiology | Dipendente dagli Stealth Boy: Fisiologia | `traitStealthBoyAddict_physiology` | ✅ Automatic | – |
 | Stealth Boy Addict: Skill Limit | Dipendente dagli Stealth Boy: Limite Abilità | `traitStealthBoyAddict_skillLimit` | ✅ Automatic | – |
 | Stealth Boy Addict: SPECIAL | Dipendente dagli Stealth Boy: SPECIAL | `traitStealthBoyAddict_special` | ✅ Automatic | – |
+| Tesla Rifle | Fucile Tesla | `traitRobotArmTeslaRifle` | ✅ Automatic | – |
 | The Chain That Binds: Additional Tag Skill | La Catena Che Unisce: Specialità Aggiuntiva | `traitTheChainThatBinds_tagSkill` | ✅ Automatic | – |
 | The Chain That Binds: Duty | La Catena Che Unisce: Dovere | `traitTheChainThatBinds_duty` | ❌ Manual | All of its effects |
+| The Chain that Breaks: Additional Tag Skill | La Catena Che Si Spezza: Specialità Aggiuntiva | `traitTheChainThatBreaks_tagSkill` | ✅ Automatic | – |
+| The Chain that Breaks: Salvage | La Catena Che Si Spezza: Recupero | `traitTheChainThatBreaks_salvage` | ❌ Manual | All of its effects |
+| The Chairmen | I Chairmen | `traitFamilyChairmen` | 🟡 Partial | The re-roll is offered on every CHA test: use it once per scene. |
 | The Chosen One | Il Prescelto | `traitTheChosenOne` | ❌ Manual | All of its effects |
+| The Omertas | Gli Omertas | `traitFamilyOmertas` | ❌ Manual | All of its effects |
+| The White Glove Society | La White Glove Society | `traitFamilyWhiteGloveSociety` | ❌ Manual | All of its effects |
 | The Winding Way of the Great Snake: Additional Tag Skill | Il Sentiero Tortuoso del Grande Serpente: Specialità Aggiuntiva | `traitWindingWayOfTheGreatSnake_tagSkill` | ✅ Automatic | – |
 | The Winding Way of the Great Snake: Improvised Poison | Il Sentiero Tortuoso del Grande Serpente: Veleno Improvvisato | `traitWindingWayOfTheGreatSnake_poisonCrafting` | ❌ Manual | All of its effects |
 | The Winding Way of the Great Snake: Poison Resistance | Il Sentiero Tortuoso del Grande Serpente: Resistenza al Veleno | `traitWindingWayOfTheGreatSnake_poisonResistance` | ✅ Automatic | – |
 | Tools of the Old World | Strumenti del Vecchio Mondo | `traitToolsOfTheOldWorld` | ❌ Manual | All of its effects |
 | Trigger Discipline | Disciplina del Grilletto | `traitTriggerDiscipline` | ✅ Automatic | – |
 | Trying to Make a Difference: Additional Tag Skill | Cercare di Fare la Differenza: Specialità Aggiuntiva | `traitTryingToMakeADifference_tagSkill` | ✅ Automatic | – |
-| Trying to Make a Difference: Non-Violence | Cercare di Fare la Differenza: Non Violenza | `traitTryingToMakeADifference_nonViolence` | ❌ Manual | All of its effects |
-| Trying to Make a Difference: Sincere Help | Cercare di Fare la Differenza: Aiuto Sincero | `traitTryingToMakeADifference_sincereHelp` | ❌ Manual | All of its effects |
+| Trying to Make a Difference: Non-Violence | Cercare di Fare la Differenza: Non Violenza | `traitTryingToMakeADifference_nonViolence` | 🟡 Partial | The ▶ button takes the Luck point; not killing characters at 0 HP is up to you. |
+| Trying to Make a Difference: Sincere Help | Cercare di Fare la Differenza: Aiuto Sincero | `traitTryingToMakeADifference_sincereHelp` | 🟡 Partial | The re-roll is offered on every Speech test: use it only when you sincerely offer help. The difficulty of intimidation tests is not raised: apply it yourself. |
+| United We Stand: Additional Tag Skill | Uniti Resistiamo: Specialità Aggiuntiva | `traitUnitedWeStand_tagSkill` | ✅ Automatic | – |
+| United We Stand: Combat | Uniti Resistiamo: Combattimento | `traitUnitedWeStand_combat` | ❌ Manual | All of its effects |
+| United We Stand: Settlements | Uniti Resistiamo: Insediamenti | `traitUnitedWeStand_settlements` | ❌ Manual | All of its effects |
 | Vault Kid: Disease Resistance | Figlio del Vault: Resistenza alle Malattie | `traitVaultKid_diseaseResistance` | ❌ Manual | All of its effects |
 | Vault Kid: Education | Figlio del Vault: Educazione | `traitVaultKid_education` | ✅ Automatic | – |
-| Vault Kid: Experiment | Figlio del Vault: Esperimento | `traitVaultKid_experiment` | ❌ Manual | All of its effects |
+| Vault Kid: Experiment | Figlio del Vault: Esperimento | `traitVaultKid_experiment` | 🟡 Partial | The ▶ button gives back the Luck point; the once-per-quest limit is not tracked. |
 | Wild Wasteland | Zona Contaminata Selvaggia | `traitWildWasteland` | ❌ Manual | All of its effects |
 
 </details>
@@ -400,12 +425,12 @@ In the app, the colour of a perk or trait name shows its status: see [Perks and 
 
 ### DLC origins
 
-Origins can be selectable even when their rules are incomplete, particularly DLC origins: **selection alone is not a promise of full automation**. The fixed traits of most origins are in the trait status list above, with what you still apply yourself. Some origin traits are not in the app at all yet:
+Origins can be selectable even when their rules are incomplete, particularly DLC origins: **selection alone is not a promise of full automation**. The fixed traits of most origins are in the trait status list above, with what you still apply yourself.
 
-- **Commonwealth Minuteman:** *United We Stand* (the bonus Energy Weapons or Small Guns tag skill, +1 damage resistance in cover, the settlement bonuses).
-- **Child of Atom:** *Rad Sponge* (the extra perk at level 1, base Radiation damage resistance 1, Radiation Points).
-- **Brotherhood Outcast:** *The Chain that Breaks* (the extra Energy Weapons, Science or Repair tag skill, the extra junk and loot roll).
-- **Protectron:** its built-in weapons (claws, shock hand…) are not given by the origin.
+The robot origins other than Mr Handy have their body parts with plating, armor and modules, and their built-in weapons (the Assaultron, Protectron and Robobrain choose their arms as traits), but not yet:
+
+- **Starting armor:** every robot starts with Standard Plating. Factory Armor from an equipment pack is added by hand, for free, with **Modify** on the body part.
+- **Securitron:** the Mk II missile and grenade launchers.
 
 ### Aid item consumption
 
@@ -472,7 +497,7 @@ The app does not track when a scene starts or ends. Timing, eligibility, and onc
     - Zoomable and pannable **New Vegas and Commonwealth maps** (+ Capital Wasteland but markers are absent at the moment).
     - Unlock markers using the [codes below](#-map-unlock-codes).
 - **Games (DATA → Games):**
-    - **Gambling rolls:** games of chance with the tabletop rules (Royal Flush, New Vegas): a Luck + skill test, or a d20 bet for craps and roulette, which stakes no caps and wins 1–3 AP. A win pays the stake again (×2) and can spend AP on Double Downs (×3, ×3.5, ×3.75) (not in blackjack and Caravan, which win The Pot), Alternative Bets (an item) and Favors, mixed freely; a loss reminds the GM that it may cost more than the stake. Caravan is an opposed test: the GM enters the opponent's successes. Each Play settles the previous hand, a Hand line shows its caps and the total counts every hand until the popup closes (blackjack and Caravan too). A second entry uses homebrew rules: stake presets fill in the successes needed and the complication range and suggest the caps to bet, all still editable; the type of game sets the skill; a win doubles the bet, or pays the multiplier the GM sets. Games between several players are not supported yet.
+    - **Gambling rolls:** games of chance with the tabletop rules (Royal Flush, New Vegas): a Luck + skill test, or a d20 bet for craps and roulette, which stakes no caps and wins 1–3 AP. A win returns the stake and can spend AP on Double Downs (×2, ×2.5, ×2.75) (not in blackjack and Caravan, which win The Pot and pay ×2), Alternative Bets (an item) and Favors, mixed freely; a loss reminds the GM that it may cost more than the stake. Caravan is an opposed test: the GM enters the opponent's successes. Each Play settles the previous hand, a Hand line shows its caps and the total counts every hand until the popup closes (blackjack and Caravan too). A second entry uses homebrew rules: stake presets fill in the successes needed and the complication range and suggest the caps to bet, all still editable; the type of game sets the skill; a win doubles the bet, or pays the multiplier the GM sets. Games between several players are not supported yet.
     - **At the table:** blackjack against the dealer and a Caravan card game against the computer, for caps. Closing in the middle of a hand returns its bet.
     - **Holotapes:** two original arcade games, Scav Dash (dodge hazards on a three-lane road) and Sky Sentry (real-time missile defense: interceptors from three batteries, chain bursts, splitting warheads). Best scores are kept on the device.
 - **Crafting (DATA → Crafting):** pick a workbench, then a recipe: it shows the INT + skill test and its difficulty, the perks it needs and the ingredients you own. Roll the test from the recipe; a success spends the ingredients and adds the item, a failure at a chemistry or cooking station uses them up.
@@ -701,6 +726,8 @@ Our own errata: places where the app knowingly departs from the printed rules, o
 
 - **Mod perk requirements:** shown (in red when missing) but not enforced when a mod is installed, so a character without the perk can install a mod with help from one who has it.
 - **Laser Musket and Assaultron Head:** the manuals make each shot use 2 ammo, plus 1 more per capacitor mod. In the app they have damage 4 and Fire Rate 1 (instead of 5 and 0), and each capacitor gives +1 Fire Rate: "start one charge lower and add a charge per capacitor" plays the same as spending ammo on purpose, without a special rule.
+- **Robot body parts:** the Core Rulebook's robot armor table is for Mr Handy (Optics, Main Body, Arms, Thruster). The other robots use the same pieces on the Head, Torso, Arms and Legs (the Securitron's Wheel). As for Mr Handy, one piece covers both arms, or both legs, for one price.
+- **Built-in robot weapons:** they weigh nothing and need one arm, as for Mr Handy. An Assaultron, Protectron or Robobrain chooses one weapon per arm, instead of an equipment pack. The Robobrain's origin gives no damage for its claws: they use the Settler's Guide robot claw (3 CD), like the Securitron's. The Assaultron's 4 CD claws are the same claw with the +1 CD of its origin, which also counts for Construction Claws.
 - **Tesla Rifle:** uses Wanderer's Guide stats and mods rather than Settler's Guide, providing more mods and damage rating 5 instead of 4.
 - **Thermic Lance:** uses New Vegas stats (9 CD, Piercing 2, Vicious, Two-Handed, Parry) rather than the Wanderers' Guide stat block (6 CD, Piercing 1, Stun, Recoil 7).
 - **Arc Welder:** uses Fusion Cells, because the Electron Charge Pack could not be found in the manuals.
@@ -719,6 +746,8 @@ Our own errata: places where the app knowingly departs from the printed rules, o
 Value used by the app in bold.
 
 - **Pipe Bolt-Action:** **Unreliable**, as in the English Corebook (the Italian Corebook says Inaccurate).
+- **Assault Rifle and Pipe Gun mods:** both take the **Powerful Receiver**, and the Pipe Gun the **Sharpshooter's Grip**, as in the English Corebook (the Italian Corebook leaves them out).
+- **Submachine Gun:** takes the **Armor Piercing Receiver**, as in the Wanderer's Guide (the 2022 Corebook errata had removed it, before that book defined the mod).
 - **Doctor's Bag:** follows the English Corebook (**up to 2 additional patients** during long-term care). The Italian Corebook instead says the bag is used up when two or more complications are rolled together.
 - **Maria (New Vegas):** weight **2 lbs**. The manual prints 6.75 lbs, the same as Thump-Thump, which looks like a copy error for a 9mm pistol.
 - **AER14 Prototype:** weight read as **5 lbs**; the manual prints "5" with no unit.

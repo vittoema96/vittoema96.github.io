@@ -8,7 +8,7 @@
         },
         "_descriptor": {
             "en": "Automatic {{name}}",
-            "it": "{{name}} Automatica"
+            "it": "{{name}} Automatic[o/a]"
         }
     },
     "modCausticAcidSoaker": {
@@ -20,7 +20,7 @@
         },
         "_descriptor": {
             "en": "Caustic {{name}}",
-            "it": "{{name}} Caustico"
+            "it": "{{name}} Caustic[o/a]"
         }
     },
     "modLargeAmpoule": {
@@ -56,7 +56,7 @@
         },
         "_descriptor": {
             "en": "Converted {{name}}",
-            "it": "{{name}} Convertito"
+            "it": "{{name}} Convertit[o/a]"
         }
     },
     "modSignalRepeater": {
@@ -68,7 +68,7 @@
         },
         "_descriptor": {
             "en": "Automatic {{name}}",
-            "it": "{{name}} Automatica"
+            "it": "{{name}} Automatic[o/a]"
         }
     },
     "modBeamFocuser": {
@@ -80,7 +80,7 @@
         },
         "_descriptor": {
             "en": "Focused {{name}}",
-            "it": "{{name}} Concentrato"
+            "it": "{{name}} Concentrat[o/a]"
         }
     },
     "modBeamSplitter": {
@@ -92,7 +92,7 @@
         },
         "_descriptor": {
             "en": "Scattered {{name}}",
-            "it": "{{name}} Frammentato"
+            "it": "{{name}} Frammentat[o/a]"
         }
     },
     "modBetaWaveTuner": {
@@ -104,7 +104,7 @@
         },
         "_descriptor": {
             "en": "Incendiary {{name}}",
-            "it": "{{name}} Incendiario"
+            "it": "{{name}} Incendiari[o/a]"
         }
     },
     "modBoostedCapacitor": {
@@ -116,7 +116,7 @@
         },
         "_descriptor": {
             "en": "Boosted {{name}}",
-            "it": "{{name}} Potenziato"
+            "it": "{{name}} Potenziat[o/a]"
         }
     },
     "modGyroCompensatingLens": {
@@ -140,7 +140,7 @@
         },
         "_descriptor": {
             "en": "Long {{name}}",
-            "it": "{{name}} Lungo"
+            "it": "{{name}} Lung[o/a]"
         }
     },
     "modElectricSignalCarrierAntennae": {
@@ -152,7 +152,7 @@
         },
         "_descriptor": {
             "en": "Electrified {{name}}",
-            "it": "{{name}} Elettrificata"
+            "it": "{{name}} Elettrificat[o/a]"
         }
     },
     "modFiveCrankCapacitor": {
@@ -212,7 +212,7 @@
         },
         "_descriptor": {
             "en": "Improved {{name}}",
-            "it": "{{name}} Migliorata"
+            "it": "{{name}} Migliorat[o/a]"
         }
     },
     "modLongBarrelEnergy": {
@@ -224,7 +224,7 @@
         },
         "_descriptor": {
             "en": "Long {{name}}",
-            "it": "{{name}} Lunga"
+            "it": "{{name}} Lung[o/a]"
         }
     },
     "modBracketedLongBarrel": {
@@ -260,7 +260,7 @@
         },
         "_descriptor": {
             "en": "Agitated {{name}}",
-            "it": "{{name}} Agitato"
+            "it": "{{name}} Agitat[o/a]"
         }
     },
     "modPhotonExciter": {
@@ -272,7 +272,7 @@
         },
         "_descriptor": {
             "en": "Excited {{name}}",
-            "it": "{{name}} Stimolato"
+            "it": "{{name}} Stimolat[o/a]"
         }
     },
     "modRecoilCompensatingStockEnergy": {
@@ -368,7 +368,7 @@
         },
         "_descriptor": {
             "en": "Fiery {{name}}",
-            "it": "{{name}} Incendiario"
+            "it": "{{name}} Incendiari[o/a]"
         }
     },
     "modMaximizedCapacitor": {
@@ -380,7 +380,7 @@
         },
         "_descriptor": {
             "en": "Maximized {{name}}",
-            "it": "{{name}} Massimizzato"
+            "it": "{{name}} Massimizzat[o/a]"
         }
     },
     "modBoostedPhotonAgitator": {
@@ -392,7 +392,7 @@
         },
         "_descriptor": {
             "en": "Boosted Agitated {{name}}",
-            "it": "{{name}} Potenziato Agitato"
+            "it": "{{name}} Potenziat[o/a] Agitat[o/a]"
         }
     },
     "modBoostedGammaWaveEmitter": {
@@ -404,7 +404,7 @@
         },
         "_descriptor": {
             "en": "Boosted Fiery {{name}}",
-            "it": "{{name}} Potenziato Incendiario"
+            "it": "{{name}} Potenziat[o/a] Incendiari[o/a]"
         }
     },
     "modOverchargedCapacitor": {
@@ -416,7 +416,7 @@
         },
         "_descriptor": {
             "en": "Overcharged {{name}}",
-            "it": "{{name}} Sovraccaricato"
+            "it": "{{name}} Sovraccaricat[o/a]"
         }
     },
     "modImprovedLongBarrel": {
@@ -428,7 +428,7 @@
         },
         "_descriptor": {
             "en": "Improved Long {{name}}",
-            "it": "{{name}} Lungo Migliorato"
+            "it": "{{name}} Lung[o/a] Migliorat[o/a]"
         }
     },
     "modImprovedAutomaticBarrel": {
@@ -440,7 +440,7 @@
         },
         "_descriptor": {
             "en": "Improved Automatic {{name}}",
-            "it": "{{name}} Automatico Migliorato"
+            "it": "{{name}} Automatic[o/a] Migliorat[o/a]"
         }
     },
     "modImprovedSniperBarrel": {
@@ -464,7 +464,7 @@
         },
         "_descriptor": {
             "en": "Improved Scattergun {{name}}",
-            "it": "{{name}} Spallottola Migliorato"
+            "it": "{{name}} a Dispersione Migliorata"
         }
     },
     "modAmplifiedBeamSplitter": {
@@ -476,7 +476,7 @@
         },
         "_descriptor": {
             "en": "Improved Scattered {{name}}",
-            "it": "{{name}} Disperso Migliorato"
+            "it": "{{name}} Dispers[o/a] Migliorat[o/a]"
         }
     },
     "modFineTunedBeamFocuser": {
@@ -488,7 +488,7 @@
         },
         "_descriptor": {
             "en": "Improved Focused {{name}}",
-            "it": "{{name}} Focalizzato Migliorato"
+            "it": "{{name}} Focalizzat[o/a] Migliorat[o/a]"
         }
     },
     "modQuantumGyroCompensatingLens": {
@@ -500,7 +500,7 @@
         },
         "_descriptor": {
             "en": "Improved Targeting {{name}}",
-            "it": "{{name}} Mirante Migliorato"
+            "it": "{{name}} Mirante Migliorat[o/a]"
         }
     },
     "modCapacitorMkIii": {

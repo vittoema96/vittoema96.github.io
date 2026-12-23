@@ -32,7 +32,7 @@
     },
     "_descriptor": {
       "en": "Focused {{name}}",
-      "it": "{{name}} Concentrato"
+      "it": "{{name}} Concentrat[o/a]"
     }
   },
   "modBetaWaveTunerGatlingLaser": {
@@ -44,7 +44,7 @@
     },
     "_descriptor": {
       "en": "Incendiary {{name}}",
-      "it": "{{name}} Incendiario"
+      "it": "{{name}} Incendiari[o/a]"
     }
   },
   "modBoostedCapacitorGatlingLaser": {
@@ -56,7 +56,7 @@
     },
     "_descriptor": {
       "en": "Boosted {{name}}",
-      "it": "{{name}} Potenziato"
+      "it": "{{name}} Potenziat[o/a]"
     }
   },
   "modChargingBarrels": {
@@ -80,7 +80,7 @@
     },
     "_descriptor": {
       "en": "Flaming {{name}}",
-      "it": "{{name}} Infuocato"
+      "it": "{{name}} Infuocat[o/a]"
     }
   },
   "modCompressionNozzle": {
@@ -92,7 +92,7 @@
     },
     "_descriptor": {
       "en": "Compressed {{name}}",
-      "it": "{{name}} Compresso"
+      "it": "{{name}} Compress[o/a]"
     }
   },
   "modElectrificationModule": {
@@ -104,7 +104,7 @@
     },
     "_descriptor": {
       "en": "Electrified {{name}}",
-      "it": "{{name}} Elettrificato"
+      "it": "{{name}} Elettrificat[o/a]"
     }
   },
   "modGunnerSight": {
@@ -116,7 +116,7 @@
     },
     "_descriptor": {
       "en": "Tactical {{name}}",
-      "it": "{{name}} Tattico"
+      "it": "{{name}} Tattic[o/a]"
     }
   },
   "modGunnerSightGaussMinigun": {
@@ -128,7 +128,7 @@
     },
     "_descriptor": {
       "en": "Tactical {{name}}",
-      "it": "{{name}} Tattico"
+      "it": "{{name}} Tattic[o/a]"
     }
   },
   "modGunnerSightMinigun": {
@@ -140,7 +140,7 @@
     },
     "_descriptor": {
       "en": "Tactical {{name}}",
-      "it": "{{name}} Tattico"
+      "it": "{{name}} Tattic[o/a]"
     }
   },
   "modHugeTank": {
@@ -176,7 +176,7 @@
     },
     "_descriptor": {
       "en": "Long {{name}}",
-      "it": "{{name}} Lungo"
+      "it": "{{name}} Lung[o/a]"
     }
   },
   "modLongBarrelJunkJet": {
@@ -188,7 +188,7 @@
     },
     "_descriptor": {
       "en": "Long {{name}}",
-      "it": "{{name}} Lungo"
+      "it": "{{name}} Lung[o/a]"
     }
   },
   "modNapalmFuel": {
@@ -224,7 +224,7 @@
     },
     "_descriptor": {
       "en": "Agitated {{name}}",
-      "it": "{{name}} Agitato"
+      "it": "{{name}} Agitat[o/a]"
     }
   },
   "modPhotonExciterGatlingLaser": {
@@ -236,7 +236,7 @@
     },
     "_descriptor": {
       "en": "Excited {{name}}",
-      "it": "{{name}} Eccitato"
+      "it": "{{name}} Eccitat[o/a]"
     }
   },
   "modQuadBarrel": {
@@ -272,7 +272,7 @@
     },
     "_descriptor": {
       "en": "Tactical {{name}}",
-      "it": "{{name}} Tattico"
+      "it": "{{name}} Tattic[o/a]"
     }
   },
   "modScopeMissileLauncher": {
@@ -368,7 +368,7 @@
     },
     "_descriptor": {
       "en": "Fiery {{name}}",
-      "it": "{{name}} Incendiario"
+      "it": "{{name}} Incendiari[o/a]"
     }
   },
   "modMaximizedCapacitorGatlingLaser": {
@@ -380,7 +380,7 @@
     },
     "_descriptor": {
       "en": "Maximized {{name}}",
-      "it": "{{name}} Massimizzato"
+      "it": "{{name}} Massimizzat[o/a]"
     }
   },
   "modBoostedPhotonAgitatorGatlingLaser": {
@@ -392,7 +392,7 @@
     },
     "_descriptor": {
       "en": "Boosted Agitated {{name}}",
-      "it": "{{name}} Potenziato Agitato"
+      "it": "{{name}} Potenziat[o/a] Agitat[o/a]"
     }
   },
   "modBoostedGammaWaveEmitterGatlingLaser": {
@@ -404,7 +404,7 @@
     },
     "_descriptor": {
       "en": "Boosted Fiery {{name}}",
-      "it": "{{name}} Potenziato Incendiario"
+      "it": "{{name}} Potenziat[o/a] Incendiari[o/a]"
     }
   },
   "modOverchargedCapacitorGatlingLaser": {
@@ -416,7 +416,7 @@
     },
     "_descriptor": {
       "en": "Overcharged {{name}}",
-      "it": "{{name}} Sovraccaricato"
+      "it": "{{name}} Sovraccaricat[o/a]"
     }
   },
   "modHeavyBarrel": {
@@ -476,7 +476,7 @@
     },
     "_descriptor": {
       "en": "Speedy {{name}}",
-      "it": "{{name}} Rapido"
+      "it": "{{name}} Rapid[o/a]"
     }
   },
   "modLongBarrelGatlingGun": {
@@ -548,7 +548,7 @@
     },
     "_descriptor": {
       "en": "Ported {{name}}",
-      "it": "{{name}} Sfogato"
+      "it": "{{name}} Sfogat[o/a]"
     }
   },
   "modComfortGripGatlingPlasma": {
@@ -584,7 +584,7 @@
     },
     "_descriptor": {
       "en": "Scattered {{name}}",
-      "it": "{{name}} Disperso"
+      "it": "{{name}} Dispers[o/a]"
     }
   },
   "modBeamFocuserGatlingPlasma": {
@@ -596,7 +596,7 @@
     },
     "_descriptor": {
       "en": "Focused {{name}}",
-      "it": "{{name}} Focalizzato"
+      "it": "{{name}} Focalizzat[o/a]"
     }
   },
   "modTriBarrel": {
@@ -656,7 +656,7 @@
     },
     "_descriptor": {
       "en": "Calibrated {{name}}",
-      "it": "{{name}} Calibrato"
+      "it": "{{name}} Calibrat[o/a]"
     }
   },
   "modPulseCapacitor": {
@@ -680,7 +680,7 @@
     },
     "_descriptor": {
       "en": "Rapid {{name}}",
-      "it": "{{name}} Rapido"
+      "it": "{{name}} Rapid[o/a]"
     }
   },
   "modLongBarrelPlasmaCaster": {
@@ -704,7 +704,7 @@
     },
     "_descriptor": {
       "en": "Long {{name}}",
-      "it": "{{name}} Lungo"
+      "it": "{{name}} Lung[o/a]"
     }
   },
   "modLightBarrelBroadsider": {
@@ -716,7 +716,7 @@
     },
     "_descriptor": {
       "en": "Fluted {{name}}",
-      "it": "{{name}} Scanalato"
+      "it": "{{name}} Scanalat[o/a]"
     }
   },
   "modMultiShotCanister": {
@@ -740,7 +740,7 @@
     },
     "_descriptor": {
       "en": "Converted {{name}}",
-      "it": "{{name}} Convertito"
+      "it": "{{name}} Convertit[o/a]"
     }
   },
   "modCrystallizingBarrel": {
@@ -752,7 +752,7 @@
     },
     "_descriptor": {
       "en": "Crystallized {{name}}",
-      "it": "{{name}} Cristallizzato"
+      "it": "{{name}} Cristallizzat[o/a]"
     }
   },
   "modFusionMagCryolator": {
@@ -764,7 +764,7 @@
     },
     "_descriptor": {
       "en": "Converted {{name}}",
-      "it": "{{name}} Convertito"
+      "it": "{{name}} Convertit[o/a]"
     }
   },
   "modRecoilCompensatingStockCryolator": {
@@ -788,7 +788,7 @@
     },
     "_descriptor": {
       "en": "Tactical {{name}}",
-      "it": "{{name}} Tattico"
+      "it": "{{name}} Tattic[o/a]"
     }
   },
   "modBarbedHarpoonGun": {
@@ -800,7 +800,7 @@
     },
     "_descriptor": {
       "en": "Barbed {{name}}",
-      "it": "{{name}} Uncinato"
+      "it": "{{name}} Uncinat[o/a]"
     }
   },
   "modFlechetteDarts": {
@@ -812,7 +812,7 @@
     },
     "_descriptor": {
       "en": "Tiny {{name}}",
-      "it": "{{name}} Minuscolo"
+      "it": "{{name}} Minuscol[o/a]"
     }
   },
   "modRecoilCompensatingStockHarpoonGun": {
@@ -836,7 +836,7 @@
     },
     "_descriptor": {
       "en": "Tactical {{name}}",
-      "it": "{{name}} Tattico"
+      "it": "{{name}} Tattic[o/a]"
     }
   },
   "modShortScopeHarpoonGun": {
@@ -860,7 +860,7 @@
     },
     "_descriptor": {
       "en": "Rapid {{name}}",
-      "it": "{{name}} Rapido"
+      "it": "{{name}} Rapid[o/a]"
     }
   },
   "modReslaRoilK9000": {

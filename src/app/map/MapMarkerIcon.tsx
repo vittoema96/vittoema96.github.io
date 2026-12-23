@@ -1,4 +1,5 @@
-import { Icon } from '@iconify/react';
+import { Icon } from '@iconify/react/offline';
+import { BUNDLED_ICONS } from '@/shared/ui/bundledIcons.ts';
 import { markerCategoryIcons, markerIconRegistry } from '@/app/map/markerIcons.ts';
 import { MapMarkerCategory, MapMarkerIconKey } from '@/features/map/mapMarkerTypes.ts';
 
@@ -26,7 +27,7 @@ function MapMarkerIcon({ category, iconKey, size }: MapMarkerIconProps) {
     return (
         <span className="map-marker__icon-shell" style={{ width: size, height: size }}>
             <Icon
-                icon={icon}
+                icon={BUNDLED_ICONS[icon]}
                 className="map-marker__icon"
                 width={size}
                 height={size}

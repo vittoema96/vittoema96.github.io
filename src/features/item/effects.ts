@@ -383,5 +383,14 @@ export function getModdedItemData(
         modsData,
     );
 
-    return isType(modifiedData, 'weapon') ? normalizeWeaponQualities(modifiedData) : modifiedData;
+    if (isType(modifiedData, 'weapon')) {
+        return normalizeWeaponQualities(modifiedData);
+    }
+    // Legendary armor always has +1 Physical and Energy DR, whatever its property (Wanderers p.104)
+    return isLegendary
+        ? ['physicalResAdd:1', 'energyResAdd:1'].reduce(
+              (data, effect) => applyEffect(data, effect),
+              modifiedData,
+          )
+        : modifiedData;
 }

@@ -70,5 +70,25 @@
   "implantMonocyteBreederPartial": {
     "en": "The HP are not recovered automatically: add them yourself once per scene.",
     "it": "I PS non vengono recuperati in automatico: aggiungili tu una volta per scena."
+  },
+  "traitTryingToMakeADifference_sincereHelpPartial": {
+    "en": "The re-roll is offered on every Speech test: use it only when you sincerely offer help. The difficulty of intimidation tests is not raised: apply it yourself.",
+    "it": "Il rilancio è offerto in ogni prova di Oratoria: usalo solo quando offri aiuto in buona fede. La difficoltà delle prove di intimidazione non viene aumentata: applicala tu."
+  },
+  "traitTryingToMakeADifference_nonViolencePartial": {
+    "en": "The ▶ button takes the Luck point; not killing characters at 0 HP is up to you.",
+    "it": "Il pulsante ▶ toglie il punto Fortuna; non uccidere i personaggi a 0 HP spetta a te."
+  },
+  "traitHiddenHunted_supplyCachesPartial": {
+    "en": "The ▶ button spends the Luck point; what the caches hold, the once-per-quest limit and the Sneak test are up to you.",
+    "it": "Il pulsante ▶ spende il punto Fortuna; il contenuto delle scorte, il limite di una volta per missione e la prova di Furtività li gestisci tu."
+  },
+  "traitVaultKid_experimentPartial": {
+    "en": "The ▶ button gives back the Luck point; the once-per-quest limit is not tracked.",
+    "it": "Il pulsante ▶ restituisce il punto Fortuna; il limite di una volta per missione non è controllato."
+  },
+  "traitFamilyChairmenPartial": {
+    "en": "The re-roll is offered on every CHA test: use it once per scene.",
+    "it": "Il rilancio è offerto in ogni prova di CAR: usalo una volta per scena."
   }
 }

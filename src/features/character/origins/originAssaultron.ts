@@ -4,7 +4,8 @@ import type { Origin } from './types.ts';
 const originAssaultron: Origin = {
     ...DEFAULT_ORIGIN,
     id: 'assaultron' as const,
-    // TODO model Assaultron's specialized weapons.
+    /** One weapon per arm */
+    numberOfTraits: 2,
     isRobot: true,
     needsSpecializedArmor: true,
     needsSpecializedWeapons: true,

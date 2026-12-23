@@ -5,7 +5,7 @@ import { getCompanionAttackSkill } from '@/features/character/companions.ts';
 import {
     canEquipApparel,
     getSkillForWeaponCategory,
-    getSpecialForWeaponCategory,
+    getSpecialForWeapon,
 } from '@/features/character/calculations/equipment.ts';
 import { FitText } from '@/shared/ui/FitText.tsx';
 import Tag from '@/shared/ui/Tag.tsx';
@@ -62,7 +62,7 @@ function usePrimaryAction(view: ItemView | null, roller: RollerType): PrimaryAct
                 onClick: () =>
                     showD20Popup({
                         skillId: getSkillForWeaponCategory(data.CATEGORY),
-                        specialOverride: getSpecialForWeaponCategory(data.CATEGORY),
+                        specialOverride: getSpecialForWeapon(data),
                         usingItem: item,
                     }),
                 checked: stats.hasAmmo,

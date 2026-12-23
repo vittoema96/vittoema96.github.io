@@ -3,7 +3,7 @@ import { usePopup } from '@/app/shell/PopupContext.tsx';
 import { CharacterItem, CustomItem } from '@/features/character/model/types.ts';
 import { Side } from '@/features/item/types.ts';
 import { useTranslation } from 'react-i18next';
-import { isType, isUnacquirable, getItemDefinition } from '@/features/item/utils.ts';
+import { isType, getItemDefinition } from '@/features/item/utils.ts';
 import { canEquipApparel } from '@/features/character/calculations/equipment.ts';
 import {
     canMountPowerArmorPiece,
@@ -15,6 +15,7 @@ import {
     getRareBookPerk,
     readRareBook as readRareBookStack,
     unequipItem,
+    canDiscardItem,
 } from '@/features/character/save/inventoryOps.ts';
 
 /**
@@ -35,7 +36,7 @@ export const useInventoryActions = () => {
 
     const sellItem = (characterItem: CharacterItem | CustomItem) => {
         // Validate if item can be sold
-        if ('id' in characterItem && isUnacquirable(characterItem.id)) {
+        if (!canDiscardItem(characterItem)) {
             showAlert(t('cannotSellItem'));
             return;
         }
@@ -44,7 +45,7 @@ export const useInventoryActions = () => {
 
     const deleteItem = (characterItem: CharacterItem | CustomItem) => {
         // Validate if item can be deleted
-        if ('id' in characterItem && isUnacquirable(characterItem.id)) {
+        if (!canDiscardItem(characterItem)) {
             showAlert(t('cannotDeleteItem'));
             return;
         }

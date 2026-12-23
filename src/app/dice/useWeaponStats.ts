@@ -6,7 +6,7 @@ import {
 import {
     getModifiedItemData,
     getSkillForWeaponCategory,
-    getSpecialForWeaponCategory,
+    getSpecialForWeapon,
 } from '@/features/character/calculations/equipment.ts';
 import { Character, CharacterItem } from '@/features/character/model/types.ts';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
@@ -65,7 +65,7 @@ export function getWeaponStats(
         skillId: weaponSkill,
     });
     const skillValue = character.skills[weaponSkill];
-    const specialValue = effectiveSpecial[getSpecialForWeaponCategory(itemData.CATEGORY)];
+    const specialValue = effectiveSpecial[getSpecialForWeapon(itemData)];
     const targetNumber = specialValue + skillValue;
 
     const critThreshold = character.specialties.includes(weaponSkill) ? Math.max(skillValue, 1) : 1;

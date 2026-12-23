@@ -5,7 +5,7 @@ import { applyHpPolicy } from '@/features/character/calculations/hp.ts';
 import { isType, getItemDefinition } from '@/features/item/utils.ts';
 import { getGrantedItems } from '@/features/character/feats/rules.ts';
 import type { FeatSelection } from '@/features/character/feats/types.ts';
-import { canEquipApparel } from '@/features/character/calculations/equipment.ts';
+import { canEquipApparel, getRobotPartIds } from '@/features/character/calculations/equipment.ts';
 import { canMountPowerArmorPiece, isFrameWorn } from '@/features/item/powerArmor.ts';
 import { getEffectiveSpecial } from '@/features/character/implants.ts';
 
@@ -117,7 +117,7 @@ export function reconcileItems(
 ): CharacterItem[] {
     const { origin } = selection;
     const frameWorn = isFrameWorn(items);
-    const intrinsicPartIds = new Set<string>(origin?.isRobot ? origin.bodyParts : []);
+    const intrinsicPartIds = getRobotPartIds(origin);
     const result = items.map(item => {
         const data = getItemDefinition(item);
         if (isType(data, 'apparel') && data.CATEGORY === 'robotPart') {

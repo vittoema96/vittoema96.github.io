@@ -42,6 +42,7 @@
     "armorBrotherhoodBomberJacket": {
         "en": "Brotherhood Bomber Jacket",
         "it": "Giacca Bomber della Confraternita",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "A padded leather jacket with a fur-lined collar, worn over a Brotherhood uniform and favored by lancers and other flight personnel. A Bomber Jacket can be reinforced with Ballistic Weave.",
             "it": "Una giacca di pelle imbottita con colletto foderato di pelliccia, indossata sopra l'uniforme della Confraternita e preferita da lancieri e altro personale di volo. Una Giacca Bomber può essere rinforzata con della Trama Balistica."
@@ -250,6 +251,7 @@
     "armorMilitaryFatigues": {
         "en": "Military Fatigues",
         "it": "Uniforme Militare",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "A simple, hard-wearing shirt, jacket, pants, and set of combat boots designed to be worn by military personnel before the Great War. These garments are designed to be worn in unpleasant conditions, and have numerous pockets for carrying useful items, so an intact set is a decent find. Special: Wearing military fatigues allows you to re-roll a single d20 on one STR or AGI based skill test you make each scene, as the fatigues are easy to move in. Military fatigues can be reinforced with Ballistic Weave.",
             "it": "Maglietta, giacchetto, pantaloni e un paio di stivali da combattimento, semplici e robusti, pensati per essere indossati dai militari prima della Grande Guerra. Questi indumenti sono fatti per essere portati in condizioni difficili e sono dotati di innumerevoli tasche in cui riporre oggetti utili, per cui un completo intatto è un discreto ritrovamento. Speciale: quando si indossa un'uniforme militare, si può ritirare un d20 in una prova di abilità basata su FOR o AGI per ogni scena, poiché consente un'ottima mobilità. Un'uniforme militare può essere rinforzata con della Trama Balistica."
@@ -306,6 +308,7 @@
     "armorUnderarmorSuit": {
         "en": "Underarmor Suit",
         "it": "Sottoarmatura",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "A hard wearing outfit, consisting of pants, gloves, a long-sleeved shirt, and some sturdy tactical boots. The outfit has padding in strategic locations, and is designed to be worn underneath Scout Armor, and is well-fitted for ease of motion and comfort, minimizing hindrances and distractions. This outfit comes in several color schemes, suitable for different environments such as forest, urban, winter, and so forth. Special: Wearing an underarmor suit allows you to reroll 1d20 on one STR or PER based test you attempt each scene. All Underarmor suit mods are installed with the Repair skill.",
             "it": "Un abbigliamento resistente, composto da pantaloni, guanti, una camicia a maniche lunghe e robusti stivali tattici. Ha imbottiture posizionate strategicamente, è progettato per essere indossato sotto l'Armatura Scout e offre una vestibilità adatta a garantire libertà di movimento e comfort, riducendo gli impedimenti e le distrazioni. È disponibile in diverse colorazioni, adatte ad ambienti diversi come foresta, città, inverno e così via. Speciale: indossare una Sottoarmatura ti permette di ritirare 1d20 in una prova basata su FOR o PER che tenti ogni scena. Le Sottoarmature possono essere dotate di una fodera protettiva aggiuntiva, prendendo una delle mod di rivestimento per Sottoarmatura. Tutte le mod della Sottoarmatura sono installate con l'abilità Riparare."
@@ -322,6 +325,7 @@
     "armorVaultJumpsuit": {
         "en": "Vault Jumpsuit",
         "it": "Tuta del Vault",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "The standard garment for all vault inhabitants, provided by Vault-Tec. A close-fitting blue jumpsuit with a golden-yellow strip running around the neck, down the torso, and along the sleeves. This strip is a metallic foil which aids in heat dissipation and works with the suit's integrated biometric scanners. Each Vault Jumpsuit has a number on the back, signifying which vault it originated from. A Vault Jumpsuit can be modified with an additional protective lining, taking one of the Vault Jumpsuit mods. All Vault Jumpsuit mods are installed with the Repair skill.",
             "it": "È l'abbigliamento standard di tutti gli abitanti dei Vault, fornito dalla Vault-Tec. Si tratta di una tuta blu aderente con una striscia dorata che contorna il collo e corre lungo torso e maniche: non è altro che una lamina metallica che aiuta a disperdere il calore e coadiuva gli scanner biometrici integrati nella tuta. Ogni tuta ha un numero sulla schiena, che indica da quale Vault proviene. Le tute del Vault possono essere modificate con un ulteriore rivestimento protettivo, prendendo una delle mod per Tuta del Vault. Tutte le mod per Tute del Vault vengono installate con l'abilità Riparare."

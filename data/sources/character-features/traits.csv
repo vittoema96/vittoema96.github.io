@@ -93,3 +93,28 @@ traitJinxed,"[""survivor"",""ncr"",""tribal"",""courier""]",false,false,New Vega
 traitKamikaze,"[""survivor"",""ncr"",""tribal"",""courier""]",false,false,New Vegas DLC
 traitLooseCannon,"[""survivor"",""ncr"",""tribal"",""courier""]",false,false,New Vegas DLC
 traitWildWasteland,"[""survivor"",""ncr"",""tribal"",""courier""]",false,false,New Vegas DLC
+traitRobotArmClaw,"[""protectron"",""robobrain"",""assaultron""]",false,true,Settlers DLC
+traitRobotArmLaserClaw,"[""protectron"",""assaultron""]",false,true,Settlers DLC
+traitRobotArmCryojet,"[""protectron""]",false,true,Settlers DLC
+traitRobotArmShockHand,"[""protectron""]",false,true,Settlers DLC
+traitRobotArmSmokeClaw,"[""robobrain""]",false,true,Settlers DLC
+traitRobotArmLaserGun,"[""robobrain""]",false,true,Settlers DLC
+traitRobotArmFlamer,"[""robobrain""]",false,true,Settlers DLC
+traitRobotArmTeslaRifle,"[""robobrain""]",false,true,Settlers DLC
+traitRobotArmSledgehammer,"[""robobrain"",""protectron""]",false,true,Settlers DLC
+traitRobotArmConstructionClaws,"[""assaultron""]",false,true,Wanderers DLC
+traitRobotArmAxe,"[""protectron""]",false,true,Settlers DLC
+traitRobotArmBaton,"[""protectron""]",false,true,Settlers DLC
+traitRobotArmRailwayRifle,"[""protectron""]",false,true,Settlers DLC
+traitProtectOrDestroy_selfDestruct,"[""protectron""]",true,false,Settlers DLC
+traitTheChainThatBreaks_tagSkill,"[""brotherhoodOutcast""]",true,false,Wanderers DLC
+traitTheChainThatBreaks_salvage,"[""brotherhoodOutcast""]",true,false,Wanderers DLC
+traitUnitedWeStand_tagSkill,"[""minutemen""]",true,false,Settlers DLC
+traitUnitedWeStand_combat,"[""minutemen""]",true,false,Settlers DLC
+traitUnitedWeStand_settlements,"[""minutemen""]",true,false,Settlers DLC
+traitRadSponge_extraPerk,"[""childOfAtom""]",true,false,Wanderers DLC
+traitRadSponge_radiationResistance,"[""childOfAtom""]",true,false,Wanderers DLC
+traitRadSponge_radiationPoints,"[""childOfAtom""]",true,false,Wanderers DLC
+traitFamilyChairmen,"[""threeFamilies""]",false,false,New Vegas Setting Guide
+traitFamilyOmertas,"[""threeFamilies""]",false,false,New Vegas Setting Guide
+traitFamilyWhiteGloveSociety,"[""threeFamilies""]",false,false,New Vegas Setting Guide

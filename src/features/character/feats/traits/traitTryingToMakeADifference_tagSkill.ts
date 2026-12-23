@@ -3,8 +3,6 @@ import type { SkillType } from '@/features/character/model/skills.ts';
 
 const traitTryingToMakeADifference_tagSkill: TraitImplementation = {
     id: 'traitTryingToMakeADifference_tagSkill',
-    // TODO: Implement sincere-help Speech rerolls, the intimidation difficulty
-    //       penalty, the non-lethal 0 HP rule, and Luck loss for indirect kills.
     getSpecialtySkillBonuses: () => [
         {
             bonus: 1,

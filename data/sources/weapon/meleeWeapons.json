@@ -2,6 +2,7 @@
     "weaponAluminumBaseballBat": {
         "en": "Aluminum Baseball Bat",
         "it": "Mazza da Baseball in Alluminio",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "Baseball bats were once used in the sport of baseball, considered America's number-one pastime during the pre-War era. Two hundred years later, they have been re-purposed as crude but effective melee weapons. While most are made a single piece of wood—normally ash, but other hardwoods are often used—a few can be found made of aluminum instead, making for a lighter, harder bat.",
             "it": "Le mazze da baseball erano un tempo usate nello sport del baseball, considerato il passatempo numero uno in America nell'anteguerra. Duecento anni dopo, sono state riadattate come armi da mischia grezze ma efficaci. Mentre la maggior parte è fatta di un unico pezzo di legno, di solito frassino, ma spesso si usano altri legni duri, se ne trovano alcune in alluminio, più leggere e più dure."
@@ -10,6 +11,7 @@
     "weaponAssaultronBlade": {
         "en": "Assaultron Blade",
         "it": "Lama di Assaultron",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "The vibroblade from an Assaultron dominator, dismounted and repurposed into a usable melee weapon.",
             "it": "La lama vibrante di un dominatore Assaultron, smontata e riadattata come arma da mischia utilizzabile."
@@ -18,6 +20,7 @@
     "weaponAutoAxe": {
         "en": "Auto-Axe",
         "it": "Ascia Automatica",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "Sharing some basic qualities with the Ripper but more impressive and harmful, the auto axe is a steel saw fitted with car engine parts to increase its attack damage. The original blade has been replaced or modified to resemble four axe blades arranged around the central axle.",
             "it": "Con alcune qualità di base in comune con il Ripper, ma più impressionante e più dannosa, l'ascia automatica è una sega d'acciaio dotata di parti di motore d'auto per aumentare il danno di attacco. La lama originale è stata sostituita o modificata per assomigliare a quattro lame d'ascia disposte attorno all'asse centrale."
@@ -34,6 +37,7 @@
     "weaponBaseballBat": {
         "en": "Baseball Bat",
         "it": "Mazza da Baseball",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "Baseball bats were once used in the sport of baseball, considered America's number-one pastime during the pre-War era. Two hundred years later, they have been re-purposed as crude but effective melee weapons. While most are made a single piece of wood—normally ash, but other hardwoods are often used—a few can be found made of aluminum instead, making for a lighter, harder bat. You may only apply mods to an aluminum baseball bat if you have the Blacksmith 1 perk.",
             "it": "Le mazze da baseball erano un tempo usate nello sport del baseball, considerato il passatempo numero uno in America nell'anteguerra. Duecento anni dopo, sono state riadattate come armi da mischia grezze ma efficaci. Mentre la maggior parte è fatta di un unico pezzo di legno, di solito frassino, ma spesso si usano altri legni duri, se ne trovano alcune in alluminio, più leggere e più dure. Puoi applicare mod a una mazza in alluminio solo se hai il talento Fabbro 1."
@@ -66,6 +70,7 @@
     "weaponBoard": {
         "en": "Board",
         "it": "Asse",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "Little more than a long plank of wood with a handle wrapped in duct tape. Boards are heavy melee weapons, normally favored by super mutants who have the strength to wield them effectively.",
             "it": "Non è altro che una lunga asse di legno con un manico avvolto nel nastro adesivo. Le assi sono armi da mischia pesanti, di solito preferite dai super mutanti che hanno la forza di usarle efficacemente."
@@ -98,6 +103,7 @@
     "weaponChainsaw": {
         "en": "Chainsaw",
         "it": "Motosega",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "A motorized tool—traditionally used for cutting wood—with a toothed metal chain propelled around the edge of the ‘blade’. They serve as deadly weapons in the right hands, and the effects can be either spectacular or horrific, depending on your disposition. Special: A Chainsaw does not benefit from the wielder’s normal melee damage bonus.",
             "it": "Uno strumento motorizzato, tradizionalmente usato per tagliare il legno, con una catena metallica dentata che gira lungo il bordo della «lama». Nelle mani giuste è un'arma letale, e gli effetti possono essere spettacolari o orribili, a seconda di chi la usa. Speciale: una motosega non beneficia del normale bonus di danno in mischia di chi la impugna."
@@ -210,6 +216,7 @@
     "weaponPipeWrench": {
         "en": "Pipe Wrench",
         "it": "Chiave Idraulica",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "A heavy, metal, adjustable wrench, long enough to be used as a makeshift melee weapon. The adjustable jaws are often used to hold attachments, allowing the wrench to be modded extremely easily. Reduce the difficulty of any test to install a mod onto a pipe wrench by 1.",
             "it": "Una pesante chiave inglese metallica regolabile, abbastanza lunga da essere usata come arma da mischia di fortuna. Le ganasce regolabili vengono spesso usate per trattenere accessori, il che rende la chiave molto facile da modificare. Riduci di 1 la difficoltà di qualsiasi prova per installare una mod su una chiave idraulica."
@@ -218,6 +225,7 @@
     "weaponPoolCue": {
         "en": "Pool Cue",
         "it": "Stecca da Biliardo",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "A long, slender piece of wood used in games like pool. Useful as a melee weapon if there’s nothing to hand with more heft.",
             "it": "Un lungo bastone di legno sottile usato nei giochi come il biliardo. Utile come arma da mischia se non c'è nulla di più pesante a portata di mano."
@@ -306,6 +314,7 @@
     "weaponSword": {
         "en": "Sword",
         "it": "Spada",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "Swords have been in use for almost as long as wars have been fought and remained widespread as symbols of status and prestige amongst soldiers—particularly officers—across the world right up until the Great War. Many of the swords found in the wasteland belonged to Chinese officers during the Great War, often taken from battlefields as a trophy by American troops. Others are museum pieces or replicas from private collections, with many resembling the cavalry sabers used during the American Revolution.",
             "it": "Le spade sono in uso da quasi quanto le guerre stesse e sono rimaste diffuse come simbolo di status e prestigio tra i soldati, soprattutto gli ufficiali, in tutto il mondo fino alla Grande Guerra. Molte delle spade trovate nella Zona Contaminata appartenevano a ufficiali cinesi durante la Grande Guerra, spesso prese dai campi di battaglia come trofei dalle truppe americane. Altre sono pezzi da museo o repliche di collezioni private, e molte somigliano alle sciabole da cavalleria usate durante la Rivoluzione americana."
@@ -314,6 +323,7 @@
     "weaponTireIron": {
         "en": "Tire Iron",
         "it": "Leva per Ruote",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "A simple L-shaped tool found commonly in cars and garages; tire irons make for handy weapons when not being used to change the tires on a car.",
             "it": "Un semplice attrezzo a forma di L, comune nelle auto e nei garage; le leve per ruote sono armi pratiche quando non servono a cambiare le gomme di un'auto."
@@ -378,6 +388,7 @@
     "weaponGolfClub": {
         "en": "Golf Club",
         "it": "Mazza da Golf",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "A two-handed sports club repurposed as a heavy melee weapon.",
             "it": "Una mazza sportiva a due mani, riadattata come pesante arma da mischia."
@@ -402,6 +413,7 @@
     "weaponHatchet": {
         "en": "Hatchet",
         "it": "Accetta",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "Splitting wood or splitting limbs. The hatchet might be messy, but it gets the job done.",
             "it": "Spacca la legna, spacca gli arti. L'accetta farà un lavoro sporco, ma lo fa."
@@ -410,6 +422,7 @@
     "weaponKatana": {
         "en": "Katana",
         "it": "Katana",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "An elegant weapon from a more civilized time.",
             "it": "Un'arma elegante di un'epoca più civile."
@@ -477,6 +490,39 @@
         "_description": {
             "en": "Perhaps a relic from a sporting competition before the bombs dropped, the Golden Gloves are bedecked in a striking color scheme that will make you the rising star of any fight. They can be found in the bar area on the ground floor of the Lucky 38, with a copy of Boxing Times perched behind them for some light reading. Like their less sparkly counterparts, the Golden Gloves don't hit particularly hard but… look, they're in mint condition!? That has to mean something nowadays, right? Special: When dealing damage with the Golden Gloves, you may only deal a maximum of 1 damage (after accounting for damage reduction) regardless of the amount of CD rolled. However, for every Effect rolled, the target suffers 1 point of Fatigue. If the target then has Fatigue equal to their current HP, they are rendered unconscious until the end of the scene. Fatigue suffered this way is healed at the end of the scene.",
             "it": "Forse un cimelio di qualche competizione sportiva di prima delle bombe, i Guantoni Dorati sfoggiano colori sgargianti che faranno di te la stella nascente di ogni incontro. Si trovano nella zona bar al piano terra del Lucky 38, con una copia di Boxing Times appoggiata dietro come lettura leggera. Come i loro equivalenti meno scintillanti, non colpiscono particolarmente forte ma… guarda, sono in perfette condizioni!? Oggi vorrà pur dire qualcosa, no? Speciale: quando infliggi danni con i Guantoni Dorati, puoi infliggere al massimo 1 danno (dopo aver applicato la Resistenza ai Danni), indipendentemente da quanti DC hai tirato. Tuttavia, per ogni Effetto ottenuto, il bersaglio subisce 1 punto di Stanchezza. Se a quel punto il bersaglio ha una Stanchezza pari ai suoi HP attuali, è privo di sensi fino alla fine della scena. La Stanchezza subita in questo modo si recupera alla fine della scena."
+        }
+    },
+    "weaponRobotClaw": {
+        "en": "Robot Claw",
+        "it": "Artiglio Robotico",
+        "_description": {
+            "en": "The opposable claw most robots use as a hand, to handle objects and to strike. Only robots can use this weapon.",
+            "it": "L'artiglio opponibile che la maggior parte dei robot usa come mano, per manipolare oggetti e per colpire. Solo i robot possono usare quest'arma."
+        }
+    },
+    "weaponAxe": {
+        "en": "Axe",
+        "it": "Ascia",
+        "_gender": { "it": "f" },
+        "_description": {
+            "en": "A firefighter's axe. Fire Brigadier Protectrons have one in place of a hand.",
+            "it": "Un'ascia da pompiere. I Protectron Pompiere ne hanno una al posto di una mano."
+        }
+    },
+    "weaponConstructionClaw": {
+        "en": "Construction Claw",
+        "it": "Artiglio da Costruzione",
+        "_description": {
+            "en": "A claw made to grip poles and beams in a pincer grasp. It is not opposable like a normal robot claw, but strong enough to break reinforced materials. Only robots can use this weapon.",
+            "it": "Un artiglio fatto per serrare pali e travi in una presa a tenaglia. Non è opponibile come un normale artiglio robotico, ma è abbastanza forte da rompere materiali rinforzati. Solo i robot possono usare quest'arma."
+        }
+    },
+    "weaponShockHand": {
+        "en": "Shock Hand",
+        "it": "Mano Elettrica",
+        "_description": {
+            "en": "A built-in defibrillator, made to revive patients and also good at subduing them. It has no claw, so it cannot handle objects that need fine dexterity. Only robots can use this weapon.",
+            "it": "Un defibrillatore integrato, fatto per rianimare i pazienti ma utile anche per sottometterli. Non ha artigli, quindi non può manipolare oggetti che richiedono destrezza fine. Solo i robot possono usare quest'arma."
         }
     }
 }

@@ -7,14 +7,15 @@ const traitMarkISecuritron_armAttachments: TraitImplementation = {
             id: 'weaponLaserGun',
             quantity: 1,
             equipped: false,
-            mods: ['modAutomaticBarrel'],
+            mods: ['modAutomaticBarrel', 'modRobotBuiltIn'],
         },
         {
             id: 'weaponSubmachineGun',
             quantity: 1,
             equipped: false,
-            mods: [],
+            mods: ['modRobotBuiltIn'],
         },
+        { id: 'weaponRobotClaw', quantity: 1, equipped: false, mods: [] },
     ],
 };
 

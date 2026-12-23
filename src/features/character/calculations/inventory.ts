@@ -5,7 +5,10 @@ import { isSameConfiguration, isType } from '@/features/item/utils.ts';
 import { getGrantedItems } from '@/features/character/feats/rules.ts';
 import type { PerkId } from '@/features/character/feats/perks.ts';
 import type { FeatSelection } from '@/features/character/feats/types.ts';
-import { getModifiedItemData } from '@/features/character/calculations/equipment.ts';
+import {
+    getModifiedItemData,
+    getRobotPartIds,
+} from '@/features/character/calculations/equipment.ts';
 import { VIRTUAL_UID_PREFIX } from '@/features/character/save/itemUid.ts';
 
 /** A virtual attack of the derived inventory: its uid matches no saved stack. */
@@ -24,6 +27,7 @@ function getUnarmedStrike(selection: FeatSelection): CharacterItem | undefined {
 /** Saved items that are active for the selection: hidden grants and foreign robot parts left out. */
 export function getActiveInventory(items: CharacterItem[], selection: FeatSelection) {
     const grants = getGrantedItems(selection);
+    const robotPartIds = getRobotPartIds(selection.origin);
     return items
         .filter(
             item =>
@@ -32,13 +36,7 @@ export function getActiveInventory(items: CharacterItem[], selection: FeatSelect
         )
         .flatMap(item => {
             if (apparel[item.id]?.CATEGORY === 'robotPart') {
-                if (
-                    !selection.origin?.isRobot ||
-                    ![...selection.origin.bodyParts].some(part => part === item.id)
-                ) {
-                    return [];
-                }
-                return { ...item, equipped: true };
+                return robotPartIds.has(item.id) ? { ...item, equipped: true } : [];
             }
             return item;
         });
@@ -83,7 +81,10 @@ function addSpecialWeaponItems(
     };
 
     const gunBashCondition = (twoHandedCondition: boolean, itemData: WeaponItem) => {
-        const hasGunBash = ['bigGuns', 'smallGuns', 'energyWeapons'].includes(itemData.CATEGORY);
+        // A weapon built into a robot has no stock to strike with
+        const hasGunBash =
+            ['bigGuns', 'smallGuns', 'energyWeapons'].includes(itemData.CATEGORY) &&
+            !itemData.QUALITIES.includes('qualityRobotOnly');
         const isTwoHanded = itemData.QUALITIES.includes('qualityTwoHanded');
         return hasGunBash && twoHandedCondition === isTwoHanded;
     };

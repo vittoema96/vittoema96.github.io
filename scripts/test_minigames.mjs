@@ -63,8 +63,9 @@ test('gambling: a pass returns the stake and Double Downs halve each time', () =
     assert.equal(gambling.doubleDownWinnings(10, 1), 10);
     assert.equal(gambling.doubleDownWinnings(10, 2), 15);
     assert.equal(gambling.doubleDownWinnings(10, 3), 17); // 10 + 5 + 2.5, rounded down
-    assert.equal(gambling.gamblingResult(10, 'won', 0), 10); // ×2: the stake back and one more
-    assert.equal(gambling.gamblingResult(10, 'won', 3), 27); // ×3.75, rounded down
+    assert.equal(gambling.gamblingResult(10, 'won', 0), 0); // ×1: breaks even
+    assert.equal(gambling.gamblingResult(10, 'won', 1), 10); // ×2
+    assert.equal(gambling.gamblingResult(10, 'won', 3), 17); // ×2.75, rounded down
     assert.equal(gambling.gamblingResult(10, 'lost', 3), -10);
 });
 

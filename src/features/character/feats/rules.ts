@@ -192,6 +192,18 @@ export function getPerkSlotCount(
     return level + getPerkSlotsBonus(perks, traits, origin);
 }
 
+/** Robot modules a robot can have installed at the same time (Corebook, Robot Modules). */
+const BASE_ROBOT_MODULES = 3;
+
+export function getMaxRobotModules(perks: PerkId[], traits: TraitId[], origin?: Origin): number {
+    return Math.min(
+        BASE_ROBOT_MODULES,
+        ...mapActiveFeatValues({ perks, traits, origin }, (feat, ctx) =>
+            feat.getMaxRobotModules?.(ctx),
+        ),
+    );
+}
+
 export function getBlacklistedSpecialties(
     perks: PerkId[],
     traits: TraitId[],

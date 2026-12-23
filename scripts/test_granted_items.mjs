@@ -2681,3 +2681,13 @@ test('a robot plating shared by every body part changes carry weight once', () =
     assert.equal(robot.maxWeight, 70);
     assert.equal(robot.locationsDR.robotPartBody.physical, 2);
 });
+
+test('Weapons granted by a trait cannot be sold, deleted or sent; the same weapon found can', async () => {
+    const ops = await server.ssrLoadModule('/src/features/character/save/inventoryOps.ts');
+    const base = { id: 'weaponFlamer', quantity: 1, equipped: false, mods: [] };
+    const arm = { ...base, grantedBy: 'traitMrHandyFlamethrower' };
+    assert.equal(ops.canDiscardItem(arm), false);
+    assert.equal(ops.canTransferItem(arm), false);
+    assert.equal(ops.canDiscardItem(base), true);
+    assert.equal(ops.canDiscardItem({ ...base, id: 'robotPartBody' }), false);
+});

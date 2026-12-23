@@ -35,8 +35,8 @@ export interface FeatRollAction {
     usesLabel?: string;
     /** Used before the damage roll instead of after it. */
     beforeRoll?: boolean;
-    /** While used, the weapon's Fire Rate (extra dice bought with ammo) is multiplied by this. */
-    fireRateMultiplier?: number;
+    /** While used, this is added to the weapon's Fire Rate (extra dice bought with ammo). */
+    fireRateAdd?: number;
     getContent: (t: TFunction, totalDamage: string) => string;
     /**
      * Opens a Combat Dice roll instead of the confirmation (Meltdown's explosion). Rolling uses
@@ -63,6 +63,7 @@ export type FeatManualAction = { label: string } & (
     | {
           type: 'confirm';
           message: string;
+          /** Negative when the action gives Luck back. */
           luckCost: number;
       }
     | {
@@ -210,6 +211,8 @@ export interface FeatImplementation {
     getSkillMaxModifier?: (ctx: FeatContext, skillId: SkillType, isSpecialty: boolean) => number;
     getSkillPointsBonus?: (ctx: FeatContext) => number;
     getPerkSlotsBonus?: (ctx: FeatContext) => number;
+    /** Lowers how many robot modules fit in the body (BASE_ROBOT_MODULES): the lowest wins. */
+    getMaxRobotModules?: (ctx: FeatContext) => number;
     getSpecialAllocationPointsBonus?: (ctx: FeatContext) => number;
     /** Added to the maximum of a SPECIAL (BASE_SPECIAL_MAX). */
     getMaxSpecialValueModifier?: (ctx: FeatContext, special: SpecialType) => number;

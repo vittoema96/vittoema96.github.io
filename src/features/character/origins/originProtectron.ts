@@ -4,9 +4,8 @@ import type { Origin } from './types.ts';
 const originProtectron: Origin = {
     ...DEFAULT_ORIGIN,
     id: 'protectron' as const,
-    // TODO model Protectron weapons as origin-provided equipment.
+    /** One weapon per arm */
     numberOfTraits: 2,
-    // TODO add origin-specific traits and disease immunity.
     isRobot: true,
     needsSpecializedArmor: true,
     needsSpecializedWeapons: true,

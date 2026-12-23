@@ -8,7 +8,7 @@
     },
     "_descriptor": {
       "en": "Advanced {{name}}",
-      "it": "{{name}} Avanzato"
+      "it": "{{name}} Avanzat[o/a]"
     }
   },
   "modAutomaticReceiver": {
@@ -32,7 +32,7 @@
     },
     "_descriptor": {
       "en": "Automatic {{name}}",
-      "it": "{{name}} Automatico"
+      "it": "{{name}} Automatic[o/a]"
     }
   },
   "modBayonet": {
@@ -68,7 +68,7 @@
     },
     "_descriptor": {
       "en": "Calibrated {{name}}",
-      "it": "{{name}} Calibrato"
+      "it": "{{name}} Calibrat[o/a]"
     }
   },
   "modCompensator": {
@@ -92,7 +92,7 @@
     },
     "_descriptor": {
       "en": "Comfort {{name}}",
-      "it": "{{name}} Ergonomico"
+      "it": "{{name}} Ergonomic[o/a]"
     }
   },
   "modFinnedBarrel": {
@@ -104,7 +104,7 @@
     },
     "_descriptor": {
       "en": "Finned {{name}}",
-      "it": "{{name}} Alettata"
+      "it": "{{name}} Alettat[o/a]"
     }
   },
   "modFullCapacitors": {
@@ -164,7 +164,7 @@
     },
     "_descriptor": {
       "en": "Quick High Capacity {{name}}",
-      "it": "{{name}} Alta Capacità Rapido"
+      "it": "{{name}} Alta Capacità Rapid[o/a]"
     }
   },
   "modLongBarrel": {
@@ -176,7 +176,7 @@
     },
     "_descriptor": {
       "en": "Long {{name}}",
-      "it": "{{name}} Lunga"
+      "it": "{{name}} Lung[o/a]"
     }
   },
   "modLongBarrelM79GrenadeLauncher": {
@@ -188,7 +188,7 @@
     },
     "_descriptor": {
       "en": "Long {{name}}",
-      "it": "{{name}} Lungo"
+      "it": "{{name}} Lung[o/a]"
     }
   },
   "modLongNightVisionScope": {
@@ -248,7 +248,7 @@
     },
     "_descriptor": {
       "en": "Ported {{name}}",
-      "it": "{{name}} Forata"
+      "it": "{{name}} Forat[o/a]"
     }
   },
   "modPowerfulReceiver": {
@@ -272,7 +272,7 @@
     },
     "_descriptor": {
       "en": "Quick {{name}}",
-      "it": "{{name}} Rapido"
+      "it": "{{name}} Rapid[o/a]"
     }
   },
   "mod308Receiver": {
@@ -356,7 +356,7 @@
     },
     "_descriptor": {
       "en": "Tactical {{name}}",
-      "it": "{{name}} Tattico"
+      "it": "{{name}} Tattic[o/a]"
     }
   },
   "modSawedOffBarrel": {
@@ -368,7 +368,7 @@
     },
     "_descriptor": {
       "en": "Sawed Off {{name}}",
-      "it": "{{name}} Mozza"
+      "it": "{{name}} Mozz[o/a]"
     }
   },
   "modShieldedBarrel": {
@@ -380,7 +380,7 @@
     },
     "_descriptor": {
       "en": "Shielded {{name}}",
-      "it": "{{name}} Schermata"
+      "it": "{{name}} Schermat[o/a]"
     }
   },
   "modSnubnoseBarrel": {
@@ -392,7 +392,7 @@
     },
     "_descriptor": {
       "en": "Snub-Noses {{name}}",
-      "it": "{{name}} Ridotto"
+      "it": "{{name}} Ridott[o/a]"
     }
   },
   "modShortNightVisionScope": {
@@ -452,7 +452,7 @@
     },
     "_descriptor": {
       "en": "Vented {{name}}",
-      "it": "{{name}} Ventilata"
+      "it": "{{name}} Ventilat[o/a]"
     }
   },
   "modHardenedReceiver": {
@@ -464,7 +464,7 @@
     },
     "_descriptor": {
       "en": "Hardened {{name}}",
-      "it": "{{name}} Temprato"
+      "it": "{{name}} Temprat[o/a]"
     }
   },
   "modArmorPiercingReceiver": {
@@ -500,7 +500,7 @@
     },
     "_descriptor": {
       "en": "Hardened Auto {{name}}",
-      "it": "{{name}} Temprato Automatico"
+      "it": "{{name}} Temprat[o/a] Automatic[o/a]"
     }
   },
   "modRapidAutomaticReceiver": {
@@ -512,7 +512,7 @@
     },
     "_descriptor": {
       "en": "Rapid {{name}}",
-      "it": "{{name}} Rapido"
+      "it": "{{name}} Rapid[o/a]"
     }
   },
   "modCalibratedPowerfulReceiver": {
@@ -524,7 +524,7 @@
     },
     "_descriptor": {
       "en": "Calibrated Powerful {{name}}",
-      "it": "{{name}} Calibrato Potente"
+      "it": "{{name}} Calibrat[o/a] Potente"
     }
   },
   "modPowerfulAutomaticReceiver": {
@@ -536,7 +536,7 @@
     },
     "_descriptor": {
       "en": "Powerful Auto {{name}}",
-      "it": "{{name}} Potente Automatico"
+      "it": "{{name}} Potente Automatic[o/a]"
     }
   },
   "modHardenedPiercingAutoReceiver": {
@@ -548,7 +548,7 @@
     },
     "_descriptor": {
       "en": "Hardened AP Auto {{name}}",
-      "it": "{{name}} Temprato Auto PA"
+      "it": "{{name}} Temprat[o/a] Auto PA"
     }
   },
   "mod9mmReceiver": {

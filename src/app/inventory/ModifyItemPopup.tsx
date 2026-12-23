@@ -12,7 +12,9 @@ import { usePopup } from '@/app/shell/PopupContext.tsx';
 import ModTooltipContent from '@/app/inventory/ModTooltipContent.tsx';
 import Skill from '@/app/character/Skill.tsx';
 import { isCharacterSkill, SkillType } from '@/features/character/model/skills.ts';
+import { getMaxRobotModules } from '@/features/character/feats/rules.ts';
 import { isType, isUnacquirable } from '@/features/item/utils.ts';
+import { fitsLegendaryArmor } from '@/features/item/apparel.ts';
 import { allItems, legendaryEffects } from '@/data';
 import { setItemMods, setRobotPlating } from '@/features/character/save/inventoryOps.ts';
 import { hasStack } from '@/app/inventory/useItemManagement.ts';
@@ -87,6 +89,16 @@ function ModifyItemPopup({ onClose, characterItem, onApply }: Readonly<ModifyIte
             return result;
         }
 
+        const appliedRobotModules = characterItem.mods.filter(modId => {
+            const modData = allItems[modId];
+            return isType(modData, 'mod') && modData.CATEGORY === 'modSlotRobotModule';
+        });
+        // Modules over the limit (installed under another origin) stay until the player removes them
+        const robotModuleSlots = Math.max(
+            getMaxRobotModules(character.perks, character.traits, character.origin),
+            appliedRobotModules.length,
+        );
+
         itemData.AVAILABLE_MODS.forEach(modId => {
             const modData = allItems[modId];
             if (isType(modData, 'mod')) {
@@ -101,7 +113,7 @@ function ModifyItemPopup({ onClose, characterItem, onApply }: Readonly<ModifyIte
                 };
 
                 if (modData.CATEGORY === 'modSlotRobotModule') {
-                    for (let index = 0; index < 3; index++) {
+                    for (let index = 0; index < robotModuleSlots; index++) {
                         const slot = (result[`modSlotRobotModule#${index}`] ??= {
                             availableMods: [],
                             appliedMod: undefined,
@@ -126,11 +138,7 @@ function ModifyItemPopup({ onClose, characterItem, onApply }: Readonly<ModifyIte
             }
         });
 
-        const appliedRobotModules = characterItem.mods.filter(modId => {
-            const modData = allItems[modId];
-            return isType(modData, 'mod') && modData.CATEGORY === 'modSlotRobotModule';
-        });
-        appliedRobotModules.slice(0, 3).forEach((modId, index) => {
+        appliedRobotModules.forEach((modId, index) => {
             const slot = result[`modSlotRobotModule#${index}`];
             const appliedMod = slot?.availableMods.find(mod => mod.id === modId);
             if (slot && appliedMod) {
@@ -143,8 +151,11 @@ function ModifyItemPopup({ onClose, characterItem, onApply }: Readonly<ModifyIte
             .filter(
                 effect =>
                     !isUnacquirable(itemData) &&
-                    effect.FOR_CATEGORY.includes(itemData.CATEGORY) &&
-                    effect.FOR_TYPE.includes(itemData.TYPE),
+                    effect.FOR_TYPE === itemData.TYPE &&
+                    // Weapon properties name weapon categories, armor ones body locations
+                    (isType(itemData, 'apparel')
+                        ? fitsLegendaryArmor(itemData, effect.FOR_CATEGORY)
+                        : effect.FOR_CATEGORY.includes(itemData.CATEGORY)),
             )
             .sort((a, b) => t(a.ID).localeCompare(t(b.ID)))
             .forEach(effect => {
@@ -327,7 +338,7 @@ function ModifyItemPopup({ onClose, characterItem, onApply }: Readonly<ModifyIte
                             <div className="mod-stat">
                                 <span className="mod-stat-label">{t('weight')}</span>
                                 <span className="mod-stat-value">
-                                    {formatWeight(Number(itemData.WEIGHT), weightUnit)}
+                                    {formatWeight(Number(itemData.WEIGHT) || 0, weightUnit)}
                                     {previewData.WEIGHT !== itemData.WEIGHT && (
                                         <span className="mod-stat-change">
                                             {previewData.WEIGHT > itemData.WEIGHT ? '+' : ''}
@@ -404,7 +415,7 @@ function ModifyItemPopup({ onClose, characterItem, onApply }: Readonly<ModifyIte
                             <div className="mod-stat">
                                 <span className="mod-stat-label">{t('weight')}</span>
                                 <span className="mod-stat-value">
-                                    {formatWeight(Number(itemData.WEIGHT), weightUnit)}
+                                    {formatWeight(Number(itemData.WEIGHT) || 0, weightUnit)}
                                     {previewData.WEIGHT !== itemData.WEIGHT && (
                                         <span className="mod-stat-change">
                                             {previewData.WEIGHT > itemData.WEIGHT ? '+' : ''}

@@ -9,7 +9,7 @@ import { EFFECT_OUTCOMES } from '@/app/dice/D6Popup.tsx';
 import { CreatureType, getHitLocationFromRoll, rollD20 } from '@/app/dice/diceUtils.ts';
 import { SoundManager } from '@/services/SoundManager.ts';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
-import { isCloseCombat } from '@/features/item/utils.ts';
+import { canBuyDamageWithAp, isCloseCombat } from '@/features/item/utils.ts';
 import { getNpcDamageDice, parseEffect, type NpcWeapon } from '@/features/overseer/npc.ts';
 import { useOverseerAp } from '@/app/overseer/combat/combatAp.ts';
 import { getWeaponLabel } from '@/app/overseer/combat/weaponLabel.ts';
@@ -22,7 +22,7 @@ export interface NpcDamagePopupProps {
 }
 
 /** Melee attacks may buy up to 3 more d6 with AP, one each. */
-const MAX_MELEE_EXTRA = 3;
+const MAX_AP_DICE = 3;
 
 type Die = number | '?';
 
@@ -31,13 +31,14 @@ const rollD6 = () => Math.floor(Math.random() * 6) + 1;
 /**
  * An NPC's damage roll. NPCs track no ammo, so a ranged attack adds no dice and has no Burst,
  * except once per combat when the NPC lets rip (Fire Rate in d6, twice for Gatling, Burst free).
- * A melee attack may buy up to 3 d6 with the Overseer's AP.
+ * A melee or thrown attack may buy up to 3 d6 with the Overseer's AP.
  */
 function NpcDamagePopup({ weapon, meleeBonus, onClose }: Readonly<NpcDamagePopupProps>) {
     const { t } = useTranslation();
     const pool = useOverseerAp();
 
     const isMelee = isCloseCombat(weapon.category);
+    const canBuyDice = canBuyDamageWithAp(weapon.category, weapon.qualities);
     const canLetRip = !isMelee && weapon.fireRate > 0;
     const [letRip, setLetRip] = useState(false);
     const [extra, setExtra] = useState(0);
@@ -50,7 +51,7 @@ function NpcDamagePopup({ weapon, meleeBonus, onClose }: Readonly<NpcDamagePopup
     const baseCount = getNpcDamageDice(weapon, { meleeBonus, letRip });
     const hasRolled = dice !== null;
     const shown: Die[] =
-        dice ?? new Array<Die>(baseCount + (isMelee ? MAX_MELEE_EXTRA : 0)).fill('?');
+        dice ?? new Array<Die>(baseCount + (canBuyDice ? MAX_AP_DICE : 0)).fill('?');
 
     // Burst only when letting rip; every other effect of the weapon applies
     const effects = weapon.effects
@@ -276,7 +277,7 @@ function NpcDamagePopup({ weapon, meleeBonus, onClose }: Readonly<NpcDamagePopup
                 </div>
             </div>
 
-            {isMelee && (
+            {canBuyDice && (
                 <>
                     <hr className="dice-popup__divider" />
                     <div className="dice-popup__costs dice-popup__costs--close">

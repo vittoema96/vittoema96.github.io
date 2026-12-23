@@ -82,7 +82,10 @@ const WEAPON_QUALITY_FAMILIES = optionFamilies(
     Object.values(compiledData.weapon)
         .flatMap(weapon => weapon.QUALITIES)
         .filter(
-            quality => quality !== 'qualityMrHandyOnly' && !quality.startsWith('qualitySpecial'),
+            quality =>
+                !['qualityMrHandyOnly', 'qualityRobotOnly', 'qualitySelfDestruct'].includes(
+                    quality,
+                ) && !quality.startsWith('qualitySpecial'),
         ),
 );
 const WEAPON_EFFECT_FAMILIES = optionFamilies(

@@ -108,9 +108,9 @@ export function opposedResult(mine: number, theirs: number): GamblingResult {
 }
 
 /**
- * Caps change when the game is settled: the stake lost, or on a win the stake again (×2) plus the
- * Double Down winnings (×3, ×3.5, ×3.75); The Pot is one more stake, which AP cannot raise;
- * nothing on a tie.
+ * Caps change when the game is settled: the stake lost, or on a win the Double Down winnings (none
+ * without AP: a pass only breaks even); The Pot is one more stake, which AP cannot raise; nothing
+ * on a tie.
  */
 export function gamblingResult(
     stake: number,
@@ -124,7 +124,7 @@ export function gamblingResult(
     if (result === 'lost') {
         return -stake;
     }
-    return pot ? stake : stake + doubleDownWinnings(stake, doubleDowns);
+    return pot ? stake : doubleDownWinnings(stake, doubleDowns);
 }
 
 /**

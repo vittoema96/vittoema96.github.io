@@ -130,6 +130,7 @@
     "weapon127mmPistol": {
         "en": "12.7mm Pistol",
         "it": "Pistola 12.7mm",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "A heavy-duty single-shot weapon with exceptional stopping power. Most known examples are believed to have been imported from overseas before the war. Given the weapon’s punishing recoil, it can be tricky to use for those not prepared for its kick.",
             "it": "Un'arma pesante a colpo singolo, con una potenza d'arresto eccezionale. Si ritiene che la maggior parte degli esemplari noti sia stata importata dall'estero prima della guerra. Dato il rinculo violento dell'arma, può essere difficile da usare per chi non è preparato al suo contraccolpo."
@@ -138,6 +139,7 @@
     "weapon127mmSmg": {
         "en": "12.7mm SMG",
         "it": "Mitragliatrice 12.7mm",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "An uncommon mixture of compact weapon and large-caliber round, the 12.7mm submachine gun features an unconventional top-mounted magazine, lying parallel to the weapon’s barrel. While small and lightweight itself, the weapon’s recoil and rate of fire can make it tricky to handle.",
             "it": "Una combinazione insolita di arma compatta e proiettile di grosso calibro: la mitragliatrice 12.7mm ha un caricatore insolito montato sopra, parallelo alla canna. Pur essendo piccola e leggera, il rinculo e la cadenza di fuoco dell'arma possono renderla difficile da gestire."
@@ -170,6 +172,7 @@
     "weapon9mmPistol": {
         "en": "9mm Pistol",
         "it": "Pistola 9mm",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "A common sight in the California and Mojave Wastelands and used as a standard sidearm by the New California Republic Army, this model of 9mm autoloader handgun was manufactured in vast quantities before the Great War. Its light weight, ease of handling, and common ammunition makes it a popular choice for personal defense, or as a backup weapon. However, the sturdy design doesn’t lend itself as well to modifications as other common weapons.",
             "it": "Comune nelle Zone Contaminate della California e del Mojave, usata come pistola d'ordinanza dall'Esercito della Repubblica della Nuova California, questo modello di pistola semiautomatica da 9mm fu prodotto in enormi quantità prima della Grande Guerra. Il suo peso leggero, la facilità di impugnatura e le munizioni comuni la rendono una scelta popolare per l'autodifesa o come arma di riserva. Il design robusto, però, non si presta alle modifiche come altre armi comuni."
@@ -258,6 +261,7 @@
     "weapon44Pistol": {
         "en": ".44 Pistol",
         "it": "Pistola .44",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "The .44 pistol is a double-action revolver, chambered to use the .44 Magnum cartridge. It's a powerful gun, though not as customizable as other handguns. Due to their simple, rugged design, they're prized by their owners, but not so uncommon as to be truly rare.",
             "it": "La pistola .44 è un revolver a doppia azione, pensato per utilizzare proiettili .44 Magnum. Si tratta di un’arma potente, ma non personalizzabile quanto altre rivoltelle. Il loro design semplice e robusto le rende preziose agli occhi dei proprietari, ma non è così difficile vederne una da poterla definire davvero rara."
@@ -266,6 +270,7 @@
     "weaponGaussPistol": {
         "en": "Gauss Pistol",
         "it": "Pistola Gauss",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "A handheld alternative to a full-sized gauss rifle. Despite its small size, it maintains formidable stopping power over considerable distances, and in the hands of a skilled user, it can bring down even the most durable foes.",
             "it": "Un'alternativa portatile al fucile gauss a grandezza naturale. Nonostante le dimensioni ridotte, mantiene una potenza d'arresto formidabile su distanze considerevoli e, in mano a un utente esperto, può abbattere anche i nemici più resistenti."
@@ -298,6 +303,7 @@
     "weaponPipeGun": {
         "en": "Pipe Gun",
         "it": "Pistola Artigianale",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "A crude, homemade weapon, normally seen in the hands of those who can’t make, buy, or scavenge anything better, pipe guns are crude and somewhat unreliable, but effective enough. The most common form of pipe gun is a simple little semi-auto handgun, chambered for the common .38 round, but enterprising (or desperate) souls have been known to modify these guns for automatic fire or precision sniping. Any Stock mods replace “Gun” with “Rifle” in the weapon’s name.",
             "it": "Primitive, fatte in casa, normalmente impiegate da chi non può costruire, comprare o razziare nulla di meglio, le pistole artigianali sono rozze e alquanto inaffidabili, ma efficaci quanto basta. Quelle più comuni assomigliano a delle piccole semiautomatiche, fatte per ospitare delle comuni munizioni .38... ma si sa che ci sono stati degli ardimentosi (o disperati) che le hanno modificate per farle diventare automatiche o di precisione. Ogni mod al Calcio cambia la parola “Pistola” nel nome dell’arma in “Fucile”."
@@ -338,6 +344,7 @@
     "weaponLightMachineGun": {
         "en": "Light Machine Gun",
         "it": "Mitragliatrice Leggera",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "The light machine gun is built to provide heavy firepower in a package not much larger than a typical rifle. While certainly heavier and more cumbersome than an assault rifle, it maintains a high rate of fire and can be easily modified with parts used by a variety of similar weapons, allowing the user to customize their fire support.",
             "it": "La mitragliatrice leggera è costruita per offrire una grande potenza di fuoco in un corpo non molto più grande di un fucile tipico. Certo è più pesante e ingombrante di un fucile d'assalto, ma mantiene un'alta cadenza di fuoco ed è facilmente modificabile con componenti usati da una varietà di armi simili, permettendo a chi la usa di personalizzare il proprio supporto di fuoco."
@@ -354,6 +361,7 @@
     "weaponSubmachineGun": {
         "en": "Submachine Gun",
         "it": "Mitragliatrice",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "These submachine guns were an old design, even before the War, and while they’re hideously inaccurate, their rate-of-fire means you don’t need to be accurate.",
             "it": "Le mitragliatrici erano armi vecchie anche prima della Guerra e, sebbene siano mostruosamente imprecise, la loro Cadenza di Fuoco rende inutile la mira."
@@ -402,6 +410,7 @@
     "weapon10mmPistol": {
         "en": "10mm Pistol",
         "it": "Pistola 10mm",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "Small, dependable, reasonably powerful, and widely available, the 10mm pistol has been a staple of wasteland combat since the bombs first fell. Its versatility and potential for customization mean that a well-looked-after 10mm pistol will keep its owner safe for a long time.",
             "it": "Piccola, affidabile, abbastanza potente e facilmente reperibile, la pistola 10mm è una costante nei combattimenti nella Zona Contaminata sin dal momento in cui caddero le prime bombe. La sua versatilità e il potenziale di personalizzazione implicano che una pistola 10mm ben tenuta terrà a sua volta il proprietario al sicuro per molto tempo."
@@ -437,6 +446,14 @@
         "_description": {
             "en": "Maria is a distinctive and stylish custom 9mm pistol used by Benny. The metalwork has been engraved with detailed patterns, with a pearl finish on the weapon's stock. A different religious figure has been painted on either side of this pearl, finishing to complete the style that oozes from this gun. Outside of aesthetics, Maria improves upon the average 9mm pistol in every single way. Special: After Maria is used to make an attack, if you spent any Luck points to re-roll dice, roll 1 CD; on an Effect, regain one spent Luck point.",
             "it": "Maria è un'elegante pistola 9mm personalizzata, inconfondibile, usata da Benny. Le parti in metallo sono incise con motivi elaborati e l'impugnatura ha una finitura in madreperla, su ciascun lato della quale è dipinta una diversa figura religiosa, a completare lo stile che trasuda da quest'arma. Estetica a parte, Maria è migliore della normale pistola 9mm sotto ogni aspetto. Speciale: dopo aver usato Maria per effettuare un attacco, se hai speso punti Fortuna per ritirare dei dadi, tira 1 DC; se ottieni un Effetto, recuperi un punto Fortuna speso."
+        }
+    },
+    "weaponSmokeClaw": {
+        "en": "Smoke Claw",
+        "it": "Artiglio Fumogeno",
+        "_description": {
+            "en": "A robot claw with a launcher in the palm: it works as a hand and fires gas grenades. Only robots can use this weapon.",
+            "it": "Un artiglio robotico con un lanciatore nel palmo: funziona come una mano e spara granate a gas. Solo i robot possono usare quest'arma."
         }
     }
 }

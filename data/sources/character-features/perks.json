@@ -1051,8 +1051,8 @@
         "en": "Quick Hands",
         "it": "Mani Veloci",
         "_description": {
-            "en": "You can reload firearms faster. When you make a ranged attack, you may spend 2 AP to double the Fire Rate of your gun for that attack.",
-            "it": "Puoi ricaricare le armi da fuoco più in fretta. Quando fai un attacco a distanza, puoi spendere 2 PA per raddoppiare la Cadenza di Fuoco della tua arma per quell'attacco."
+            "en": "You can reload firearms faster. When you make a ranged attack, you may spend 2 AP to increase the Fire Rate of your gun by +2 for that attack.",
+            "it": "Puoi ricaricare le armi da fuoco più in fretta. Quando fai un attacco a distanza, puoi spendere 2 PA per aumentare di +2 la Cadenza di Fuoco della tua arma per quell'attacco."
         }
     },
     "perkRadResistant": {

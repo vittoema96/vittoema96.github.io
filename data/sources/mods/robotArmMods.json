@@ -10,5 +10,17 @@
             "en": "{{name}} Arm",
             "it": "Arto {{name}}"
         }
+    },
+    "modRobotBuiltIn": {
+        "en": "Built-In (Robot)",
+        "it": "Integrata (Robot)",
+        "_description": {
+            "en": "The weapon is built into a robot's body: only a robot can use it, it needs only one arm and it weighs nothing.",
+            "it": "L'arma è integrata nel corpo di un robot: solo un robot può usarla, richiede un solo arto e non ha peso."
+        },
+        "_descriptor": {
+            "en": "Built-In {{name}}",
+            "it": "{{name}} Integrat[o/a]"
+        }
     }
 }

@@ -16,7 +16,7 @@ import { isType, isUnacquirable, getItemDefinition } from '@/features/item/utils
 import { hasApparelConflict } from '@/features/item/apparel.ts';
 import { getModdedItemData } from '@/features/item/effects.ts';
 import { getFeatSelection } from '@/features/character/feats/featSelection.ts';
-import { canEquipApparel } from '@/features/character/calculations/equipment.ts';
+import { canEquipApparel, getRobotPartIds } from '@/features/character/calculations/equipment.ts';
 import {
     canMountPowerArmorPiece,
     isFrameWorn,
@@ -68,6 +68,14 @@ export const MAX_RECEIVED_TRANSFERS = 200;
 export type TransferItem =
     | Omit<CharacterItem, 'uid' | 'equipped' | 'side' | 'grantedBy'>
     | Omit<CustomItem, 'uid'>;
+
+/**
+ * True for items the player can sell or delete. Unacquirable items cannot, nor can items a feat
+ * grants (robot arms): the grant would add them back.
+ */
+export function canDiscardItem(item: CharacterItem | CustomItem): boolean {
+    return !('id' in item) || (!item.grantedBy && !isUnacquirable(item.id));
+}
 
 /** True for items that can move to another character (not granted by a feat, not unacquirable). */
 export function canTransferItem(item: CharacterItem | CustomItem): boolean {
@@ -396,7 +404,7 @@ export function setRobotPlating(
     mods: string[],
     plating: string | undefined,
 ): Pick<RawCharacter, 'items'> {
-    const bodyParts = new Set<string>(getFeatSelection(save).origin.bodyParts);
+    const robotPartIds = getRobotPartIds(getFeatSelection(save).origin);
     const isPlating = (modId: string) => {
         const modData = mod[modId];
         return isType(modData, 'mod') && modData.CATEGORY === 'modSlotRobotPlating';
@@ -406,7 +414,7 @@ export function setRobotPlating(
             if (item.uid === partUid) {
                 return { ...item, mods };
             }
-            if (!bodyParts.has(item.id)) {
+            if (!robotPartIds.has(item.id)) {
                 return item;
             }
             const preserved = item.mods.filter(modId => !isPlating(modId));

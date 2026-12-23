@@ -707,8 +707,8 @@
     "en": "Part of the Family",
     "it": "Parte della Famiglia",
     "_description": {
-      "en": "Choose one of the Three Families: The Chairmen, The White Glove Society, or The Omertas. You gain a Friendly Reputation with that family, room and board in its casino when required, and its protection and services in New Vegas while you remain in good standing. The Chairmen: once per scene, you may re-roll a single d20 on one CHA-based skill test. Omertas: chems you administer to other characters increase their Addictive quality by 1 (or gain Addictive 1). White Glove Society: food you prepare at a Cooking Station heals an additional 1 HP, and you gain one additional meat when you butcher a corpse; CHA-based skill tests involving non-members increase their complication range by 1.",
-      "it": "Scegli una delle Tre Famiglie (i Chairmen, la White Glove Society o gli Omertas). Ottieni una reputazione Amichevole presso di essa, vitto e alloggio nel casinò corrispondente quando necessario e la sua protezione e i suoi servizi a New Vegas finché resti in buoni rapporti con la famiglia. Chairmen: una volta per scena puoi rilanciare un d20 in una prova di abilità basata su CAR. Omertas: le sostanze che somministri ad altri personaggi aumentano di 1 il loro valore di dipendenza (se non creano dipendenza, ottengono valore di dipendenza 1). White Glove Society: il cibo che prepari a una Stazione di Cucina cura 1 HP aggiuntivo e ottieni un pezzo di carne in più quando maceli un cadavere; le prove di abilità basate su CAR che coinvolgono chi non è membro della White Glove Society aumentano di 1 l'intervallo di complicazione."
+      "en": "Choose one of the Three Families: The Chairmen, The White Glove Society, or The Omertas. You gain a Friendly Reputation with that family, room and board in its casino when required, and its protection and services in New Vegas while you remain in good standing.",
+      "it": "Scegli una delle Tre Famiglie (i Chairmen, la White Glove Society o gli Omertas). Ottieni una reputazione Amichevole presso di essa, vitto e alloggio nel casinò corrispondente quando necessario e la sua protezione e i suoi servizi a New Vegas finché resti in buoni rapporti con la famiglia."
     }
   },
   "traitMoreThanHuman_tagSkill": {
@@ -902,5 +902,221 @@
   "traitMoreThanHuman": {
     "en": "More Than Human",
     "it": "Più che Umano"
+  },
+  "traitRobotArmClaw": {
+    "en": "Claw",
+    "it": "Artiglio",
+    "_benefit": {
+      "en": "One arm ends in an opposable claw: you can handle objects and make unarmed attacks (3 CD Physical damage).",
+      "it": "Un braccio termina con un artiglio opponibile: puoi manipolare oggetti ed effettuare attacchi senza armi (3 DC danni Fisici)."
+    }
+  },
+  "traitRobotArmLaserClaw": {
+    "en": "Claw with Laser Gun",
+    "it": "Artiglio con Pistola Laser",
+    "_benefit": {
+      "en": "One arm ends in an opposable claw (3 CD Physical damage) with a laser gun built into it.",
+      "it": "Un braccio termina con un artiglio opponibile (3 DC danni Fisici) con una pistola laser integrata."
+    }
+  },
+  "traitRobotArmCryojet": {
+    "en": "Cryojet",
+    "it": "Criojet",
+    "_benefit": {
+      "en": "One arm fires a jet of cryogenic spray that uses cryo cells: 3 CD Energy damage, Burst and Freeze.",
+      "it": "Un braccio spara un getto criogenico che usa criocelle: 3 DC danni da Energia, Raffica e Congelamento."
+    }
+  },
+  "traitRobotArmShockHand": {
+    "en": "Shock Hand",
+    "it": "Mano Elettrica",
+    "_benefit": {
+      "en": "One arm ends in a charged defibrillator for unarmed attacks (4 CD Energy damage). That hand cannot handle objects that need fine dexterity.",
+      "it": "Un braccio termina con un defibrillatore carico per attacchi senza armi (4 DC danni da Energia). Quella mano non può manipolare oggetti che richiedono destrezza fine."
+    }
+  },
+  "traitRobotArmSmokeClaw": {
+    "en": "Smoke Claw",
+    "it": "Artiglio Fumogeno",
+    "_benefit": {
+      "en": "One arm ends in a claw that works as a hand (3 CD Physical damage) and fires gas grenades (4 CD Persistent Poison damage, Blast).",
+      "it": "Un braccio termina con un artiglio che funziona come una mano (3 DC danni Fisici) e spara granate a gas (4 DC danni da Veleno Persistenti, Esplosiva)."
+    }
+  },
+  "traitRobotArmLaserGun": {
+    "en": "Laser Gun",
+    "it": "Pistola Laser",
+    "_benefit": {
+      "en": "A laser gun is built into one of your arms.",
+      "it": "Una pistola laser è integrata in uno dei tuoi bracci."
+    }
+  },
+  "traitRobotArmFlamer": {
+    "en": "Flamer",
+    "it": "Lanciafiamme",
+    "_benefit": {
+      "en": "A flamer replaces one of your claws.",
+      "it": "Un lanciafiamme sostituisce uno dei tuoi artigli."
+    }
+  },
+  "traitRobotArmTeslaRifle": {
+    "en": "Tesla Rifle",
+    "it": "Fucile Tesla",
+    "_benefit": {
+      "en": "A Tesla rifle replaces one of your claws.",
+      "it": "Un fucile Tesla sostituisce uno dei tuoi artigli."
+    }
+  },
+  "traitRobotArmSledgehammer": {
+    "en": "Sledgehammer",
+    "it": "Martello Demolitore",
+    "_benefit": {
+      "en": "A sledgehammer replaces one of your claws.",
+      "it": "Un martello demolitore sostituisce uno dei tuoi artigli."
+    }
+  },
+  "traitRobotArmConstructionClaws": {
+    "en": "Construction Claw",
+    "it": "Artiglio da Costruzione",
+    "_benefit": {
+      "en": "One arm ends in a construction claw: unarmed attacks with 4 CD Breaking Physical damage, plus the +1 CD of your origin.",
+      "it": "Un braccio termina con un artiglio da costruzione: attacchi senza armi con 4 DC danni Fisici Dirompenti, più il +1 DC della tua origine."
+    }
+  },
+  "traitRobotArmAxe": {
+    "en": "Axe",
+    "it": "Ascia",
+    "_benefit": {
+      "en": "An axe replaces one of your claws (3 CD Piercing 1 Physical damage).",
+      "it": "Un'ascia sostituisce uno dei tuoi artigli (3 DC danni Fisici Penetranti 1)."
+    }
+  },
+  "traitRobotArmBaton": {
+    "en": "Baton",
+    "it": "Manganello",
+    "_benefit": {
+      "en": "A baton replaces one of your claws.",
+      "it": "Un manganello sostituisce uno dei tuoi artigli."
+    }
+  },
+  "traitRobotArmRailwayRifle": {
+    "en": "Railway Rifle",
+    "it": "Fucile Sparachiodi",
+    "_benefit": {
+      "en": "A railway rifle replaces one of your claws.",
+      "it": "Un fucile sparachiodi sostituisce uno dei tuoi artigli."
+    }
+  },
+  "traitProtectOrDestroy_selfDestruct": {
+    "en": "Protect or Destroy: Self-Destruct",
+    "it": "Proteggere o Distruggere: Autodistruzione",
+    "_description": {
+      "en": "You can explode: a ranged attack with END + Explosives, 6 CD Energy damage, Blast, at Close range. You are destroyed and cannot be repaired.",
+      "it": "Puoi esplodere: un attacco a distanza con COS + Esplosivi, 6 DC danni da Energia, Esplosiva, a gittata Ravvicinata. Vieni distrutto e non puoi essere riparato."
+    }
+  },
+  "traitTheChainThatBreaks": {
+    "en": "The Chain that Breaks",
+    "it": "La Catena Che Si Spezza"
+  },
+  "traitTheChainThatBreaks_tagSkill": {
+    "en": "The Chain that Breaks: Additional Tag Skill",
+    "it": "La Catena Che Si Spezza: Specialità Aggiuntiva",
+    "_benefit": {
+      "en": "You gain one additional Tag skill, chosen from Energy Weapons, Science, or Repair.",
+      "it": "Ottieni una specialità aggiuntiva, scelta tra Armi a Energia, Scienza o Riparare."
+    }
+  },
+  "traitTheChainThatBreaks_salvage": {
+    "en": "The Chain that Breaks: Salvage",
+    "it": "La Catena Che Si Spezza: Recupero",
+    "_description": {
+      "en": "You gain an additional 1d20 junk and can spend 1 AP up to 3 times for 1 Uncommon material per AP spent. You can make one additional roll on the loot table without having to spend AP.",
+      "it": "Ottieni 1d20 materiali aggiuntivi e puoi spendere 1 PA fino a 3 volte per ottenere 1 materiale Non Comune per ogni PA speso. Puoi effettuare un tiro aggiuntivo sulla tabella del bottino senza spendere PA."
+    }
+  },
+  "traitUnitedWeStand": {
+    "en": "United We Stand",
+    "it": "Uniti Resistiamo"
+  },
+  "traitUnitedWeStand_tagSkill": {
+    "en": "United We Stand: Additional Tag Skill",
+    "it": "Uniti Resistiamo: Specialità Aggiuntiva",
+    "_benefit": {
+      "en": "You gain one additional Tag skill, chosen from Energy Weapons or Small Guns.",
+      "it": "Ottieni una specialità aggiuntiva, scelta tra Armi a Energia e Armi Leggere."
+    }
+  },
+  "traitUnitedWeStand_combat": {
+    "en": "United We Stand: Combat",
+    "it": "Uniti Resistiamo: Combattimento",
+    "_description": {
+      "en": "Your Damage Resistance is increased by +1 while in cover, and you deal +1 CD damage while you and your companions are outnumbered.",
+      "it": "La tua Resistenza ai Danni aumenta di +1 quando sei in copertura e infliggi +1 DC danni quando tu e i tuoi compagni siete in inferiorità numerica."
+    }
+  },
+  "traitUnitedWeStand_settlements": {
+    "en": "United We Stand: Settlements",
+    "it": "Uniti Resistiamo: Insediamenti",
+    "_description": {
+      "en": "Trade caravan posts in your settlements attract traders every 5 days rather than 7. Settlements you establish have a base Defense resource of 4.",
+      "it": "Le postazioni per carovane nei tuoi insediamenti attirano mercanti ogni 5 giorni invece di 7. Gli insediamenti che fondi hanno una risorsa Difesa di base pari a 4."
+    }
+  },
+  "traitRadSponge": {
+    "en": "Rad Sponge",
+    "it": "Spugna di Radiazioni"
+  },
+  "traitRadSponge_extraPerk": {
+    "en": "Rad Sponge: Extra Perk",
+    "it": "Spugna di Radiazioni: Talento Extra",
+    "_benefit": {
+      "en": "You gain an extra perk at level 1.",
+      "it": "Ottieni un talento aggiuntivo al livello 1."
+    }
+  },
+  "traitRadSponge_radiationResistance": {
+    "en": "Rad Sponge: Radiation Resistance",
+    "it": "Spugna di Radiazioni: Resistenza alle Radiazioni",
+    "_benefit": {
+      "en": "Your base Radiation damage resistance is 1 and can be increased further by armor and perks.",
+      "it": "La tua resistenza di base ai danni da Radiazioni è 1 e può essere aumentata ulteriormente da armature e talenti."
+    }
+  },
+  "traitRadSponge_radiationPoints": {
+    "en": "Rad Sponge: Radiation Points",
+    "it": "Spugna di Radiazioni: Punti Radiazione",
+    "_description": {
+      "en": "Once per scene, when someone in Close range to you would suffer Radiation damage, you can choose to take it instead. Whenever you suffer Radiation damage (minimum of 0), gain one Radiation Point, up to a maximum of 5. When you hit with a melee attack, you may spend them: each point deals an additional 2 CD Radiation damage, applied separately after the attack's normal damage. When you sleep, you lose 1 Radiation Point.",
+      "it": "Una volta per scena, quando qualcuno a gittata Ravvicinata da te subirebbe danni da Radiazioni, puoi scegliere di subirli al suo posto. Ogni volta che subisci danni da Radiazioni (minimo 0), ottieni un Punto Radiazione, fino a un massimo di 5. Quando colpisci con un attacco in mischia puoi spenderli: ogni punto infligge 2 DC danni da Radiazioni aggiuntivi, applicati separatamente dopo i danni normali dell'attacco. Quando dormi, perdi 1 Punto Radiazione."
+    }
+  },
+  "traitFamilyChairmen": {
+    "en": "The Chairmen",
+    "it": "I Chairmen",
+    "_benefit": {
+      "en": "Once per scene, you may re-roll a single d20 on one CHA-based skill test.",
+      "it": "Una volta per scena puoi rilanciare un d20 in una prova di abilità basata su CAR."
+    }
+  },
+  "traitFamilyOmertas": {
+    "en": "The Omertas",
+    "it": "Gli Omertas",
+    "_benefit": {
+      "en": "Chems you administer to other characters increase their Addictive quality by 1. If they do not have an Addictive quality, they gain Addictive 1.",
+      "it": "Le sostanze che somministri ad altri personaggi aumentano di 1 il loro valore di dipendenza. Se non creano dipendenza, ottengono valore di dipendenza 1."
+    }
+  },
+  "traitFamilyWhiteGloveSociety": {
+    "en": "The White Glove Society",
+    "it": "La White Glove Society",
+    "_benefit": {
+      "en": "Food you prepare at a Cooking Station heals an additional 1 HP. When you butcher a corpse to gain meat, you gain one additional meat.",
+      "it": "Il cibo che prepari a una Stazione di Cucina cura 1 HP aggiuntivo. Quando macelli un cadavere per ottenere carne, ne ottieni un pezzo in più."
+    },
+    "_penalty": {
+      "en": "CHA-based skill tests involving non-members increase their complication range by 1.",
+      "it": "Le prove di abilità basate su CAR che coinvolgono chi non è membro aumentano di 1 l'intervallo di complicazione."
+    }
   }
 }

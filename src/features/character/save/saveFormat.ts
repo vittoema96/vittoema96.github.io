@@ -41,7 +41,7 @@ export function toStoredSave(save: RawCharacter): RawCharacter {
  * 7 (2026-12-21): saved dogs keep their assigned points after the MIND baseline fix.
  * 8 (2026-12-21): Mr Handy's arm injuries per arm (an injury on all the arms moves to arm 1).
  */
-export const SAVE_VERSION = 8;
+export const SAVE_VERSION = 9;
 
 // Fills all missing special with value 4. Validates 4 <= SPECIAL <= 12
 const SpecialMapSchema = z.object(

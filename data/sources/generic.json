@@ -416,8 +416,8 @@
         "it": "Ogni nemico extra a portata subisce anch'esso tutti i danni dell'attacco. Ognuno costa PA pari alla sua Difesa."
     },
     "confirmQuickHands": {
-        "en": "The weapon's Fire Rate is doubled for this attack.",
-        "it": "La Cadenza di Fuoco dell'arma raddoppia per questo attacco."
+        "en": "The weapon's Fire Rate increases by +2 for this attack.",
+        "it": "La Cadenza di Fuoco dell'arma aumenta di +2 per questo attacco."
     },
     "confirmDisarm": {
         "en": "The opponent drops one weapon they are holding.",
@@ -1167,6 +1167,10 @@
         "en": "Physical",
         "it": "Fisici"
     },
+    "drPoison": {
+        "en": "Poison DR",
+        "it": "RD Veleno"
+    },
     "physicalRes": {
         "en": "Physical Res",
         "it": "Res. Fisica"
@@ -1362,10 +1366,6 @@
     "robotPartArm3": {
         "en": "Arm 3",
         "it": "Braccio 3"
-    },
-    "robotPartWheel": {
-        "en": "Wheel",
-        "it": "Ruota"
     },
     "roll": {
         "en": "Roll",
@@ -2894,5 +2894,25 @@
     "combatCreatureSkillsHint": {
         "en": "Melee and Guns are always Specialties. Leave Guns empty for a creature without ranged attacks.",
         "it": "Mischia e Proiettile sono sempre Specialità. Lascia vuoto Proiettile per una creatura senza attacchi a distanza."
+    },
+    "bookCorebook": {
+        "en": "Core Rulebook",
+        "it": "Manuale Base"
+    },
+    "bookSettlers": {
+        "en": "Settler's Guide",
+        "it": "Settler's Guide"
+    },
+    "bookWanderers": {
+        "en": "Wanderer's Guide",
+        "it": "Wanderer's Guide"
+    },
+    "bookRoyalFlush": {
+        "en": "Royal Flush",
+        "it": "Royal Flush"
+    },
+    "bookNewVegas": {
+        "en": "New Vegas",
+        "it": "New Vegas"
     }
 }

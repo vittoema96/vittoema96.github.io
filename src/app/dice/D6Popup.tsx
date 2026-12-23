@@ -13,7 +13,7 @@ import Stepper from '@/shared/ui/Stepper.tsx';
 import useDice from '@/app/dice/useDice.ts';
 import { D6Dice } from '@/app/dice/dice.tsx';
 
-import { isCloseCombat } from '@/features/item/utils.ts';
+import { canBuyDamageWithAp, isCloseCombat } from '@/features/item/utils.ts';
 import { useWeaponStats } from '@/app/dice/useWeaponStats.ts';
 import { consumeAmmo } from '@/features/character/save/inventoryOps.ts';
 import { getWeaponAmmoCount } from '@/features/character/calculations/inventory.ts';
@@ -77,7 +77,6 @@ function D6Popup({
     const { itemData, damageBonus, fireRateBonus, ammoCount, ammoPerShot, legendaryMods } =
         weaponStats;
 
-    const fireRateNum = Number(itemData.FIRE_RATE) || 0;
     const ammoStep = roller ? 0 : ammoPerShot;
 
     // Checks on EFFECTS and QUALITIES
@@ -94,6 +93,23 @@ function D6Popup({
     const isAccurate = itemData.QUALITIES.includes('qualityAccurate');
     const canRerollHitLocation = itemData.REROLL_HIT_LOCATION === true;
 
+    // Perk and quality buttons for this character & weapon, and how often each was used
+    const rollActions = useMemo(() => {
+        if (roller) {
+            return [];
+        } // Popups used by "roller" mode never show perk buttons
+        return [...getRollActions(character), ...ITEM_ROLL_ACTIONS].filter(action =>
+            action.isApplicable(character, itemData),
+        );
+    }, [character, itemData, roller]);
+    const [actionUsages, setActionUsages] = useState<Record<string, number>>({});
+    // Actions used before the roll that raise the Fire Rate (Quick Hands)
+    const actionFireRate = rollActions.reduce(
+        (total, action) => total + (actionUsages[action.id] ? (action.fireRateAdd ?? 0) : 0),
+        0,
+    );
+    const fireRateNum = (Number(itemData.FIRE_RATE) || 0) + actionFireRate;
+
     // User-selectable extra hits type for Accurate + Aimed
     const canChooseExtraHitsType =
         !isCloseCombat(itemData.CATEGORY) && //
@@ -102,7 +118,7 @@ function D6Popup({
         fireRateNum > 0;
 
     // Extra dice: AP or AMMO cost?
-    const defaultExtraHitType = isCloseCombat(itemData.CATEGORY)
+    const defaultExtraHitType = canBuyDamageWithAp(itemData.CATEGORY, itemData.QUALITIES)
         ? 'ap'
         : fireRateNum > 0
           ? 'ammo'
@@ -115,55 +131,24 @@ function D6Popup({
         ? (extraHitTypeChoice ?? defaultExtraHitType)
         : defaultExtraHitType;
 
-    // Perk and quality buttons for this character & weapon, and how often each was used
-    const rollActions = useMemo(() => {
-        if (roller) {
-            return [];
-        } // Popups used by "roller" mode never show perk buttons
-        return [...getRollActions(character), ...ITEM_ROLL_ACTIONS].filter(action =>
-            action.isApplicable(character, itemData),
-        );
-    }, [character, itemData, roller]);
-    const [actionUsages, setActionUsages] = useState<Record<string, number>>({});
-    // Actions used before the roll that multiply the Fire Rate (Quick Hands)
-    const fireRateMultiplier = rollActions.reduce(
-        (multiplier, action) =>
-            action.fireRateMultiplier && actionUsages[action.id]
-                ? multiplier * action.fireRateMultiplier
-                : multiplier,
-        1,
-    );
-
     // Number of Damage dice
-    const diceCount = itemData.DAMAGE_RATING + damageBonus;
+    // A sneak attack gives Vicious, or +2 CD when the weapon already has it (Corebook p.29)
+    const sneakAttackDice = hasSneakAttack && hasWeaponVicious ? 2 : 0;
+    const diceCount = itemData.DAMAGE_RATING + damageBonus + sneakAttackDice;
 
     // Number of Extra dice
     const extraDiceCount = useMemo(() => {
         if (roller) {
             return 0;
         }
-        if (isCloseCombat(itemData.CATEGORY)) {
-            return 3; // Melee always has 3 extra dice (AP)
-        }
         if (extraHitsType === 'ammo') {
-            return Math.max(
-                0,
-                (fireRateNum + fireRateBonus) * fireRateMultiplier * (isGatling ? 2 : 1),
-            );
+            return Math.max(0, (fireRateNum + fireRateBonus) * (isGatling ? 2 : 1));
         }
         if (extraHitsType === 'ap') {
             return 3;
         }
         return 0;
-    }, [
-        roller,
-        itemData.CATEGORY,
-        extraHitsType,
-        fireRateNum,
-        fireRateBonus,
-        fireRateMultiplier,
-        isGatling,
-    ]);
+    }, [roller, extraHitsType, fireRateNum, fireRateBonus, isGatling]);
 
     // State
     const [hasRolled, setHasRolled] = useState(false);
@@ -247,13 +232,8 @@ function D6Popup({
 
     const getBaseDamage = () => getEffectCount() + getDamage1Count() + getDamage2Count() * 2;
 
-    // Vicious: +1 damage per effect; a sneak attack gives Vicious, or +2 more if the weapon has it
-    const getViciousBonus = () => {
-        if (!hasWeaponVicious && !hasSneakAttack) {
-            return 0;
-        }
-        return getEffectCount() + (hasSneakAttack && hasWeaponVicious ? 2 : 0);
-    };
+    // Vicious (from the weapon or a sneak attack): +1 damage per effect
+    const getViciousBonus = () => (hasWeaponVicious || hasSneakAttack ? getEffectCount() : 0);
 
     // The Vicious bonus is included here and spelled out under the total
     const getTotalDamage = () => {
@@ -369,6 +349,14 @@ function D6Popup({
             return;
         }
 
+        // Extra dice bought with AP come out of the group pool: check it before spending the rest
+        const apCost =
+            !hasRolled && !roller && extraHitsType === 'ap' ? getActiveExtraDiceCount() : 0;
+        if (apCost > 0 && !groupAp.canPay(apCost)) {
+            showAlert(t('notEnoughApAlert'));
+            return;
+        }
+
         const luckCost = getLuckCost();
         // First roll: consume ammo
         // Only consume base ammo cost on first roll
@@ -377,13 +365,7 @@ function D6Popup({
         if (!spendResources(hasRolled ? 0 : ammoCost, luckCost)) {
             return;
         }
-        // Extra dice bought with AP come out of the group pool
-        if (!hasRolled && !roller && extraHitsType === 'ap') {
-            const apCost = getActiveExtraDiceCount();
-            if (!groupAp.canPay(apCost)) {
-                showAlert(t('notEnoughApAlert'));
-                return;
-            }
+        if (apCost > 0) {
             setApSpent(apCost);
             groupAp.spend(apCost);
         }
@@ -439,7 +421,7 @@ function D6Popup({
         // An action that rolls its own dice (Meltdown): rolling them uses it, even if not confirmed
         if (action.diceRoll) {
             const { getDiceCount, title, description, result } = action.diceRoll;
-            const count = getDiceCount(diceCount);
+            const count = getDiceCount(diceCount - sneakAttackDice);
             showNd6Popup({
                 diceCount: count,
                 title: t(title),

@@ -20,7 +20,7 @@
         },
         "_descriptor": {
             "en": "Tempered {{name}}",
-            "it": "{{name}} Rinvenuta"
+            "it": "{{name}} Rinvenut[o/a]"
         }
     },
     "modButtressed": {
@@ -32,7 +32,7 @@
         },
         "_descriptor": {
             "en": "Buttressed {{name}}",
-            "it": "{{name}} Indurita"
+            "it": "{{name}} Indurit[o/a]"
         }
     },
     "modGirdedLeather": {
@@ -92,7 +92,7 @@
         },
         "_descriptor": {
             "en": "Laminated {{name}}",
-            "it": "{{name}} Laminato"
+            "it": "{{name}} Laminat[o/a]"
         }
     },
     "modMicrocarbon": {
@@ -164,7 +164,7 @@
         },
         "_descriptor": {
             "en": "Reinforced {{name}}",
-            "it": "{{name}} Rinforzato"
+            "it": "{{name}} Rinforzat[o/a]"
         }
     },
     "modResin": {
@@ -188,7 +188,7 @@
         },
         "_descriptor": {
             "en": "Shadowed {{name}}",
-            "it": "{{name}} Ombrato"
+            "it": "{{name}} Ombrat[o/a]"
         }
     },
     "modShadowedLeather": {
@@ -248,7 +248,7 @@
         },
         "_descriptor": {
             "en": "Hardened {{name}}",
-            "it": "{{name}} Temprata"
+            "it": "{{name}} Temprat[o/a]"
         }
     },
     "modTreatedLeather": {
@@ -272,7 +272,7 @@
         },
         "_descriptor": {
             "en": "Welded {{name}}",
-            "it": "{{name}} Saldata"
+            "it": "{{name}} Saldat[o/a]"
         }
     }
 }

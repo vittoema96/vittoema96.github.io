@@ -1,6 +1,7 @@
+import type { BundledIconName } from '@/shared/ui/bundledIcons.ts';
 import { MapMarkerCategory, MapMarkerIconKey } from '@/features/map/mapMarkerTypes.ts';
 
-export const markerIconRegistry: Record<MapMarkerIconKey, string> = {
+export const markerIconRegistry: Record<MapMarkerIconKey, BundledIconName> = {
     bunker: 'game-icons:bunker', // Hidden Valley (BoS) – silhouette bunker
     camp: 'fa6-solid:tent', // Cottonwood Cove, Bitter Springs, Camp Golf, Legate's Camp
     canyon: 'game-icons:mountaintop', // Red Rock Canyon, Black Mountain

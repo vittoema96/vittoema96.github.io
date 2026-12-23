@@ -30,5 +30,47 @@
             "en": "The thrusters are the robot's aerial locomotion system, allowing it to fly and move quickly. They can be modified with different plating to improve speed or resistance.",
             "it": "I propulsori sono il sistema di locomozione aerea del robot, che gli permettono di volare e muoversi rapidamente. Possono essere modificati con diverse placcature per migliorare la velocità o la resistenza."
         }
+    },
+    "robotPartHead": {
+        "en": "Head",
+        "it": "Testa",
+        "_gender": { "it": "f" },
+        "_description": {
+            "en": "The robot's head holds its sensors and processors. It can be fitted with plating and armor.",
+            "it": "La testa del robot ospita sensori e processori. Può essere dotata di placcatura e armatura."
+        }
+    },
+    "robotPartTorso": {
+        "en": "Torso",
+        "it": "Torso",
+        "_description": {
+            "en": "The torso is the robot's main chassis: it holds the power plant and takes the robot mods, besides plating and armor.",
+            "it": "Il torso è il telaio principale del robot: contiene la fonte di energia e accoglie le mod robotiche, oltre a placcatura e armatura."
+        }
+    },
+    "robotPartHumanoidArms": {
+        "en": "Arms",
+        "it": "Braccia",
+        "_description": {
+            "en": "The robot's two arms. Plating and armor fitted here protect both.",
+            "it": "Le due braccia del robot. La placcatura e l'armatura montate qui le proteggono entrambe."
+        }
+    },
+    "robotPartLegs": {
+        "en": "Legs",
+        "it": "Gambe",
+        "_description": {
+            "en": "The robot's legs or tracks. Plating and armor fitted here protect both sides.",
+            "it": "Le gambe o i cingoli del robot. La placcatura e l'armatura montate qui proteggono entrambi i lati."
+        }
+    },
+    "robotPartWheel": {
+        "en": "Wheel",
+        "it": "Ruota",
+        "_gender": { "it": "f" },
+        "_description": {
+            "en": "The single wheel the Securitron moves on. It can be fitted with plating and armor.",
+            "it": "L'unica ruota su cui si muove il Securitron. Può essere dotata di placcatura e armatura."
+        }
     }
 }

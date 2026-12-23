@@ -2,6 +2,7 @@
     "weapon50CalMachineGun": {
         "en": ".50 Cal Machine Gun",
         "it": "Mitragliatrice Calibro .50",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "These machine guns, chambered for the powerful .50 round, are extremely effective against infantry, materiel, lightly armored vehicles, and a wide range of other targets. This design has been in use since long before the Great War but finds a new lease of life when carried by Power Armored fighters.",
             "it": "Queste mitragliatrici, camerate per il potente proiettile calibro .50, sono estremamente efficaci contro la fanteria, i materiali, i veicoli leggeri e una vasta gamma di altri bersagli. Questo design è in uso da molto prima della Grande Guerra, ma trova nuova vita se impugnato da combattenti in Armatura Atomica."
@@ -42,6 +43,7 @@
     "weaponGatlingGun": {
         "en": "Gatling Gun",
         "it": "Mitragliatrice Gatling",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "Originally referred to as “Gatling’s battery gun”, these weapons resemble an old-fashioned version of a minigun, with the rotating barrels operated by a hand-crank rather than an electric motor. Naturally, this means that it has a slower rate of fire than its more advanced counterpart, but the weapon is no less functional for its old-fashioned design.",
             "it": "Originariamente chiamate «batteria a canne rotanti di Gatling», queste armi ricordano una versione antiquata della minigun, con le canne rotanti azionate da una manovella manuale invece che da un motore elettrico. Naturalmente questo significa che ha una cadenza di fuoco più lenta della sua versione più avanzata, ma l'arma non è meno funzionale per il suo design antiquato."
@@ -154,6 +156,7 @@
     "weaponK9000CyberdogGun": {
         "en": "K9000 Cyberdog Gun",
         "it": "Arma Cyberdog K9000",
+        "_gender": { "it": "f" },
         "_description": {
             "en": "Man’s best friend now comes with added firepower. Never worry about your bite being worse than your bark ever again!",
             "it": "Il migliore amico dell'uomo ora ha anche più potenza di fuoco. Non preoccuparti mai più che il tuo morso sia peggiore del tuo abbaiare!"

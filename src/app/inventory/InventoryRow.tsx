@@ -7,7 +7,8 @@ import ListRow from '@/shared/ui/ListRow.tsx';
 import IconButton from '@/shared/ui/IconButton.tsx';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 import { getDisplayName } from '@/features/item/display.ts';
-import { isType, isUnacquirable } from '@/features/item/utils.ts';
+import { canDiscardItem } from '@/features/character/save/inventoryOps.ts';
+import { isType } from '@/features/item/utils.ts';
 import { getWeaponStats } from '@/app/dice/useWeaponStats.ts';
 import { useItemManagement } from '@/app/inventory/useItemManagement.ts';
 import { ITEM_ICON_URLS } from '@/app/inventory/itemIconData.ts';
@@ -45,8 +46,7 @@ function InventoryRow({
         itemData = characterItem;
     }
 
-    // Check if item can be sold/deleted (unacquirable items cannot)
-    const canSellDelete = !isUnacquirable(itemData.ID || '');
+    const canSellDelete = canDiscardItem(characterItem);
     const quantity = characterItem.quantity;
 
     // Use overlay hook for sell/delete functionality (only if item can be sold/deleted)

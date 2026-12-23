@@ -48,6 +48,18 @@ export function isCloseCombat(category: ItemCategory | undefined) {
 }
 
 /**
+ * Whether an attack with this weapon may add damage dice with AP: melee, unarmed and thrown
+ * attacks (Corebook, Add Extra Damage). Mines and placed charges are not thrown.
+ */
+export function canBuyDamageWithAp(category: ItemCategory, qualities: readonly string[]): boolean {
+    return (
+        isCloseCombat(category) ||
+        category === 'throwing' ||
+        (category === 'explosives' && qualities.includes('qualityThrown'))
+    );
+}
+
+/**
  * The data of a stack: its own definition for a custom weapon, apparel or aid, otherwise the
  * database entry of its ID. Use this instead of reading allItems by ID, so custom items work.
  */
@@ -63,8 +75,8 @@ export function isUnacquirable(target: string | Pick<BaseItem, 'ID' | 'TAGS'>): 
 }
 
 /**
- * Whether a player can get this item normally: not unacquirable, not a Mr Handy arm,
- * not a companion weapon.
+ * Whether a player can get this item normally: not unacquirable, not a Mr Handy arm or another
+ * weapon built into a robot, not a companion weapon.
  */
 export function isPlayerAcquirable(item: Item): boolean {
     if (isUnacquirable(item)) {
@@ -72,7 +84,9 @@ export function isPlayerAcquirable(item: Item): boolean {
     }
     return !(
         isType(item, 'weapon') &&
-        (item.QUALITIES.includes('qualityMrHandyOnly') || item.TAGS.includes('companion'))
+        (item.QUALITIES.includes('qualityMrHandyOnly') ||
+            item.QUALITIES.includes('qualityRobotOnly') ||
+            item.TAGS.includes('companion'))
     );
 }
 

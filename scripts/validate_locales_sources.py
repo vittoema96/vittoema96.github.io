@@ -14,6 +14,10 @@ SOURCES_ROOT = ROOT / "data" / "sources"
 I18N_MANIFEST_PATH = ROOT / "data" / "manifests" / "i18n.json"
 SUPPORTED_LANGUAGES = ("it", "en")
 
+# Grammatical gender of item names: which languages have it, and their values besides the default
+GENDER_KEYS = {"_gender", "_stock_gender"}
+GENDERS_BY_LANGUAGE = {"it": ("f",)}
+
 
 @dataclass
 class Issue:
@@ -161,7 +165,9 @@ def scan_json_values(rel_file: str, node: object, path: str = "$") -> list[Issue
     issues: list[Issue] = []
 
     if isinstance(node, dict):
-        issues.extend(validate_translation_block(node, rel_file, path))
+        # A gender block holds only the languages that have genders (see validate_genders)
+        if path.rsplit(".", 1)[-1] not in GENDER_KEYS:
+            issues.extend(validate_translation_block(node, rel_file, path))
         for key, value in node.items():
             child_path = f"{path}.{key}" if path != "$" else f"$.{key}"
             issues.extend(scan_json_values(rel_file, value, child_path))
@@ -196,6 +202,30 @@ def scan_json_values(rel_file: str, node: object, path: str = "$") -> list[Issue
     return issues
 
 
+def validate_genders(rel_file: str, data: dict) -> list[Issue]:
+    """Gender blocks name only languages with genders, and only a gender that is not the default."""
+    issues: list[Issue] = []
+    for key, entry in data.items():
+        if not isinstance(entry, dict):
+            continue
+        for meta_key in GENDER_KEYS & entry.keys():
+            block = entry[meta_key]
+            if isinstance(block, dict) and block and all(
+                value in GENDERS_BY_LANGUAGE.get(lang, ()) for lang, value in block.items()
+            ):
+                continue
+            issues.append(
+                Issue(
+                    kind="INVALID_GENDER",
+                    file=rel_file,
+                    line=1,
+                    key=key,
+                    detail=f"{meta_key} must be like {{\"it\": \"f\"}} (leave it out for the default gender)",
+                )
+            )
+    return issues
+
+
 def validate_all_source_json_files() -> list[Issue]:
     issues: list[Issue] = []
     for json_file in sorted(SOURCES_ROOT.rglob("*.json")):
@@ -227,6 +257,7 @@ def validate_all_source_json_files() -> list[Issue]:
             continue
 
         issues.extend(scan_json_values(rel, data))
+        issues.extend(validate_genders(rel, data))
 
     return issues
 

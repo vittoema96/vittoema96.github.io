@@ -33,6 +33,7 @@ export const INJURY_KIND: Readonly<Record<InjuryLocation, InjuryKind>> = {
     robotPartArm2: 'arm',
     robotPartArm3: 'arm',
     robotPartThrusters: 'leg',
+    robotPartWheel: 'leg',
 };
 
 export const INJURY_LOCATIONS = Object.keys(INJURY_KIND) as [InjuryLocation, ...InjuryLocation[]];

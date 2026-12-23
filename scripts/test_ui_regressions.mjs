@@ -44,6 +44,9 @@ const caseNames = [
     'Maps and settings fit responsive panels while preserving map interactions and tab scrolling',
     'Theme metadata follows the selected primary color on changes and startup',
     'Old display effect setting migrates to scan lines, flicker and glow',
+    'Quick Hands adds 2 to the Fire Rate, also from 0',
+    'A sneak attack with a Vicious weapon rolls 2 more dice',
+    'Thrown weapons buy damage dice with AP, mines do not',
 ];
 
 const mapLayoutFixture = `
@@ -953,6 +956,55 @@ const cases = [
             UISettingsManager.applyAll();
         }
     },
+    async () => {
+        const extraDice = () => document.querySelectorAll('.dice-popup__dice-grid--priced .d6-popup__die').length;
+        const quickHands = async (id, ammo) => {
+            await reset({ perks: ['perkQuickHands'], items: [item(id), item(ammo, { quantity: 90 })] },
+                'd6', { usingItem: item(id) });
+            const before = extraDice();
+            [...document.querySelectorAll('dialog button')]
+                .find(b => b.textContent.trim() === i18next.t('perkQuickHands')).click();
+            await pause();
+            await finishClose([...document.querySelectorAll('dialog')].at(-1),
+                [...document.querySelectorAll('dialog')].at(-1).querySelector('button.btn--primary, button.btn--confirm'));
+            return [before, extraDice()].join();
+        };
+        const pistol = await quickHands('weapon10mmPistol', 'ammo10mm');
+        check(pistol === '2,4', 'Fire Rate 2 became ' + pistol);
+        const shotgun = await quickHands('weaponDoubleBarrelShotgun', 'ammoShotgunShell');
+        check(shotgun === '0,2', 'Fire Rate 0 became ' + shotgun);
+    },
+    async () => {
+        const dice = async (id, hasSneakAttack) => {
+            await reset({ items: [item(id), item('ammoShotgunShell', { quantity: 9 })] },
+                'd6', { usingItem: item(id), hasSneakAttack });
+            return document.querySelectorAll('.d6-popup__die').length;
+        };
+        const vicious = 'weaponDoubleBarrelShotgun';
+        check(await dice(vicious, true) - await dice(vicious, false) === 2, 'Vicious sneak attack is not +2 dice');
+        const plain = 'weaponCombatShotgun';
+        check(await dice(plain, true) === await dice(plain, false), 'Gaining Vicious also added dice');
+        // Every die shows an Effect: 2 damage each with Vicious, nothing flat on top
+        await dice(vicious, true);
+        const count = document.querySelectorAll('.d6-popup__die').length;
+        document.querySelector('dialog button.btn--primary').click();
+        await pause();
+        const total = document.querySelector('.d6-popup__result-value').textContent.trim();
+        check(Number(total) === count * 2, 'Sneak attack damage was ' + total + ' on ' + count + ' dice');
+    },
+    async () => {
+        const extra = async id => {
+            const stack = item(id);
+            await reset({ items: [stack] }, 'd6', { usingItem: stack });
+            return [...document.querySelectorAll('.dice-popup__dice-grid--priced .d6-popup__die')];
+        };
+        for (const id of ['weaponJavelin', 'weaponFragGrenade']) {
+            const dice = await extra(id);
+            check(dice.length === 3, id + ' offers ' + dice.length + ' AP dice');
+            check(dice[0].textContent.includes('1 ' + i18next.t('ap')), id + ' dice are not priced in AP');
+        }
+        check((await extra('weaponFragMine')).length === 0, 'A mine offers AP dice');
+    },
 ];
 const results = [];
 for (const run of cases) {
@@ -1037,7 +1089,7 @@ test(
                         'zustand/middleware',
                         'fitty',
                         'zod',
-                        '@iconify/react',
+                        '@iconify/react/offline',
                     ],
                 },
                 esbuild: { jsx: 'automatic' },

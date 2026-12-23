@@ -3,7 +3,7 @@ import type { SkillType } from '@/features/character/model/skills.ts';
 
 const traitHiddenHunted_tagSkill: TraitImplementation = {
     id: 'traitHiddenHunted_tagSkill',
-    // TODO: Implement supply-cache creation/retrieval and the identity-exposure,
+    // TODO: Implement what supply caches hold and the identity-exposure,
     //       faction-hostility, reputation, and bounty-hunter consequences.
     getSpecialtySkillBonuses: () => [
         {

@@ -127,7 +127,16 @@ const _MR_HANDY_PARTS = [
 export type MrHandyPart = (typeof _MR_HANDY_PARTS)[number];
 export const MR_HANDY_PARTS: Set<MrHandyPart> = new Set(_MR_HANDY_PARTS);
 
-export type GenericBodyPart = BodyPart | MrHandyPart;
+/** The Securitron's hit locations: a single wheel in place of the legs. */
+export const SECURITRON_PARTS: Set<BodyPart | 'robotPartWheel'> = new Set([
+    'head',
+    'leftArm',
+    'rightArm',
+    'torso',
+    'robotPartWheel',
+]);
+
+export type GenericBodyPart = BodyPart | MrHandyPart | 'robotPartWheel';
 
 export const LEFT = 'left';
 export const RIGHT = 'right';

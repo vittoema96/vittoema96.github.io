@@ -117,3 +117,48 @@ test("Junkie's does nothing for a weapon that is not Junkie's, even with addicti
 
     assert.equal(plain.DAMAGE_RATING, weapon.DAMAGE_RATING);
 });
+
+test('every legendary armor property fits armor and Power Armor on its locations, not clothing', async () => {
+    const { fitsLegendaryArmor } = await server.ssrLoadModule('/src/features/item/apparel.ts');
+    const properties = id =>
+        Object.values(data.legendaryEffects)
+            .filter(
+                effect =>
+                    effect.FOR_TYPE === 'apparel' &&
+                    fitsLegendaryArmor(data.allItems[id], effect.FOR_CATEGORY),
+            )
+            .map(effect => effect.ID);
+    const byLocation = (category, location) =>
+        Object.values(data.allItems).find(
+            item => item.CATEGORY === category && item.LOCATIONS_COVERED?.join() === location,
+        ).ID;
+
+    for (const category of ['combatArmor', 'powerArmor']) {
+        const torso = properties(byLocation(category, 'torso'));
+        assert.ok(torso.includes('legendaryBolstering'));
+        assert.ok(!torso.includes('legendaryAcrobat'));
+        assert.ok(properties(byLocation(category, 'leg')).includes('legendaryAcrobat'));
+        assert.ok(properties(byLocation(category, 'arm')).includes('legendarySafecracker'));
+        assert.ok(properties(byLocation(category, 'head')).includes('legendaryCunning'));
+    }
+    // A suit covering several locations takes the properties of any of them
+    const suit = properties(byLocation('combatArmor', 'arms,legs,torso'));
+    assert.ok(suit.includes('legendaryAcrobat') && suit.includes('legendaryBolstering'));
+
+    for (const category of ['clothing', 'outfit', 'headgear', 'backpack']) {
+        for (const item of Object.values(data.allItems).filter(i => i.CATEGORY === category)) {
+            assert.deepEqual(properties(item.ID), [], item.ID);
+        }
+    }
+    assert.deepEqual(properties('armorPowerArmorFrame'), []);
+});
+
+test('legendary armor has +1 Physical and Energy DR, and nothing else changes', () => {
+    const armor = Object.values(data.allItems).find(
+        item => item.CATEGORY === 'combatArmor' && item.LOCATIONS_COVERED.join() === 'torso',
+    );
+    const legendary = effects.getModdedItemData({ id: armor.ID, mods: ['legendaryBolstering'] });
+    assert.equal(legendary.PHYSICAL_RES, armor.PHYSICAL_RES + 1);
+    assert.equal(legendary.ENERGY_RES, armor.ENERGY_RES + 1);
+    assert.equal(legendary.RADIATION_RES, armor.RADIATION_RES);
+});

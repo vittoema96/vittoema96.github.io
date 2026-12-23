@@ -7,7 +7,7 @@ const traitDesignedForTheFrontline_headLaser: TraitImplementation = {
             id: 'weaponAssaultronHead',
             quantity: 1,
             equipped: false,
-            mods: [],
+            mods: ['modRobotBuiltIn'],
         },
     ],
 };

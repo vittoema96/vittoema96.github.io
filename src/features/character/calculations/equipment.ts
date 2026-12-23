@@ -1,11 +1,15 @@
 import type { Character, CharacterItem } from '@/features/character/model/types.ts';
 import type { Item, WeaponCategory } from '@/features/item/types.ts';
+import type { WeaponItem } from '@/features/item/schemas/weapon.schemas.ts';
 import {
     applyEffect,
     getModdedItemData,
     normalizeWeaponQualities,
 } from '@/features/item/effects.ts';
 import { getItemDefinition, isType } from '@/features/item/utils.ts';
+import { mapItemLocations } from '@/features/item/apparel.ts';
+import { apparel } from '@/data';
+import type { Origin } from '@/features/character/origins/types.ts';
 import { getDynamicLegendaryEffects } from '@/features/item/dynamicLegendaryEffects.ts';
 import type { PerkId } from '@/features/character/feats/perks.ts';
 import type { FeatSelection } from '@/features/character/feats/types.ts';
@@ -32,6 +36,15 @@ export function getSpecialForWeaponCategory(category: WeaponCategory): SpecialTy
     return category === 'bows'
         ? 'agility'
         : getSpecialFromSkill(getSkillForWeaponCategory(category));
+}
+
+/** The SPECIAL a weapon attacks with: its category's one, Endurance for a robot's self-destruct. */
+export function getSpecialForWeapon(
+    weapon: Pick<WeaponItem, 'CATEGORY' | 'QUALITIES'>,
+): SpecialType {
+    return weapon.QUALITIES.includes('qualitySelfDestruct')
+        ? 'endurance'
+        : getSpecialForWeaponCategory(weapon.CATEGORY);
 }
 
 export function getModifiedItemData(
@@ -65,6 +78,29 @@ export function getCharacterItemData(
     return (
         getModifiedItemData(item, character.perks, character.items, character.activeEffects) ??
         getItemDefinition(item)
+    );
+}
+
+/**
+ * The body part items of a robot origin, which hold its plating, armor and modules: every robot
+ * part whose locations are all in the origin's body. Empty for the other origins.
+ */
+export function getRobotPartIds(
+    origin: Pick<Origin, 'isRobot' | 'bodyParts'> | undefined,
+): ReadonlySet<string> {
+    if (!origin?.isRobot) {
+        return new Set();
+    }
+    return new Set(
+        Object.values(apparel)
+            .filter(
+                data =>
+                    data.CATEGORY === 'robotPart' &&
+                    mapItemLocations(data.LOCATIONS_COVERED).every(part =>
+                        origin.bodyParts.has(part),
+                    ),
+            )
+            .map(data => data.ID),
     );
 }
 

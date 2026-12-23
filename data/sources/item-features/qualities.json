@@ -426,5 +426,21 @@
             "en": "The weapon can take a Muzzle mod.",
             "it": "L'arma può montare una mod alla Bocca."
         }
+    },
+    "qualityRobotOnly": {
+        "en": "Robot Only",
+        "it": "Solo Robot",
+        "_description": {
+            "en": "Only a robot can use this weapon: it is part of its body.",
+            "it": "Solo un robot può usare quest'arma: fa parte del suo corpo."
+        }
+    },
+    "qualitySelfDestruct": {
+        "en": "Self-Destruct",
+        "it": "Autodistruzione",
+        "_description": {
+            "en": "The attack uses Endurance. The attacker is destroyed and cannot be repaired.",
+            "it": "L'attacco usa la Costituzione. Chi attacca viene distrutto e non può essere riparato."
+        }
     }
 }

@@ -21,3 +21,4 @@ weaponPlasticExplosives,weapon,explosives,10,"[""effectBreaking"",""effectPierci
 weaponPowderCharge,weapon,explosives,4,[],"[""physical""]",-,-,"[""qualityBlast"",""qualityMine""]",0.5,25,1,self,[],[],Wanderers DLC
 weaponSmokeGrenade,weapon,explosives,0,[],[],-,rangeM,"[""qualityBlast"",""qualityThrown""]",0.5,40,2,self,[],[],Wanderers DLC
 weaponLightweightMiniNuke,weapon,explosives,6,"[""effectRadioactive""]","[""physical""]",-,rangeM,"[""qualityBlast"",""qualityThrown""]",0.5,-,-,self,[],[],Wanderers DLC
+weaponSelfDestruct,weapon,explosives,6,[],"[""energy""]",-,rangeC,"[""qualityBlast"",""qualityRobotOnly"",""qualitySelfDestruct""]",0,-,-,na,[],[],Settlers DLC

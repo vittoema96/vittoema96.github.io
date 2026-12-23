@@ -49,10 +49,9 @@ if (missingIds.length > 0 || unexpectedIds.length > 0) {
     );
 }
 
-export const originDefinitions = discoveredOrigins;
 export const originIds = [...ORIGIN_IDS];
 
-const originById = new Map(originDefinitions.map(origin => [origin.id, origin]));
+const originById = new Map(discoveredOrigins.map(origin => [origin.id, origin]));
 
 export function getOriginById(id: OriginId): Origin {
     return id ? (originById.get(id) ?? DEFAULT_ORIGIN) : DEFAULT_ORIGIN;

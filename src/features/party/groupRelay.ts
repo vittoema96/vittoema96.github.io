@@ -1,5 +1,12 @@
 // Network side of group sync: writes, reads and live subscriptions on public Nostr relays.
-import { SimplePool, finalizeEvent, getPublicKey, verifyEvent, type Event } from 'nostr-tools';
+import {
+    SimplePool,
+    finalizeEvent,
+    getPublicKey,
+    verifyEvent,
+    type Event,
+    type Filter,
+} from 'nostr-tools';
 import {
     GROUP_EVENT_KIND,
     GROUP_RELAYS,
@@ -30,15 +37,45 @@ import { SHEET_TAG, sheetDTag, sheetMemberId } from '@/features/party/sheetSnaps
 
 const READ_TIMEOUT_MS = 4000;
 const WRITE_TIMEOUT_MS = 5000;
+/** Wait before subscribing again after every relay connection was lost. */
+const RESUBSCRIBE_DELAY_MS = 5000;
 
 let pool: SimplePool | null = null;
 /** Last `created_at` this device used, so every publish is strictly newer (see nextCreatedAt). */
 let lastCreatedAt = 0;
-const getPool = () => (pool ??= new SimplePool());
+// Pings notice a dead connection (a phone waking up, a changed network) that never closed by itself
+const getPool = () => (pool ??= new SimplePool({ enablePing: true }));
 
 /** True when at least one relay currently has an open connection. */
 export function anyRelayConnected(): boolean {
     return [...getPool().listConnectionStatus().values()].some(Boolean);
+}
+
+/**
+ * Subscribes on all relays and keeps the subscription alive: when every connection is lost, or
+ * none could be opened, it subscribes again until stopped. The relays then resend their stored
+ * events, so nothing sent meanwhile is missed; callers must accept an event more than once.
+ */
+function keepSubscribed(filter: Filter, onevent: (event: Event) => void): () => void {
+    let stopped = false;
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
+    let closer: { close: () => void };
+    const open = () => {
+        closer = getPool().subscribeMany(GROUP_RELAYS, filter, {
+            onevent,
+            onclose() {
+                if (!stopped) {
+                    retryTimer = setTimeout(open, RESUBSCRIBE_DELAY_MS);
+                }
+            },
+        });
+    };
+    open();
+    return () => {
+        stopped = true;
+        clearTimeout(retryTimer);
+        closer.close();
+    };
 }
 
 function memberIdOf(event: Event): string | null {
@@ -109,19 +146,15 @@ export function subscribeMembers(
     secret: Uint8Array,
     onMember: (memberId: string, payload: GroupMemberPayload) => void,
 ): () => void {
-    const closer = getPool().subscribeMany(
-        GROUP_RELAYS,
+    return keepSubscribed(
         { kinds: [GROUP_EVENT_KIND], authors: [getPublicKey(secret)], '#t': [MEMBER_TAG] },
-        {
-            onevent(event) {
-                const parsed = parseMemberEvent(event);
-                if (parsed) {
-                    onMember(parsed.memberId, parsed.payload);
-                }
-            },
+        event => {
+            const parsed = parseMemberEvent(event);
+            if (parsed) {
+                onMember(parsed.memberId, parsed.payload);
+            }
         },
     );
-    return () => closer.close();
 }
 
 /** A valid transfer offer read from the relays, with its relay time (seconds). */
@@ -181,18 +214,14 @@ function subscribeAddressed(
     recipientTag: string,
     onEvent: (event: Event) => void,
 ): () => void {
-    const closer = getPool().subscribeMany(
-        GROUP_RELAYS,
+    return keepSubscribed(
         { kinds: [GROUP_EVENT_KIND], authors: [getPublicKey(secret)], '#t': [recipientTag] },
-        {
-            onevent(event) {
-                if (verifyEvent(event)) {
-                    onEvent(event);
-                }
-            },
+        event => {
+            if (verifyEvent(event)) {
+                onEvent(event);
+            }
         },
     );
-    return () => closer.close();
 }
 
 /**
@@ -335,20 +364,16 @@ export function subscribeSheets(
     secret: Uint8Array,
     onSheet: (sheet: SheetEvent) => void,
 ): () => void {
-    const closer = getPool().subscribeMany(
-        GROUP_RELAYS,
+    return keepSubscribed(
         { kinds: [GROUP_EVENT_KIND], authors: [getPublicKey(secret)], '#t': [SHEET_TAG] },
-        {
-            onevent(event) {
-                if (!verifyEvent(event)) {
-                    return;
-                }
-                const memberId = sheetMemberId(event.tags.find(tag => tag[0] === 'd')?.[1]);
-                if (memberId) {
-                    onSheet({ memberId, content: event.content, createdAt: event.created_at });
-                }
-            },
+        event => {
+            if (!verifyEvent(event)) {
+                return;
+            }
+            const memberId = sheetMemberId(event.tags.find(tag => tag[0] === 'd')?.[1]);
+            if (memberId) {
+                onSheet({ memberId, content: event.content, createdAt: event.created_at });
+            }
         },
     );
-    return () => closer.close();
 }

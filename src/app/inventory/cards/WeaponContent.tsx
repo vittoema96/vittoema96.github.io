@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Icon } from '@iconify/react';
+import { Icon } from '@iconify/react/offline';
+import { BUNDLED_ICONS } from '@/shared/ui/bundledIcons.ts';
 import type { WeaponStats } from '@/app/dice/useWeaponStats.ts';
 
 /** Returns signed number */
@@ -50,7 +51,10 @@ function WeaponContent({ stats }: Readonly<{ stats: WeaponStats }>) {
                     </div>
                 </div>
                 <div className="card-stat-compact">
-                    <Icon icon="mdi:ammunition" className="card-stat-compact__iconify" />
+                    <Icon
+                        icon={BUNDLED_ICONS['mdi:ammunition']}
+                        className="card-stat-compact__iconify"
+                    />
                     <div className="card-stat-compact__values">
                         {itemData.AMMO_TYPE !== 'na' && (
                             <div className="card-stat-compact__meta">
@@ -92,7 +96,7 @@ function WeaponContent({ stats }: Readonly<{ stats: WeaponStats }>) {
                 <div className="card-stat-compact">
                     <div className="card-stat-compact__icon-group" title={t('fireRate')}>
                         <Icon
-                            icon="mdi:bullet"
+                            icon={BUNDLED_ICONS['mdi:bullet']}
                             className="card-stat-compact__iconify card-stat-compact__iconify--group"
                         />
                         <i className="fas fa-plus"></i>

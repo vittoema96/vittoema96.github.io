@@ -7,6 +7,21 @@ import { isType } from '@/features/item/utils.ts';
 const DESCRIPTOR_MISSING = '__NO_DESCRIPTOR__';
 
 /**
+ * Grammatical genders, the default first. A descriptor writes the endings that agree with the
+ * item's name in this order: "Potenziat[o/a]". A language with more genders adds them at the end.
+ */
+const GENDERS = ['m', 'f'];
+const GENDER_ENDINGS = /\[([^[\]/]*(?:\/[^[\]/]*)+)\]/g;
+
+/** Resolves the endings of a descriptor; a gender without its own ending takes the first one. */
+function applyGender(descriptor: string, gender: string): string {
+    return descriptor.replace(GENDER_ENDINGS, (_match, endings: string) => {
+        const forms = endings.split('/');
+        return forms[GENDERS.indexOf(gender)] ?? forms[0]!;
+    });
+}
+
+/**
  * Core logic for building a display name with stock rename + mod descriptors.
  * @param baseName - Starting name (already resolved)
  * @param mods - Array of mod IDs
@@ -21,6 +36,8 @@ function buildModdedDisplayName(
     t: TFunction,
 ): string {
     let name = baseName;
+    // Missing in languages without genders and for the default gender
+    let genderKey = `${id}Gender`;
 
     // Stock mod rename
     const hasStockMod = mods.some(m => {
@@ -35,6 +52,7 @@ function buildModdedDisplayName(
         } as any) as string;
         if (stockName !== DESCRIPTOR_MISSING) {
             name = stockName;
+            genderKey = `${id}StockGender`;
         }
     }
 
@@ -43,6 +61,7 @@ function buildModdedDisplayName(
     }
 
     // Apply mod descriptors
+    const gender = t(genderKey, { defaultValue: '', postProcess: false } as any) as string;
     let displayName = name;
     let modsWithoutDescriptor = 0;
 
@@ -61,7 +80,7 @@ function buildModdedDisplayName(
         if (descriptor === DESCRIPTOR_MISSING) {
             modsWithoutDescriptor++;
         } else {
-            displayName = descriptor;
+            displayName = applyGender(descriptor, gender);
         }
     }
 

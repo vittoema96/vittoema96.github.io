@@ -59,3 +59,7 @@ weaponBladedGauntlet,weapon,unarmed,3,"[""effectPiercing:1""]","[""physical""]",
 weaponZapGlove,weapon,unarmed,5,"[""effectStun""]","[""energy""]",-,rangeR,"[""qualitySurge""]",1.5,215,4,na,"[""modOverchargeZapGlove"", ""modUnstableEnergyCellZapGlove""]",[],New Vegas DLC
 weaponGreasedLightning,weapon,unarmed,3,"[""effectStun""]","[""physical""]",-,rangeR,"[""qualitySpecialGreasedLightning""]",2,-,-,na,[],[],New Vegas DLC
 weaponGoldenGloves,weapon,unarmed,2,"[""effectStun""]","[""physical""]",-,rangeR,"[""qualitySpecialGoldenGloves""]",0.5,-,-,na,[],[],New Vegas DLC
+weaponRobotClaw,weapon,unarmed,3,[],"[""physical""]",-,rangeR,"[""qualityRobotOnly""]",0,-,-,na,[],[],Settlers DLC
+weaponConstructionClaw,weapon,unarmed,4,"[""effectBreaking""]","[""physical""]",-,rangeR,"[""qualityRobotOnly""]",0,-,-,na,[],[],Settlers DLC
+weaponShockHand,weapon,unarmed,4,[],"[""energy""]",-,rangeR,"[""qualityRobotOnly""]",0,-,-,na,[],[],Settlers DLC
+weaponAxe,weapon,meleeWeapons,3,"[""effectPiercing:1""]","[""physical""]",-,rangeR,[],1,-,-,na,[],"[""bladed""]",Settlers DLC
