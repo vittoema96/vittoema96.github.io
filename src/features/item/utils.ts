@@ -10,7 +10,7 @@ import type {
 import type { CharacterItem, CustomItem } from '@/features/character/model/types.ts';
 import type { WeaponItem } from '@/features/item/schemas/weapon.schemas.ts';
 import type { ApparelItem } from '@/features/item/schemas/apparel.schemas.ts';
-import { allItems } from '@/data';
+import { allItems } from '@/data/index.ts';
 
 /**
  * Check if two items have the same configuration (id + mods)

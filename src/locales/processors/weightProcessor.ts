@@ -11,7 +11,11 @@ const WEIGHT_TOKEN = /\[\[wt:(\d+(?:\.\d+)?)]]/g;
 const formatWeightNumber = (value: number, lang: string): string =>
     new Intl.NumberFormat(lang, { maximumFractionDigits: 2 }).format(value);
 
-export const formatWeightToken = (internalWeight: number, unit: WeightUnit, lang: string): string => {
+export const formatWeightToken = (
+    internalWeight: number,
+    unit: WeightUnit,
+    lang: string,
+): string => {
     if (unit === 'kg') {
         return `${formatWeightNumber(internalWeight, lang)}kg`;
     }

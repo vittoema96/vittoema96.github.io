@@ -62,7 +62,10 @@ test('an offer round-trips through serialize and parse', () => {
 
 test('claimed transfers and malformed offers are rejected whole', () => {
     const parse = value => transfer.parseTransferPayload(JSON.stringify(value));
-    assert.equal(transfer.parseTransferPayload(transfer.serializeClaimed('abcdefgh12345678')), null);
+    assert.equal(
+        transfer.parseTransferPayload(transfer.serializeClaimed('abcdefgh12345678')),
+        null,
+    );
     assert.equal(transfer.parseTransferPayload('not json'), null);
     assert.equal(parse(offer({ to: 'NOT VALID' })), null);
     assert.equal(parse(offer({ id: 'short' })), null);
@@ -102,7 +105,9 @@ test('a long custom name is cut, not rejected (the item already left the sender)
     const longName = 'A'.repeat(transfer.MAX_TRANSFER_NAME_LENGTH + 40);
     const parsed = transfer.parseTransferPayload(
         transfer.serializeTransferPayload(
-            offer({ item: { id: 'weapon10mmPistol', quantity: 1, mods: [], customName: longName } }),
+            offer({
+                item: { id: 'weapon10mmPistol', quantity: 1, mods: [], customName: longName },
+            }),
         ),
     );
     assert.equal(parsed.item.customName, longName.slice(0, transfer.MAX_TRANSFER_NAME_LENGTH));

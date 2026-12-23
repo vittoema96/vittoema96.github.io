@@ -51,6 +51,8 @@ You can use the app directly at [vittoema96.github.io](https://vittoema96.github
 - **Android / iOS:** look for **Install app** or **Add to Home Screen** in the browser's menu or share sheet.
 - **Desktop:** supported browsers may show an install icon in the address bar or an installation menu entry.
 
+The app needs a browser from spring 2023 or later: Chrome or Edge 111, Firefox 114, Safari or iOS 16.4.
+
 The exact steps and availability depend on your browser and operating system. If installation is unavailable, you can still use the website.
 
 For offline use, first load the app **while online** and allow its files to finish downloading and caching. Offline availability depends on that cache, not simply on having a home-screen icon. Clearing site data can remove both the offline cache and your saves.
@@ -795,7 +797,7 @@ Adding a language requires more than submitting a standalone locale JSON. Extend
 
 ### Run locally
 
-Use **Node.js 22** (the version used by the deployment workflow), **npm 9+**, and **Python 3** available as `python3`. `.nvmrc` pins Node 22.
+Use **Node.js 24** (the version used by the deployment workflow), **npm 9+**, and **Python 3** available as `python3`. `.nvmrc` pins Node 24.
 
 ```bash
 git clone https://github.com/vittoema96/vittoema96.github.io.git
@@ -812,10 +814,9 @@ React 19, TypeScript, and Vite provide the frontend; Zustand handles persisted c
 
 | Location | Purpose |
 | --- | --- |
-| `src/app/` | App shell, tabs, reusable UI, and React contexts |
-| `src/features/` | Character and item rules, origins, perks, and traits |
-| `src/hooks/` | Hooks, save store, and UI adapters |
-| `src/schemas/`, `src/types/` | Validation and shared types |
+| `src/app/` | App shell, tabs, popups, React contexts, hooks, and stores |
+| `src/features/` | Domain rules without React: character, items, party, crafting, Overseer, minigames |
+| `src/shared/` | Generic UI, hooks, and utilities |
 | `src/services/`, `src/styles/` | UI settings, themes, and styling |
 | `data/sources/` | Editable game-data CSVs and translation JSONs |
 | `data/manifests/` | Dataset/source mappings and localization validation mappings |
@@ -846,9 +847,9 @@ React 19, TypeScript, and Vite provide the frontend; Zustand handles persisted c
 | `npm run build:data` | Validate CSV sources and regenerate runtime game data |
 | `npm run build:locales` | Validate translation sources and regenerate runtime locales |
 | `npm test` | Domain/store regressions and browser interaction regressions |
-| `npm run lint` | ESLint checks |
+| `npm run lint` | ESLint checks on the app, scripts, and config files |
 | `npm run type-check` | TypeScript checks without emitting files |
-| `npm run format:check` | Check formatting under `src/` without writing |
+| `npm run format:check` | Check formatting without writing: everything except game data, `public/`, `docs/`, and the root Markdown files |
 | `npm run quality` | Run lint, formatting checks, and type-check in sequence |
 | `npm run build` | Generate locales/data and produce the production build in `dist/` |
 | `npm run preview` | Serve an existing production build locally |
@@ -863,7 +864,7 @@ Pull requests are welcome. Follow existing patterns, update source data/translat
 
 The current version format is `0.0.3-alpha.BUILD_VERSION`. The project's milestone convention is `0.0.x` for alpha milestones, `0.x.0` for beta, and `x.0.0` for stable releases.
 
-GitHub Actions replaces `BUILD_VERSION` with the workflow's **`github.run_number`**, not a count of successful deployments. Pushes to `main` and manual workflow runs build and deploy to GitHub Pages. That workflow performs the production build; it does not run the full test and quality suite.
+GitHub Actions replaces `BUILD_VERSION` with the workflow's **`github.run_number`**, not a count of successful deployments. Pushes to `main` and manual workflow runs build and deploy to GitHub Pages. That workflow runs `npm run quality` and `npm test` before the production build: if one fails, nothing is deployed.
 
 </details>
 

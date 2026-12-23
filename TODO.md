@@ -4,13 +4,34 @@ Open work only. Remove an item when it is done; keep it only if it records a dec
 
 ## Next step
 
-- [ ] **Crafting** - DATA → Crafting lists the workbenches; chemistry and cooking recipes can be crafted (`features/crafting/`, `app/crafting/CraftingPanel.tsx`). Still open: maybe a per-recipe "learned" check (icon toggle, `knownRecipes` in the save) for Rare recipes taught by the GM, which are craftable and marked Rare for now; Nightstalker Blood as a rare material for chems (New Vegas: `miscNightstalkerBlood` may fill the rare-material slots of chem recipes only, not explosives or Syringer ammo; spend generic rare materials first, then the blood; no recipe asks for it by name); mod recipes (crafted onto an item, from Modify), Ammosmith (Settlers: ammo at the weapons workbench, extra CD for more rounds); the Cooking Station recipe (`recipeMiscCookingStation`) sits under the Cooking Station, so building one needs one: check the manual. Design in `docs/improvement-ideas.md` §2.
+- [ ] **Crafting** - DATA → Crafting lists the workbenches; chemistry and cooking recipes can be crafted (`features/crafting/`, `app/crafting/CraftingPanel.tsx`). Still open: maybe a per-recipe "learned" check (icon toggle, `knownRecipes` in the save) for Rare recipes taught by the GM, which are craftable and marked Rare for now; Nightstalker Blood as a rare material for chems (New Vegas: `miscNightstalkerBlood` may fill the rare-material slots of chem recipes only, not explosives or Syringer ammo; spend generic rare materials first, then the blood; no recipe asks for it by name); mod recipes (crafted onto an item, from Modify), Ammosmith (Settlers: ammo at the weapons workbench, extra CD for more rounds). Design in `docs/improvement-ideas.md` §2.
 - [ ] **Mod effects shown as text only** - Dense and Padded (`effectBlastResistance`), Braced (`effectMeleeResistance`), Cushioned (`effectFallResistance`) and Brawling (`effectUnarmedDamage`) are tags with a tooltip: give them a consumer (DR vs Blast/melee/falls, unarmed damage). `qualitySpecialMuzzleMount` (Bracketed barrels) is not enforced: muzzle mods are always offered.
 - [ ] **Poison DR** - `legendaryPoisonerArmor` uses `drPoisonAdd:4`, which no code handles: add the operation and add it to `character.poisonResistance` (shown in the top-right corner of the body diagram).
 - [ ] **`effectTurbo`** (`modTurbo`) - +2 CD per AP instead of +1: has a tooltip, not applied to damage.
 - [ ] **Shredder damage** - `weaponShredder` has a fixed 5 CD; it should equal the host minigun's modified Fire Rate.
 - [ ] **Chainsaw melee bonus** - It must not get the wielder's melee damage bonus, but `useWeaponStats` adds it to every close-combat weapon.
 - [ ] **Explosives data** - Detonator, Flash Bang and Smoke Grenade have DC 0 instead of "Special"; check Flash Bang's effect, Detonator's range and ammo type (Wanderers).
+
+## Bugs (audit 2026-12-22, still in the code on 2026-12-23)
+
+Causes, triggers and rule references are in `docs/codebase-audit.md`.
+
+- [ ] **Failed save is silent** - `useSaveStore.ts` only logs a storage error: changes vanish on reload. Show a lasting warning with the export.
+- [ ] **Damaged Power Armor pieces** - `getUniqueKey` (`item/utils.ts`) ignores `armorDamage`/`armorBroken`: an intact piece merges into a damaged one. `takeItem` drops both, so sending a damaged piece repairs it.
+- [ ] **Unknown mod ids** - A mod id such as `constructor` crashes `calculateCharacter` (`effects.ts`, plain lookup) and stays in the save; a party member can send it. Use `Object.hasOwn`.
+- [ ] **Torso upgrades** - Weight and cost of `modSlotImprovement` mods are not doubled on torso armor, except for Torso Only mods (`effects.ts`).
+- [ ] **HP and radiation** - Adrenaline Rush and Hot Blooded compare with `maxHp`, not `effectiveMaxHp`: at full HP with rads they count as wounded.
+- [ ] **Level field** - Every keystroke is saved (`DataTab.tsx`): typing 11 over 10 passes through level 1 and heals. Save on blur.
+- [ ] **Raising Luck** - On a new character, current Luck stays at the first step (`useStatEdit.ts`): 5 to 8 leaves 6/8.
+- [ ] **New companions** - They start with the HP of level 1 at any character level (`companions.ts`).
+- [ ] **Burst on Gatling weapons** - Each extra target costs 1 round instead of 10 (`D6Popup.tsx`).
+- [ ] **Survival mods** - The install test rolls END; the rule is INT (`ModifyItemPopup.tsx`).
+- [ ] **Defend** - Opens STR + Athletics; the rule is AGI + Athletics (`model/actions.ts`).
+- [ ] **Group AP** - Rejoining a party publishes no value, so the AP return to an older one (`PartyProvider.tsx`); switching between two characters of one party keeps the first one's AP (`useGroup.ts`).
+- [ ] **Creature energy weapons** - The default is Mind + Guns; the stat blocks use Body + Guns (`overseer/npc.ts`).
+- [ ] **Raw keys on screen** - `any`, `sell`, `maxHpBonus`, the `arrowType` and `syringerAmmo` categories (17 ammo, also hidden by the Ammo filter), and "-Full" as the range of mines and charges.
+- [ ] **Reset memory** - Asks to delete the character but deletes everything (`SystemSettings.tsx`).
+- [ ] **Wrong data** - Alien Blaster has 1 of its 12 mods; the Anti-Materiel Rifle has the wrong mod list; the Battle Rifle lacks Hair Trigger; Hatchet, Katana, Machete Gladius, Straight Razor and Figaro lack the `bladed` tag; Scout and Marine armor have no upgrade mods; Hunter's Pelt and Hood lack Shadowed; Grilled Radstag (+25) and Excavator (+100) print carry weight in pounds.
 
 ## Decisions needed
 
@@ -27,7 +48,7 @@ Open work only. Remove an item when it is done; keep it only if it records a dec
 
 Audited against every manual and the errata (2026-12-01/03): all weapon categories in Corebook, Wanderers and Settlers; every mod and crafting table; food, drinks, chems; ammo and Corebook gear. Official errata win over the manuals (`docs/errata-applied.md`).
 
-- [ ] **New Vegas small guns** - Placeholder descriptions, rarity and ammo type unverified for the 16 New Vegas guns and `.22 Ammo`; all have empty `AVAILABLE_MODS`.
+- [ ] **New Vegas small guns** - Stats, rarity and ammo match the manual (audit 2026-12-22). Placeholder descriptions, and all 20 have empty `AVAILABLE_MODS`: the manual gives their mod lists.
 - [ ] **Mod data the manuals do not give** (data left as is):
   - No recipe (complexity/rarity): Shielded Barrel, Full Capacitors, Capacitor Boosting Coil, M79 Long Barrel and Full Stock, every Settlers weapon mod, Royal Flush mods, robot Behavioral Analysis / Diagnosis / Hazard Detection / Integral Boiler. Existing `COMPLEXITY` values have no source; their `RARITY` is `-`.
   - Laser RCW Recycler: the recipe (3, Uncommon) is printed only under the Recharger Pistol; the other copies use `-`.
@@ -68,7 +89,12 @@ Perk and trait coverage is tracked in `README.md`.
 
 ## Code
 
-- [ ] **Format check** - `npm run format:check` flags 18 files under `src/` (feats, map markers, locale processors, shared hooks and UI): run `npm run format` on them.
+- [ ] **Combat rules inside the dice popups** - `D6Popup` and `D20Popup` (over 800 lines each) hold the rules, partly repeated in the NPC popups. Move them to pure, tested functions in `features/dice/`. Plan: `docs/duplication-audit.md` §2 and `docs/codebase-audit.md` §5.
+- [ ] **README house rules** - Tesla Rifle and Thermic Lance say one version is used, but the data has both; the Arc Welder's Fusion Cells are official errata (Wanderers p.65), not a house rule.
+- [ ] **Duplicated code** - The rest of `docs/duplication-audit.md`, in its suggested order.
+- [ ] **Rule tests** - Most perk and trait files can be emptied with the tests still passing: add one table-driven test (feat, rank, expected value) and one for the base formulas.
+- [ ] **Data validator** - `build:data` does not check references: unknown mods, effects, ammo and ranges pass.
+- [ ] **TypeScript 7** - Check from time to time (last: 2026-12-23, not yet): `npm view @typescript-eslint/parser peerDependencies.typescript` must allow 7 (today `>=4.8.4 <6.1.0`). Then raise `typescript` in `package.json` (held at `~6.0`), update the `@typescript-eslint` packages with it, and run `npm run quality`, `npm test` and `npm run build`. Progress: https://github.com/typescript-eslint/typescript-eslint/issues/10940.
 - [ ] `FIRE_RATE` is `number | '-'` (`features/item/schemas/weapon.schemas.ts`): use `number | undefined`.
 - [ ] `ModItem.PERKS` should be typed with perk IDs (`features/item/types.ts`).
 

@@ -14,11 +14,11 @@ import '@fontsource/share-tech-mono';
 import '@fontsource/fira-code';
 
 import './styles/index.css';
-import './locales/i18n';
+import './locales/i18n.ts';
 
-import { UISettingsManager } from '@/services/UISettingsManager';
-import { SoundManager } from '@/services/SoundManager';
-import { Root } from './Root';
+import { UISettingsManager } from '@/services/UISettingsManager.ts';
+import { SoundManager } from '@/services/SoundManager.ts';
+import { Root } from './Root.tsx';
 
 // Apply appearance settings as early as possible to avoid flicker.
 UISettingsManager.applyAll();

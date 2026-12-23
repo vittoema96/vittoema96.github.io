@@ -5,12 +5,12 @@ export const defaultEyebot: CompanionTypeDefinition = {
     type: 'eyebot',
     special: {
         body: 4,
-        mind: 4
+        mind: 4,
     },
     skills: {
         melee: 0,
         guns: 3,
-        other: 1
+        other: 1,
     },
     maxHp: 5,
     defense: 2,
@@ -18,7 +18,7 @@ export const defaultEyebot: CompanionTypeDefinition = {
         physical: 2,
         energy: 2,
         radiation: Infinity, // Immune
-        poison: Infinity     // Immune
+        poison: Infinity, // Immune
     },
     items: [
         {
@@ -26,14 +26,14 @@ export const defaultEyebot: CompanionTypeDefinition = {
             customName: 'LASER',
             skill: 'guns',
             quantity: 1,
-            mods: []
-        }
-    ]
-}
+            mods: [],
+        },
+    ],
+};
 
 const perkRobotWrangler: PerkImplementation = {
     id: 'perkRobotWrangler',
-    getAvailableCompanions: () => ['eyebot']
+    getAvailableCompanions: () => ['eyebot'],
 };
 
 export default perkRobotWrangler;

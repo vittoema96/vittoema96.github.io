@@ -7,14 +7,14 @@
 import { z } from 'zod';
 import { COMPANION_IDS } from '@/features/character/model/types.ts';
 import { LEFT, RIGHT } from '@/features/item/types.ts';
-import { ORIGIN_IDS } from '@/features/character/origins/types';
+import { ORIGIN_IDS } from '@/features/character/origins/types.ts';
 import { ITEM_CATEGORIES, ITEM_TYPES } from '@/features/item/types.ts';
 import { SPECIAL, SpecialType } from '@/features/character/model/special.ts';
 import { COMPANION_SKILLS, CompanionSkillType } from '@/features/character/model/companion.ts';
 import { SKILLS, SkillType } from '@/features/character/model/skills.ts';
 import { IMPLANT_IDS } from '@/features/character/model/implants.ts';
 import { INJURY_LOCATIONS } from '@/features/character/model/injuries.ts';
-import { traits, perks } from '@/data';
+import { traits, perks } from '@/data/index.ts';
 import { COMPANION_SPECIAL, CompanionSpecialType } from '@/features/character/model/companion.ts';
 import { CompanionData } from '@/features/character/model/companion.ts';
 import type { RawCharacter } from '@/features/character/model/types.ts';

@@ -1,4 +1,4 @@
-import type { Origin } from '@/features/character/origins/types';
+import type { Origin } from '@/features/character/origins/types.ts';
 import type { RawCharacter } from '@/features/character/model/types.ts';
 import { getEffectiveSpecial } from '@/features/character/implants.ts';
 import { getStrengthInPowerArmor } from '@/features/item/powerArmor.ts';
@@ -8,7 +8,7 @@ import {
     getMaxSpecialValueModifier,
     getMinSpecialValueModifier,
     getSpecialAllocationPointsBonus,
-} from '@/features/character/feats/rules';
+} from '@/features/character/feats/rules.ts';
 import {
     BASE_SPECIAL_MAX,
     BASE_SPECIAL_MIN,

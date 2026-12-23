@@ -42,7 +42,7 @@ import {
     getRollComplicationModifiers,
     getRollToggleables,
     getAttackConditions,
-} from '@/features/character/feats/rules';
+} from '@/features/character/feats/rules.ts';
 import type { AttackConditionId } from '@/features/character/feats/types.ts';
 import { capitalize } from '@/shared/utils/strings.ts';
 import { MYSTERIOUS_STRANGER } from '@/features/character/feats/perks/perkMysteriousStranger.ts';
@@ -51,22 +51,23 @@ import { SoundManager } from '@/services/SoundManager.ts';
 import { ApCostRow, useGroupAp } from '@/app/party/groupAp.tsx';
 
 // Discriminated union — built from actual domain types, no invented duplicates.
-interface PlayerRollerStats
-    extends Pick<
-        Character,
-        | 'special'
-        | 'skills'
-        | 'specialties'
-        | 'traits'
-        | 'currentLuck'
-        | 'currentHp'
-        | 'companion'
-        | 'items'
-    > {
+interface PlayerRollerStats extends Pick<
+    Character,
+    | 'special'
+    | 'skills'
+    | 'specialties'
+    | 'traits'
+    | 'currentLuck'
+    | 'currentHp'
+    | 'companion'
+    | 'items'
+> {
     kind: 'player';
 }
-interface CompanionRollerStats
-    extends Pick<CompanionData, 'special' | 'skills' | 'currentHp' | 'items'> {
+interface CompanionRollerStats extends Pick<
+    CompanionData,
+    'special' | 'skills' | 'currentHp' | 'items'
+> {
     kind: 'companion';
 }
 interface StrangerRollerStats {

@@ -1,5 +1,5 @@
 import { RawCharacter } from '@/features/character/model/types.ts';
-import { perks } from '@/data';
+import { perks } from '@/data/index.ts';
 import { SPECIAL, SpecialMap, SpecialType } from '@/features/character/model/special.ts';
 import perksJson from '@/data/perks.json';
 import type { Origin } from '@/features/character/origins/types.ts';

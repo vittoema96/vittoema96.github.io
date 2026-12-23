@@ -1,5 +1,5 @@
-import React from 'react'
-import { createPortal } from 'react-dom'
+import React from 'react';
+import { createPortal } from 'react-dom';
 
 interface DialogPortalProps {
     children: React.ReactNode;
@@ -11,11 +11,10 @@ interface DialogPortalProps {
  */
 function DialogPortal({ children }: Readonly<DialogPortalProps>) {
     if (typeof document === 'undefined') {
-        return null
+        return null;
     }
 
-    return createPortal(children, document.body)
+    return createPortal(children, document.body);
 }
 
-export default DialogPortal
-
+export default DialogPortal;

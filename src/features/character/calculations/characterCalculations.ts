@@ -12,7 +12,7 @@ import {
     getAvailableCompanions,
     getPoisonResistance,
     hasPoisonImmunity,
-} from '@/features/character/feats/rules';
+} from '@/features/character/feats/rules.ts';
 import { createDefaultCompanion, withTypeDefaults } from '@/features/character/companions.ts';
 import {
     calculateSpecialPoints,

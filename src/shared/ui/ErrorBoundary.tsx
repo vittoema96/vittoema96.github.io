@@ -18,27 +18,19 @@ export function ErrorFallback({ error }: Readonly<FallbackProps>) {
 
     return (
         <div className="error-screen">
-            <h1 className="error-screen__title">
-                ⚠️ Pip-Boy System Error
-            </h1>
+            <h1 className="error-screen__title">⚠️ Pip-Boy System Error</h1>
 
             <p className="error-screen__message">
-                The Pip-Boy encountered an initialization error. Try restarting the system.
-                Your saved character data remains untouched.
+                The Pip-Boy encountered an initialization error. Try restarting the system. Your
+                saved character data remains untouched.
             </p>
 
-            <button
-                onClick={() => window.location.reload()}
-                className="error-screen__restart"
-            >
+            <button onClick={() => window.location.reload()} className="error-screen__restart">
                 🔄 Restart Pip-Boy
             </button>
 
             {Boolean(error) && (
-                <details
-                    open
-                    className="error-screen__details"
-                >
+                <details open className="error-screen__details">
                     <summary className="error-screen__summary">
                         🐛 Error Details ({errorMessage})
                     </summary>
@@ -48,9 +40,7 @@ export function ErrorFallback({ error }: Readonly<FallbackProps>) {
                             <strong className="error-screen__failure">
                                 Zod Schema Validation Errors:
                             </strong>
-                            <pre
-                                className="error-screen__code"
-                            >
+                            <pre className="error-screen__code">
                                 {JSON.stringify(zodIssues, null, 2)}
                             </pre>
                         </div>
@@ -59,11 +49,7 @@ export function ErrorFallback({ error }: Readonly<FallbackProps>) {
                     {errorStack && (
                         <div>
                             <strong>Stack Trace:</strong>
-                            <pre
-                                className="error-screen__stack"
-                            >
-                                {errorStack}
-                            </pre>
+                            <pre className="error-screen__stack">{errorStack}</pre>
                         </div>
                     )}
                 </details>

@@ -44,4 +44,3 @@ export type MapMarker = {
     category: MapMarkerCategory;
     iconKey?: MapMarkerIconKey;
 };
-

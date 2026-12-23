@@ -10,7 +10,7 @@ export const DESKTOP_MIN_WIDTH = 900;
 function useIsDesktop(): boolean {
     const query = `(min-width: ${DESKTOP_MIN_WIDTH}px)`;
     const [isDesktop, setIsDesktop] = useState<boolean>(
-        () => globalThis.window?.matchMedia(query).matches
+        () => globalThis.window?.matchMedia(query).matches,
     );
 
     useEffect(() => {
@@ -24,4 +24,3 @@ function useIsDesktop(): boolean {
 }
 
 export default useIsDesktop;
-

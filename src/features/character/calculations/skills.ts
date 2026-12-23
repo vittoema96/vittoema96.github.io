@@ -1,14 +1,14 @@
 import type { RawCharacter } from '@/features/character/model/types.ts';
 import type { SpecialMap } from '@/features/character/model/special.ts';
 import { SKILLS, type SkillType } from '@/features/character/model/skills.ts';
-import type { Origin } from '@/features/character/origins/types';
+import type { Origin } from '@/features/character/origins/types.ts';
 import type { PerkId } from '@/features/character/feats/perks.ts';
 import type { TraitId } from '@/features/character/feats/traits.ts';
 import {
     getSkillMaxModifier,
     getSkillMaxValue,
     getSkillPointsBonus,
-} from '@/features/character/feats/rules';
+} from '@/features/character/feats/rules.ts';
 
 export function calculateSkills(
     raw: RawCharacter,

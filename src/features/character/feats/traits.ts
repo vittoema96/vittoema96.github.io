@@ -1,6 +1,6 @@
 import { RawCharacter } from '@/features/character/model/types.ts';
-import type { Origin, OriginId } from '@/features/character/origins/types';
-import { traits } from '@/data';
+import type { Origin, OriginId } from '@/features/character/origins/types.ts';
+import { traits } from '@/data/index.ts';
 import traitsJson from '@/data/traits.json';
 
 export type TraitId = keyof typeof traitsJson;

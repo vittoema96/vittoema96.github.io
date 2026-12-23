@@ -80,7 +80,6 @@ function CharacterEffectTag({
                     ? `${value}Description`
                     : `${effectId}Description`
             }
-            isMod
             {...longPress}
             onPointerDownCapture={() => {
                 longPressed.current = false;
@@ -186,7 +185,7 @@ export default function ActiveEffectsDisplay({
                         .join(' ');
 
                     return (
-                        <Tag key={effect} tooltipId={`${effectId}Description`} isMod>
+                        <Tag key={effect} tooltipId={`${effectId}Description`}>
                             {displayText}
                         </Tag>
                     );

@@ -9,7 +9,7 @@ import IconButton from '@/shared/ui/IconButton.tsx';
 import ListRow from '@/shared/ui/ListRow.tsx';
 import EmptyState from '@/shared/ui/EmptyState.tsx';
 import { SPECIAL, SpecialType } from '@/features/character/model/special.ts';
-import { companionPerks, perks, traits } from '@/data';
+import { companionPerks, perks, traits } from '@/data/index.ts';
 import {
     getPerkRankRequirements,
     getUnmetPerkFlags,
@@ -21,8 +21,11 @@ import {
 } from '@/features/character/feats/perks.ts';
 import type { TraitId } from '@/features/character/feats/traits.ts';
 import { hasTrait, perkRank } from '@/features/character/feats/utils.ts';
-import { getAvailableCompanions, getPerkBlacklist } from '@/features/character/feats/rules';
-import { hasPerkImplementation, hasTraitImplementation } from '@/features/character/feats/registry';
+import { getAvailableCompanions, getPerkBlacklist } from '@/features/character/feats/rules.ts';
+import {
+    hasPerkImplementation,
+    hasTraitImplementation,
+} from '@/features/character/feats/registry.ts';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import { PerkArt } from './PerkArt.tsx';
 import { SoundManager } from '@/services/SoundManager.ts';

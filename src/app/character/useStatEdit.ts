@@ -9,7 +9,7 @@ import { SkillType } from '@/features/character/model/skills.ts';
 import { COMPANION_TYPES } from '@/features/character/companions.ts';
 import { updateCompanion } from '@/features/character/save/companion.ts';
 import { getImplantSpecialBonus } from '@/features/character/implants.ts';
-import { getSkillMaxModifier, getSkillMaxValue } from '@/features/character/feats/rules';
+import { getSkillMaxModifier, getSkillMaxValue } from '@/features/character/feats/rules.ts';
 
 /** What the edit-mode stepper is changing (see StatEditBar) */
 export type StatSelection =

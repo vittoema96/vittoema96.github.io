@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next';
 import type { CharacterItem, CustomItem } from '@/features/character/model/types.ts';
-import { allItems } from '@/data';
+import { allItems } from '@/data/index.ts';
 import { isType } from '@/features/item/utils.ts';
 
 /** Sentinel returned by t() when a descriptor key doesn't exist */

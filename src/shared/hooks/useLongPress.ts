@@ -1,4 +1,4 @@
-import { useRef, useCallback, useEffect } from 'react'
+import { useRef, useCallback, useEffect } from 'react';
 
 /**
  * Custom hook for handling long press interactions
@@ -6,10 +6,7 @@ import { useRef, useCallback, useEffect } from 'react'
  * @param {number} delay - Delay in milliseconds for long press (default: 500)
  * @returns {Object} Event handlers for pointer events
  */
-export const useLongPress = (
-    onLongPress: (e: MouseEvent) => void,
-    delay: number = 500
-): object => {
+export const useLongPress = (onLongPress: (e: MouseEvent) => void, delay: number = 500): object => {
     const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     // Clear timer helper (DRY principle)

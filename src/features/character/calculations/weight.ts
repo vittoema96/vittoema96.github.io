@@ -1,8 +1,8 @@
 import { getModifiedItemData } from '@/features/character/calculations/equipment.ts';
 import { isType, getItemDefinition } from '@/features/item/utils.ts';
 import { RawCharacter, Encumbrance } from '@/features/character/model/types.ts';
-import { mod as modData } from '@/data';
-import type { Origin } from '@/features/character/origins/types';
+import { mod as modData } from '@/data/index.ts';
+import type { Origin } from '@/features/character/origins/types.ts';
 import { isCarriedByFrame, isFrameWorn } from '@/features/item/powerArmor.ts';
 import { getSpecialInUse } from '@/features/character/calculations/special.ts';
 
@@ -13,7 +13,7 @@ import {
     getFixedMaxWeight,
     getItemWeightMultiplier,
     getMaxWeightOverride,
-} from '@/features/character/feats/rules';
+} from '@/features/character/feats/rules.ts';
 
 /** Carry weight before origin, perk and trait rules. */
 export function getBaseMaxWeight(strength: number): number {

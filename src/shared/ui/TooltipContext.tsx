@@ -6,10 +6,10 @@ import React, {
     useEffect,
     useLayoutEffect,
     useCallback,
-    useMemo
-} from 'react'
-import { createPortal } from 'react-dom'
-import { useTranslation } from 'react-i18next'
+    useMemo,
+} from 'react';
+import { createPortal } from 'react-dom';
+import { useTranslation } from 'react-i18next';
 
 /** --- TYPES & CONTEXT --- **/
 
@@ -26,19 +26,21 @@ interface TooltipContextValue {
     hideTooltip: () => void;
 }
 
-const TooltipContext = createContext<TooltipContextValue | undefined>(undefined)
+const TooltipContext = createContext<TooltipContextValue | undefined>(undefined);
 
 export const useTooltip = () => {
-    const context = useContext(TooltipContext)
-    if (!context) {throw new Error('useTooltip must be used within TooltipProvider')}
-    return context
-}
+    const context = useContext(TooltipContext);
+    if (!context) {
+        throw new Error('useTooltip must be used within TooltipProvider');
+    }
+    return context;
+};
 
 const EMPTY_STATE: TooltipState = {
     isVisible: false,
     content: '',
-    targetElement: undefined
-}
+    targetElement: undefined,
+};
 
 /** --- PROVIDER COMPONENT --- **/
 
@@ -55,7 +57,7 @@ export function TooltipProvider({ children }: Readonly<React.PropsWithChildren>)
         setTooltipState({
             isVisible: true,
             content,
-            targetElement
+            targetElement,
         });
     }, []);
 
@@ -77,12 +79,14 @@ export function TooltipProvider({ children }: Readonly<React.PropsWithChildren>)
     useEffect(() => {
         const handleClick = (event: MouseEvent) => {
             const target = event.target;
-            if(target instanceof Element){
+            if (target instanceof Element) {
                 const clickedTag = target.closest('.tag');
 
-                if(clickedTag instanceof HTMLElement){
+                if (clickedTag instanceof HTMLElement) {
                     const tooltipId = clickedTag.dataset['tooltipId'];
-                    if (!tooltipId) { return; }
+                    if (!tooltipId) {
+                        return;
+                    }
 
                     event.preventDefault();
                     event.stopPropagation();
@@ -121,87 +125,94 @@ interface TooltipPortalProps extends TooltipState {
 }
 
 function TooltipPortal({ isVisible, content, targetElement, onHide }: TooltipPortalProps) {
-    const tooltipRef = useRef<HTMLDivElement>(null)
-    const arrowRef = useRef<HTMLDivElement>(null)
+    const tooltipRef = useRef<HTMLDivElement>(null);
+    const arrowRef = useRef<HTMLDivElement>(null);
 
     // Lookup the correct portal target (Dialog or Body)
     const portalTarget = useMemo(() => {
-        if(!targetElement) {return document.body}
-        return targetElement.closest('dialog[open]') || document.body
-    }, [targetElement])
+        if (!targetElement) {
+            return document.body;
+        }
+        return targetElement.closest('dialog[open]') || document.body;
+    }, [targetElement]);
 
     // useLayoutEffect prevents the "flicker" by positioning BEFORE the browser paints.
     useLayoutEffect(() => {
-        if (!isVisible || !targetElement || !tooltipRef.current) {return}
+        if (!isVisible || !targetElement || !tooltipRef.current) {
+            return;
+        }
 
         const positionTooltip = () => {
-            const tooltip = tooltipRef.current
-            const arrow = arrowRef.current
-            if (!tooltip || !arrow) {return}
+            const tooltip = tooltipRef.current;
+            const arrow = arrowRef.current;
+            if (!tooltip || !arrow) {
+                return;
+            }
 
-            const tagRect = targetElement.getBoundingClientRect()
-            const tooltipRect = tooltip.getBoundingClientRect()
-            const spacing = 12
+            const tagRect = targetElement.getBoundingClientRect();
+            const tooltipRect = tooltip.getBoundingClientRect();
+            const spacing = 12;
 
             // Calculate base viewport coordinates
-            let top = tagRect.top - tooltipRect.height - spacing
-            let left = tagRect.left + tagRect.width / 2 - tooltipRect.width / 2
+            let top = tagRect.top - tooltipRect.height - spacing;
+            let left = tagRect.left + tagRect.width / 2 - tooltipRect.width / 2;
 
             // Collision detection: Bottom flip
-            let positionClass = 'pos-top'
+            let positionClass = 'pos-top';
             if (top < 10) {
-                positionClass = 'pos-bottom'
-                top = tagRect.bottom + spacing
+                positionClass = 'pos-bottom';
+                top = tagRect.bottom + spacing;
             }
 
             // Collision detection: Horizontal overflow
-            const margin = 10
-            let arrowOffset = 0
+            const margin = 10;
+            let arrowOffset = 0;
             if (left < margin) {
-                arrowOffset = left - margin
-                left = margin
+                arrowOffset = left - margin;
+                left = margin;
             } else if (left + tooltipRect.width > window.innerWidth - margin) {
-                arrowOffset = (left + tooltipRect.width) - (window.innerWidth - margin)
-                left = window.innerWidth - tooltipRect.width - margin
+                arrowOffset = left + tooltipRect.width - (window.innerWidth - margin);
+                left = window.innerWidth - tooltipRect.width - margin;
             }
 
             // Apply Classes
-            tooltip.className = `tooltip-panel visible ${positionClass}`
+            tooltip.className = `tooltip-panel visible ${positionClass}`;
 
             // Arrow logic
             arrow.style.transform = arrowOffset
                 ? `translateX(calc(-50% + ${arrowOffset}px))`
-                : 'translateX(-50%)'
+                : 'translateX(-50%)';
 
             // Offset adjustment if inside a Dialog
             if (portalTarget instanceof HTMLDialogElement) {
-                const dRect = portalTarget.getBoundingClientRect()
-                top -= dRect.top
-                left -= dRect.left
+                const dRect = portalTarget.getBoundingClientRect();
+                top -= dRect.top;
+                left -= dRect.left;
             }
 
-            tooltip.style.top = `${top}px`
-            tooltip.style.left = `${left}px`
-        }
+            tooltip.style.top = `${top}px`;
+            tooltip.style.left = `${left}px`;
+        };
 
-        positionTooltip()
-        window.addEventListener('resize', positionTooltip)
-        return () => window.removeEventListener('resize', positionTooltip)
-    }, [isVisible, targetElement, portalTarget])
+        positionTooltip();
+        window.addEventListener('resize', positionTooltip);
+        return () => window.removeEventListener('resize', positionTooltip);
+    }, [isVisible, targetElement, portalTarget]);
 
-    return isVisible && content ?
-        createPortal(
-            <div ref={tooltipRef} className="tooltip-panel" onClick={onHide}>
-                {typeof content === 'string'
-                    ? content.split('\n').map((line, i) => (
-                        <React.Fragment key={i}>
-                            {line}{i !== content.split('\n').length - 1 && <br />}
-                        </React.Fragment>
-                    ))
-                    : content
-                }
-                <div ref={arrowRef} className="tooltip-arrow" />
-            </div>,
-            portalTarget
-        ) : null
+    return isVisible && content
+        ? createPortal(
+              <div ref={tooltipRef} className="tooltip-panel" onClick={onHide}>
+                  {typeof content === 'string'
+                      ? content.split('\n').map((line, i) => (
+                            <React.Fragment key={i}>
+                                {line}
+                                {i !== content.split('\n').length - 1 && <br />}
+                            </React.Fragment>
+                        ))
+                      : content}
+                  <div ref={arrowRef} className="tooltip-arrow" />
+              </div>,
+              portalTarget,
+          )
+        : null;
 }

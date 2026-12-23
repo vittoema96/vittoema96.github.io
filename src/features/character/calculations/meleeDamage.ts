@@ -1,7 +1,7 @@
 import { SpecialMap } from '@/features/character/model/special.ts';
 import { TraitId } from '@/features/character/feats/traits.ts';
 import { PerkId } from '@/features/character/feats/perks.ts';
-import { getMeleeDamageBonus } from '@/features/character/feats/rules';
+import { getMeleeDamageBonus } from '@/features/character/feats/rules.ts';
 import type { Origin } from '@/features/character/origins/types.ts';
 
 /** Melee damage bonus (CD) given by STR alone: +1 at 7, +2 at 9, +3 at 11. */

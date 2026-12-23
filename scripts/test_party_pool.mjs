@@ -55,7 +55,11 @@ test('typed codes are normalised and validated', () => {
     assert.equal(party.isValidPartyCode('k7qp-29xm-r4tz'), true);
     assert.equal(party.isValidPartyCode('k7qp29xmr4t'), false, 'too short');
     assert.equal(party.isValidPartyCode('vault-111'), false, 'legacy short codes are rejected');
-    assert.equal(party.isValidPartyCode('k7qp-29xm-r4tl'), false, 'letter l is not in the alphabet');
+    assert.equal(
+        party.isValidPartyCode('k7qp-29xm-r4tl'),
+        false,
+        'letter l is not in the alphabet',
+    );
 });
 
 test('local pool adjustments clamp between 0 and the maximum', () => {

@@ -11,7 +11,7 @@ import useInputNumberState from '@/shared/hooks/useInputNumberState.ts';
 import { ITEM_TYPE_MAP, ItemCategory, ItemType } from '@/features/item/types.ts';
 import ItemCard from '@/app/inventory/cards/ItemCard.tsx';
 import { BaseItem } from '@/features/item/types.ts';
-import { compiledData } from '@/data';
+import { compiledData } from '@/data/index.ts';
 import { isPlayerAcquirable, isType } from '@/features/item/utils.ts';
 import { useItemManagement } from '@/app/inventory/useItemManagement.ts';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';

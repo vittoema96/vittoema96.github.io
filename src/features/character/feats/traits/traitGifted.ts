@@ -7,4 +7,3 @@ const traitGifted: TraitImplementation = {
 };
 
 export default traitGifted;
-

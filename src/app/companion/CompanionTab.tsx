@@ -44,7 +44,7 @@ function CompanionTab() {
     // Update hpInput when companion.currentHp changes (e.g., when loading a character)
     useEffect(() => {
         setHpInput(companion.currentHp);
-    }, [companion.currentHp]);
+    }, [companion.currentHp, setHpInput]);
 
     const companionDefault = useMemo(() => COMPANION_TYPES[companion.type], [companion.type]);
 

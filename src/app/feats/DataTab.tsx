@@ -9,7 +9,7 @@ import {
     ORIGIN_BOOKS,
     ORIGIN_IDS,
     type OriginId,
-} from '@/features/character/origins/types';
+} from '@/features/character/origins/types.ts';
 import BasePopup from '@/shared/ui/BasePopup.tsx';
 import { Field, FormGrid } from '@/shared/ui/Field.tsx';
 import { useSubTab } from '@/shared/hooks/useSubTab.ts';

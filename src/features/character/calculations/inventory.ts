@@ -1,6 +1,6 @@
 import type { Character, CharacterItem } from '@/features/character/model/types.ts';
 import type { WeaponItem } from '@/features/item/schemas/weapon.schemas.ts';
-import { apparel } from '@/data';
+import { apparel } from '@/data/index.ts';
 import { isSameConfiguration, isType } from '@/features/item/utils.ts';
 import { getGrantedItems } from '@/features/character/feats/rules.ts';
 import type { PerkId } from '@/features/character/feats/perks.ts';

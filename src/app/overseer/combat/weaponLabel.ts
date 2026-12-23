@@ -1,5 +1,5 @@
 import type { TFunction } from 'i18next';
-import { weapon as weaponData } from '@/data';
+import { weapon as weaponData } from '@/data/index.ts';
 import { getDisplayName } from '@/features/item/display.ts';
 import { getModdedItemData } from '@/features/item/effects.ts';
 import { isType } from '@/features/item/utils.ts';

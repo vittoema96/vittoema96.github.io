@@ -219,10 +219,7 @@ test('trade routes: a route goes to the higher ready fleet, a tie blocks it', ()
         routes.routeWinner(table(['10♠ 9♥ 3♦', '', ''], ['10♣ 9♦ 5♣', '', '']), 0),
         'opponent',
     );
-    assert.equal(
-        routes.routeWinner(table(['10♠ 9♥ 3♦', '', ''], ['10♣ 9♦ 3♣', '', '']), 0),
-        null,
-    );
+    assert.equal(routes.routeWinner(table(['10♠ 9♥ 3♦', '', ''], ['10♣ 9♦ 3♣', '', '']), 0), null);
     // Over 26 is not ready
     assert.equal(
         routes.routeWinner(table(['10♠+K♣ 9♥', '', ''], ['10♣ 9♦ 3♣', '', '']), 0),
@@ -295,11 +292,7 @@ test('trade routes: jack removes a card, joker sweeps a value or a suit', () => 
 });
 
 test('trade routes: three routes held at once end the game, two of them win', () => {
-    const game = table(
-        ['10♠ 9♥', '10♣ 9♦ 4♣', '10♥ 9♠ 2♦'],
-        ['10♦ 9♣ 4♠', '', ''],
-        '3♥',
-    );
+    const game = table(['10♠ 9♥', '10♣ 9♦ 4♣', '10♥ 9♠ 2♦'], ['10♦ 9♣ 4♠', '', ''], '3♥');
     const next = routes.applyMove(game, 'player', {
         kind: 'play',
         cardId: game.player.hand[0].id,

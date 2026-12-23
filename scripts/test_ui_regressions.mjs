@@ -1101,12 +1101,20 @@ test(
                             server.middlewares.use(handleFixtureRequest);
                         },
                         resolveId(id) {
-                            if (id === entryPath) return entryId;
-                            if (id === mapLayoutPath) return mapLayoutId;
+                            if (id === entryPath) {
+                                return entryId;
+                            }
+                            if (id === mapLayoutPath) {
+                                return mapLayoutId;
+                            }
                         },
                         load(id) {
-                            if (id === entryId) return fixture;
-                            if (id === mapLayoutId) return mapLayoutFixture;
+                            if (id === entryId) {
+                                return fixture;
+                            }
+                            if (id === mapLayoutId) {
+                                return mapLayoutFixture;
+                            }
                         },
                     },
                 ],

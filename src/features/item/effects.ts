@@ -3,7 +3,7 @@ import { WEAPON_CATEGORIES } from '@/features/item/types.ts';
 import type { CharacterItem } from '@/features/character/model/types.ts';
 import type { Range, WeaponItem } from '@/features/item/schemas/weapon.schemas.ts';
 import type { ApparelItem } from '@/features/item/schemas/apparel.schemas.ts';
-import { allItems, legendaryEffects } from '@/data';
+import { allItems, legendaryEffects } from '@/data/index.ts';
 import { isType, getItemDefinition } from '@/features/item/utils.ts';
 
 /** Item effects: how mods, legendary effects and feats change an item's stats. */

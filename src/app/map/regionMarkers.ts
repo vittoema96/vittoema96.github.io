@@ -2,7 +2,7 @@ import type { MapMarker } from '@/features/map/mapMarkerTypes.ts';
 import { mojaveMarkers } from '@/features/map/mapMarkers.ts';
 import { commonwealthMarkers } from '@/features/map/commonwealthMarkers.ts';
 import { capitalWastelandMarkers } from '@/features/map/capitalWastelandMarkers.ts';
-import type { MapRegion } from '@/services/UISettingsManager';
+import type { MapRegion } from '@/services/UISettingsManager.ts';
 
 /** Every marker of each region. */
 export const REGION_MARKERS: Record<MapRegion, ReadonlyArray<MapMarker>> = {

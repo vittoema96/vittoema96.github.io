@@ -17,7 +17,7 @@ import {
     getDamageRatingBonus,
     getFireRateBonus,
     getRollSpecial,
-} from '@/features/character/feats/rules';
+} from '@/features/character/feats/rules.ts';
 import type { RollerType } from '@/features/character/model/types.ts';
 import { getSpecialFromSkillCompanion } from '@/features/character/model/companion.ts';
 import { getCompanionAttackSkill } from '@/features/character/companions.ts';

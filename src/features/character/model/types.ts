@@ -1,4 +1,4 @@
-import type { Origin, OriginId } from '@/features/character/origins/types';
+import type { Origin, OriginId } from '@/features/character/origins/types.ts';
 import type {
     DamageType,
     GenericBodyPart,
@@ -146,11 +146,10 @@ export interface Encumbrance {
     strengthAgilityTestsFail: boolean;
 }
 
-export interface Character
-    extends Omit<
-        RawCharacter,
-        'origin' | 'activeCompanionId' | 'saveVersion' | 'receivedTransfers'
-    > {
+export interface Character extends Omit<
+    RawCharacter,
+    'origin' | 'activeCompanionId' | 'saveVersion' | 'receivedTransfers'
+> {
     origin: Origin;
 
     skillPoints: number;

@@ -8,7 +8,7 @@ import {
 } from '@/features/item/effects.ts';
 import { getItemDefinition, isType } from '@/features/item/utils.ts';
 import { mapItemLocations } from '@/features/item/apparel.ts';
-import { apparel } from '@/data';
+import { apparel } from '@/data/index.ts';
 import type { Origin } from '@/features/character/origins/types.ts';
 import { getDynamicLegendaryEffects } from '@/features/item/dynamicLegendaryEffects.ts';
 import type { PerkId } from '@/features/character/feats/perks.ts';

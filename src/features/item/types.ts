@@ -94,12 +94,7 @@ export const ITEM_CATEGORIES = [
     ...MOD_CATEGORIES,
 ];
 export type ItemCategory =
-    | WeaponCategory
-    | ApparelCategory
-    | AidCategory
-    | AmmoCategory
-    | OtherCategory
-    | ModCategory;
+    WeaponCategory | ApparelCategory | AidCategory | AmmoCategory | OtherCategory | ModCategory;
 
 // *---- MAP TYPE -> CATEGORIES ----*
 export const ITEM_TYPE_MAP: Record<ItemType, readonly ItemCategory[]> = {

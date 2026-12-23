@@ -280,8 +280,7 @@ export type CustomNpcWeapon = {
  * a database weapon is there once for each set of mods.
  */
 export type ArsenalEntry =
-    | { key: string; weaponId: string; mods: string[] }
-    | { key: string; custom: CustomNpcWeapon };
+    { key: string; weaponId: string; mods: string[] } | { key: string; custom: CustomNpcWeapon };
 
 /** Whether `entry` is the database weapon `weaponId` with the same mods, in any order. */
 export function isSameArsenalWeapon(entry: ArsenalEntry, weaponId: string, mods: string[]) {

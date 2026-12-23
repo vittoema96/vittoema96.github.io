@@ -15,7 +15,7 @@ import { getRareBookPerk } from '@/features/character/save/inventoryOps.ts';
 import { getCanonicalDisplayName } from '@/features/item/display.ts';
 import { isApparelStatOperation } from '@/features/item/effects.ts';
 import { isType } from '@/features/item/utils.ts';
-import { weapon } from '@/data';
+import { weapon } from '@/data/index.ts';
 import { getWeaponStats, WeaponStats } from '@/app/dice/useWeaponStats.ts';
 import { useCharacter } from '@/app/character/CharacterContext.tsx';
 

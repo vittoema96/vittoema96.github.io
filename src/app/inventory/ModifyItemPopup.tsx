@@ -15,7 +15,7 @@ import { isCharacterSkill, SkillType } from '@/features/character/model/skills.t
 import { getMaxRobotModules } from '@/features/character/feats/rules.ts';
 import { isType, isUnacquirable } from '@/features/item/utils.ts';
 import { fitsLegendaryArmor } from '@/features/item/apparel.ts';
-import { allItems, legendaryEffects } from '@/data';
+import { allItems, legendaryEffects } from '@/data/index.ts';
 import { setItemMods, setRobotPlating } from '@/features/character/save/inventoryOps.ts';
 import { hasStack } from '@/app/inventory/useItemManagement.ts';
 import { getCurrencyUpdate } from '@/features/character/save/currency.ts';
@@ -552,8 +552,8 @@ function ModifyItemPopup({ onClose, characterItem, onApply }: Readonly<ModifyIte
                                                 : {
                                                       buy: Boolean(
                                                           resolved &&
-                                                              slotsData[slot]?.appliedMod?.id !==
-                                                                  resolved.id,
+                                                          slotsData[slot]?.appliedMod?.id !==
+                                                              resolved.id,
                                                       ),
                                                   }),
                                         },

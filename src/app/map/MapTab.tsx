@@ -4,7 +4,7 @@ import { usePopup } from '@/app/shell/PopupContext.tsx';
 import { useTranslation } from 'react-i18next';
 import MapView from '@/app/map/MapView.tsx';
 import { REGION_MARKERS } from '@/app/map/regionMarkers.ts';
-import type { MapRegion } from '@/services/UISettingsManager';
+import type { MapRegion } from '@/services/UISettingsManager.ts';
 import { useMapRegion } from '@/app/map/useMapRegion.ts';
 import Button from '@/shared/ui/Button.tsx';
 

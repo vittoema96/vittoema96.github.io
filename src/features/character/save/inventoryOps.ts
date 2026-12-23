@@ -11,7 +11,7 @@
 import type { CharacterItem, CustomItem, RawCharacter } from '@/features/character/model/types.ts';
 import type { ItemDefinition, Side } from '@/features/item/types.ts';
 import type { PerkId } from '@/features/character/feats/perks.ts';
-import { allItems, mod } from '@/data';
+import { allItems, mod } from '@/data/index.ts';
 import { isType, isUnacquirable, getItemDefinition } from '@/features/item/utils.ts';
 import { hasApparelConflict } from '@/features/item/apparel.ts';
 import { getModdedItemData } from '@/features/item/effects.ts';
@@ -66,8 +66,7 @@ export const MAX_RECEIVED_TRANSFERS = 200;
 
 /** An item as it travels to another character: no uid, unequipped, never a grant. */
 export type TransferItem =
-    | Omit<CharacterItem, 'uid' | 'equipped' | 'side' | 'grantedBy'>
-    | Omit<CustomItem, 'uid'>;
+    Omit<CharacterItem, 'uid' | 'equipped' | 'side' | 'grantedBy'> | Omit<CustomItem, 'uid'>;
 
 /**
  * True for items the player can sell or delete. Unacquirable items cannot, nor can items a feat
@@ -177,8 +176,7 @@ export function readRareBook(
  * definition of a custom weapon, apparel or aid (its equip state and side are kept).
  */
 export type CustomStackEdit =
-    | Omit<CustomItem, 'uid'>
-    | { customName: string; quantity: number; definition: ItemDefinition };
+    Omit<CustomItem, 'uid'> | { customName: string; quantity: number; definition: ItemDefinition };
 
 /**
  * Replaces the content of the custom stack `uid`. The edited stack takes a new uid and merges

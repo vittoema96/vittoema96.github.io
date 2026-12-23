@@ -1970,8 +1970,9 @@ test('Rename tables stay consistent with the current data', () => {
         assert.ok(!itemIds.has(removed), `removed item ${removed} still exists`);
     }
     for (const conversion of Object.values(conversions)) {
-        for (const mod of conversion.mods)
+        for (const mod of conversion.mods) {
             assert.ok(modIds.has(v3[mod] ?? mod), `conversion mod ${mod} missing`);
+        }
     }
     const categories = new Set(
         Object.values(data.compiledData).flatMap(set => Object.values(set).map(i => i.CATEGORY)),

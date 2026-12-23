@@ -7,7 +7,7 @@ import MapMarkerItem, {
 } from '@/app/map/MapMarkerItem.tsx';
 import { REGION_MAP_IMAGES } from '@/app/map/regionMarkers.ts';
 import type { MapMarker } from '@/features/map/mapMarkerTypes.ts';
-import type { MapRegion } from '@/services/UISettingsManager';
+import type { MapRegion } from '@/services/UISettingsManager.ts';
 import './MapTab.css';
 
 type Props = Readonly<{

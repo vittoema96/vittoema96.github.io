@@ -8,10 +8,10 @@ import {
     DEFAULT_LANGUAGE,
     type Language,
 } from '@/services/UISettingsManager.ts';
-import { weightProcessor, variationProcessor } from '@/locales/processors';
+import { weightProcessor, variationProcessor } from '@/locales/processors/index.ts';
 
 // Keep <html lang="…"> in sync on init, manual switch, and cross-tab updates.
-i18next.on('languageChanged', (lng) => {
+i18next.on('languageChanged', lng => {
     document.documentElement.lang = lng;
 });
 

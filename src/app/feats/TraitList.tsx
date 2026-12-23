@@ -10,7 +10,7 @@ import { TraitSelectionPopup } from '@/app/feats/FeatSelectionPopup.tsx';
 import { useFeatManualActions } from '@/app/character/useFeatManualActions.ts';
 
 import { getFixedTraits, TraitId } from '@/features/character/feats/traits.ts';
-import { hasTraitImplementation } from '@/features/character/feats/registry';
+import { hasTraitImplementation } from '@/features/character/feats/registry.ts';
 
 function TraitList() {
     const { t } = useTranslation();

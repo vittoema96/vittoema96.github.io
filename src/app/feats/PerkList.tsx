@@ -8,8 +8,8 @@ import TraitPerkSelector from '@/app/feats/TraitPerkSelector.tsx';
 import { PerkSelectionPopup } from '@/app/feats/FeatSelectionPopup.tsx';
 
 import { PerkId } from '@/features/character/feats/perks.ts';
-import { getPerkSlotCount } from '@/features/character/feats/rules';
-import { hasPerkImplementation } from '@/features/character/feats/registry';
+import { getPerkSlotCount } from '@/features/character/feats/rules.ts';
+import { hasPerkImplementation } from '@/features/character/feats/registry.ts';
 import { useFeatManualActions } from '@/app/character/useFeatManualActions.ts';
 
 function PerkList() {

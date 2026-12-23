@@ -3,7 +3,7 @@
  * cooking) and the mod recipes derived from the mod data (`SKILL`, `PERKS`, `COMPLEXITY`,
  * `RARITY` = recipe rarity 1/2/3) with the Complexity → materials table.
  */
-import { apparel, mod as modData, recipes as recipeData, weapon } from '@/data';
+import { apparel, mod as modData, recipes as recipeData, weapon } from '@/data/index.ts';
 import type { RecipeData, RecipeRarity } from '@/data/types.ts';
 import type { PerkId } from '@/features/character/feats/perks.ts';
 import type { SkillType } from '@/features/character/model/skills.ts';

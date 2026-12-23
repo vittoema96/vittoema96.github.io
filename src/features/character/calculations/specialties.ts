@@ -1,5 +1,5 @@
 import { RawCharacter } from '@/features/character/model/types.ts';
-import type { Origin } from '@/features/character/origins/types';
+import type { Origin } from '@/features/character/origins/types.ts';
 import { TraitId } from '@/features/character/feats/traits.ts';
 import { SkillType } from '@/features/character/model/skills.ts';
 import {
@@ -7,7 +7,7 @@ import {
     getWhitelistedSpecialties,
     getSpecialtySkillBonuses,
     getSpecialtyPointsBonus,
-} from '@/features/character/feats/rules';
+} from '@/features/character/feats/rules.ts';
 import { PerkId } from '@/features/character/feats/perks.ts';
 
 export function calculateSpecialties(raw: RawCharacter, origin: Origin, traits: TraitId[]) {

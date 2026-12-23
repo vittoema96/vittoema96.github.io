@@ -87,7 +87,9 @@ test('item recipes come from the data, mod recipes from the mods', () => {
 
     for (const entry of recipes.getAllRecipes()) {
         assert.ok(data.allItems[entry.result], `${entry.id} result exists`);
-        for (const { id } of entry.ingredients) assert.ok(data.allItems[id], `${entry.id} ${id}`);
+        for (const { id } of entry.ingredients) {
+            assert.ok(data.allItems[id], `${entry.id} ${id}`);
+        }
     }
 });
 

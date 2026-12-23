@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { compiledData } from '@/data';
+import { compiledData } from '@/data/index.ts';
 import { useItemManagement } from '@/app/inventory/useItemManagement.ts';
 import { useWeightUnit } from '@/app/settings/useWeightUnit.ts';
 import { Field } from '@/shared/ui/Field.tsx';

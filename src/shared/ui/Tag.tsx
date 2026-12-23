@@ -4,7 +4,6 @@
  */
 import React from 'react';
 
-
 interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
     children: React.ReactNode;
     tooltipId?: string;
@@ -12,25 +11,32 @@ interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
     tooltipText?: string | undefined;
     isEmpty?: boolean;
     color?: string;
-    isMod?: boolean;
 }
 
-function Tag({ children, tooltipId, tooltipText, color = undefined, isEmpty = false, isMod = false, className = '', ...props }: Readonly<TagProps>) {
-
+function Tag({
+    children,
+    tooltipId,
+    tooltipText,
+    color = undefined,
+    isEmpty = false,
+    className = '',
+    ...props
+}: Readonly<TagProps>) {
     return (
         <button
-            className={"tag " + className}
+            className={'tag ' + className}
             data-tooltip-id={tooltipId}
             data-tooltip-text={tooltipText}
             style={{
-                backgroundColor: color ?? (isEmpty ? 'var(--button-background)' : 'var(--primary-color)'),
+                backgroundColor:
+                    color ?? (isEmpty ? 'var(--button-background)' : 'var(--primary-color)'),
                 color: isEmpty ? 'var(--primary-color)' : 'var(--secondary-color)',
             }}
             {...props}
         >
             {children}
         </button>
-    )
+    );
 }
 
-export default Tag
+export default Tag;

@@ -3,7 +3,7 @@ import { SpecialMap } from '@/features/character/model/special.ts';
 
 import { PerkId } from '@/features/character/feats/perks.ts';
 import { TraitId } from '@/features/character/feats/traits.ts';
-import { getMaxHpBonus } from '@/features/character/feats/rules';
+import { getMaxHpBonus } from '@/features/character/feats/rules.ts';
 import { getEffectiveSpecial } from '@/features/character/implants.ts';
 import type { Origin } from '@/features/character/origins/types.ts';
 import type { FeatSelection } from '../feats/types.ts';

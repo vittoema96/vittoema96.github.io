@@ -65,9 +65,7 @@ export async function announceLeaveFromSlot(slot: {
     origin?: string | undefined;
     level?: number | undefined;
     groupPA?:
-        | { myPA: number; ap?: { value: number; at: number } | null | undefined }
-        | null
-        | undefined;
+        { myPA: number; ap?: { value: number; at: number } | null | undefined } | null | undefined;
 }): Promise<void> {
     if (!slot.partyCode || !slot.memberId) {
         return;

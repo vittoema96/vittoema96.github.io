@@ -1,16 +1,23 @@
 # Build outputs
 dist/
+dev-dist/
 build/
 
 # Dependencies
 node_modules/
+.venv-markitdown/
 
 # Generated files
 *.min.js
 *.min.css
 
-# Data files (CSV formatting should be preserved)
-data/sources/**/*.csv
+# Game data and manifests: hand-aligned or written by the build scripts
+data/
+
+# Static files, notes and hand-written Markdown (what git ignores is skipped too)
+public/
+docs/
+/*.md
 
 # Lock files
 package-lock.json

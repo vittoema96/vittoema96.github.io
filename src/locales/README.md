@@ -8,7 +8,7 @@ The app displays text to users. That text needs to be in English and Italian. Th
 
 ## How It Works
 
-1. **You write bilingual JSON** in `source/` folder
+1. **You write bilingual JSON** in `data/sources/`, next to the CSV with the same name
    - One key, two languages (en + it)
    - Optional metadata: description, benefits, penalties
 
@@ -28,8 +28,8 @@ The app displays text to users. That text needs to be in English and Italian. Th
 
 ## The Folders
 
-- `source/` — Where you work (edit these files)
-  - `traits.json`, `perks.json`, `skills.json`, etc.
+- `data/sources/` (from the repository root): where you work
+  - `character-features/traits.json`, `weapon/smallGuns.json`, `generic.json` for UI labels, etc.
   - Bilingual format: one key, English + Italian
   
 - `en.json`, `it.json` — Generated files (don't touch)
@@ -38,7 +38,7 @@ The app displays text to users. That text needs to be in English and Italian. Th
 
 ## Example
 
-In `source/traits.json`:
+In `data/sources/character-features/traits.json`:
 ```json
 {
   "traitGhoulAgeless": {
@@ -73,7 +73,7 @@ const desc = i18next.t("traitGhoulAgelessDescription");
 - **Always include a `_description`** for every entry
 - **Run validation before pushing**
   ```zsh
-  npm run validate:locales:sources
+  npm run prebuild:locales
   ```
 - **The build runs automatically**
   ```zsh
@@ -84,7 +84,7 @@ const desc = i18next.t("traitGhoulAgelessDescription");
 
 ```zsh
 # Validate (check for errors)
-npm run validate:locales:sources
+npm run prebuild:locales
 
 # Build (generate en.json and it.json)
 npm run build:locales
@@ -106,11 +106,11 @@ Each must have both `en` and `it`.
 
 ## What to Do When You Add a String
 
-1. Open the right source file (e.g., `source/perks.json`)
+1. Open the right source file (e.g., `data/sources/character-features/perks.json`)
 2. Add your entry with both languages and at least `_description`
-3. Run `npm run validate:locales:sources` — it should pass
+3. Run `npm run prebuild:locales` — it should pass
 4. Run `npm run build:locales` — it should generate the files
-5. Commit only the `source/` JSON files, not the generated ones
+5. Commit only the `data/sources/` JSON files, not the generated ones
 6. Use the key in your React component with `i18next.t("key")`
 
 ## If Validation Fails
@@ -121,12 +121,8 @@ The error message tells you what's wrong:
 - `INVALID_JSON` → Your JSON has syntax errors
 - `PARTIAL_TRANSLATION_BLOCK` → `_description` has en but not it
 
-Fix the error in `source/` and try again.
+Fix the error in `data/sources/` and try again.
 
 ## CI/CD
 
 GitHub Actions runs validation + build before deploying. If validation fails, the build is blocked and deploy aborted.
-
-
-
-

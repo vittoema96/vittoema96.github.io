@@ -81,8 +81,7 @@ export function receiveMapReveal(
 
 /** What a reveal event says, as the Overseer reads it: a reveal, or the claim that replaced it. */
 export type MapRevealStatus =
-    | { id: string; claimed: false; to: string; code: string }
-    | { id: string; claimed: true };
+    { id: string; claimed: false; to: string; code: string } | { id: string; claimed: true };
 
 const ClaimSchema = z.object({
     id: z.string().regex(/^[a-z0-9]{8,32}$/),
