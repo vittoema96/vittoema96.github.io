@@ -1,7 +1,6 @@
 import type { PerkImplementation } from '@/features/character/feats/types.ts';
 import { isCloseCombat } from '@/features/item/utils.ts';
 
-// TODO do we have to apply this AFTER firerate calculation?
 const perkCommando: PerkImplementation = {
     id: 'perkCommando',
     getDamageRatingBonus: ({ rank }, _character, _item, itemData) => {

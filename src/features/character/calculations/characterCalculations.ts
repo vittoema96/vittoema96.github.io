@@ -9,6 +9,7 @@ import { getHpModel } from './hp.ts';
 import { calculateMaxLuck } from './luck.ts';
 import { calculateMeleeDamage } from './meleeDamage.ts';
 import {
+    applySpecialModifiers,
     getAvailableCompanions,
     getPoisonResistance,
     hasPoisonImmunity,
@@ -48,17 +49,29 @@ export function calculateCharacter(raw: RawCharacter): Character {
     const specialtyPoints = calculateSpecialtyPoints(specialties, origin, perks, traits);
 
     const maxHpBonus = raw.maxHpBonus ?? 0;
-    const { baseMaxHp, maxHp, rads, effectiveMaxHp, currentHp } = getHpModel(raw, {
-        origin,
-        perks,
-        traits,
+    const { items, displayItems } = getInventory(raw.items, { origin, perks, traits });
+    const activeCharacter = { ...raw, items };
+    const currentWeight = calculateCurrentWeight(activeCharacter, origin, perks, traits);
+
+    // Standing changes to SPECIAL. The ones that depend on HP (Hot Blooded) come second: they need
+    // the max HP the others leave.
+    const selection = { origin, perks, traits };
+    const hpSpecial = applySpecialModifiers(special, selection, { currentWeight });
+    const { baseMaxHp, maxHp, rads, effectiveMaxHp, currentHp } = getHpModel(
+        raw,
+        selection,
+        hpSpecial,
+    );
+    const effectiveSpecial = applySpecialModifiers(special, selection, {
+        currentWeight,
+        hp: { currentHp, maxHp },
     });
 
-    const maxLuck = calculateMaxLuck(special, perks, traits, origin);
+    const maxLuck = calculateMaxLuck(effectiveSpecial, perks, traits, origin);
 
     const currentLuck = Math.min(raw.currentLuck ?? maxLuck, maxLuck);
-    const defense = special.agility < 9 ? 1 : 2;
-    const meleeDamage = calculateMeleeDamage(special, traits, perks, origin);
+    const defense = effectiveSpecial.agility < 9 ? 1 : 2;
+    const meleeDamage = calculateMeleeDamage(effectiveSpecial, traits, perks, origin);
 
     const availableCompanions = getAvailableCompanions(perks, traits, origin);
     const companions = availableCompanions.reduce<typeof raw.companions>((acc, c) => {
@@ -76,17 +89,15 @@ export function calculateCharacter(raw: RawCharacter): Character {
         ? (companions[targetId] ?? createDefaultCompanion(targetId))
         : undefined;
 
-    const { items, displayItems } = getInventory(raw.items, { origin, perks, traits });
-
-    const activeCharacter = { ...raw, items };
-    const maxWeight = calculateMaxWeight(activeCharacter, origin, perks, traits);
-    const currentWeight = calculateCurrentWeight(activeCharacter, origin, perks, traits);
+    const maxWeight = calculateMaxWeight(activeCharacter, origin, perks, traits, effectiveSpecial);
     const encumbrance = calculateEncumbrance(currentWeight, maxWeight);
     const initiative = encumbrance?.cannotMove
         ? 0
-        : special.agility + special.perception - (encumbrance?.initiativePenalty ?? 0);
+        : effectiveSpecial.agility +
+          effectiveSpecial.perception -
+          (encumbrance?.initiativePenalty ?? 0);
     const locationsDR = calculateDamageResistances(
-        special,
+        effectiveSpecial,
         items,
         origin,
         perks,
@@ -137,6 +148,7 @@ export function calculateCharacter(raw: RawCharacter): Character {
         encumbrance,
 
         special,
+        effectiveSpecial,
         specialPoints,
         skills,
         skillPoints,

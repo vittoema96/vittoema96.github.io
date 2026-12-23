@@ -251,6 +251,10 @@
         "en": "Attacks",
         "it": "Attacchi"
     },
+    "creationSkillMaxWarning": {
+        "en": "At level 1 no skill can be above rank {{max}}",
+        "it": "Al livello 1 nessuna abilità può superare il grado {{max}}"
+    },
     "availableSkillPoints": {
         "en": "Skill Points",
         "it": "Punti Abilità"
@@ -392,8 +396,8 @@
         "it": "Eliminare {{quantity}}x {{itemName}}? Questa azione non può essere annullata."
     },
     "confirmGunFu": {
-        "en": "Each extra target within Close range of the first one suffers the same damage, for 1 AP and 1 ammo.",
-        "it": "Ogni bersaglio extra a distanza ravvicinata dal primo subisce lo stesso danno, per 1 PA e 1 munizione."
+        "en": "Each extra target within Close range of the first one suffers the same damage, for 1 AP and one shot of ammo.",
+        "it": "Ogni bersaglio extra a distanza ravvicinata dal primo subisce lo stesso danno, per 1 PA e un colpo di munizioni."
     },
     "confirmSuppressor": {
         "en": "The enemy is suppressed until the end of their next turn: their attacks deal {{cd}} CD less damage.",
@@ -719,13 +723,109 @@
         "en": "Hit Location",
         "it": "Punto d'Impatto"
     },
-    "hitTorso": {
-        "en": "Hit Torso?",
-        "it": "Mirare al Torso?"
+    "hitLocationRandom": {
+        "en": "Random",
+        "it": "Casuale"
     },
-    "attackConditionAimedCloseRange": {
-        "en": "Close Range?",
-        "it": "Attacco Ravvicinato?"
+    "rollConditionsFromFeats": {
+        "en": "From perks and traits",
+        "it": "Da talenti e tratti"
+    },
+    "rollConditionAimedCloseRange": {
+        "en": "Within Close range",
+        "it": "Entro distanza Ravvicinata"
+    },
+    "rollConditionTargetInsect": {
+        "en": "Insect target",
+        "it": "Bersaglio Insetto"
+    },
+    "rollConditionTargetGlowing": {
+        "en": "Glowing target",
+        "it": "Bersaglio Luminescente"
+    },
+    "rollConditionTargetMutatedAnimal": {
+        "en": "Mutated animal",
+        "it": "Animale Mutato"
+    },
+    "rollConditionOpposedTest": {
+        "en": "Opposed test",
+        "it": "Prova contrapposta"
+    },
+    "rollConditionThreatening": {
+        "en": "Threatening someone",
+        "it": "Minacciare qualcuno"
+    },
+    "rollConditionTargetChosenGender": {
+        "en": "Chosen gender",
+        "it": "Sesso scelto"
+    },
+    "rollConditionTargetMutatedHuman": {
+        "en": "Mutated human",
+        "it": "Umano mutato"
+    },
+    "rollConditionTargetRobot": {
+        "en": "Robot",
+        "it": "Robot"
+    },
+    "rollConditionTargetVulnerable": {
+        "en": "Vulnerable target",
+        "it": "Bersaglio vulnerabile"
+    },
+    "rollConditionTargetSurprised": {
+        "en": "Hit by your sneak attack",
+        "it": "Colpito di sorpresa"
+    },
+    "rollConditionMovedIntoReach": {
+        "en": "Moved into reach this turn",
+        "it": "Avvicinato in questo turno"
+    },
+    "rollConditionTreatingInjury": {
+        "en": "Treating an injury",
+        "it": "Curare una ferita"
+    },
+    "rollConditionPressureTrap": {
+        "en": "Pressure trap",
+        "it": "Trappola a pressione"
+    },
+    "rollConditionBalanceOrContortion": {
+        "en": "Balance or contortion",
+        "it": "Equilibrio o contorsione"
+    },
+    "rollConditionCompanionAssists": {
+        "en": "Companion assists",
+        "it": "Il compagno assiste"
+    },
+    "rollOptionReroll": {
+        "en": "reroll {{dice}}d20",
+        "it": "rilancia {{dice}}d20"
+    },
+    "rollOptionDifficulty": {
+        "en": "{{value}} difficulty",
+        "it": "{{value}} difficoltà"
+    },
+    "rollOptionDamageDice": {
+        "en": "+{{dice}} CD",
+        "it": "+{{dice}} DC"
+    },
+    "rollBurstCost": {
+        "en": "{{ammo}} ammo for each extra target",
+        "it": "{{ammo}} mun. per ogni bersaglio in più"
+    },
+    "rollOptionBlocked": {
+        "en": "blocked by {{reason}}",
+        "it": "bloccata da {{reason}}"
+    },
+    "rollOptionNoEffect": {
+        "en": "no effect",
+        "it": "nessun effetto"
+    },
+    "rollLocationDifficulty": {
+        "en": "+{{value}} for hit location",
+        "it": "+{{value}} per il punto d'impatto"
+    },
+    "rollApToGm": {
+        "en": "{{ap}} to the GM",
+        "it": "{{ap}} al GM"
     },
     "hp": {
         "en": "HP",
@@ -1915,6 +2015,10 @@
         "en": "Succeeded",
         "it": "Riuscito"
     },
+    "rollNoDifficulty": {
+        "en": "No difficulty set",
+        "it": "Difficoltà non impostata"
+    },
     "rollFailed": {
         "en": "Failed",
         "it": "Fallito"
@@ -1928,8 +2032,8 @@
         "it": "+{{n}} bersagli"
     },
     "rollEffectBreaking": {
-        "en": "−{{n}} cover/DR",
-        "it": "−{{n}} copertura/RD"
+        "en": "−{{n}} DR",
+        "it": "−{{n}} RD"
     },
     "rollEffectFreeze": {
         "en": "{{n}} vs ½ END",

@@ -31,9 +31,12 @@ export function useSpecialEdit(statType: SpecialType | CompanionSpecialType) {
     let maxValue: number;
     let minValue: number;
     let implantBonus = 0;
+    let isLowered = false;
     if (isCharacterSpecial(statType)) {
-        // Shown value: with implants and Power Armor. Editing works on the saved value.
-        value = character.special[statType];
+        // Shown value: with implants, Power Armor and trait penalties (Hoarder). Editing works on
+        // the saved value.
+        value = character.effectiveSpecial[statType];
+        isLowered = value < character.special[statType];
         allocated = rawCharacter.special[statType];
         implantBonus = getImplantSpecialBonus(character.implants)[statType];
         maxValue = getMaxSpecialValues(character.origin, character.perks, character.traits)[
@@ -88,6 +91,7 @@ export function useSpecialEdit(statType: SpecialType | CompanionSpecialType) {
 
     return {
         value,
+        isLowered,
         allocated,
         implantBonus,
         minAllocated: minValue,

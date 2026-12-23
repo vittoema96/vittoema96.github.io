@@ -1,7 +1,6 @@
 import type { PerkImplementation } from '@/features/character/feats/types.ts';
 import { isCloseCombat } from '@/features/item/utils.ts';
 
-// TODO should we check fire rate AFTER applying fire rate bonus?
 const perkRifleman: PerkImplementation = {
     id: 'perkRifleman',
     getDamageRatingBonus: ({ rank }, _character, _item, itemData) =>

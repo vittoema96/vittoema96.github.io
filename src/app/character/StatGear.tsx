@@ -31,7 +31,7 @@ function StatGear({
     const { showConfirm } = usePopup();
     const { character, replenishLuck } = useCharacter();
     // Implant bonus: value and maxValue include it, the saved (allocated) value does not
-    const { value, allocated, implantBonus, maxValue } = useSpecialEdit(statType);
+    const { value, isLowered, allocated, implantBonus, maxValue } = useSpecialEdit(statType);
 
     // Handle current luck replenish
     const handleLuckReplenish = () => {
@@ -65,7 +65,12 @@ function StatGear({
             aria-pressed={isEditing ? selected : undefined}
         >
             <span className="special__name">{t(statType)}</span>
-            <span style={{ fontSize: '24cqw' }}>{valueText}</span>
+            <span
+                className={isLowered && !isEditing ? 'text-warning' : undefined}
+                style={{ fontSize: '24cqw' }}
+            >
+                {valueText}
+            </span>
             {statType === 'luck' && (
                 <div
                     className="themed-svg sub-special"

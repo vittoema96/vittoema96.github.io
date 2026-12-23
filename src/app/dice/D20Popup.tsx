@@ -11,6 +11,9 @@ import Stepper from '@/shared/ui/Stepper.tsx';
 import { RollerType, usePopup } from '@/app/shell/PopupContext.tsx';
 import useDice from '@/app/dice/useDice.ts';
 import { D20Dice } from '@/app/dice/dice.tsx';
+import CostStrip from '@/app/dice/CostStrip.tsx';
+import HitLocationPicker from '@/app/dice/HitLocationPicker.tsx';
+import RollOption from '@/app/dice/RollOption.tsx';
 import {
     isCharacterSpecial,
     SPECIAL,
@@ -29,6 +32,11 @@ import {
     SkillType,
 } from '@/features/character/model/skills.ts';
 import { isType } from '@/features/item/utils.ts';
+import {
+    getWeaponAmmoCount,
+    getWeaponAmmoPerShot,
+} from '@/features/character/calculations/inventory.ts';
+import { consumeAmmo } from '@/features/character/save/inventoryOps.ts';
 
 import { TraitId } from '@/features/character/feats/traits.ts';
 import {
@@ -40,15 +48,16 @@ import {
     getRollSpecial,
     getFreeRerollSources,
     getRollComplicationModifiers,
-    getRollToggleables,
-    getAttackConditions,
+    getRollConditions,
+    getHitLocationDifficulty,
 } from '@/features/character/feats/rules.ts';
-import type { AttackConditionId } from '@/features/character/feats/types.ts';
+import type { RollConditionId } from '@/features/character/feats/types.ts';
+import { compareRollOptions, type RollOptions } from '@/features/character/feats/rollOptions.ts';
 import { capitalize } from '@/shared/utils/strings.ts';
 import { MYSTERIOUS_STRANGER } from '@/features/character/feats/perks/perkMysteriousStranger.ts';
 import { CompanionData } from '@/features/character/model/companion.ts';
 import { SoundManager } from '@/services/SoundManager.ts';
-import { ApCostRow, useGroupAp } from '@/app/party/groupAp.tsx';
+import { useGroupAp } from '@/app/party/groupAp.tsx';
 
 // Discriminated union — built from actual domain types, no invented duplicates.
 interface PlayerRollerStats extends Pick<
@@ -102,6 +111,8 @@ export type D20RollResult = {
 };
 
 const MAX_DIFFICULTY = 10;
+/** Lowest d20 result that can be a complication: the 16-20 range (5) is the widest. */
+const MIN_COMPLICATION_VALUE = 16;
 
 function D20Popup({
     skillId,
@@ -129,10 +140,7 @@ function D20Popup({
     } as const;
     const effectiveSpecial = getRollSpecial(character, specialModifierContext);
 
-    const rollToggleables =
-        isType(itemData, 'weapon') && !roller ? getRollToggleables(character, itemData) : {};
-    const attackConditionToggles =
-        isType(itemData, 'weapon') && !roller ? getAttackConditions(character, itemData) : [];
+    const weaponData = isType(itemData, 'weapon') ? itemData : undefined;
 
     const currentLuck = character.currentLuck;
     const isCompanion = roller === 'companion';
@@ -163,12 +171,12 @@ function D20Popup({
     const [isUsingLuck, setIsUsingLuck] = useState(false);
     const [isAiming, setIsAiming] = useState(false);
     const [isSneakAttacking, setIsSneakAttacking] = useState(false);
-    const [attackConditions, setAttackConditions] = useState<AttackConditionId[]>([]);
+    const [conditions, setConditions] = useState<RollConditionId[]>([]);
     const [hasRolled, setHasRolled] = useState(false);
     // Optional: without a difficulty the popup only counts successes.
     const [difficulty, setDifficulty] = useState<number | null>(initialDifficulty ?? null);
 
-    // "Hit Torso?" checkbox for perkCenterOfMass: starts checked, locked after rolling.
+    // The hit location chosen before the attack, locked after rolling. Null: it is rolled.
     const [hitLocation, setHitLocation] = useState<BodyPart | null>(null);
 
     let diceNumber: number;
@@ -201,6 +209,15 @@ function D20Popup({
     const activeSpecialId: SpecialType | CompanionSpecialType = isUsingLuck
         ? 'luck'
         : selectedSpecial;
+    // Asked by perks and traits, which the companion and the Stranger do not use
+    const offeredConditions =
+        !roller && isCharacterSkill(skillId)
+            ? getRollConditions(character, {
+                  itemData: weaponData,
+                  skillId,
+                  ...(isCharacterSpecial(activeSpecialId) ? { special: activeSpecialId } : {}),
+              })
+            : [];
     const encumbranceTest =
         !roller && (activeSpecialId === 'strength' || activeSpecialId === 'agility')
             ? character.encumbrance
@@ -230,7 +247,6 @@ function D20Popup({
     const targetNumber = skillValue + specialValue;
     const criticalValue = hasSpecialty ? Math.max(skillValue, 1) : 1;
 
-    const extraComplications: number[] = [];
     let baseComplication = complicationFrom;
     if (isType(itemData, 'weapon')) {
         if (itemData.QUALITIES.includes('qualityUnreliable')) {
@@ -240,24 +256,27 @@ function D20Popup({
             baseComplication -= 1;
         }
     }
-    // TODO not sure if when more feats affecting threshold are applied, the merged result is correct
-    //  maybe we could merge thresholdDelta e additionalThresholds if it makes sense rule-wise
-    //  The problem arises as some perks mention increase in complication range, while other specifically
-    //  say that the complication happens at 20 AND 19 for example
+    // Every increase of the complication range adds up, to the widest one of the Corebook table
     const complicationModifiers = getRollComplicationModifiers(character, {
         ...(isType(itemData, 'weapon') ? { itemData } : {}),
         ...(isCharacterSkill(skillId) ? { skillId } : {}),
         traits: rollerTraits,
     });
-    baseComplication += complicationModifiers.thresholdDelta;
-    extraComplications.push(...complicationModifiers.additionalThresholds);
-    const complicationValue = Math.min(baseComplication, ...extraComplications);
+    const complicationValue = Math.max(
+        MIN_COMPLICATION_VALUE,
+        baseComplication + complicationModifiers.thresholdDelta,
+    );
+
+    // The shot itself, hit or miss (10 for a Gatling). Extra shots are paid with the damage roll.
+    const ammoPerShot = !roller && isType(itemData, 'weapon') ? getWeaponAmmoPerShot(itemData) : 0;
+    const ammoCount =
+        usingItem && isType(itemData, 'weapon')
+            ? getWeaponAmmoCount(itemData, character, usingItem)
+            : 0;
+    const ammoCost = hasRolled ? 0 : ammoPerShot;
 
     // AP Cost calculation — relevant only for roller = undefined
     const getApCost = () => {
-        if (hasRolled) {
-            return initialApCost;
-        }
         const activeDiceCount = diceActive.filter(Boolean).length;
         switch (activeDiceCount) {
             case 5:
@@ -290,6 +309,7 @@ function D20Popup({
                 ...(isCharacterSkill(skillId) ? { skillId } : {}),
                 // Only the player gets here (no roller), so the SPECIAL is a character one
                 special: activeSpecialId as SpecialType,
+                conditions,
                 ...(hitLocation ? { hitLocation } : {}),
             }),
         ];
@@ -300,6 +320,7 @@ function D20Popup({
         itemData,
         character,
         diceValues,
+        conditions,
         hitLocation,
         initialApCost,
         initialApToGm,
@@ -337,6 +358,39 @@ function D20Popup({
         totalFreeRerolls,
     ]);
 
+    // The options before the roll. Each one shows what it gives next to the others as they are.
+    const rollOptions: RollOptions = {
+        isAiming,
+        isSneakAttack: isSneakAttacking,
+        conditions,
+        hitLocation: hitLocation ?? undefined,
+    };
+    const describeOption = (off: Partial<RollOptions>, on: Partial<RollOptions>) =>
+        compareRollOptions(
+            character,
+            {
+                ...(isCharacterSkill(skillId) ? { skillId } : {}),
+                ...(isCharacterSpecial(activeSpecialId) ? { special: activeSpecialId } : {}),
+                ...(usingItem && weaponData
+                    ? { weapon: { item: usingItem, itemData: weaponData } }
+                    : {}),
+            },
+            { ...rollOptions, ...off },
+            { ...rollOptions, ...on },
+        );
+    // The conditions that depend on the Aim have their own rows: not counted twice
+    const withoutAimConditions = conditions.filter(
+        id => !offeredConditions.find(c => c.id === id)?.requiresAim,
+    );
+    // Its difficulty is already written beside the total, right above
+    const locationEffect = {
+        ...describeOption({ hitLocation: undefined }, {}),
+        difficulty: 0,
+    };
+    const locationDifficulty =
+        weaponData && !roller ? getHitLocationDifficulty(character, weaponData, rollOptions) : 0;
+    const totalDifficulty = difficulty === null ? null : difficulty + locationDifficulty;
+
     // Free re-rolls not used yet, shown under the dice after the roll
     const freeRerollsLeft = Math.max(0, totalFreeRerolls - diceRerolled.filter(Boolean).length);
 
@@ -360,10 +414,11 @@ function D20Popup({
         });
         return successes;
     })();
-    const isSuccess = hasRolled && difficulty !== null && !autoFail && successCount >= difficulty;
+    const isSuccess =
+        hasRolled && totalDifficulty !== null && !autoFail && successCount >= totalDifficulty;
     // Successes above the difficulty become AP for the group, on the player's own tests only
     // (not a companion's or the Mysterious Stranger's)
-    const apGained = isSuccess && !roller ? successCount - difficulty! : 0;
+    const apGained = isSuccess && !roller ? successCount - totalDifficulty! : 0;
 
     const onResultRef = useRef(onResult);
     onResultRef.current = onResult;
@@ -383,15 +438,15 @@ function D20Popup({
 
     // AP gained are added when the popup closes or opens the damage roll. Rerolls and difficulty
     // changes after that add or remove only the difference.
-    const appliedApGain = useRef(0);
+    const [appliedApGain, setAppliedApGain] = useState(0);
+    const pendingApGain = apGained - appliedApGain;
     const settleApGain = () => {
-        const delta = apGained - appliedApGain.current;
-        if (delta > 0) {
-            groupAp.gain(delta);
-        } else if (delta < 0) {
-            groupAp.spend(-delta);
+        if (pendingApGain > 0) {
+            groupAp.gain(pendingApGain);
+        } else if (pendingApGain < 0) {
+            groupAp.spend(-pendingApGain);
         }
-        appliedApGain.current = apGained;
+        setAppliedApGain(apGained);
     };
 
     const getDiceLabel = (index: number) => {
@@ -456,6 +511,10 @@ function D20Popup({
             showAlert(t('notEnoughLuckAlert'));
             return;
         }
+        if (ammoCount < ammoCost) {
+            showAlert(t('notEnoughAmmoAlert'));
+            return;
+        }
         rollPendingRef.current = true;
 
         if (!hasRolled) {
@@ -487,9 +546,14 @@ function D20Popup({
         setHasRolled(true);
         setDiceActive(Array.from(diceActive).fill(false));
 
-        if (luckCost > 0) {
+        if (luckCost > 0 || ammoCost > 0) {
             updateCharacter(prev => ({
-                currentLuck: Math.max(0, calculateCharacter(prev).currentLuck - luckCost),
+                ...(ammoCost > 0 && usingItem && isType(itemData, 'weapon')
+                    ? { items: consumeAmmo(prev, itemData, ammoCost, usingItem) }
+                    : {}),
+                ...(luckCost > 0
+                    ? { currentLuck: Math.max(0, calculateCharacter(prev).currentLuck - luckCost) }
+                    : {}),
             }));
         }
     };
@@ -498,21 +562,33 @@ function D20Popup({
         return null;
     }
 
+    const isInaccurate = !!weaponData?.QUALITIES.includes('qualityInaccurate');
+
     function toggleAiming(checked: boolean) {
-        if (isType(itemData, 'weapon') && itemData.QUALITIES.includes('qualityInaccurate')) {
-            return;
-        }
         setIsAiming(checked);
         if (!checked) {
             // Conditions of the Aim go with it
-            setAttackConditions(prev =>
-                prev.filter(id => !attackConditionToggles.find(c => c.id === id)?.requiresAim),
-            );
+            setConditions(withoutAimConditions);
         }
     }
 
-    function toggleAttackCondition(id: AttackConditionId, checked: boolean) {
-        setAttackConditions(prev => (checked ? [...prev, id] : prev.filter(c => c !== id)));
+    function toggleCondition(id: RollConditionId, checked: boolean) {
+        setConditions(prev => (checked ? [...prev, id] : prev.filter(c => c !== id)));
+    }
+
+    // After the roll only the options that were used stay, as a reminder
+    const showOption = (isOn: boolean) => !hasRolled || isOn;
+    const shownConditions = offeredConditions.filter(
+        ({ id, requiresAim }) => (!requiresAim || isAiming) && showOption(conditions.includes(id)),
+    );
+    const showAttackOptions =
+        !!weaponData &&
+        !roller &&
+        (!hasRolled || isAiming || isSneakAttacking || hitLocation !== null);
+
+    let resultState = 'neutral';
+    if (autoFail || totalDifficulty !== null) {
+        resultState = isSuccess ? 'success' : 'failure';
     }
 
     return (
@@ -559,10 +635,10 @@ function D20Popup({
                                 showD6Popup({
                                     usingItem: damageItem,
                                     hasAimed: isAiming,
-                                    attackConditions,
+                                    conditions,
                                     hasSneakAttack: isSneakAttacking,
                                     roller,
-                                    hitTorso: hitLocation === 'torso',
+                                    chosenHitLocation: hitLocation ?? undefined,
                                 });
                             }}
                             /* TODO Companions SHOULD use ammo too */
@@ -669,138 +745,144 @@ function D20Popup({
                 </div>
             </div>
 
-            <div className="row l-distributed l-lastSmall">
-                <span>{t('difficulty')}</span>
-                {/* -1 stands for "no difficulty set", shown as a dash */}
+            {/* One box for every outcome. Without a difficulty there is nothing to announce, so the
+                count takes the place of the outcome. */}
+            {hasRolled && (
+                <div className={`roll-result roll-result--${resultState}`} role="status">
+                    <div>
+                        <span className="roll-result__title">
+                            {resultState === 'neutral'
+                                ? `${t('successes')}: ${successCount}`
+                                : t(isSuccess ? 'rollSucceeded' : 'rollFailed')}
+                        </span>
+                        <span className="roll-result__detail">
+                            {resultState === 'neutral'
+                                ? t('rollNoDifficulty')
+                                : `${t('successes')}: ${successCount}`}
+                        </span>
+                    </div>
+                    {apGained > 0 && (
+                        <span className="roll-result__title">
+                            +{apGained} {t('ap')}
+                        </span>
+                    )}
+                </div>
+            )}
+
+            <div className="roll-difficulty">
+                <div>
+                    <span>{t('difficulty')}</span>
+                    {locationDifficulty > 0 && (
+                        <span className="roll-difficulty__note">
+                            {t('rollLocationDifficulty', { value: locationDifficulty })}
+                        </span>
+                    )}
+                </div>
+                {/* -1 stands for "no difficulty set", shown as a dash. The buttons change the GM's
+                    difficulty; the number shown includes the chosen hit location. */}
                 <Stepper
                     label={t('difficulty')}
                     value={difficulty ?? -1}
                     min={-1}
                     max={MAX_DIFFICULTY}
-                    display={difficulty ?? '–'}
+                    display={totalDifficulty ?? '–'}
                     onChange={next => setDifficulty(next < 0 ? null : next)}
                 />
             </div>
 
-            {!isMysteriousStranger &&
-                !isCompanion &&
-                isType(itemData, 'weapon') && ( // Show attack options only when rolling for a weapon
-                    <>
-                        <div className="row l-distributed l-lastSmall">
-                            <span>{t('actionAim')}?</span>
-                            <div>
-                                <input
-                                    type="checkbox"
-                                    className="themed-svg"
-                                    data-icon="attack"
-                                    checked={isAiming}
-                                    disabled={hasRolled}
-                                    onChange={e => toggleAiming(e.target.checked)}
-                                    aria-label={t('actionAim')}
-                                />
-                            </div>
-                        </div>
-
-                        {attackConditionToggles
-                            .filter(condition => !condition.requiresAim || isAiming)
-                            .map(condition => {
-                                const label = t(`attackCondition${capitalize(condition.id)}`);
-                                return (
-                                    <div
-                                        key={condition.id}
-                                        className="row l-distributed l-lastSmall"
-                                    >
-                                        <span>{label}</span>
-                                        <div>
-                                            <input
-                                                type="checkbox"
-                                                className="themed-svg"
-                                                data-icon="attack"
-                                                checked={attackConditions.includes(condition.id)}
-                                                disabled={hasRolled}
-                                                onChange={e =>
-                                                    toggleAttackCondition(
-                                                        condition.id,
-                                                        e.target.checked,
-                                                    )
-                                                }
-                                                aria-label={label}
-                                            />
-                                        </div>
-                                    </div>
-                                );
-                            })}
-
-                        <div className="row l-distributed l-lastSmall">
-                            <span>{t('sneakAttack')}?</span>
-                            <div>
-                                <input
-                                    type="checkbox"
-                                    className="themed-svg"
-                                    data-icon="attack"
-                                    checked={isSneakAttacking}
-                                    disabled={hasRolled}
-                                    onChange={e => setIsSneakAttacking(e.target.checked)}
-                                    aria-label={t('sneakAttack')}
-                                />
-                            </div>
-                        </div>
-                    </>
-                )}
-
-            {/* Center of Mass: Hit Torso? checkbox – visible only for ranged weapons */}
-            {Object.entries(rollToggleables).map(([k, v]) => {
-                return (
-                    <div key={k} className="row l-distributed l-lastSmall">
-                        <span>{t(`hit${capitalize(v[0]!)}`)}</span>
-                        {/* TODO Find a better way */}
-                        <input
-                            type="checkbox"
-                            className="themed-svg"
-                            data-icon="attack"
-                            checked={hitLocation === v[0]}
-                            onChange={e => setHitLocation(e.target.checked ? v[0]! : null)}
+            {/* Options of every attack */}
+            {showAttackOptions && (
+                <div className="roll-options">
+                    {showOption(isAiming) && (
+                        <RollOption
+                            label={t('actionAim')}
+                            checked={isAiming}
                             disabled={hasRolled}
+                            blockedBy={isInaccurate ? t('qualityInaccurate') : undefined}
+                            effect={describeOption(
+                                { isAiming: false, conditions: withoutAimConditions },
+                                { isAiming: true, conditions: withoutAimConditions },
+                            )}
+                            onChange={toggleAiming}
                         />
-                        {/* TODO use selector if v.length>1 */}
-                    </div>
-                );
-            })}
-            {/* Costs on one row, as in the damage popup */}
-            {!isCompanion && (
-                <div
-                    className={`dice-popup__costs d20-popup__costs ${
-                        !roller ? 'dice-popup__costs--ranged' : 'dice-popup__costs--close'
-                    }`}
-                >
-                    {/* Over the pool is only a warning: the rest is given to the GM */}
-                    {!roller && <ApCostRow ap={getApCost()} warn={!hasRolled} />}
-                    {!isCompanion && (
-                        <div className="row dice-popup__cost-row">
-                            <span>{t('luck')}:</span>
-                            <span>
-                                {luckCost} / {currentLuck}
-                            </span>
-                        </div>
+                    )}
+                    {showOption(isSneakAttacking) && (
+                        <RollOption
+                            label={t('sneakAttack')}
+                            checked={isSneakAttacking}
+                            disabled={hasRolled}
+                            effect={describeOption(
+                                { isSneakAttack: false },
+                                { isSneakAttack: true },
+                            )}
+                            onChange={setIsSneakAttacking}
+                        />
+                    )}
+                    {showOption(hitLocation !== null) && (
+                        <RollOption
+                            label={t('hitLocation')}
+                            checked={hitLocation !== null}
+                            disabled={hasRolled}
+                            note={t(hitLocation ?? 'hitLocationRandom')}
+                            effect={locationEffect}
+                            onChange={checked => setHitLocation(checked ? 'torso' : null)}
+                        >
+                            {/* After the roll the name on the right is enough */}
+                            {hitLocation && !hasRolled && (
+                                <HitLocationPicker value={hitLocation} onChange={setHitLocation} />
+                            )}
+                        </RollOption>
                     )}
                 </div>
             )}
 
-            <hr />
+            {/* Options this character has from perks and traits: a gap sets them apart */}
+            {shownConditions.length > 0 && (
+                <div
+                    className="roll-options"
+                    role="group"
+                    aria-label={t('rollConditionsFromFeats')}
+                >
+                    {shownConditions.map(({ id, sources }) => (
+                        <RollOption
+                            key={id}
+                            label={t(`rollCondition${capitalize(id)}`)}
+                            title={sources.map(source => t(source)).join(', ')}
+                            checked={conditions.includes(id)}
+                            disabled={hasRolled}
+                            effect={describeOption(
+                                { conditions: conditions.filter(c => c !== id) },
+                                { conditions: [...conditions.filter(c => c !== id), id] },
+                            )}
+                            onChange={checked => toggleCondition(id, checked)}
+                        />
+                    ))}
+                </div>
+            )}
 
-            <div className="stack no-gap">
-                <span className="h3">
-                    {t('successes')}: {hasRolled ? successCount : '?'}
-                    {hasRolled && difficulty !== null && (
-                        <> · {t(isSuccess ? 'rollSucceeded' : 'rollFailed')}</>
-                    )}
-                </span>
-                {apGained > 0 && (
-                    <span className="h5">
-                        +{apGained} {t('ap')}
-                    </span>
-                )}
-            </div>
+            {!isCompanion && (
+                <CostStrip
+                    costs={[
+                        ...(ammoPerShot > 0
+                            ? [{ id: 'ammo' as const, cost: ammoCost, available: ammoCount }]
+                            : []),
+                        ...(!roller
+                            ? [
+                                  {
+                                      id: 'ap' as const,
+                                      // Paid with the first roll: the pool already shows it
+                                      cost: hasRolled ? 0 : getApCost(),
+                                      available: groupAp.available,
+                                      restToGm: true,
+                                      gain: pendingApGain,
+                                      max: groupAp.max,
+                                  },
+                              ]
+                            : []),
+                        { id: 'luck' as const, cost: luckCost, available: currentLuck },
+                    ]}
+                />
+            )}
         </BasePopup>
     );
 }

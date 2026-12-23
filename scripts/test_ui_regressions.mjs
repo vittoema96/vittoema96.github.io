@@ -23,11 +23,13 @@ const mapLayoutPath = '/__ui_regressions__/map-layout.jsx';
 const mapLayoutId = join(root, mapLayoutPath);
 const caseNames = [
     'Companion edits preserve perks after switching companion and character',
-    'D6 self-ammo consumes only the selected instance',
+    'The d20 roll pays the shot once and self-ammo consumes only the selected instance',
     'Burst reservations disable incompatible actions and are paid only once',
     'Failed burst payment keeps the dialog open and can be cancelled',
     'Deferred actions recheck resources including reserved burst ammo',
     'Close validation uses the latest burst selection during the animation',
+    'Each burst target costs a Gatling 10 rounds, and only affordable targets are offered',
+    'Gun Fu on a Gatling costs 10 rounds and respects the rounds reserved by Burst',
     'Item edits compose with purchases and sales using latest inventory and currencies',
     'Deferred side selection preserves inventory changes and the opposite armor side',
     'Robot plating confirmation preserves intervening items, currency and other part mods',
@@ -47,6 +49,11 @@ const caseNames = [
     'Quick Hands adds 2 to the Fire Rate, also from 0',
     'A sneak attack with a Vicious weapon rolls 2 more dice',
     'Thrown weapons buy damage dice with AP, mines do not',
+    'A d20 attack needs ammo and the damage roll pays only the extra shots',
+    'The d20 popup keeps the options of every attack apart from those of perks',
+    'A skill test offers the conditions of its perks',
+    'A condition tied to a SPECIAL disappears with it and its tick gives nothing',
+    'Selling starts at 25% of the list price, buying at 100%',
 ];
 
 const mapLayoutFixture = `
@@ -89,7 +96,9 @@ import { useSaveStore } from '/src/app/character/useSaveStore.ts';
 import { mod } from '/src/data/index.ts';
 import { createDefaultCompanion } from '/src/features/character/companions.ts';
 import CompanionTab from '/src/app/companion/CompanionTab.tsx';
+import D20Popup from '/src/app/dice/D20Popup.tsx';
 import D6Popup from '/src/app/dice/D6Popup.tsx';
+import TradeItemPopup from '/src/app/inventory/TradeItemPopup.tsx';
 import ModifyItemPopup from '/src/app/inventory/ModifyItemPopup.tsx';
 import ItemCard from '/src/app/inventory/cards/ItemCard.tsx';
 import { useItemManagement } from '/src/app/inventory/useItemManagement.ts';
@@ -143,6 +152,8 @@ function mount(view, props = {}) {
         <Bridge />
         {view === 'companion' && <CompanionTab />}
         {view === 'd6' && <D6Popup {...props} onClose={() => { closed++; mount('empty'); }} />}
+        {view === 'd20' && <D20Popup {...props} onClose={() => { closed++; mount('empty'); }} />}
+        {view === 'trade' && <TradeItemPopup {...props} onClose={() => { closed++; mount('empty'); }} />}
         {view === 'modify' && <ModifyItemPopup {...props} onClose={() => { closed++; mount('empty'); }} />}
         {view === 'apparel' && <ItemCard {...props} />}
         {view === 'feats' && <><PerkList /><TraitList /></>}
@@ -198,7 +209,7 @@ function gunFu() {
 }
 function burstStepper() {
     return [...document.querySelectorAll('dialog:first-of-type .stepper')]
-        .find(s => s.getAttribute('aria-label') === i18next.t('ammo'));
+        .find(s => s.getAttribute('aria-label') === i18next.t('effectBurst'));
 }
 function burstValue() {
     return Number(burstStepper()?.querySelector('.stepper__value')?.firstChild?.textContent);
@@ -232,7 +243,7 @@ async function activateFeat(label) {
     await pause();
     return document.querySelector('dialog:last-of-type');
 }
-async function setupBurst(quantity = 2) {
+async function setupBurst(quantity = 1) {
     await reset({
         perks: ['perkGunFu'],
         items: [item('weaponAssaultRifle'), item('ammo556mm', { quantity })],
@@ -271,9 +282,11 @@ const cases = [
         const selected = item('weaponNukeMine', { customName: 'Selected mine' });
         await reset({
             items: [item(selected.id, { customName: 'Other mine', quantity: 2 }), selected],
-        }, 'd6', { usingItem: selected });
-        check(document.body.textContent.includes('1 / 1'), 'Ammo availability combined different configurations');
-        document.querySelector('dialog:first-of-type button.btn--primary').click();
+        }, 'd20', { skillId: 'explosives', usingItem: selected });
+        check(document.querySelector('[data-cost="ammo"]').textContent.includes('1 → 0'), 'Ammo availability combined different configurations');
+        const roll = document.querySelector('dialog:first-of-type button.btn--primary');
+        roll.click();
+        roll.click();
         await pause();
         check(!raw().items.some(i => i.customName === 'Selected mine'), 'Selected mine was not consumed');
         check(raw().items.find(i => i.customName === 'Other mine')?.quantity === 2, 'Another stack was consumed');
@@ -313,7 +326,7 @@ const cases = [
         check(closed === 1 && !dialog.isConnected, 'Cancelling burst did not allow closing');
     },
     async () => {
-        await setupBurst(3);
+        await setupBurst(2);
         check(!gunFu().disabled, 'Funded action was disabled');
         gunFu().click();
         await pause();
@@ -344,6 +357,40 @@ const cases = [
         await pause();
         check(closed === 1, 'Updated close validation did not finish closing');
         check(raw().items.find(i => i.id === 'ammo556mm')?.quantity === 1, 'Stale close callback charged a cancelled burst');
+    },
+    async () => {
+        await reset({
+            items: [item('weaponMinigun'), item('ammo5mmRounds', { quantity: 15 })],
+        }, 'd6', { usingItem: item('weaponMinigun') });
+        document.querySelector('dialog:first-of-type button.btn--primary').click();
+        await pause();
+        const [, increment] = burstStepper().querySelectorAll('button');
+        await setBurst(1);
+        check(burstValue() === 1, 'Affordable Gatling burst was refused');
+        check(increment.disabled, 'A burst target was offered without 10 rounds for it');
+        const note = i18next.t('rollBurstCost', { ammo: 10 });
+        check(document.querySelector('dialog').textContent.includes(note), 'Burst row shows the wrong cost');
+        await finishClose(document.querySelector('dialog'));
+        check(closed === 1, 'Gatling burst did not close');
+        check(raw().items.find(i => i.id === 'ammo5mmRounds')?.quantity === 5, 'Gatling burst did not cost 10 rounds');
+    },
+    async () => {
+        await reset({
+            perks: ['perkGunFu'],
+            items: [item('weaponMinigun'), item('ammo5mmRounds', { quantity: 19 })],
+        }, 'd6', { usingItem: item('weaponMinigun') });
+        document.querySelector('dialog:first-of-type button.btn--primary').click();
+        await pause();
+        check(!gunFu().disabled, 'Affordable Gun Fu was disabled');
+        await setBurst(1);
+        check(gunFu().disabled, 'Gun Fu could spend the rounds reserved by Burst');
+        await setBurst(0);
+        gunFu().click();
+        await pause();
+        const confirm = document.querySelector('dialog:last-of-type');
+        check(confirm.textContent.includes('10 / 19'), 'Gun Fu shows the wrong cost');
+        await finishClose(confirm, confirm.querySelector('button.btn--primary'));
+        check(raw().items.find(i => i.id === 'ammo5mmRounds')?.quantity === 9, 'Gun Fu did not cost 10 rounds');
     },
     async () => {
         const manual = item('weapon10mmPistol', { customName: 'Original', quantity: 2 });
@@ -1004,6 +1051,154 @@ const cases = [
             check(dice[0].textContent.includes('1 ' + i18next.t('ap')), id + ' dice are not priced in AP');
         }
         check((await extra('weaponFragMine')).length === 0, 'A mine offers AP dice');
+    },
+    async () => {
+        const rifle = item('weaponAssaultRifle');
+        const ammo = () => raw().items.find(i => i.id === 'ammo556mm')?.quantity ?? 0;
+        const button = label => [...document.querySelector('dialog:last-of-type').querySelectorAll('button')]
+            .find(b => b.textContent.trim() === i18next.t(label));
+        await reset({ items: [rifle] }, 'd20', { skillId: 'smallGuns', usingItem: rifle });
+        button('roll').click();
+        await pause();
+        check((await takeAlerts()) === 1 && button('damage').disabled, 'An attack without ammo was rolled');
+
+        await reset({ items: [rifle, item('ammo556mm', { quantity: 5 })] }, 'd20', { skillId: 'smallGuns', usingItem: rifle });
+        check(document.querySelector('[data-cost="ammo"]').textContent.includes('5 → 4'), 'The d20 popup does not show the ammo cost');
+        button('roll').click();
+        await pause();
+        check(ammo() === 4, 'The attack spent ' + (5 - ammo()) + ' ammo');
+        // A Luck reroll is the same shot
+        document.querySelector('.d20-dice').click();
+        await pause();
+        button('reroll').click();
+        await pause();
+        check(ammo() === 4, 'A reroll spent ammo');
+        button('damage').click();
+        await pause();
+        check(document.querySelector('dialog:last-of-type [data-cost="ammo"]').textContent.endsWith('4'), 'The damage popup charges the shot again');
+        document.querySelector('.dice-popup__dice-grid--priced .d6-dice').click();
+        await pause();
+        button('roll').click();
+        await pause();
+        check(ammo() === 3, 'One extra shot left ' + ammo() + ' ammo');
+    },
+    // d20 popup: options of every attack first, those from perks in their own group
+    async () => {
+        const rifle = item('weaponHuntingRifle');
+        await reset({
+            perks: ['perkEntomologist', 'perkAwareness'],
+            skills: { smallGuns: 4 },
+            items: [rifle, item('ammo308Rounds', { quantity: 5 })],
+        }, 'd20', { skillId: 'smallGuns', usingItem: rifle });
+        const top = () => document.querySelector('dialog:last-of-type');
+        const button = label => [...top().querySelectorAll('button')]
+            .find(b => b.textContent.trim() === i18next.t(label));
+        const labels = group => [...(group?.querySelectorAll('.roll-option__main') ?? [])]
+            .map(l => l.textContent);
+        const tick = async label => {
+            const row = [...document.querySelectorAll('.roll-option__main')]
+                .find(l => l.textContent === i18next.t(label));
+            check(row, 'Missing option: ' + label);
+            row.click();
+            await pause();
+        };
+        const groups = () => document.querySelectorAll('.roll-options');
+        check(labels(groups()[0]).join() === ['actionAim', 'sneakAttack', 'hitLocation'].map(k => i18next.t(k)).join(),
+            'Options of every attack: ' + labels(groups()[0]));
+        check(labels(groups()[1]).join() === i18next.t('rollConditionTargetInsect'),
+            'Options from perks: ' + labels(groups()[1]));
+        await tick('actionAim');
+        check(labels(groups()[1]).length === 2, 'The Aim did not bring its condition');
+        await tick('rollConditionTargetInsect');
+        await tick('hitLocation');
+        const part = name => document.querySelector('.option-strip [aria-label="' + i18next.t(name) + '"]');
+        check(part('torso').getAttribute('aria-pressed') === 'true', 'The first hit location is not the torso');
+        part('leftArm').click();
+        await pause();
+        const stepper = document.querySelector('.roll-difficulty .stepper');
+        stepper.querySelectorAll('button')[1].click();
+        await pause();
+        stepper.querySelectorAll('button')[1].click();
+        await pause();
+        const shown = () => stepper.querySelector('.stepper__value').textContent;
+        check(shown() === '2', 'GM difficulty 1 at a chosen location shows ' + shown());
+        check(!document.querySelector('.roll-result'), 'A result shows before the roll');
+        button('roll').click();
+        await pause();
+        // Both dice are 9 against 14: 2 successes, exactly the difficulty with the location
+        const result = document.querySelector('.roll-result');
+        check(result?.classList.contains('roll-result--success') && !result.textContent.includes('+'),
+            'Result after the roll: ' + result?.textContent);
+        // Without a difficulty the same box shows the count
+        const setDifficulty = async (index, times) => {
+            for (let i = 0; i < times; i++) {
+                document.querySelector('.roll-difficulty .stepper').querySelectorAll('button')[index].click();
+                await pause();
+            }
+        };
+        await setDifficulty(0, 2);
+        const plain = document.querySelector('.roll-result');
+        check(plain?.classList.contains('roll-result--neutral') &&
+            plain.textContent.includes(i18next.t('successes') + ': 2') &&
+            plain.textContent.includes(i18next.t('rollNoDifficulty')),
+            'Result without a difficulty: ' + plain?.textContent);
+        // Difficulty 0 plus the location: one success too many is 1 AP, shown in the costs too
+        await setDifficulty(1, 1);
+        check(document.querySelector('[data-cost="ap"]').textContent.endsWith('+1'),
+            'AP gained in the costs: ' + document.querySelector('[data-cost="ap"]').textContent);
+        await setDifficulty(1, 1);
+        check(labels(document).join() === ['actionAim', 'hitLocation', 'rollConditionTargetInsect'].map(k => i18next.t(k)).join(),
+            'Options left after the roll: ' + labels(document));
+        check([...document.querySelectorAll('.roll-option input, .option-strip button')].every(i => i.disabled),
+            'An option can change after the roll');
+        button('damage').click();
+        await pause();
+        check(top().querySelector('.hit-location__name').textContent === i18next.t('leftArm'),
+            'The damage popup ignores the chosen hit location');
+        check(top().textContent.includes(i18next.t('effectPiercing')), 'The Insect condition gives no Piercing');
+
+        // Inaccurate: the Aim cannot be ticked and the row says why
+        const gun = item('weaponMinigun');
+        await reset({ items: [gun] }, 'd20', { skillId: 'bigGuns', usingItem: gun });
+        const aim = document.querySelector('.roll-option');
+        check(aim.querySelector('input').disabled, 'An Inaccurate weapon can aim');
+        check(aim.textContent.includes(i18next.t('rollOptionBlocked', { reason: i18next.t('qualityInaccurate') })),
+            'The Aim row does not say what blocks it: ' + aim.textContent);
+    },
+    async () => {
+        await reset({ perks: ['perkSmoothTalker'] }, 'd20', { skillId: 'speech' });
+        check(document.querySelectorAll('.roll-option').length === 1, 'A Speech test shows attack options');
+        document.querySelector('.roll-option__main').click();
+        await pause();
+        document.querySelector('dialog button.btn--primary').click();
+        await pause();
+        check(document.querySelector('.d20-popup__free-rerolls'), 'Opposed test gave no free re-roll');
+    },
+    // A row that needs one SPECIAL goes away with it, and an old tick gives nothing
+    async () => {
+        await reset({
+            perks: ['perkClassFreak', 'perkDogmeat'],
+            companions: { dog: { ...createDefaultCompanion('dog'), perks: ['companionPerkSoulfulEyes'] } },
+            activeCompanionId: 'dog',
+        }, 'd20', { skillId: 'speech' });
+        const rows = () => [...document.querySelectorAll('.roll-option__main')].map(l => l.textContent);
+        const both = ['rollConditionTargetMutatedHuman', 'rollConditionCompanionAssists'].map(k => i18next.t(k));
+        check(rows().join() === both.join(), 'Rows of a CHA + Speech test: ' + rows());
+        document.querySelector('.roll-option__main').click();
+        await pause();
+        await select(document.querySelector('dialog select'), 'intelligence');
+        check(rows().length === 0, 'Rows left on an INT test: ' + rows());
+        document.querySelector('dialog button.btn--primary').click();
+        await pause();
+        check(!document.querySelector('.d20-popup__free-rerolls'), 'An INT test kept the CHA re-roll');
+    },
+    async () => {
+        const price = () => Number(document.querySelector('#trade-price').value);
+        const pistol = item('weapon10mmPistol'); // 50 caps
+        await reset({ items: [pistol] }, 'trade', { characterItem: pistol, tradeMode: 'sell' });
+        check(price() === 12.5, 'Selling starts at ' + price());
+        await reset({ items: [pistol] }, 'trade', { characterItem: pistol, tradeMode: 'buy' });
+        check(price() === 50, 'Buying starts at ' + price());
     },
 ];
 const results = [];

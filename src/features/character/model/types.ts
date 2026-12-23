@@ -152,6 +152,12 @@ export interface Character extends Omit<
 > {
     origin: Origin;
 
+    /**
+     * `special` with the standing changes of traits (Hoarder, Hot Blooded): what tests and derived
+     * values use. Perk requirements and allocation keep `special`.
+     */
+    effectiveSpecial: SpecialMap;
+
     skillPoints: number;
     specialPoints: number;
     /** How many implants the character can have (allocated Endurance - 4) */

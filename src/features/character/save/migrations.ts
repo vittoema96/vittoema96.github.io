@@ -906,6 +906,25 @@ function migrateToVersion9(save: RawObject): RawObject {
     };
 }
 
+/** 2026-12-23: mods removed from the data; saved weapons lose them. */
+export const REMOVED_MODS_V10: ReadonlySet<string> = new Set(['modComfortGripGatlingPlasma']);
+
+/** Step to version 10: the Gatling Plasma has no Recoil, so its Comfort Grip did nothing. */
+function migrateToVersion10(save: RawObject): RawObject {
+    return mapItemLists(save, items =>
+        Array.isArray(items)
+            ? items.map(item =>
+                  isObject(item) && Array.isArray(item['mods'])
+                      ? {
+                            ...item,
+                            mods: item['mods'].filter(mod => !REMOVED_MODS_V10.has(String(mod))),
+                        }
+                      : item,
+              )
+            : items,
+    );
+}
+
 type MigrationStep = { to: number; migrate: (save: RawObject) => RawObject };
 
 /** Ordered steps; each `to` is one above the previous one. */
@@ -918,6 +937,7 @@ const MIGRATION_STEPS: readonly MigrationStep[] = [
     { to: 7, migrate: migrateToVersion7 },
     { to: 8, migrate: migrateToVersion8 },
     { to: 9, migrate: migrateToVersion9 },
+    { to: 10, migrate: migrateToVersion10 },
 ];
 
 /** Version of a raw save: missing, invalid or the retired 0/1 marker all mean "pre-version" (0). */

@@ -14,21 +14,28 @@ type HpFields = Pick<RawCharacter, 'special' | 'level' | 'maxHpBonus' | 'rads' |
 /**
  * Every HP value of a character, from the one formula shared by the display and the HP policy:
  * - baseMaxHp: Endurance + Luck + level - 1 + feat bonuses;
- * - maxHp: baseMaxHp + the manual bonus, before rads;
+ * - maxHp: baseMaxHp + the manual bonus (at least 1), before rads;
  * - rads: capped at maxHp;
  * - effectiveMaxHp: maxHp - rads;
  * - currentHp: the saved value (full when missing), clamped to effectiveMaxHp.
+ *
+ * `special` is the display's: it may be lowered for a while (Hoarder). The HP policy leaves it out,
+ * so dropping and picking up a load neither loses nor heals saved HP.
  */
-export function getHpModel(save: HpFields, selection: FeatSelection) {
+export function getHpModel(
+    save: HpFields,
+    selection: FeatSelection,
+    special: SpecialMap = getEffectiveSpecial(save.special, save.implants),
+) {
     const baseMaxHp = calculateMaxHp(
-        getEffectiveSpecial(save.special, save.implants),
+        special,
         save.level,
         selection.perks,
         selection.traits,
         selection.origin,
     );
-    // TODO 0 as min is correct? or should it be 1? (or even negative values allowed?)
-    const maxHp = Math.max(0, baseMaxHp + (save.maxHpBonus ?? 0));
+    // A negative manual bonus never takes max HP below 1; only rads can bring it to 0
+    const maxHp = Math.max(1, baseMaxHp + (save.maxHpBonus ?? 0));
     const rads = Math.min(save.rads, maxHp);
     const effectiveMaxHp = maxHp - rads;
     const currentHp = Math.min(save.currentHp ?? effectiveMaxHp, effectiveMaxHp);

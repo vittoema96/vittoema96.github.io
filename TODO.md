@@ -24,7 +24,7 @@ Causes, triggers and rule references are in `docs/codebase-audit.md`.
 - [ ] **Level field** - Every keystroke is saved (`DataTab.tsx`): typing 11 over 10 passes through level 1 and heals. Save on blur.
 - [ ] **Raising Luck** - On a new character, current Luck stays at the first step (`useStatEdit.ts`): 5 to 8 leaves 6/8.
 - [ ] **New companions** - They start with the HP of level 1 at any character level (`companions.ts`).
-- [ ] **Burst on Gatling weapons** - Each extra target costs 1 round instead of 10 (`D6Popup.tsx`).
+- [ ] **AP gained with a full pool** - After a roll at the AP maximum the gain is lost, but raising the difficulty afterwards still takes it back from the pool (`D20Popup.tsx`, `settleApGain`).
 - [ ] **Survival mods** - The install test rolls END; the rule is INT (`ModifyItemPopup.tsx`).
 - [ ] **Defend** - Opens STR + Athletics; the rule is AGI + Athletics (`model/actions.ts`).
 - [ ] **Group AP** - Rejoining a party publishes no value, so the AP return to an older one (`PartyProvider.tsx`); switching between two characters of one party keeps the first one's AP (`useGroup.ts`).
@@ -35,9 +35,6 @@ Causes, triggers and rule references are in `docs/codebase-audit.md`.
 
 ## Decisions needed
 
-- [ ] **Ammo on a missed shot** - Corebook p.89: the attack itself costs one shot (10 for a Gatling weapon), hit or miss; extra shots only add damage. Today ammo is spent in the damage popup, so a miss is free. To discuss before changing: when to charge the first shot.
-- [ ] **Trade prices** - Manual: buy at full price, sell at 25%; an opposed CHA + Barter test moves the price 10% (20% with 2 AP). `TradeItemPopup` starts selling at 100% with an editable rate. Left as is for now (2026-12-22).
-- [ ] **Assaultron Head** - Printed in two manuals with different stats (data: -1 DC, +1 FR).
 - [ ] **Automatron weapons** (Settlers) - The ones origins grant are robot-only weapons (claw, construction claw, shock hand, smoke claw, self-destruct), plus the Fire Brigadier's axe. Add the others of the Settler's Guide, or leave them out?
 - [ ] **Unacquirable weapons and mods** - How to show them (today: `unacquirable` tag, e.g. CryoJet).
 - [ ] **Robot effect model** - Robot mod effects (`effectActivationArms`, `effectActivationThrusters`, `effectAimDamageBonus`, `effectHydraulic`, `effectKnurled`, `effectMeleeBonusAP`, `effectPersistentImmunity`, `effectStunResistance`, `effectVoltaic`) are shown as tokens with no consumer. Define item-local, part-conditional, robot-wide, aura, attack-context and turn/scene semantics before implementing; decide between localized `_effect` text and a typed capability model instead of `ifArms:` strings.
@@ -67,11 +64,12 @@ Decided values and deliberate rule changes are in `README.md` → "House rules a
 Perk and trait coverage is tracked in `README.md`.
 
 - [ ] **Origin trait mechanics** - Hidden & Hunted (cache contents, exposure, faction hostility, bounty hunters), Trying to Make a Difference (intimidation), Winding Way of the Great Snake (poison crafting), Come Rain or Shine (travel AP, complications), Part of the Family (Omertas and White Glove Society benefits), United We Stand (cover, outnumbered, settlements), The Chain that Breaks (salvage), Rad Sponge (Radiation Points).
+- [ ] **More roll conditions** - The d20 popup asks for 16 situations (`RollConditionId`). Still missing: other perks and traits that only need a row (United We Stand, Revenant, Rejuvenated, Taking One for the Team rank 3); conditions of items (legendary weapons against a target type, Surge, clothing re-rolls), which need a hook because only feats offer them today; conditions that change the difficulty or the complication range, which need the condition to change those numbers first.
 - [ ] **Injury penalties** - Added by hand from the body diagram (`InjuryPopup`) and shown; the penalties are not applied to rolls and the damage flow does not offer an injury on a critical hit (Corebook p.34).
 - [ ] **Aid item consumption** - The Use button is a stub (`consumeItem` in `useInventoryActions.ts` shows "coming soon"): no HP, rads, effects or durations.
 - [ ] **Syringer rounds** - The 9 rounds are inventory only: the Syringer fires generic "Syringer Ammo" and no round effect is applied.
 - [ ] **Magazines** - Items only. Missing: a "read" action, saved state per issue (read / used / learned, needs a `SAVE_VERSION` bump), learned perks as feats, Comprehension and Scrounger re-rolls.
-- [ ] **Rare perks** - Reading a rare book unlocks its perk. Arms Breaking, Exploding Palm, Hack and Slash and Retribution have buttons; the other 17 have no mechanics. Master Infiltrator has no rare book.
+- [ ] **Rare perks** - Reading a rare book unlocks its perk. Arms Breaking, Exploding Palm, Hack and Slash and Retribution have buttons and Follow-Through is a roll condition; the other 16 have no mechanics. Master Infiltrator has no rare book.
 - [ ] **Special qualities with no code** - Text only in the tag tooltip: New Vegas `qualitySpecialFigaro`, `Maria`, `GoldenGloves`, `GreasedLightning`, `RiotGearHelmet`, `BoomerJumpsuit`, `GreatKhanArmor`, `PowderGangerOutfit`, plus `Pulse`, `FusionCoreSlot`, `Targeting`, `RobotResistanceField`, `RobotStealthField`, `RobotTeslaCoils`, the robot modules (`RobotRadiationCoils`, `RobotIntegralBoiler`, `RobotRegenerationField`, `RobotBehavioralAnalysis`, `RobotDiagnosis`, `RobotHazardDetection`, `RobotHacking`, `RobotLockpick`, `RobotReconSensors`). (Noisy, Disarm, RerollHitLocation and Adds are handled.) The All-American's Special (Aim: +2 Physical DR until your next turn) is only in its description: give it a `qualitySpecialAllAmerican` like Maria and Figaro.
 - [ ] **"Special:" rules only in descriptions** - No tag and no code: Alien Blaster, Junk Jet, Bottlecap Mine, Powder Charge, Dynamite, Smoke Grenade, Detonator, Chinese Stealth Armor, Diving Suit, NCR Ranger armor, Utility Coveralls (+carry weight), Hunter's Pelt, the clothing and hat re-rolls (casual, formal, lab coat, heavy coat, fatigues, underarmor, King's and Ranger outfits, Nuka Girl), Gas Mask, Potted Meat. Plasma weapons have both damage types; taking the lower resistance is left to the table.
 - [ ] **Lightweight Mini-Nuke** - Decay (6 h, 12/24 h with Nuclear Proliferator 2/3) only in the description.
@@ -101,6 +99,7 @@ Perk and trait coverage is tracked in `README.md`.
 ## UI and PWA polish
 
 - [ ] **Mod descriptions** - The `_description` of regular mods is never shown (only legendary ones are), yet many hold the rule (e.g. Stealth Blade). Show it in the mod tooltip of `ModifyItemPopup`, with the recipe rarity.
+- [ ] **NPC dice popups** - `NpcRollPopup` and `NpcDamagePopup` still have the old costs, hit location select and damage columns: give them `CostStrip`, `OptionStrip` and the damage box of the player's popups.
 - [ ] **Dice not bought** vanish abruptly once the d20 roll is made (`D20Popup`): animate it.
 - [ ] **Manifest screenshots** (`vite.config.ts`) declare 1080x1920, but the files are 577x1281, and `boot_screen.png` is declared `image/jpeg`: browsers may drop them. Add `form_factor: narrow` and the existing `docs/desktop_mode.jpg` (1280x800) as `wide`.
 - [ ] **Icons** - Only two `purpose: 'any'` PNGs: add maskable versions (https://maskable.app/).

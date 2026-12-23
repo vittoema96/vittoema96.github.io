@@ -65,11 +65,11 @@ For offline use, first load the app **while online** and allow its files to fini
 
 There are no promised completion dates. Missing a rule you need? [Request it](https://github.com/vittoema96/vittoema96.github.io/issues/new?template=rule_request.yml).
 
-### Perk effects (~66% without an implementation)
+### Perk effects (~59% without an implementation)
 
-As of **2026-12-21**, the app applies the effects of **55 of 205 perks** automatically.
-**14 more are partly automated**: some of their effects work, others you must apply yourself.
-The remaining **136 perks** have no automatic effects, so you must apply them yourself.
+As of **2026-12-23**, the app applies the effects of **66 of 205 perks** automatically.
+**18 more are partly automated**: some of their effects work, others you must apply yourself.
+The remaining **121 perks** have no automatic effects, so you must apply them yourself.
 
 <details>
 <summary>Perk status list</summary>
@@ -96,9 +96,9 @@ The remaining **136 perks** have no automatic effects, so you must apply them yo
 | Basher | Sfondatore | `perkBasher` | ✅ Automatic | – |
 | Better Criticals | Critici Migliorati | `perkBetterCriticals` | ✅ Automatic | – |
 | Big Leagues | Pezzo Grosso | `perkBigLeaguer` | ✅ Automatic | – |
-| Black Widow / Lady Killer | Vedova Nera / Sciupafemmine | `perkBlackWidowLadyKiller` | ❌ Manual | All of its effects |
+| Black Widow / Lady Killer | Vedova Nera / Sciupafemmine | `perkBlackWidowLadyKiller` | ✅ Automatic | – |
 | Blacksmith | Fabbro | `perkBlacksmith` | ❌ Manual | All of its effects |
-| Blitz | Blitz | `perkBlitz` | ❌ Manual | All of its effects |
+| Blitz | Blitz | `perkBlitz` | ✅ Automatic | – |
 | Blocker | Difensore | `perkBlocker` | ❌ Manual | All of its effects |
 | Blood Sacrifice! | Sacrificio di Sangue! | `perkBloodSacrifice` | ❌ Manual | All of its effects |
 | Bloodsucker | Bevitore di Sangue | `perkBloodsucker` | ❌ Manual | All of its effects |
@@ -117,7 +117,7 @@ The remaining **136 perks** have no automatic effects, so you must apply them yo
 | Center Mass | Baricentro | `perkCenterOfMass` | ✅ Automatic | – |
 | Chem Resistant | Resistente Alle Droghe | `perkChemResistant` | ❌ Manual | All of its effects |
 | Chemist | Chimico | `perkChemist` | ❌ Manual | All of its effects |
-| Class Freak | Fenomeno di Classe | `perkClassFreak` | ❌ Manual | All of its effects |
+| Class Freak | Fenomeno di Classe | `perkClassFreak` | 🟡 Partial | The re-roll on CHA tests is applied; the CD that may stop a mutated human from attacking you is rolled by you. |
 | Cola Nut | Amante della Cola | `perkColaNut` | ❌ Manual | All of its effects |
 | Collateral Damage | Danni Collaterali | `perkCollateralDamage` | ❌ Manual | All of its effects |
 | Commando | Commando | `perkCommando` | ✅ Automatic | – |
@@ -136,8 +136,8 @@ The remaining **136 perks** have no automatic effects, so you must apply them yo
 | Dromedary | Dromedario | `perkDromedary` | ❌ Manual | All of its effects |
 | Dry Nurse | Balia Asciutta | `perkDryNurse` | ❌ Manual | All of its effects |
 | Electric Absorption | Assorbimento Elettrico | `perkElectricAbsorption` | ❌ Manual | All of its effects |
-| Enforcer | Esecutore | `perkEnforcer` | ❌ Manual | All of its effects |
-| Entomologist | Entomologo | `perkEntomologist` | ❌ Manual | All of its effects |
+| Enforcer | Esecutore | `perkEnforcer` | ✅ Automatic | – |
+| Entomologist | Entomologo | `perkEntomologist` | ✅ Automatic | – |
 | Escape Artist | Artista della Fuga | `perkEscapeArtist` | ❌ Manual | All of its effects |
 | Evasive | Elusivo | `perkEvasive` | ✅ Automatic | – |
 | Exploding Palm | Palmo Esplosivo | `perkExplodingPalm` | 🟡 Partial | The button in the damage popup spends the AP and shows the CD of the explosion; roll them and apply them to the nearby enemies yourself. |
@@ -149,13 +149,13 @@ The remaining **136 perks** have no automatic effects, so you must apply them yo
 | Finesse | Accuratezza | `perkAccuracy` | ❌ Manual | All of its effects |
 | Fire in the Hole | Al Riparo! | `perkFireInTheHole` | ❌ Manual | All of its effects |
 | Fireproof | Ignifugo | `perkFireproof` | ❌ Manual | All of its effects |
-| Follow-Through | Incalzare | `perkFollowThrough` | ❌ Manual | All of its effects |
+| Follow-Through | Incalzare | `perkFollowThrough` | 🟡 Partial | Your attacks get the extra CD; your allies add them to their own attacks against that enemy. |
 | Fortune Finder | Cercatore Fortunato | `perkFortuneFinder` | ❌ Manual | All of its effects |
 | Funky Duds | Vestiti Stravaganti | `perkFunkyDuds` | ❌ Manual | All of its effects |
 | Ghost | Spettro | `perkGhost` | ❌ Manual | All of its effects |
 | Ghoulish | Ghoulesco | `perkGhoulish` | ❌ Manual | All of its effects |
 | Gladiator | Gladiatore | `perkGladiator` | ✅ Automatic | – |
-| Glow Sight | Visuale Luminosa | `perkGlowSight` | ❌ Manual | All of its effects |
+| Glow Sight | Visuale Luminosa | `perkGlowSight` | ✅ Automatic | – |
 | Goat Legs | Zampe di Capra | `perkGoatLegs` | ❌ Manual | All of its effects |
 | Green Thumb | Pollice Verde | `perkGreenThumb` | 🟡 Partial | The ▶ button spends the AP you choose and shows how many items you gather; roll on the Foraging table yourself. |
 | Grim Reaper's Sprint | Tristo Mietitore | `perkGrimReaper` | ✅ Automatic | – |
@@ -171,10 +171,10 @@ The remaining **136 perks** have no automatic effects, so you must apply them yo
 | Healing Hands | Mani Curative | `perkHealingHands` | ❌ Manual | All of its effects |
 | Heave Ho! | Oh Issa! | `perkHeaveHo` | ❌ Manual | All of its effects |
 | Hired Help | Aiuto a Pagamento | `perkHiredHelp` | ❌ Manual | All of its effects |
-| Hobbler | Azzoppatore | `perkHobbler` | ❌ Manual | All of its effects |
+| Hobbler | Azzoppatore | `perkHobbler` | ✅ Automatic | – |
 | Home Defense | Difesa Domestica | `perkHomeDefense` | ❌ Manual | All of its effects |
 | Homebody | Casalingo | `perkHomebody` | ❌ Manual | All of its effects |
-| Hunter | Cacciatore | `perkHunter` | ❌ Manual | All of its effects |
+| Hunter | Cacciatore | `perkHunter` | ✅ Automatic | – |
 | In Shining Armor | In Armatura Splendente | `perkInShiningArmor` | ❌ Manual | All of its effects |
 | Incisor | Incisore | `perkIncisor` | ✅ Automatic | – |
 | Infiltrator | Infiltrato | `perkInfiltrator` | ✅ Automatic | – |
@@ -190,14 +190,14 @@ The remaining **136 perks** have no automatic effects, so you must apply them yo
 | Lead Belly | Stomaco Di Piombo | `perkLeadBelly` | ❌ Manual | All of its effects |
 | Licensed Plumber | Idraulico Autorizzato | `perkLicensedPlumber` | ✅ Automatic | – |
 | Life Giver | Donatore Di Vita | `perkLifeGiver` | ✅ Automatic | – |
-| Light Step | Passo Piumato | `perkLightStep` | 🟡 Partial | The ▶ button spends the AP for the complications you ignore; the re-roll against pressure-plate traps is not applied: apply it yourself. |
+| Light Step | Passo Piumato | `perkLightStep` | 🟡 Partial | The ▶ button spends the AP for the complications you ignore; the roll still shows them: do not count them. |
 | Local Leader | Leader Locale | `perkLocalLeader` | ❌ Manual | All of its effects |
 | Lock and Load | Carica e Spara | `perkLockAndLoad` | ✅ Automatic | – |
 | Martial Artist | Artista Marziale | `perkMartialArtist` | ❌ Manual | All of its effects |
 | Master Infiltrator | Maestro Infiltratore | `perkMasterInfiltrator` | ❌ Manual | All of its effects |
 | Master Thief | Ladro Esperto | `perkMasterThief` | ❌ Manual | All of its effects |
-| Mechanical Menace | Minaccia Meccanica | `perkMechanicalMenace` | ❌ Manual | All of its effects |
-| Medic | Medico | `perkMedic` | ❌ Manual | All of its effects |
+| Mechanical Menace | Minaccia Meccanica | `perkMechanicalMenace` | 🟡 Partial | The re-roll on CHA tests is applied; the CD that may stop a robot from attacking you is rolled by you. |
+| Medic | Medico | `perkMedic` | ✅ Automatic | – |
 | Meltdown | Meltdown | `perkMeltdown` | ✅ Automatic | – |
 | Miss Fortune | Miss Fortuna | `perkMissFortune` | 🟡 Partial | The ▶ button spends the Luck and AP and rolls her table; once per combat is not tracked, and the results are applied to the enemy by you. |
 | Mister Sandman | Signore Dei Sogni | `perkMisterSandman` | ✅ Automatic | – |
@@ -218,7 +218,7 @@ The remaining **136 perks** have no automatic effects, so you must apply them yo
 | Pack Rat | Accumulatore | `perkPackRat` | ✅ Automatic | – |
 | Pain Train | Treno Del Dolore | `perkPainTrain` | ❌ Manual | All of its effects |
 | Pannapictagraphist | Pannapictagrafista | `perkPannapictagraphist` | ❌ Manual | All of its effects |
-| Paralyzing Palm | Palmo Paralizzante | `perkParalyzingPalm` | ❌ Manual | All of its effects |
+| Paralyzing Palm | Palmo Paralizzante | `perkParalyzingPalm` | ✅ Automatic | – |
 | Party Boy/Girl | Festaiolo | `perkPartyBoyGirl` | ❌ Manual | All of its effects |
 | Pathfinder | Battitore | `perkPathfinder` | ❌ Manual | All of its effects |
 | Pharma Farma | Fiuta Farmaci | `perkChemSqueezer` | ❌ Manual | All of its effects |
@@ -260,9 +260,9 @@ The remaining **136 perks** have no automatic effects, so you must apply them yo
 | Skilled | Abile | `perkSkilled` | ✅ Automatic | – |
 | Slayer | Sterminatore | `perkSlayer` | ✅ Automatic | – |
 | Slow Metabolizer | Metabolismo Lento | `perkSlowMetabolizer` | ❌ Manual | All of its effects |
-| Smooth Talker | Lingua Sciolta | `perkSmoothTalker` | ❌ Manual | All of its effects |
+| Smooth Talker | Lingua Sciolta | `perkSmoothTalker` | ✅ Automatic | – |
 | Snakeater | Mangiaserpi | `perkSnakeFancier` | ✅ Automatic | – |
-| Sniper | Cecchino | `perkSniper` | ❌ Manual | All of its effects |
+| Sniper | Cecchino | `perkSniper` | ✅ Automatic | – |
 | Solar Powered | Energia Solare | `perkSolarPowered` | ❌ Manual | All of its effects |
 | Spiritual Healer | Guaritore Spirituale | `perkSpiritualHealer` | ❌ Manual | All of its effects |
 | Squad Maneuvers | Manovre di Squadra | `perkSquadManeuvers` | 🟡 Partial | The ▶ button spends the AP (2 for an extra hour, 1 to bring an ally at rank 2); the CHA + Survival test and the movement are up to you. |
@@ -277,8 +277,8 @@ The remaining **136 perks** have no automatic effects, so you must apply them yo
 | Survival Shortcut | Scorciatoia di Sopravvivenza | `perkSurvivalShortcut` | ❌ Manual | All of its effects |
 | Tag! | Specialista! | `perkTag` | ✅ Automatic | – |
 | Taking One for the Team | Sacrificarsi per la Squadra | `perkTakingOneForTheTeam` | 🟡 Partial | From rank 2 the ▶ button adds the AP; the rank 1 CD roll and the rank 3 re-rolls are not applied: apply them yourself. |
-| Tenderizer | Inteneritore | `perkTenderizer` | 🟡 Partial | The button in the damage popup spends the AP; the extra CD against the vulnerable enemy are added yourself. |
-| Terrifying Presence | Presenza Terrificante | `perkTerrifyingPresence` | ❌ Manual | All of its effects |
+| Tenderizer | Inteneritore | `perkTenderizer` | 🟡 Partial | The button in the damage popup spends the AP and your attacks get the extra CD; your allies add them to their own attacks against that enemy. |
+| Terrifying Presence | Presenza Terrificante | `perkTerrifyingPresence` | 🟡 Partial | Rank 2: roll Speech with STR at difficulty 2 yourself; the enemy's move is tracked by the GM. |
 | Thirst Quencher | Dissetante | `perkThirstQuencher` | ❌ Manual | All of its effects |
 | Tinkerer | Armeggiatore | `perkTinkerer` | ❌ Manual | All of its effects |
 | Toughness | Robustezza | `perkToughness` | ✅ Automatic | – |
@@ -489,12 +489,12 @@ The app does not track when a scene starts or ends. Timing, eligibility, and onc
     - D6 damage rolls with supported extra hits and damage effects.
     - Selected burst ammunition is reserved until the damage popup closes; perk actions cannot spend those reserved rounds.
     - Luck options for supported rerolls and bonuses.
-    - Perks that depend on the situation add a checkbox to the attack roll (Awareness: "Close Range?" under Aim).
+    - Perks that depend on the situation add a checkbox to the d20 roll, for attacks and tests (Black Widow: "Chosen gender"; Medic: "Treating an injury").
 - **Companions:**
     - View and manage companions attached to the active character.
     - A dedicated companion tab appears when the character has companions, with a dot on the tab when BODY/MIND points or perk slots are left to assign.
     - Each companion type has the manual's profile (skills, attacks, HP, Defense, DR); the companion rolls its own skills and attacks.
-    - Companion perks are tracked, but their effects are not applied: apply them yourself.
+    - Companion perks are tracked, but only Soulful Eyes is applied (a re-roll on CHA + Speech tests the companion assists): apply the others yourself.
 - **Interactive map:**
     - Zoomable and pannable **New Vegas and Commonwealth maps** (+ Capital Wasteland but markers are absent at the moment).
     - Unlock markers using the [codes below](#-map-unlock-codes).
@@ -727,9 +727,15 @@ Our own errata: places where the app knowingly departs from the printed rules, o
 ### Rule changes
 
 - **Mod perk requirements:** shown (in red when missing) but not enforced when a mod is installed, so a character without the perk can install a mod with help from one who has it.
-- **Laser Musket and Assaultron Head:** the manuals make each shot use 2 ammo, plus 1 more per capacitor mod. In the app they have damage 4 and Fire Rate 1 (instead of 5 and 0), and each capacitor gives +1 Fire Rate: "start one charge lower and add a charge per capacitor" plays the same as spending ammo on purpose, without a special rule.
+- **Laser Musket and Assaultron Head:** the manuals make each shot use 2 ammo, plus 1 more per capacitor mod. In the app they have damage 4 and Fire Rate 1 (instead of 5 and 0), and each capacitor gives +1 Fire Rate and no damage bonus of its own: "start one charge lower and add a charge per capacitor" plays the same as spending ammo on purpose, without a special rule.
 - **Robot body parts:** the Core Rulebook's robot armor table is for Mr Handy (Optics, Main Body, Arms, Thruster). The other robots use the same pieces on the Head, Torso, Arms and Legs (the Securitron's Wheel). As for Mr Handy, one piece covers both arms, or both legs, for one price.
 - **Built-in robot weapons:** they weigh nothing and need one arm, as for Mr Handy. An Assaultron, Protectron or Robobrain chooses one weapon per arm, instead of an equipment pack. The Robobrain's origin gives no damage for its claws: they use the Settler's Guide robot claw (3 CD), like the Securitron's. The Assaultron's 4 CD claws are the same claw with the +1 CD of its origin, which also counts for Construction Claws.
+- **Weapon conditions of perks:** a perk that checks a weapon stat (Commando: Fire Rate 3 or higher; Rifleman and Gunslinger: 2 or lower; Meltdown: half the damage rating) looks at the weapon with its mods only. What other perks and traits add (Trigger Discipline, Quick Hands, bonus CD) changes the attack, never whether another perk applies.
+- **SPECIAL changes of traits:** Hoarder and Hot Blooded change SPECIAL for everything: tests, defense, initiative, melee damage, carry weight, maximum HP and Luck. Perk requirements and point allocation keep the character's own values.
+- **"Counts as" SPECIAL values** apply last, after every addition: with Adrenaline Rush and Hoarder, STR is 10.
+- **Complication range:** every increase adds up, up to 16-20 (the widest range in the Corebook). Heavy Handed's "19 or 20" counts as +1.
+- **Ammo-Hungry on a Gatling weapon** (Two-Shot legendary): the costs multiply, so a Two-Shot Minigun spends 20 rounds per shot. Two Ammo-Hungry qualities multiply too. Every ammo cost follows the rate, including extra Burst targets and Gun Fu.
+- **Skill rank 3 at creation:** the Corebook limit applies to character creation below level 3. The app only shows a warning, at level 1.
 - **Tesla Rifle:** uses Wanderer's Guide stats and mods rather than Settler's Guide, providing more mods and damage rating 5 instead of 4.
 - **Thermic Lance:** uses New Vegas stats (9 CD, Piercing 2, Vicious, Two-Handed, Parry) rather than the Wanderers' Guide stat block (6 CD, Piercing 1, Stun, Recoil 7).
 - **Arc Welder:** uses Fusion Cells, because the Electron Charge Pack could not be found in the manuals.
@@ -749,6 +755,9 @@ Value used by the app in bold.
 
 - **Pipe Bolt-Action:** **Unreliable**, as in the English Corebook (the Italian Corebook says Inaccurate).
 - **Assault Rifle and Pipe Gun mods:** both take the **Powerful Receiver**, and the Pipe Gun the **Sharpshooter's Grip**, as in the English Corebook (the Italian Corebook leaves them out).
+- **Courier traits:** the Courier may take a trait from the New Vegas list or **from the New California Republic's own list**, not from the Survivor list that the New California Republic can also use.
+- **Duelist's armor (legendary):** **any location**, as in the legendary armor table (its description says Arm Armor; it is the only property where the two disagree).
+- **Gatling Plasma Comfort Grip:** **not available**. The mod removes Recoil (6), which the weapon does not have; the errata removes it from the mod table but leaves it in the recipes.
 - **Submachine Gun:** takes the **Armor Piercing Receiver**, as in the Wanderer's Guide (the 2022 Corebook errata had removed it, before that book defined the mod).
 - **Doctor's Bag:** follows the English Corebook (**up to 2 additional patients** during long-term care). The Italian Corebook instead says the bag is used up when two or more complications are rolled together.
 - **Maria (New Vegas):** weight **2 lbs**. The manual prints 6.75 lbs, the same as Thump-Thump, which looks like a copy error for a 9mm pistol.

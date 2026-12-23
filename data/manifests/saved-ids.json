@@ -1,6 +1,7 @@
 {
   "_what_is_this": "Every ID a saved character may hold (items, mods, legendary effects, perks, companion perks, traits). npm run build:data adds new IDs to 'known'; validation fails when a known ID leaves data/sources without being listed in 'retired'. Read data/README.md.",
   "retired": {
+    "modComfortGripGatlingPlasma": "dropped (removes Recoil, which the Gatling Plasma does not have)",
     "ammo10mm": "ammo10mmRound",
     "ammo22": "ammo22Lr",
     "ammo308": "ammo308Rounds",

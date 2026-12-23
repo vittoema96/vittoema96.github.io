@@ -88,7 +88,7 @@ function RollActionPopup({
             )}
             <div className="dice-popup__costs dice-popup__costs--close">
                 {(cost.ap !== undefined || apCostInput) && <ApCostRow ap={ap} />}
-                {cost.ammo !== undefined && (
+                {ammo > 0 && (
                     <div className="row dice-popup__cost-row">
                         <span>{t('ammo')}:</span>
                         <span>

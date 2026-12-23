@@ -1,4 +1,5 @@
 import type { Character } from '@/features/character/model/types.ts';
+import { CREATION_SKILL_MAX } from '@/features/character/model/skills.ts';
 import { getCompanionAllocation } from '@/features/character/companions.ts';
 
 /** warning: points left to assign; failure: more points used than available. */
@@ -23,6 +24,17 @@ export function getStatAllocationAlert(character: Character): AllocationAlert {
         ...character.specialtyPoints.bonus.map(bonus => bonus.remaining),
         Math.min(0, character.maxImplants - character.implants.length),
     ]);
+}
+
+/**
+ * A level 1 character with a skill above the creation maximum. Higher levels are not checked: a
+ * level 2 character can reach rank 4 by levelling up.
+ */
+export function exceedsCreationSkillMax(character: Character): boolean {
+    return (
+        character.level === 1 &&
+        Object.values(character.skills).some(rank => rank > CREATION_SKILL_MAX)
+    );
 }
 
 /** BODY/MIND points and companion perk slots (COMPANION tab). */

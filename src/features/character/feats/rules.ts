@@ -12,18 +12,20 @@ import type { ActiveFeat } from './registry.ts';
 import { getFixedTraits } from './traits.ts';
 import { mergeWeaponEffects } from './weaponEffectMerge.ts';
 import type {
-    AttackConditionToggle,
     AttackContext,
     FeatContext,
     FeatManualAction,
     FeatSelection,
     LocationDRContext,
+    RollCondition,
+    RollConditionContext,
+    RollConditionId,
     RollContext,
     RollComplicationContext,
     RollComplicationModifier,
     SpecialModifierContext,
+    SpecialModifierState,
     SpecialtySkillBonus,
-    Toggleables,
 } from './types.ts';
 
 type FeatHook<T> = (feat: ActiveFeat, ctx: FeatContext) => T;
@@ -337,9 +339,10 @@ export function getDamageRatingBonus(
     item: CharacterItem,
     itemData: WeaponItem,
     isSneakAttack?: boolean,
+    conditions: readonly RollConditionId[] = [],
 ): number {
     return sumActiveFeatModifiers(character, (feat, ctx) =>
-        feat.getDamageRatingBonus?.(ctx, character, item, itemData, isSneakAttack),
+        feat.getDamageRatingBonus?.(ctx, character, item, itemData, isSneakAttack, conditions),
     );
 }
 
@@ -391,15 +394,49 @@ export function getWeaponEffects(
     return mergeWeaponEffects(itemData.EFFECTS, bonuses);
 }
 
-/** Attack conditions offered for this weapon, one per id. */
-export function getAttackConditions(
-    character: Character,
+/** Qualities the feats add to the weapon for this attack, without those it already has. */
+export function getAttackQualities(
+    feats: FeatSelection,
     itemData: WeaponItem,
-): AttackConditionToggle[] {
-    const toggles = collectActiveFeatValues(character, (feat, ctx) =>
-        feat.getAttackConditions?.(ctx, character, itemData),
+    attack: AttackContext,
+): string[] {
+    const qualities = collectActiveFeatValues(feats, (feat, ctx) =>
+        feat.getAttackQualities?.(ctx, itemData, attack),
     );
-    return toggles.filter((toggle, i) => toggles.findIndex(t => t.id === toggle.id) === i);
+    return [...new Set(qualities)].filter(quality => !itemData.QUALITIES.includes(quality));
+}
+
+/** Conditions offered for this roll, one per id, each with the feats that ask for it. */
+export function getRollConditions(
+    feats: FeatSelection,
+    roll: RollConditionContext,
+): (RollCondition & { sources: string[] })[] {
+    const conditions = new Map<RollConditionId, RollCondition & { sources: string[] }>();
+    for (const { feat, ctx } of getActiveFeatContexts(feats)) {
+        for (const condition of feat.getRollConditions?.(ctx, roll) ?? []) {
+            const known = conditions.get(condition.id);
+            const sources = [...(known?.sources ?? []), ...(feat.id ? [feat.id] : [])];
+            conditions.set(condition.id, { ...condition, ...known, sources });
+        }
+    }
+    return [...conditions.values()];
+}
+
+/** Choosing a hit location makes the attack harder by 1 (Corebook, Attack), unless a feat says no. */
+export function getHitLocationDifficulty(
+    feats: FeatSelection,
+    itemData: WeaponItem,
+    attack: AttackContext,
+): number {
+    const { hitLocation } = attack;
+    if (!hitLocation) {
+        return 0;
+    }
+    return getActiveFeatContexts(feats).some(({ feat, ctx }) =>
+        feat.ignoresHitLocationDifficulty?.(ctx, itemData, { ...attack, hitLocation }),
+    )
+        ? 0
+        : 1;
 }
 
 export function getRollActions(character: Character) {
@@ -428,20 +465,42 @@ export function getFreeRerollSources(
     });
 }
 
+/** SPECIAL with the standing changes of the active feats (Hoarder, Hot Blooded). */
+export function applySpecialModifiers(
+    special: SpecialMap,
+    selection: FeatSelection,
+    state: SpecialModifierState,
+): SpecialMap {
+    const modified = { ...special };
+    const modifiers = collectActiveFeatValues(selection, (feat, ctx) =>
+        feat.getSpecialModifiers?.(ctx, state),
+    );
+    for (const modifier of modifiers) {
+        modified[modifier.special] = modifier.apply(
+            modified[modifier.special],
+            special[modifier.special],
+        );
+    }
+    return modified;
+}
+
+/**
+ * The SPECIAL of a roll. Additions come first (they are already in `effectiveSpecial`), "counts
+ * as" values last: Adrenaline Rush makes STR 10 whatever Hoarder took away.
+ */
 export function getRollSpecial(
     character: Character,
     context: SpecialModifierContext = {},
 ): SpecialMap {
-    const effectiveSpecial = { ...character.special };
+    const effectiveSpecial = { ...character.effectiveSpecial };
     const modifiers = collectActiveFeatValues(character, (feat, ctx) =>
         feat.getRollSpecialModifiers?.(ctx, character, context),
     );
-
-    // TODO define precedence between replacement and additive SPECIAL modifiers.
     for (const modifier of modifiers) {
-        const baseValue = character.special[modifier.special];
-        const currentValue = effectiveSpecial[modifier.special];
-        effectiveSpecial[modifier.special] = modifier.apply(currentValue, baseValue);
+        effectiveSpecial[modifier.special] = modifier.apply(
+            effectiveSpecial[modifier.special],
+            character.effectiveSpecial[modifier.special],
+        );
     }
     return effectiveSpecial;
 }
@@ -454,30 +513,14 @@ export function getRollComplicationModifiers(
         ...character,
         traits: context.traits ?? character.traits,
     });
-    // Range changes and explicit complication faces remain separate rule concepts.
-    return activeFeats.reduce<Required<RollComplicationModifier>>(
-        (acc, { feat, ctx }) => {
-            const modifier = feat.getRollComplicationModifiers?.(ctx, character, context);
-            return {
-                thresholdDelta: acc.thresholdDelta + (modifier?.thresholdDelta ?? 0),
-                additionalThresholds: [
-                    ...acc.additionalThresholds,
-                    ...(modifier?.additionalThresholds ?? []),
-                ],
-            };
-        },
-        { thresholdDelta: 0, additionalThresholds: [] },
-    );
-}
-
-export function getRollToggleables(character: Character, itemData: WeaponItem): Toggleables {
-    return getActiveFeatContexts(character).reduce<Toggleables>((acc, { feat, ctx }) => {
-        const locations = feat.getRollToggleables?.(ctx, character, itemData)?.hitLocation;
-        if (locations) {
-            acc.hitLocation = [...(acc.hitLocation ?? []), ...locations];
-        }
-        return acc;
-    }, {});
+    return {
+        thresholdDelta: activeFeats.reduce(
+            (total, { feat, ctx }) =>
+                total +
+                (feat.getRollComplicationModifiers?.(ctx, character, context)?.thresholdDelta ?? 0),
+            0,
+        ),
+    };
 }
 
 export function getPerkBlacklist(character: Character): PerkId[] {

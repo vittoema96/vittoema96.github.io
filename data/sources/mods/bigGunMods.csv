@@ -57,7 +57,6 @@ modExtraLargeMagazine,mod,modSlotMagazine,"[""fireRateAdd:1"",""qualityAdd:quali
 modFrontSightRing,mod,modSlotSight,"[""qualityRemove:qualityInaccurate""]",1,158,repair,"[""perkGunNut:4""]",2,2,Wanderers DLC
 modLargeBayonet,mod,modSlotMuzzle,"[""qualityAdd:qualitySpecialAdds:weaponLargeBayonet""]",2.5,18,repair,"[""perkGunNut:4""]",2,2,Wanderers DLC
 modPortedBarrelGatlingPlasma,mod,modSlotBarrel,"[""qualityRemove:qualityInaccurate""]",3,81,repair,"[""perkScience:4""]",2,5,Wanderers DLC
-modComfortGripGatlingPlasma,mod,modSlotGrip,"[""qualityRemove:qualityRecoil:6""]",1.5,90,repair,"[""perkScience:4""]",2,3,Wanderers DLC
 modReflexSightGatlingPlasma,mod,modSlotSight,"[""rerollHitLocation:true""]",1,50,repair,"[""perkGunNut:2""]",2,4,Wanderers DLC
 modBeamSplitterGatlingPlasma,mod,modSlotNozzle,"[""effectAdd:effectSpread""]",1.5,20,repair,"[""perkScience:4""]",2,5,Wanderers DLC
 modBeamFocuserGatlingPlasma,mod,modSlotNozzle,"[""rangeAdd:1""]",2,41,repair,"[""perkScience:4""]",2,4,Wanderers DLC

@@ -136,15 +136,14 @@ export const getWeaponAmmoPerShot = (weapon: WeaponItem) => {
         return 0;
     }
 
-    const isGatling = weapon.QUALITIES.includes('qualityGatling');
-    const ammoHungryQuality = weapon.QUALITIES.find(q => q.startsWith('qualityAmmoHungry'));
-    if (isGatling) {
-        return 10;
-    } else if (ammoHungryQuality) {
-        const [, qualityOpt] = ammoHungryQuality.split(':');
-        return Number(qualityOpt) || 1;
-    }
-    return 1;
+    // Each quality multiplies what a shot costs: a Two-Shot (Ammo-Hungry 2) Gatling spends 20
+    return weapon.QUALITIES.reduce((ammo, quality) => {
+        const [id, rating] = quality.split(':');
+        if (id === 'qualityGatling') {
+            return ammo * 10;
+        }
+        return id === 'qualityAmmoHungry' ? ammo * (Number(rating) || 1) : ammo;
+    }, 1);
 };
 
 export const hasEnoughAmmo = (weapon: WeaponItem, character: Character, usingItem: CharacterItem) =>

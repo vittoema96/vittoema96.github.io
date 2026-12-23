@@ -1,3 +1,5 @@
+import type { BodyPart } from '@/features/item/types.ts';
+
 /**
  * Dice utility functions
  * Centralized logic for dice rolling and state management
@@ -91,3 +93,25 @@ export const getHitLocationFromRoll = (roll: number, creatureType: CreatureType)
 
     return 'torso'; // Fallback
 };
+
+/** Humanoid locations on the other tables: the same rows of the d20 (a wheel for the legs). */
+const EQUIVALENT_LOCATIONS: Record<
+    Exclude<CreatureType, 'humanoid'>,
+    Partial<Record<BodyPart, string>>
+> = {
+    mrHandy: {
+        head: 'robotPartOptics',
+        torso: 'robotPartBody',
+        leftArm: 'robotPartArm1',
+        rightArm: 'robotPartArm2',
+        leftLeg: 'robotPartArm3',
+        rightLeg: 'robotPartThrusters',
+    },
+    securitron: { leftLeg: 'robotPartWheel', rightLeg: 'robotPartWheel' },
+};
+
+/** The location the player chose before the attack, on the table of the creature that was hit. */
+export const getChosenHitLocation = (location: BodyPart, creatureType: CreatureType): string =>
+    creatureType === 'humanoid'
+        ? location
+        : (EQUIVALENT_LOCATIONS[creatureType][location] ?? location);

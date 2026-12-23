@@ -25,6 +25,9 @@ export type SkillType = (typeof SKILLS)[number];
 /** Skill rank maximum before origin, perk and trait limits. */
 export const BASE_SKILL_MAX = 6;
 
+/** Highest skill rank at creation, below level 3 (Corebook p.58). Only a warning, at level 1. */
+export const CREATION_SKILL_MAX = 3;
+
 export const isCharacterSkill = (val: any): val is SkillType => {
     return SKILLS.includes(val);
 };

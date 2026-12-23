@@ -40,8 +40,10 @@ export function toStoredSave(save: RawCharacter): RawCharacter {
  * 6 (2026-12-15): IDs renamed or removed in the data without a migration caught up.
  * 7 (2026-12-21): saved dogs keep their assigned points after the MIND baseline fix.
  * 8 (2026-12-21): Mr Handy's arm injuries per arm (an injury on all the arms moves to arm 1).
+ * 9 (2026-12-22): built-in weapons and body parts of the other robots.
+ * 10 (2026-12-23): the Gatling Plasma's Comfort Grip removed.
  */
-export const SAVE_VERSION = 9;
+export const SAVE_VERSION = 10;
 
 // Fills all missing special with value 4. Validates 4 <= SPECIAL <= 12
 const SpecialMapSchema = z.object(

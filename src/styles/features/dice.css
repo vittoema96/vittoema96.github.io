@@ -62,12 +62,6 @@
     justify-content: center;
     min-height: 2.5rem;
 }
-.dice-popup__inline-row {
-    justify-content: center;
-    gap: var(--space-s);
-    font-size: var(--fs-s);
-    margin-bottom: var(--space-xs);
-}
 .dice-popup__costs {
     display: grid;
     gap: var(--space-s);
@@ -80,23 +74,9 @@
 .dice-popup__costs--ranged {
     grid-template-columns: 1fr 1fr;
 }
-/* Label and value stay together, centred in their column */
-.dice-popup__cost-column {
-    display: grid;
-    gap: var(--space-s);
-}
-.dice-popup__cost-column:empty {
-    display: none;
-}
 .dice-popup__cost-row {
     justify-content: center;
     gap: var(--space-xs);
-}
-.dice-popup__inline-value {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    white-space: nowrap;
 }
 .dice {
     color: var(--primary-color);
@@ -251,8 +231,251 @@
     font-size: var(--fs-s);
     line-height: 1.1rem;
 }
+
+/* The NPC roll popup */
 .d20-popup__costs {
     margin: var(--space-s) 0 0;
+}
+
+/* D20 result right under the dice: filled for a success, outlined in red
+   for a failure and in the warning colour without a difficulty */
+.roll-result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    padding: var(--space-s) var(--space-m);
+    border: var(--border-primary-thin);
+    border-radius: var(--radius-m);
+}
+.roll-result--neutral {
+    border-color: var(--warning-color);
+}
+.roll-result--neutral .roll-result__detail {
+    color: var(--warning-color);
+}
+.roll-result--success {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    text-shadow: none;
+}
+.roll-result--failure {
+    border-color: var(--failure-color);
+    color: color-mix(in srgb, var(--failure-color) 65%, white);
+}
+.roll-result__title {
+    font-size: var(--fs-l);
+}
+.roll-result__detail {
+    display: block;
+    font-size: var(--fs-s);
+}
+
+.roll-difficulty,
+.roll-result,
+.roll-options {
+    text-align: left;
+}
+.roll-difficulty {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+}
+.roll-difficulty__note {
+    display: block;
+    font-size: var(--fs-xs);
+    opacity: 0.8;
+}
+
+/* Options before a d20 roll: one row each, with what it gives on the right */
+.roll-options + .roll-options {
+    margin-top: var(--space-m);
+}
+.roll-option {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-s);
+    min-height: var(--control-size);
+    border-bottom: 1px solid color-mix(in srgb, var(--primary-color) 30%, transparent);
+    font-size: var(--fs-s);
+}
+/* The label takes the free space, so the whole row can be tapped */
+.roll-option__main {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--space-s);
+    min-height: var(--control-size);
+    cursor: pointer;
+}
+.roll-option__main:has(:disabled) {
+    cursor: default;
+}
+/* The type selector beats the base checkbox rule, which removes the border */
+input[type='checkbox'].roll-option__box {
+    position: relative;
+    flex: 0 0 auto;
+    width: 1.1rem;
+    height: 1.1rem;
+    padding: 0;
+    border: var(--border-primary-thin);
+    border-radius: var(--radius-s);
+    cursor: inherit;
+}
+.roll-option__box:checked::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    width: 0.3rem;
+    height: 0.6rem;
+    border: solid var(--secondary-color);
+    border-width: 0 2px 2px 0;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+/* Blocked by the weapon: crossed out, and the reason stays readable */
+.roll-option--blocked .roll-option__main {
+    text-decoration: line-through;
+    opacity: 0.45;
+}
+.roll-option--blocked .roll-option__effect {
+    color: var(--warning-color);
+    opacity: 1;
+}
+/* The choice of an option takes a line of its own under it */
+.roll-option > .option-strip {
+    flex-basis: 100%;
+    margin-bottom: var(--space-s);
+}
+/* D6: the total damage and the effects, filled once rolled */
+.damage-result {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: var(--border-primary-thin);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    line-height: 1.2;
+}
+.damage-result__cell {
+    min-width: 0;
+    padding: var(--space-xs) var(--space-s);
+}
+.damage-result__cell + .damage-result__cell {
+    border-left: 1px solid currentcolor;
+}
+.damage-result--rolled {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    text-shadow: none;
+}
+.damage-result__value {
+    font-size: 1.7rem;
+    line-height: 1.1;
+}
+.damage-result__value,
+.damage-result__detail {
+    display: block;
+}
+.damage-result__detail {
+    font-size: var(--fs-xs);
+}
+
+/* D6: where the attack hit, over the type of body */
+.hit-location {
+    text-align: left;
+}
+.hit-location__row,
+.hit-location__value,
+.d6-popup__extra-type {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+}
+.hit-location__row,
+.d6-popup__extra-type {
+    justify-content: space-between;
+    text-align: left;
+}
+.hit-location__name {
+    font-size: var(--fs-l);
+    text-align: right;
+}
+.d6-popup__extra-type {
+    margin-bottom: var(--space-xs);
+    font-size: var(--fs-s);
+}
+.d6-popup__extra-type > .option-strip {
+    flex: 0 1 60%;
+}
+/* Choices side by side in equal cells */
+.option-strip {
+    display: grid;
+    flex: 0 0 auto;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    border: var(--border-primary-thin);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+}
+.option-strip__option {
+    min-height: var(--control-size);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    font-size: var(--fs-s);
+}
+.option-strip__option + .option-strip__option {
+    border-left: var(--border-primary-thin);
+}
+.option-strip__option[aria-pressed='true'] {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    text-shadow: none;
+}
+.option-strip--small {
+    display: inline-grid;
+    margin-top: var(--space-xs);
+}
+.option-strip--small .option-strip__option {
+    min-height: 1.75rem;
+    padding: 0 var(--space-m);
+    font-size: var(--fs-xs);
+}
+.option-strip__option:focus-visible {
+    outline-offset: -4px;
+}
+.roll-option__effect {
+    margin-left: auto;
+    text-align: right;
+    font-size: var(--fs-xs);
+    opacity: 0.8;
+}
+
+/* What a roll spends: equal cells, so long and short names line up */
+.cost-strip {
+    display: flex;
+    border: var(--border-primary-thin);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+}
+.cost-strip__cell {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-xs) 0;
+}
+.cost-strip__cell + .cost-strip__cell {
+    border-left: var(--border-primary-thin);
+}
+.cost-strip__cell--changed {
+    background-color: var(--button-background);
+}
+.cost-strip__label {
+    font-size: var(--fs-xs);
 }
 
 /* D6: every die has a label row under it (an extra die's price before the roll, ↻ on a die
@@ -267,7 +490,7 @@
 }
 /* A little more room between the standard dice and the extra ones */
 .dice-popup__dice-grid + .dice-popup__dice-grid,
-.dice-popup__dice-grid + .dice-popup__inline-row {
+.dice-popup__dice-grid + .d6-popup__extra-type {
     margin-top: var(--space-s);
 }
 .d6-popup__die-label {
@@ -277,7 +500,7 @@
     white-space: nowrap;
 }
 
-/* D6 result: damage and effects in two columns, details small under each total */
+/* NPC damage result: damage and effects in two columns, details small under each total */
 .d6-popup__result {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -294,10 +517,6 @@
 }
 .d6-popup__result-value {
     margin: 0;
-}
-/* Damage types beside the "Damage" label, smaller when there are two */
-.d6-popup__damage-types--many {
-    font-size: var(--fs-2xs);
 }
 .d6-popup__result-extra {
     font-size: var(--fs-s);

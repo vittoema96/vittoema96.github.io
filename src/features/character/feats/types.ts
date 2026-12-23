@@ -21,7 +21,10 @@ export interface FeatRollAction {
     id: PerkId | TraitId | `quality${string}`;
     isApplicable: (char: Character, item: WeaponItem) => boolean;
     getMaxUses?: (char: Character) => number;
-    /** Cost of one use. AP come out of the group pool. */
+    /**
+     * Cost of one use. AP come out of the group pool. `ammo` is in shots: the popup multiplies it
+     * by the rounds the weapon spends per shot (10 for a Gatling).
+     */
     cost?: { ammo?: number; luck?: number; ap?: number };
     /**
      * AP of one use that depend on a value the player enters (such as the target's Defense):
@@ -44,8 +47,8 @@ export interface FeatRollAction {
      * `effectCount`.
      */
     diceRoll?: {
-        /** Dice to roll, from the damage dice of the attack. */
-        getDiceCount: (damageDice: number) => number;
+        /** Dice to roll, from the weapon's damage rating (mods included, perk bonuses not). */
+        getDiceCount: (damageRating: number) => number;
         title: string;
         description: string;
         result: string;
@@ -107,13 +110,30 @@ export type FeatManualAction = { label: string } & (
 );
 
 /**
- * A situation of an attack that the player confirms in the d20 popup, offered by a feat (Awareness:
- * the Aim was taken at a target within Close range). Its label is `attackCondition<Id>`.
+ * A situation of a roll that only the player can confirm, offered in the d20 popup by a feat
+ * (Awareness: the Aim was taken at a target within Close range). Its label is `rollCondition<Id>`.
+ * What the app can work out by itself (weapon, HP, Power Armor) is never a condition.
  */
-export type AttackConditionId = 'aimedCloseRange';
+export type RollConditionId =
+    | 'aimedCloseRange'
+    | 'targetInsect'
+    | 'targetGlowing'
+    | 'targetMutatedAnimal'
+    | 'opposedTest'
+    | 'threatening'
+    | 'targetChosenGender'
+    | 'targetMutatedHuman'
+    | 'targetRobot'
+    | 'targetVulnerable'
+    | 'targetSurprised'
+    | 'movedIntoReach'
+    | 'treatingInjury'
+    | 'pressureTrap'
+    | 'balanceOrContortion'
+    | 'companionAssists';
 
-export interface AttackConditionToggle {
-    id: AttackConditionId;
+export interface RollCondition {
+    id: RollConditionId;
     /** Shown only while the Aim box is ticked. */
     requiresAim?: boolean;
 }
@@ -122,7 +142,18 @@ export interface AttackConditionToggle {
 export interface AttackContext {
     isAiming: boolean;
     /** Conditions the player ticked in the d20 popup. */
-    conditions: readonly AttackConditionId[];
+    conditions: readonly RollConditionId[];
+    /** The hit location chosen before the attack; absent when it is rolled. */
+    hitLocation?: BodyPart | undefined;
+}
+
+/** The roll a feat may offer conditions for. */
+export interface RollConditionContext {
+    /** The weapon of an attack; absent for any other test. */
+    itemData?: WeaponItem | undefined;
+    skillId?: SkillType | undefined;
+    /** SPECIAL the test uses: the row disappears when the player picks another one. */
+    special?: SpecialType | undefined;
 }
 
 export interface SpecialModifierContext {
@@ -133,6 +164,13 @@ export interface SpecialModifierContext {
 export interface SpecialModifier {
     special: SpecialType;
     apply: (currentValue: number, baseValue: number) => number;
+}
+
+/** What a standing SPECIAL change can depend on (`getSpecialModifiers`). */
+export interface SpecialModifierState {
+    currentWeight: number;
+    /** Absent in the first pass, which gives the SPECIAL that max HP itself is computed from. */
+    hp?: { currentHp: number; maxHp: number };
 }
 
 export interface LocationDRContext {
@@ -147,8 +185,8 @@ export interface RollComplicationContext {
 }
 
 export interface RollComplicationModifier {
+    /** Negative: the complication range grows (-1 = 19-20). "On a 19 or 20" is the same -1. */
     thresholdDelta?: number;
-    additionalThresholds?: number[];
 }
 
 export interface SpecialtySkillBonus {
@@ -163,6 +201,8 @@ export interface RollContext {
     special?: SpecialType;
     isAiming?: boolean;
     hitLocation?: BodyPart;
+    /** Conditions the player ticked in the d20 popup. */
+    conditions?: readonly RollConditionId[];
     /** d20s bought for this test. */
     bought?: number;
     /** AP of those d20s paid from the group pool (Cautious Nature). */
@@ -171,15 +211,13 @@ export interface RollContext {
     apToGm?: number;
 }
 
-export interface Toggleables {
-    hitLocation?: BodyPart[];
-}
-
 export interface FeatSelection {
     perks: PerkId[];
     traits: TraitId[];
     origin?: Origin | undefined;
     items?: CharacterItem[];
+    /** The active companion: its perks can change its owner's tests. Not passed to the hooks. */
+    companion?: { perks: string[] } | undefined;
 }
 
 export type GrantedItem = CharacterItem;
@@ -248,12 +286,17 @@ export interface FeatImplementation {
         itemData: WeaponItem,
         inventoryItems: CharacterItem[],
     ) => string[];
+    /**
+     * `itemData` is the weapon with its mods. A condition on a weapon stat (Commando: Fire Rate 3+)
+     * reads it from there, never with what other perks and traits add (README, house rules).
+     */
     getDamageRatingBonus?: (
         ctx: FeatContext,
         character: Character,
         item: CharacterItem,
         itemData: WeaponItem,
         isSneakAttack?: boolean,
+        conditions?: readonly RollConditionId[],
     ) => number;
     getFireRateBonus?: (ctx: FeatContext, character: Character, itemData: WeaponItem) => number;
     getWeaponEffects?: (
@@ -261,13 +304,21 @@ export interface FeatImplementation {
         character: Character,
         itemData: WeaponItem,
         attack: AttackContext,
-    ) => `${string}:${number}`[];
-    /** Attack conditions the d20 popup offers as checkboxes for this weapon. */
-    getAttackConditions?: (
+    ) => string[];
+    /** Qualities the weapon gains for this attack only (Enforcer: Debilitating). */
+    getAttackQualities?: (
         ctx: FeatContext,
-        character: Character,
         itemData: WeaponItem,
-    ) => AttackConditionToggle[];
+        attack: AttackContext,
+    ) => string[];
+    /** Conditions the d20 popup offers as checkboxes for this roll. */
+    getRollConditions?: (ctx: FeatContext, roll: RollConditionContext) => RollCondition[];
+    /** True when choosing this hit location does not make the attack harder (Center Mass). */
+    ignoresHitLocationDifficulty?: (
+        ctx: FeatContext,
+        itemData: WeaponItem,
+        attack: AttackContext & { hitLocation: BodyPart },
+    ) => boolean;
 
     getRollActions?: (ctx: FeatContext, character: Character) => FeatRollAction[];
     getFreeRerolls?: (
@@ -278,6 +329,12 @@ export interface FeatImplementation {
     ) => number;
     getBlacklistedPerks?: (ctx: FeatContext) => PerkId[];
     getAllowedApparelCategories?: (ctx: FeatContext) => ApparelCategory[];
+    /**
+     * Changes to SPECIAL that hold for everything the character does (tests, defense, initiative,
+     * carry weight, HP, Luck…), not for perk requirements or allocation. See `effectiveSpecial`.
+     */
+    getSpecialModifiers?: (ctx: FeatContext, state: SpecialModifierState) => SpecialModifier[];
+    /** Changes for a roll only, applied after `getSpecialModifiers` ("counts as" values). */
     getRollSpecialModifiers?: (
         ctx: FeatContext,
         character: Character,
@@ -288,11 +345,6 @@ export interface FeatImplementation {
         character: Character,
         context: RollComplicationContext,
     ) => RollComplicationModifier;
-    getRollToggleables?: (
-        ctx: FeatContext,
-        character: Character,
-        itemData: WeaponItem,
-    ) => Toggleables;
     getLocationDRBonus?: (
         ctx: FeatContext,
         special: SpecialMap,
@@ -302,4 +354,7 @@ export interface FeatImplementation {
 }
 
 export type PerkImplementation = FeatImplementation & { id: PerkId };
+
+/** A companion perk that changes a test of the companion's owner. */
+export type CompanionPerkImplementation = FeatImplementation & { id: `companionPerk${string}` };
 export type TraitImplementation = FeatImplementation & { id: TraitId };

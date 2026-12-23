@@ -551,18 +551,6 @@
       "it": "{{name}} Sfogat[o/a]"
     }
   },
-  "modComfortGripGatlingPlasma": {
-    "en": "Comfort Grip",
-    "it": "Impugnatura Ergonomica",
-    "_description": {
-      "en": "Removes Recoil (6)",
-      "it": "Rimuove Rinculo (6)"
-    },
-    "_descriptor": {
-      "en": "Comfort Grip {{name}}",
-      "it": "{{name}} Impugnatura Ergonomica"
-    }
-  },
   "modReflexSightGatlingPlasma": {
     "en": "Reflex Sight",
     "it": "Mirino Reflex",

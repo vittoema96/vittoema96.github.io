@@ -6,13 +6,16 @@ import Skill from '@/app/character/Skill.tsx';
 import DamageReductionDisplay from '@/app/character/DamageReductionDisplay.tsx';
 import { usePopup } from '@/app/shell/PopupContext.tsx';
 import { SPECIAL } from '@/features/character/model/special.ts';
-import { SKILLS } from '@/features/character/model/skills.ts';
+import { CREATION_SKILL_MAX, SKILLS } from '@/features/character/model/skills.ts';
 import StatGear from '@/app/character/StatGear.tsx';
 import { sortByLocalizedLabel } from '@/shared/utils/sorting.ts';
 import Button from '@/shared/ui/Button.tsx';
 import IconButton from '@/shared/ui/IconButton.tsx';
 import SectionHeader from '@/shared/ui/SectionHeader.tsx';
-import { getStatAllocationAlert } from '@/app/character/allocationAlert.ts';
+import {
+    exceedsCreationSkillMax,
+    getStatAllocationAlert,
+} from '@/app/character/allocationAlert.ts';
 import ImplantList from '@/app/character/ImplantList.tsx';
 import StatEditBar from '@/app/character/StatEditBar.tsx';
 import { StatSelection } from '@/app/character/useStatEdit.ts';
@@ -70,6 +73,11 @@ function StatTab() {
                         <span className="h4">{t('availableSkillPoints')}</span>
                         <span className="h4">{skillPoints}</span>
                     </div>
+                    {exceedsCreationSkillMax(character) && (
+                        <span className="h5 text-warning">
+                            {t('creationSkillMaxWarning', { max: CREATION_SKILL_MAX })}
+                        </span>
+                    )}
                     <div className={pointsClass(specialtyPoints.generic)}>
                         <span className="h4">{t('availableSpecialtyPoints')}</span>
                         <div className="stack no-gap">

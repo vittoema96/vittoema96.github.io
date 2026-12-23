@@ -67,4 +67,4 @@ When a new version is ready, the message **New version available!** appears: pre
 Codes have 4 characters; a wrong one is just cleared. The codes are in the [README](README.md#-map-unlock-codes) (spoilers).
 
 **How do I get a companion?**
-Take a perk that gives one (Dogmeat, Robot Wrangler): the Companion tab appears. Its perks are tracked but not applied: apply their effects yourself. Like every creature, a companion grows only in BODY and MIND (not in skills), and its Melee and Guns always count as Specialties.
+Take a perk that gives one (Dogmeat, Robot Wrangler): the Companion tab appears. Its perks are tracked but not applied, except Soulful Eyes: apply the others yourself. Like every creature, a companion grows only in BODY and MIND (not in skills), and its Melee and Guns always count as Specialties.

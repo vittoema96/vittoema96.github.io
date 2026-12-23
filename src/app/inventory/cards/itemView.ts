@@ -222,7 +222,7 @@ export function buildItemView(
             // Stat operations are already folded into the numbers and explained in the description.
             tags: data.EFFECTS.filter(effect => !isApparelStatOperation(effect)).map(effect =>
                 effect === 'effectSpecialMaxWeight'
-                    ? carryWeightTag(data, character.special.strength, t)
+                    ? carryWeightTag(data, character.effectiveSpecial.strength, t)
                     : effectTag(effect, t),
             ),
         };

@@ -1,6 +1,7 @@
 import type { PerkId } from './perks.ts';
 import type { TraitId } from './traits.ts';
 import type {
+    CompanionPerkImplementation,
     FeatContext,
     FeatSelection,
     PerkImplementation,
@@ -36,6 +37,12 @@ const traitRegistry = registerImplementations(
         eager: true,
     }),
 );
+const companionPerkRegistry = registerImplementations(
+    import.meta.glob<{ default: CompanionPerkImplementation }>(
+        './companionPerks/companionPerk*.ts',
+        { eager: true },
+    ),
+);
 
 export function hasPerkImplementation(id: PerkId): boolean {
     return perkRegistry.has(id);
@@ -45,7 +52,8 @@ export function hasTraitImplementation(id: TraitId): boolean {
     return traitRegistry.has(id);
 }
 
-export type ActiveFeat = Origin | PerkImplementation | TraitImplementation;
+export type ActiveFeat =
+    Origin | PerkImplementation | TraitImplementation | CompanionPerkImplementation;
 
 /** The active feats of a selection, each with the context its hooks receive. */
 export function getActiveFeatContexts({
@@ -53,10 +61,11 @@ export function getActiveFeatContexts({
     traits,
     origin,
     items,
+    companion,
 }: FeatSelection): { feat: ActiveFeat; ctx: FeatContext }[] {
     // Only the selection: a Character passed as one does not leak its other fields into hooks
     const selection: FeatSelection = { perks, traits, origin, ...(items && { items }) };
-    // Order matters for overrides and sequential modifiers: origin, perks, then traits.
+    // Order matters for overrides and sequential modifiers: origin, perks, traits, then the companion's perks.
     const active: { feat: ActiveFeat; ctx: FeatContext }[] = origin
         ? [{ feat: origin, ctx: { ...selection, rank: 1 } }]
         : [];
@@ -71,6 +80,12 @@ export function getActiveFeatContexts({
         const feat = traitRegistry.get(id);
         if (feat) {
             active.push({ feat, ctx: { ...selection, rank: featCount(traits, id) } });
+        }
+    }
+    for (const id of new Set(companion?.perks)) {
+        const feat = companionPerkRegistry.get(id);
+        if (feat) {
+            active.push({ feat, ctx: { ...selection, rank: 1 } });
         }
     }
     return active;

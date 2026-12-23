@@ -1498,6 +1498,11 @@ test('No-ammo, self-ammo and zero-cost attacks preserve the correct raw inventor
         inventory.getWeaponAmmoPerShot({ ...weapon, QUALITIES: ['qualityAmmoHungry:3'] }),
         3,
     );
+    // A Two-Shot Minigun fires twice the bursts
+    const twoShot = inventory.getModifiedItemData(
+        item('weaponMinigun', { mods: ['legendaryTwoShot'] }),
+    );
+    assert.equal(inventory.getWeaponAmmoPerShot(twoShot), 20);
     assert.ok(inventory.hasEnoughAmmo(weapon, calculate(raw), usingItem));
     assert.ok(!inventory.hasEnoughAmmo(weapon, calculate({ ...raw, items: [] }), usingItem));
     const selfWeapon = Object.values(data.weapon).find(w => w.AMMO_TYPE === 'self');

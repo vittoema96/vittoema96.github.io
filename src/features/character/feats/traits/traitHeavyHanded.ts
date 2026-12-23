@@ -8,7 +8,8 @@ const traitHeavyHanded: TraitImplementation = {
             context.itemData?.CATEGORY ?? context.skillId ?? '',
         );
         if (isCloseCombat) {
-            return { additionalThresholds: [19] };
+            // "On a 19 or 20" is a complication range one step wider: it adds up with the others
+            return { thresholdDelta: -1 };
         }
         return {};
     },

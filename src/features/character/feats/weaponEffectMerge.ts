@@ -4,13 +4,17 @@ export interface WeaponEffect {
     bonus?: number | undefined;
 }
 
+/**
+ * Adds the bonus effects to the weapon's. A ranked effect (Piercing) always has its rank
+ * (`effectPiercing:1`) and ranks add up; any other effect has none, and gaining it twice changes
+ * nothing.
+ */
 export function mergeWeaponEffects(
     effects: readonly string[],
     bonusEffects: readonly string[],
 ): WeaponEffect[] {
     const effectsDict: Record<string, WeaponEffect> = {};
 
-    // TODO distinguish ranked effects from effects without a level.
     for (const entry of effects) {
         const [effect, rawLevel] = entry.split(':');
         if (!effect) {
@@ -37,9 +41,8 @@ export function mergeWeaponEffects(
                 effect,
                 ...(level ? { level: 0, bonus: level } : {}),
             };
-        } else {
-            // TODO define how unranked bonuses should combine with ranked effects.
-            existing.bonus = (existing.bonus ?? 0) + (level ?? 1);
+        } else if (level) {
+            existing.bonus = (existing.bonus ?? 0) + level;
         }
     }
 

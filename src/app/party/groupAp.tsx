@@ -4,6 +4,8 @@ import { useOptionalParty } from '@/app/party/PartyProvider.tsx';
 export type GroupApPool = {
     /** AP in the group pool, or null outside PartyProvider (popups rendered alone, as in tests). */
     available: number | null;
+    /** Most AP the pool can hold (no limit outside PartyProvider). */
+    max: number;
     /** Whether the pool holds `ap`. Always true outside PartyProvider. */
     canPay: (ap: number) => boolean;
     /** Takes AP out of the pool (it stops at 0). */
@@ -21,6 +23,7 @@ export function useGroupAp(): GroupApPool {
     const available = party ? party.pool.groupAP : null;
     return {
         available,
+        max: party?.maxGroupAP ?? Infinity,
         canPay: ap => available === null || ap <= available,
         spend: ap => {
             if (ap > 0) {

@@ -5,7 +5,7 @@ const perkOverlyGenerous: PerkImplementation = {
     id: 'perkOverlyGenerous',
     getWeaponEffects: (_, character, itemData) =>
         character.rads >= character.maxHp / 4 && isCloseCombat(itemData.CATEGORY)
-            ? ['effectRadioactive:1']
+            ? ['effectRadioactive']
             : [],
 };
 

@@ -8,9 +8,9 @@ export const perkMeltdown: PerkImplementation = {
         {
             id: 'perkMeltdown',
             isApplicable: (_, item) => item.CATEGORY === 'energyWeapons',
-            // The explosion rolls half the attack's damage dice; each effect is one enemy hit
+            // The explosion rolls half the weapon's damage rating (its mods count, perk bonuses do not); each effect is one enemy hit
             diceRoll: {
-                getDiceCount: damageDice => Math.floor(damageDice / 2),
+                getDiceCount: damageRating => Math.floor(damageRating / 2),
                 title: 'meltdownTitle',
                 description: 'meltdownRollDice',
                 result: 'meltdownResult',

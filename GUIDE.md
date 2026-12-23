@@ -73,7 +73,9 @@ Open it by tapping a skill, a weapon's attack button, or a ▶ action.
 - The **target number** (skill + SPECIAL) is calculated for you. You can pick a different SPECIAL, or tick Luck to use it instead (it costs 1 Luck).
 - Two d20s are always rolled. Tap a `+` die to buy more: 1, 2, then 3 AP each. If the pool has fewer, the rest is paid by giving AP to the GM.
 - Set a **difficulty** to know whether you succeeded: the extra successes become AP when the popup closes. With `–` the popup only counts successes.
-- Weapons add **Aim?** and **Sneak Attack?**, and some perks add their own options. Some appear only while Aim is ticked: with Awareness, tick **Close Range?** when the target is within Close range.
+- Every attack has **Aim**, **Sneak Attack** and **Hit Location**. Choosing a location adds 1 to the difficulty (unless a perk such as Center Mass or Hobbler says no): set the difficulty the GM tells you without it.
+- Below them are the options from your perks and traits: conditions only you can confirm, such as an Insect target with Entomologist. Skill tests have them too (an opposed test with Smooth Talker, an injury to treat with Medic). An option that needs one SPECIAL appears only while you roll with it, like **Mutated human** with Class Freak on CHA tests. Some appear only while Aim is ticked, like **Within Close range** with Awareness. The text on the right says what each option gives.
+- The strip above the buttons shows what the roll spends: `24 → 23`. After a success it also shows the AP the pool will gain.
 - After the roll, select dice and **Reroll** them: each costs 1 Luck, unless a perk gives free re-rolls.
 - On an attack, **Damage** opens the D6 roller.
 
@@ -83,7 +85,7 @@ Open it by tapping a skill, a weapon's attack button, or a ▶ action.
 
 - Damage dice plus **extra dice** (the cost is shown under each die): ammo for weapons with a Fire Rate, AP for melee, unarmed and thrown weapons.
 - A **Sneak Attack** gives the Vicious effect, or 2 more dice when the weapon already has it.
-- The **hit location** is rolled for you; pick the type of target (humanoid, Mr Handy, securitron).
+- The **hit location** is the one you chose in the D20 roller, or is rolled for you; pick the type of body under it (humanoid, Mr Handy, securitron).
 - The result shows the damage, the effects (with their explanation) and the extra hits.
 - Perk and weapon buttons (Gun Fu, Suppressor, Quick Hands…) appear at the bottom when they can be used.
 
@@ -120,7 +122,7 @@ Armor and Power Armor pieces (not clothing) can also get a **legendary property*
 
 ![Selling an item](./public/docs/trade_item.jpg)
 
-Choose the quantity and the price (±10% buttons); the **Barter** button rolls the skill. Trades are always paid in caps.
+Choose the quantity and the price: selling starts at 25% of the list price, buying at 100%. Change it with the ±10% buttons or type it; the **Barter** button rolls the skill. Trades are always paid in caps.
 
 ### Rare books
 
@@ -182,7 +184,7 @@ Only unlocked markers are shown. Type a location's 4-character code and press **
 
 The tab appears when a perk gives you a companion (Dogmeat, Robot Wrangler). Choose its type and name, track its HP, set its BODY and MIND with **Edit Stats**, and tap a skill or an attack to roll for it.
 
-Skills, attacks, HP, Defense and resistances follow the manual's profile of its type. Melee and Guns are always Specialties for a companion, as for every creature: their rolls crit up to the skill's rank. The companion gains a BODY/MIND point at level 3 and every two levels after, and a perk at level 5 and every five levels: a dot on the tab shows when some are left to assign. Companion perks are tracked but have no automatic effects: apply them yourself.
+Skills, attacks, HP, Defense and resistances follow the manual's profile of its type. Melee and Guns are always Specialties for a companion, as for every creature: their rolls crit up to the skill's rank. The companion gains a BODY/MIND point at level 3 and every two levels after, and a perk at level 5 and every five levels: a dot on the tab shows when some are left to assign. Companion perks are tracked but not applied, except Soulful Eyes, which adds **Companion assists** to your CHA + Speech tests: apply the others yourself.
 
 ---
 

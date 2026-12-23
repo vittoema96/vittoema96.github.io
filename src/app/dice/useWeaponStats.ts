@@ -18,6 +18,7 @@ import {
     getFireRateBonus,
     getRollSpecial,
 } from '@/features/character/feats/rules.ts';
+import type { RollConditionId } from '@/features/character/feats/types.ts';
 import type { RollerType } from '@/features/character/model/types.ts';
 import { getSpecialFromSkillCompanion } from '@/features/character/model/companion.ts';
 import { getCompanionAttackSkill } from '@/features/character/companions.ts';
@@ -28,6 +29,7 @@ export function getWeaponStats(
     characterItem: CharacterItem,
     isSneakAttack?: boolean,
     roller?: RollerType,
+    conditions?: readonly RollConditionId[],
 ) {
     // The Mysterious Stranger and the companion have no perks, traits or origin of the player:
     // their damage is their weapon's own (mods included), never the player's perks or bonuses.
@@ -75,11 +77,11 @@ export function getWeaponStats(
     const meleeDamageBonus = isCloseCombat(itemData.CATEGORY)
         ? character.meleeDamage +
           getStrengthMeleeDamage(effectiveSpecial.strength) -
-          getStrengthMeleeDamage(character.special.strength)
+          getStrengthMeleeDamage(character.effectiveSpecial.strength)
         : 0;
     const damageBonus = isStranger
         ? 0
-        : getDamageRatingBonus(character, characterItem, itemData, isSneakAttack) +
+        : getDamageRatingBonus(character, characterItem, itemData, isSneakAttack, conditions) +
           meleeDamageBonus;
 
     // Fire Rate
@@ -109,10 +111,11 @@ export function useWeaponStats(
     characterItem: CharacterItem,
     isSneakAttack?: boolean,
     roller?: RollerType,
+    conditions?: readonly RollConditionId[],
 ) {
     const { character } = useCharacter();
     return useMemo(
-        () => getWeaponStats(character, characterItem, isSneakAttack, roller),
-        [character, characterItem, isSneakAttack, roller],
+        () => getWeaponStats(character, characterItem, isSneakAttack, roller, conditions),
+        [character, characterItem, isSneakAttack, roller, conditions],
     );
 }

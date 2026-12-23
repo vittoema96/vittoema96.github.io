@@ -19,6 +19,9 @@ import { getDisplayName } from '@/features/item/display.ts';
 
 type TradeMode = 'sell' | 'buy';
 
+/** Share of the list price a trader pays, before bartering. */
+const SELL_RATE = 0.25;
+
 export type TradeItemPopupProps = {
     onClose: () => void;
     tradeMode?: TradeMode;
@@ -58,10 +61,12 @@ function TradeItemPopup({
     const startingQuantity = implant ? 1 : isBuying ? (initialQuantity ?? 1) : ownedQuantity;
 
     const [quantity, setQuantity] = useInputNumberState(startingQuantity);
-    const [rate, setRate] = useState(1);
     const basePrice = useMemo(() => Number(itemData.COST) || 0, [itemData.COST]);
+    // Full price to buy, a quarter of it to sell (Corebook); bartering then moves the rate
+    const [rate, setRate] = useState(isBuying ? 1 : SELL_RATE);
+    const getUnitPrice = (atRate: number) => Math.round(basePrice * atRate * 100) / 100;
     // Unit price shown in the input, to the cent. The total uses the rate on the whole stack.
-    const [price, setPrice] = useState<number | ''>(basePrice);
+    const [price, setPrice] = useState<number | ''>(getUnitPrice(rate));
     // An item with no list price has no rate: the typed unit price is used as is.
     const getTotal = (count: number, unitPrice: number) =>
         basePrice > 0 ? getTradeTotal(count, basePrice, rate) : getTradeTotal(count, unitPrice, 1);
@@ -127,7 +132,7 @@ function TradeItemPopup({
         const newRate = newPct / 100;
 
         setRate(newRate);
-        setPrice(Math.round(basePrice * newRate * 100) / 100);
+        setPrice(getUnitPrice(newRate));
     };
 
     const handleQuantityChange: ChangeEventHandler<HTMLInputElement> = e => {

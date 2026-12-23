@@ -1,25 +1,14 @@
-import type { SpecialModifier, TraitImplementation } from '@/features/character/feats/types.ts';
+import type { TraitImplementation } from '@/features/character/feats/types.ts';
+import { getSpecialBonus } from '@/features/character/feats/specialModifiers.ts';
+
+const isBelowHalfHp = ({ currentHp, maxHp }: { currentHp: number; maxHp: number }) =>
+    currentHp < Math.ceil(maxHp / 2);
 
 const traitHotBlooded: TraitImplementation = {
     id: 'traitHotBlooded',
-    getDamageRatingBonus: (_, character) =>
-        character.currentHp < Math.ceil(character.maxHp / 2) ? 1 : 0,
-    getRollSpecialModifiers: (_, character) => {
-        const modifiers: SpecialModifier[] = [];
-        if (character.currentHp < Math.ceil(character.maxHp / 2)) {
-            modifiers.push(
-                {
-                    special: 'perception',
-                    apply: currentValue => currentValue - 2,
-                },
-                {
-                    special: 'agility',
-                    apply: currentValue => currentValue - 2,
-                },
-            );
-        }
-        return modifiers;
-    },
+    getDamageRatingBonus: (_, character) => (isBelowHalfHp(character) ? 1 : 0),
+    getSpecialModifiers: (_, { hp }) =>
+        hp && isBelowHalfHp(hp) ? getSpecialBonus(['perception', 'agility'], -2) : [],
 };
 
 export default traitHotBlooded;

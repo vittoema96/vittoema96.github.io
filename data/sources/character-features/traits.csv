@@ -1,9 +1,9 @@
 ID,ORIGINS,FIXED,REPEATABLE,SOURCE
-traitFastShot,"[""survivor"",""ncr"", ""tribal"", ""courier""]",false,false,Corebook
-traitGifted,"[""survivor"",""ncr"", ""tribal"", ""courier""]",false,false,Corebook
-traitEducated,"[""survivor"",""ncr"", ""tribal"", ""courier""]",false,false,Corebook
-traitHeavyHanded,"[""survivor"",""ncr"", ""tribal"", ""courier""]",false,false,Corebook
-traitSmallFrame,"[""survivor"",""ncr"", ""tribal"", ""courier""]",false,false,Corebook
+traitFastShot,"[""survivor"",""ncr"", ""tribal""]",false,false,Corebook
+traitGifted,"[""survivor"",""ncr"", ""tribal""]",false,false,Corebook
+traitEducated,"[""survivor"",""ncr"", ""tribal""]",false,false,Corebook
+traitHeavyHanded,"[""survivor"",""ncr"", ""tribal""]",false,false,Corebook
+traitSmallFrame,"[""survivor"",""ncr"", ""tribal""]",false,false,Corebook
 traitExtraPerk,"[""survivor"",""ncr"", ""tribal""]",false,false,Wanderers DLC
 traitGoodNatured,"[""survivor"",""ncr"", ""tribal"", ""courier""]",false,false,Settlers DLC
 traitGrunt,"[""survivor"",""ncr"", ""tribal"", ""courier""]",false,false,Settlers DLC

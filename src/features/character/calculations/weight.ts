@@ -6,6 +6,7 @@ import type { Origin } from '@/features/character/origins/types.ts';
 import { isCarriedByFrame, isFrameWorn } from '@/features/item/powerArmor.ts';
 import { getSpecialInUse } from '@/features/character/calculations/special.ts';
 
+import type { SpecialMap } from '@/features/character/model/special.ts';
 import { PerkId } from '@/features/character/feats/perks.ts';
 import { TraitId } from '@/features/character/feats/traits.ts';
 import {
@@ -49,9 +50,9 @@ export function calculateMaxWeight(
     origin: Origin,
     perks: PerkId[],
     traits: TraitId[],
-) {
     // SPECIAL with implants and the worn Power Armor's STR
-    const special = getSpecialInUse(raw);
+    special: SpecialMap = getSpecialInUse(raw),
+) {
     // A carry weight fixed by the origin (robots) ignores every perk and trait weight rule
     const fixedWeight = getFixedMaxWeight(origin);
     let maxWeight =
